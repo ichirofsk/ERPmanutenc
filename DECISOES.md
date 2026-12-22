@@ -21,9 +21,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Decisões e seus porquês
 
-Entra aqui todo parecer que já recebeu voto: a defesa da recomendação e o porquê de cada pessoa. Os demais estão em `pareceres.json`.
+Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomendação, a análise dos orquestradores e o porquê de cada pessoa. Os demais estão em `pareceres.json`.
 
-Nenhum voto registrado ainda.
+Nenhuma análise ou voto ainda.
 
 ## Registro
 

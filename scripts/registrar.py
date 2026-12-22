@@ -71,6 +71,7 @@ def processar(raiz, issues, agora=None):
                     ant = {k: p[k] for k in ("versao", "titulo", "proposta", "motivo", "para_agente")}
                     p.setdefault("anteriores", []).append(ant)
                     # as horas propostas eram da versão anterior
+                    p.pop("analise", None)  # era da versão anterior
                     p.update(novo, versao=p["versao"] + 1, depois=None)
                     add(p["id"], p["versao"], quem, "nova versão", d["titulo"], org)
                 else:
@@ -129,6 +130,13 @@ def bloco(p, es, cfg):
         o.append(f"- **O que se perde:** {t('risco')}" if p["proposta"] != "Manter" else f"- **Risco de tirar:** {t('risco')}")
     if p.get("rever"):
         o.append(f"- **Rever se:** {t('rever')}")
+    a = p.get("analise")
+    if a:
+        o += [f"- **Análise dos orquestradores (não é voto):** sugere {a['sugestao']}, confiança {a['confianca']}. {a['defesa']}",
+              *[f"  - A favor: {x}" for x in a["pros"]], *[f"  - Contra: {x}" for x in a["contras"]],
+              f"  - Objeção mais forte: {a['objecao_mais_forte']} Resposta: {a['resposta']}"]
+        if a.get("nova_versao"):
+            o.append(f"  - Texto alternativo sugerido: {a['nova_versao']['titulo']} ({a['nova_versao']['proposta']}). {a['nova_versao']['defesa']}")
     for d in cfg["decisores"]:
         v = e["votos"].get(d["nome"])
         if not v:
@@ -158,12 +166,12 @@ def montar(cfg, par, reg):
     grupos = (("divergencia", "Divergências", "Um aprovou e o outro não. Nada aqui pode ser executado."),
               ("fechado", "Aprovados pelos dois", ""),
               ("reprovado", "Reprovados pelos dois", "Precisam de nova versão."),
-              ("aberto", "Falta um voto", ""))
-    votados = [p for p in par if es[p["id"]]["votos"]]
+              ("aberto", "Aguardando voto", ""))
+    votados = [p for p in par if es[p["id"]]["votos"] or p.get("analise")]
     o += ["## Decisões e seus porquês", "",
-          "Entra aqui todo parecer que já recebeu voto: a defesa da recomendação e o porquê de cada pessoa. Os demais estão em `pareceres.json`.", ""]
+          "Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomendação, a análise dos orquestradores e o porquê de cada pessoa. Os demais estão em `pareceres.json`.", ""]
     if not votados:
-        o += ["Nenhum voto registrado ainda.", ""]
+        o += ["Nenhuma análise ou voto ainda.", ""]
     for k, nome, nota in grupos:
         ps = [p for p in votados if es[p["id"]]["estado"] == k]
         if ps:

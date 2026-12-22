@@ -33,4 +33,20 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 | `scripts/registrar.py` | Usado pela automação para gravar as decisões. |
 | `.claude/skills/` | Skills `erp-decisoes-ichiro` e `erp-decisoes-wagner`. |
 
+
+
+## Orquestradores
+
+`orquestra/orquestra.py` analisa cada decisão no terminal, em painéis do herdr:
+
+| Papel | Modelo | O que faz | O que recebe |
+|---|---|---|---|
+| Maestro | Gemini | Monta a pauta, julga o debate e decide se há outra rodada | Texto com os nomes internos removidos |
+| Mão na massa | Claude | Identifica o problema, busca fatos, pesa prós e contras, responde e fecha | O parecer e, só para leitura, os documentos do ERP |
+| Rebatedor | Gemini | Tenta derrubar a recomendação | Texto com os nomes internos removidos |
+
+As decisões gerais passam pelo debate completo, da DEC-01 em diante. As tarefas vão em lotes de até 6. A análise pronta entra no site e em `DECISOES.md`, mas **não conta como voto**. Texto que cite dado interno não é publicado.
+
+Deploy fica fora deste fluxo. Quando houver, só o Claude executa, com um sim explícito de Ichiro ou Wagner.
+
 Testes: `python3 -m unittest discover tests`
