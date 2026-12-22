@@ -47,6 +47,8 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 As decisões gerais passam pelo debate completo, da DEC-01 em diante. As tarefas vão em lotes de até 6. A análise pronta entra no site e em `DECISOES.md`, mas **não conta como voto**. Texto que cite dado interno não é publicado.
 
+Para abrir no Windows, rode `iniciar.cmd` dentro de um painel do herdr. Ele confere o que falta e cria o workspace "Decisoes ERP". A primeira vez faz só a DEC-01. As seguintes continuam de onde parou. `iniciar.cmd --tudo` inclui as tarefas.
+
 Deploy fica fora deste fluxo. Quando houver, só o Claude executa, com um sim explícito de Ichiro ou Wagner.
 
 Testes: `python3 -m unittest discover tests`

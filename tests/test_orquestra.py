@@ -71,6 +71,10 @@ class Orquestra(unittest.TestCase):
         with self.assertRaises(o.Falha):
             o.confere({"mais_uma_rodada": "sim"}, o.ESQ["veredito"])
 
+    def test_7_comando_windows(self):
+        self.assertEqual(o.comando_windows([r"C:\Py\python.exe", "conduzir", "--so", "DEC-01"]), r"C:\Py\python.exe conduzir --so DEC-01")
+        self.assertEqual(o.comando_windows([r"C:\Meu PC\python.exe", "x"]), r"& 'C:\Meu PC\python.exe' 'x'")
+
 
 if __name__ == "__main__":
     unittest.main()

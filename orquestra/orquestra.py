@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Orquestra a análise de cada decisão do ERP: Gemini conduz e rebate, Claude investiga e escreve.
 
+  iniciar.cmd                                       prepara o que falta e abre o workspace no herdr
   python orquestra/orquestra.py configurar --erp CAMINHO --interno "Nome1,Nome2"
   python orquestra/orquestra.py checar
   python orquestra/orquestra.py herdr --so DEC-01    uma decisão, para conferir
@@ -25,7 +26,7 @@ TITULO = {"maestro": "Maestro (Gemini)", "rebatedor": "Rebatedor (Gemini)", "cla
 # do mais ao menos preferido; vale o primeiro que a conta tiver
 MODELOS = ["gemini-4-neon", "gemini-4-carbon", "gemini-4-argon", "gemini-helium", "gemini-4-hydrogen", "gemini-3.1-pro", "gemini"]
 LIMITE_GEMINI = 28000  # o Windows aceita linhas de comando de até 32 mil caracteres
-PADRAO = {"erp": None, "interno": [], "gemini_modelo": "auto", "claude_modelo": "opus", "rodadas": 2, "lote": 6, "minutos": 20}
+PADRAO = {"erp": None, "claude_conta": None, "interno": [], "gemini_modelo": "auto", "claude_modelo": "opus", "rodadas": 2, "lote": 6, "minutos": 20}
 
 TXT, LST = {"type": "string"}, {"type": "array", "items": {"type": "string"}}
 SIM = {"type": "boolean"}
@@ -117,15 +118,18 @@ def protege(t, cfg):
 
 # ---------- motores ----------
 def achar(n):
-    c = shutil.which(n)
+    casa = pathlib.Path.home()
+    # o herdr guarda o PATH de quando abriu, então programas recém-instalados podem não estar nele
+    extras = [pathlib.Path(os.environ.get("LOCALAPPDATA") or casa / "AppData" / "Local") / "agy" / "bin", casa / ".local" / "bin"]
+    c = shutil.which(n) or shutil.which(n, path=os.pathsep.join(map(str, extras)))
     if not c:
         raise Falha(f"não achei o comando '{n}' neste terminal")
     return c
 
 
-def rodar(cmd, entrada=None, segundos=60, cwd=None):
+def rodar(cmd, entrada=None, segundos=60, cwd=None, env=None):
     try:
-        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=segundos, cwd=cwd,
+        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=segundos, cwd=cwd, env=env,
                               **({"input": entrada} if entrada else {"stdin": subprocess.DEVNULL}))
     except subprocess.TimeoutExpired:
         raise Falha(f"passou de {segundos // 60 or 1} minuto(s)")
@@ -203,8 +207,9 @@ def chama_claude(texto, passo, cfg):
            "--tools", "Read,Grep,Glob" if le else ""]  # sem terminal e sem edição: só leitura
     if le:
         cmd += ["--add-dir", cfg["erp"]]
+    env = {**os.environ, "CLAUDE_CONFIG_DIR": cfg["claude_conta"]} if cfg["claude_conta"] else None
     with tempfile.TemporaryDirectory() as d:
-        r = rodar(cmd, texto + "\n\nResponda só com um objeto JSON válido, neste esquema:\n" + json.dumps(ESQ[passo], ensure_ascii=False), cfg["minutos"] * 60, d)
+        r = rodar(cmd, texto + "\n\nResponda só com um objeto JSON válido, neste esquema:\n" + json.dumps(ESQ[passo], ensure_ascii=False), cfg["minutos"] * 60, d, env)
     try:
         env = extrair(r.stdout)
     except Falha:
@@ -478,6 +483,75 @@ def checar():
     return ok
 
 
+def comando_windows(ps):
+    if not any(re.search(r"[^\w.:\\/-]", x) for x in ps):
+        return " ".join(ps)  # sem aspas funciona no PowerShell e no cmd
+    return "& " + " ".join("'" + x.replace("'", "''") + "'" for x in ps)
+
+
+def perguntar(t):
+    return input(t).strip() if sys.stdin.isatty() else ""
+
+
+def escolher_conta():
+    """Quem tem mais de uma conta do Claude Code guarda cada uma em uma pasta .claude-alguma-coisa."""
+    if os.environ.get("CLAUDE_CONFIG_DIR"):
+        return os.environ["CLAUDE_CONFIG_DIR"]
+    casa = pathlib.Path.home()
+    outras = sorted(x for x in casa.glob(".claude-*") if x.is_dir())
+    if not outras:
+        return None
+    print("\nQual conta do Claude deve fazer a análise? Ela vai ler os documentos do ERP.")
+    print("  0. a padrão (.claude)")
+    for i, x in enumerate(outras, 1):
+        print(f"  {i}. {x.name}")
+    n = perguntar("Número [0]: ")
+    return str(outras[int(n) - 1]) if n.isdigit() and 0 < int(n) <= len(outras) else None
+
+
+def iniciar(o):
+    """Prepara tudo e abre o workspace. Pode ser rodado de novo quantas vezes for preciso."""
+    if subprocess.call([achar("git"), "-C", str(RAIZ), "pull", "--ff-only", "--quiet"]):
+        print("Não consegui atualizar o repositório. Sigo com a versão que está aqui.")
+    cfg = ler(LOCAL) if LOCAL.exists() else {}
+    if o.interno:
+        cfg["interno"] = [x.strip() for x in o.interno.split(",") if x.strip()]
+    if not cfg.get("interno"):
+        cfg["interno"] = [x.strip() for x in perguntar("Nomes que não podem ir ao Gemini nem ao site, separados por vírgula: ").split(",") if x.strip()]
+    if "claude_conta" not in cfg or o.trocar_conta:
+        cfg["claude_conta"] = escolher_conta()
+    gravar(LOCAL, cfg)
+    if o.erp_git and not cfg.get("erp"):
+        destino = RAIZ.parent / re.sub(r"\.git$", "", o.erp_git.rstrip("/")).rsplit("/", 1)[-1]
+        print(f"\nBaixando os documentos do ERP em {destino}. O GitLab pode pedir seu login.")
+        if destino.is_dir() or subprocess.call([achar("git"), "clone", "--quiet", "--depth", "1", "-b", "dev", o.erp_git, str(destino)]) == 0:
+            cfg["erp"] = str(destino)
+            gravar(LOCAL, cfg)
+        else:
+            print("Não consegui baixar. O Claude vai analisar só pelo texto do parecer. Rode de novo para tentar outra vez.")
+    elif cfg.get("erp") and subprocess.call([achar("git"), "-C", cfg["erp"], "pull", "--ff-only", "--quiet"]):
+        print("Não consegui atualizar os documentos do ERP. Sigo com a cópia que está aqui.")
+    print("\nConferindo:")
+    if not o.simular and not checar():
+        print(AJUDA)
+        raise Falha("Resolva o que falta e rode iniciar.cmd de novo.")
+    alvo = ["--so", o.so] if o.so else ["--tudo"] if o.tudo else []
+    if not alvo:
+        primeira = next(p for p in carregar(str(RAIZ))[1] if p["id"] == "DEC-01")
+        alvo = [] if primeira.get("analise") else ["--so", "DEC-01"]
+        print("\nComeço só pela DEC-01, para vocês conferirem. Rode de novo para seguir com as outras gerais." if alvo else "\nSigo com as decisões gerais que faltam.")
+    # processo novo, para usar a versão recém-baixada
+    sys.exit(subprocess.call([sys.executable, str(AQUI / "orquestra.py"), "herdr", *alvo, *(["--simular"] if o.simular else [])]))
+
+
+AJUDA = """
+Como instalar o que faltar:
+  agy     no PowerShell: irm https://antigravity.google/cli/install.ps1 | iex
+          depois abra 'agy' uma vez e entre com sua conta Google
+  claude  abra 'claude' uma vez para conferir o login
+"""
+
+
 def abrir_herdr(extra, simular):
     if not simular and not checar():
         raise Falha("resolva os itens marcados com FALTA e rode de novo")
@@ -490,7 +564,7 @@ def abrir_herdr(extra, simular):
 
     def cmd(*a):
         ps = [sys.executable, str(AQUI / "orquestra.py"), *a]
-        return "& " + " ".join("'" + x.replace("'", "''") + "'" for x in ps) if os.name == "nt" else shlex.join(ps)
+        return comando_windows(ps) if os.name == "nt" else shlex.join(ps)
 
     def dividir(p, lado, r):
         return H("pane", "split", p, "--direction", lado, "--ratio", r, "--cwd", str(RAIZ), "--no-focus")["pane"]["pane_id"]
@@ -520,6 +594,11 @@ def main():
     c = sp.add_parser("configurar", help="guarda o caminho do ERP e os nomes internos")
     for x in ("--erp", "--interno", "--gemini", "--claude"):
         c.add_argument(x)
+    i = sp.add_parser("iniciar", help="prepara o que falta e abre o workspace no herdr")
+    for x in ("--interno", "--erp-git", "--so"):
+        i.add_argument(x)
+    for x in ("--tudo", "--simular", "--trocar-conta"):
+        i.add_argument(x, action="store_true")
     for n in ("checar", "relatorio", "parar"):
         sp.add_parser(n)
     t = sp.add_parser("trabalhador")
@@ -548,6 +627,8 @@ def main():
             gravar(LOCAL, cfg)
             print(f"Guardado em {LOCAL}, só no seu computador.\n")
             checar()
+        elif o.c == "iniciar":
+            iniciar(o)
         elif o.c == "checar":
             sys.exit(0 if checar() else 1)
         elif o.c == "relatorio":
