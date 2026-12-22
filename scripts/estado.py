@@ -57,8 +57,8 @@ def rotulo(p, est, estados):
         return "aguardando " + " e ".join(est["falta"])
     c = p.get("condicao")
     if c and estados.get(c, {}).get("estado") != "fechado":
-        return f"aprovado, mas só vale quando {c} fechar"
-    return "fechado"
+        return f"aprovado, mas só vale quando {c} for aprovado pelos dois"
+    return "aprovado pelos dois"
 
 
 def main():
@@ -70,7 +70,7 @@ def main():
     cfg, par, reg = carregar(o.raiz)
     es = {p["id"]: estado(p, reg, cfg) for p in par}
     cont = {k: sum(e["estado"] == k for e in es.values()) for k in ("fechado", "aberto", "divergencia", "reprovado")}
-    print(f"{len(par)} pareceres: {cont['fechado']} fechados, {cont['aberto']} abertos, {cont['divergencia']} em divergência, {cont['reprovado']} reprovados pelos dois. Último registro: nº {reg[-1]['n'] if reg else 0}")
+    print(f"{len(par)} pareceres: {cont['fechado']} aprovados pelos dois, {cont['aberto']} abertos, {cont['divergencia']} em divergência, {cont['reprovado']} reprovados pelos dois. Último registro: nº {reg[-1]['n'] if reg else 0}")
     if o.desde is None:
         return
     novas = [l for l in reg if l["n"] > o.desde]

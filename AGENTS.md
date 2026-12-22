@@ -1,6 +1,6 @@
 # Para agentes
 
-1. Leia `DECISOES.md` para saber o que está decidido. Só o que está **fechado** pode ser executado. Parecer em **divergência** fica parado: não escolha um lado.
+1. Leia `DECISOES.md` para saber o que está decidido. Só o que está **aprovado pelos dois** ("fechado") pode ser executado. Parecer em **divergência** fica parado: não escolha um lado.
 2. Leia o parecer em `pareceres.json`. O campo `para_agente` diz o que fazer e quando está pronto. Se houver `condicao`, ela também precisa estar fechada.
 3. Não edite `DECISOES.md` à mão e não vote por ninguém. Os votos entram só por issue aberta pela própria pessoa.
 4. Mudança no ERP só com um sim explícito de Ichiro ou Wagner.
