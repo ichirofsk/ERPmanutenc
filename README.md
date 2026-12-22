@@ -11,7 +11,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 1. Você abre o site e marca **Aprovar** ou **Não aprovar**. Não aprovar exige o motivo.
 2. **Enviar pelo GitHub** abre uma issue já preenchida. Você só confirma. A conta que abre a issue prova quem decidiu.
 3. A automação confere a conta, grava em `DECISOES.md`, responde na issue e a fecha.
-4. Com os dois votos a favor, o parecer fecha. Com um voto contra, ele volta para **Não aprovados**, à espera de uma nova versão.
+4. Com os dois votos a favor, o parecer fecha. Com um a favor e um contra, ele vai para **Divergências**, com os dois argumentos lado a lado. Com os dois contra, ele espera uma nova versão.
 5. Uma nova versão, ou uma decisão nova, entra pelo próprio site e zera os votos daquele parecer.
 6. A skill de cada um mostra o que mudou e, a cada parecer fechado, pergunta se vira merge request no ERP ou se fica só documentado.
 

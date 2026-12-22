@@ -33,6 +33,13 @@ class Fluxo(unittest.TestCase):
         r = processar(self.d, [iss(1, "reprovado DEC-02 v1")])
         self.assertIn("falta o motivo", r[0][1])
         processar(self.d, [iss(2, "reprovado DEC-02 v1 :: prefiro 100 | notas <b>")])
+        self.assertEqual(self.est("DEC-02"), "aberto")
+        processar(self.d, [iss(20, "aprovado DEC-02 v1 :: 50 basta", "w")])
+        self.assertEqual(self.est("DEC-02"), "divergencia")
+        md = (self.d / "DECISOES.md").read_text("utf-8")
+        self.assertIn("### Divergências", md)
+        self.assertIn("  - Wagner: aprovado. 50 basta", md)
+        processar(self.d, [iss(21, "reprovado DEC-02 v1 :: ok, também não", "w")])
         self.assertEqual(self.est("DEC-02"), "reprovado")
         self.assertIn("prefiro 100 / notas", (self.d / "DECISOES.md").read_text("utf-8"))
         processar(self.d, [iss(3, "titulo: Limite de 60\nproposta: Decidir\nsubstitui: DEC-02\ndefesa: d\nagente: a", "w", "[novo] x")])
@@ -50,7 +57,7 @@ class Fluxo(unittest.TestCase):
         processar(self.d, [iss(1, "aprovado DEC-01 v1"), iss(2, "reprovado DEC-01 v1 :: mudei")])
         reg = carregar(self.d)[2]
         self.assertEqual([l["n"] for l in reg], [1, 2])
-        self.assertEqual(self.est("DEC-01"), "reprovado")
+        self.assertEqual(reg[-1]["decisao"], "reprovado")
 
     def test_voto_igual_nao_repete(self):
         processar(self.d, [iss(1, "aprovado DEC-01 v1")])

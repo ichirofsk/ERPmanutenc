@@ -30,21 +30,22 @@ No repositório clonado, este comando já entrega tudo pronto: `python3 scripts/
 
 ## 3. Entregar, uma decisão por vez
 
-Agrupe as linhas do mesmo parecer e mostre, nesta ordem: o que espera Wagner, os não aprovados, os fechados, os pareceres novos. Para cada um:
+Agrupe as linhas do mesmo parecer e mostre, nesta ordem: as divergências, o que espera Wagner, os reprovados pelos dois, os fechados, os pareceres novos. Para cada um:
 
 - **ID e título**, com a proposta;
 - **o que mudou**: quem decidiu, o quê e o motivo, se houver;
-- **estado agora**: fechado, aguardando alguém ou não aprovado;
+- **estado agora**: fechado, aguardando alguém, em divergência ou reprovado pelos dois;
 - **o que isso pede de Wagner**: votar, escrever uma nova proposta ou nada.
 
-Regras do estado: fechado = Ichiro e Wagner aprovaram a versão atual; vale o último voto de cada um; uma versão nova zera os votos; se o parecer tem `condicao`, ele só vale quando a condição também fechar.
+Regras do estado: fechado = Ichiro e Wagner aprovaram a versão atual; divergência = um aprovou e o outro não; reprovado = os dois não aprovaram; vale o último voto de cada um; uma versão nova zera os votos; se o parecer tem `condicao`, ele só vale quando a condição também fechar.
 
 Comece com uma linha de resumo (quantas mudanças, quantas esperam Wagner). Sem mudanças, diga isso e quantos pareceres ainda esperam Wagner.
 
 ## 4. Depois da entrega
 
 - Para votar, mande Wagner ao site `https://ichirofsk.github.io/ERPmanutenc/`. **Nunca vote por Wagner** nem abra issue de decisão em nome dele.
-- Para um parecer não aprovado, ofereça escrever a nova proposta: título, proposta, defesa, o que se perde, quando rever e o texto para agentes. Wagner envia pelo botão "Escrever nova versão" do site. Não coloque dados internos da empresa no texto, porque o site é público.
+- Para uma divergência, mostre os dois argumentos lado a lado, sem escolher um lado, e as três saídas: mudar o voto, responder com um argumento ou propor um meio-termo em nova versão.
+- Para uma divergência ou um parecer reprovado, ofereça escrever a nova proposta: título, proposta, defesa, o que se perde, quando rever e o texto para agentes. Wagner envia pelo botão "Escrever nova versão" do site. Não coloque dados internos da empresa no texto, porque o site é público.
 - Para cada parecer que fechou, pergunte: **"Abro um merge request no ERP com esta decisão ou deixamos só documentado?"** Só mexa no GitLab com um sim, e siga o `para_agente` do parecer.
 - Guarde o maior número entregue no lugar de onde leu, ou no arquivo do item 1.
 
