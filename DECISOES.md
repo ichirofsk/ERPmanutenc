@@ -19,6 +19,12 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 - Em divergência: 0
 - Reprovados pelos dois: 0
 
+## Decisões e seus porquês
+
+Entra aqui todo parecer que já recebeu voto: a defesa da recomendação e o porquê de cada pessoa. Os demais estão em `pareceres.json`.
+
+Nenhum voto registrado ainda.
+
 ## Registro
 
 Horários em UTC.

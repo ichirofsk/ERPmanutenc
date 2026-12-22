@@ -100,7 +100,7 @@ function votos(p){
 }
 function lados(p){
   const s=E[p.id];if(s.e!='divergencia')return'';
-  return `<div class="lados">${D.map(q=>{const at=s.v[q],hs=R.filter(l=>l.id==p.id&&l.v==p.versao&&l.quem==q&&l.m!='-');return `<div class="${at.d=='aprovado'?'sim':'nao'}"><h4>${esc(q)} ${at.d=='aprovado'?'aprova':'não aprova'}</h4>${hs.map(l=>`<p>${esc(l.m)} <a class="st" target="_blank" rel="noopener" href="https://github.com/${REPO}/issues/${esc(l.o.slice(1))}">${esc(l.quando.slice(0,10).split('-').reverse().slice(0,2).join('/'))}</a></p>`).join('')||'<p class="st">Aprovou sem comentar. Vale o argumento do parecer.</p>'}</div>`}).join('')}</div>`;
+  return `<div class="lados">${D.map(q=>{const at=s.v[q],hs=R.filter(l=>l.id==p.id&&l.v==p.versao&&l.quem==q&&l.m!='-');return `<div class="${at.d=='aprovado'?'sim':'nao'}"><h4>${esc(q)} ${at.d=='aprovado'?'aprova':'não aprova'}</h4>${hs.map(l=>`<p>${esc(l.m)} <a class="st" target="_blank" rel="noopener" href="https://github.com/${REPO}/issues/${esc(l.o.slice(1))}">${esc(l.quando.slice(0,10).split('-').reverse().slice(0,2).join('/'))}</a></p>`).join('')||'<p class="st">Não escreveu um porquê próprio. Aceitou a defesa do parecer.</p>'}</div>`}).join('')}</div>`;
 }
 function cartao(p){
   const x=r[p.id]?.v==p.versao?r[p.id]:null;
@@ -110,7 +110,7 @@ function cartao(p){
 <dl>${p.risco?`<dt>${p.proposta=='Manter'?'Risco de tirar':'O que se perde'}</dt><dd>${esc(p.risco)}</dd>`:''}${p.rever?`<dt>Rever se</dt><dd>${esc(p.rever)}</dd>`:''}</dl>
 <details><summary>Texto para agentes</summary><div class="ag" data-para-agente="${p.id}"><p>${esc(p.para_agente)}</p><button data-cp="${p.id}">Copiar</button></div></details></div>
 <div class="v"><div class="r"><button data-v="1" data-i="${p.id}" class="${x?.d==1?'s1':''}" aria-pressed="${x?.d==1}">Aprovar</button><button data-v="0" data-i="${p.id}" class="${x?.d===0?'s0':''}" aria-pressed="${x?.d===0}">Não aprovar</button></div>
-${x?.d===0?`<label class="st" for="m-${p.id}"><b>Por que não?</b> O texto fica público.</label><textarea id="m-${p.id}" data-m="${p.id}" rows="3" maxlength="500">${esc(x.m)}</textarea>${x.m?.trim()?'':'<p class="er">Escreva o motivo para enviar.</p>'}`:''}${x?.d===1&&E[p.id].e=='divergencia'?`<label class="st" for="m-${p.id}"><b>Seu argumento</b> (opcional). O texto fica público.</label><textarea id="m-${p.id}" data-m="${p.id}" rows="3" maxlength="500">${esc(x.m)}</textarea>`:''}${votos(p)}</div>${lados(p)}</article>`;
+${x?.d===0?`<label class="st" for="m-${p.id}"><b>Por que não?</b> O texto fica público.</label><textarea id="m-${p.id}" data-m="${p.id}" rows="3" maxlength="500">${esc(x.m)}</textarea>${x.m?.trim()?'':'<p class="er">Escreva o motivo para enviar.</p>'}`:''}${x?.d===1?`<label class="st" for="m-${p.id}"><b>Por que sim?</b> Em branco, vale a defesa do parecer. O texto fica público.</label><textarea id="m-${p.id}" data-m="${p.id}" rows="3" maxlength="500">${esc(x.m)}</textarea>`:''}${votos(p)}</div>${lados(p)}</article>`;
 }
 function tudo(){
   for(const p of P)E[p.id]=estado(p);
@@ -153,7 +153,7 @@ function formulario(p){sub=p?.id||null;$('ft').textContent=p?`Nova versão de ${
 let corpoNovo='';
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
-  if(d.v!=null){const i=d.i,p=P.find(x=>x.id==i),v=+d.v;if(r[i]?.d===v&&r[i].v==p.versao)delete r[i];else r[i]={v:p.versao,d:v,m:''};troca(i);if(!v&&r[i])$('m-'+i)?.focus();else $(i)?.querySelector(`[data-v="${v}"]`)?.focus()}
+  if(d.v!=null){const i=d.i,p=P.find(x=>x.id==i),v=+d.v;if(r[i]?.d===v&&r[i].v==p.versao)delete r[i];else r[i]={v:p.versao,d:v,m:''};troca(i);if(r[i])$('m-'+i)?.focus();else $(i)?.querySelector(`[data-v="${v}"]`)?.focus()}
   else if(d.aba){aba=d.aba;mem.set('aba',aba);desenha()}
   else if(d.rec!=null){rec=d.rec;mem.set('rec',rec);desenha();document.querySelector(`[data-rec="${rec}"]`)?.focus()}
   else if(d.cp)copia(b,P.find(p=>p.id==d.cp).para_agente);

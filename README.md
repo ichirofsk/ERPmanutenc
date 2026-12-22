@@ -8,7 +8,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 ## Como uma decisão anda
 
-1. Você abre o site e marca **Aprovar** ou **Não aprovar**. Não aprovar exige o motivo.
+1. Você abre o site e marca **Aprovar** ou **Não aprovar**. Escreva o porquê: ele é obrigatório para não aprovar. Se você aprovar sem escrever, o registro diz que você aceitou a defesa do parecer.
 2. **Enviar pelo GitHub** abre uma issue já preenchida. Você só confirma. A conta que abre a issue prova quem decidiu.
 3. A automação confere a conta, grava em `DECISOES.md`, responde na issue e a fecha.
 4. Com os dois votos a favor, o parecer vai para **Aprovados**. Com um a favor e um contra, ele vai para **Divergências**, com os dois argumentos lado a lado. Com os dois contra, ele espera uma nova versão.
@@ -26,7 +26,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 | Arquivo | Para que serve |
 |---|---|
-| `DECISOES.md` | Registro numerado, só com acréscimos. É a fonte oficial. |
+| `DECISOES.md` | Cada decisão com a defesa e o porquê de cada pessoa, e o registro numerado, só com acréscimos. É a fonte oficial. |
 | `pareceres.json` | Texto de cada parecer, com `para_agente`. |
 | `config.json` | Quem pode decidir. |
 | `scripts/estado.py` | Mostra o estado e o que mudou desde um número. |
