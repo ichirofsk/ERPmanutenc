@@ -15,6 +15,13 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 5. Uma nova versão, ou uma decisão nova, entra pelo próprio site e zera os votos daquele parecer.
 6. A skill de cada um mostra o que mudou e, a cada parecer fechado, pergunta se vira merge request no ERP ou se fica só documentado.
 
+## Como se sabe quem aprovou
+
+- O menu "Quem é você?" só organiza a tela. Ele não prova nada e não entra na gravação.
+- Quem conta é a conta do GitHub que abriu a issue. A automação lê esse dado do próprio GitHub e só aceita as contas de `config.json`.
+- Cada voto no site tem o link "ver a prova", que abre a issue com o autor e o horário.
+- Limite: quem tem permissão de escrita no repositório consegue editar `DECISOES.md` à mão. A mudança aparece no histórico do git, com autor, e não terá uma issue que a comprove.
+
 ## Arquivos
 
 | Arquivo | Para que serve |

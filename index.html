@@ -29,17 +29,20 @@ header{background:var(--band);color:#fff;padding-block:clamp(28px,4vw,48px)}head
 <style>
 #nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-block:12px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:3px}.tabs button{flex:none;border-color:var(--line)}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
-@media(max-width:700px){#nav{position:static}.f{grid-template-columns:1fr 1fr}.f input{grid-column:1/-1}}
+.f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.rec{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px}.rec .tabs{flex:1}#rx{font-size:15px;color:var(--mut);margin-top:6px}#rx:empty{display:none}
+.p{padding:1px 9px;border-radius:4px;color:#0b1f4b;font-weight:600}.p.Decidir{background:#d9ccff}.p.Manter{background:#bfe3c8}.p.Simplificar{background:#ffe08a}.p.Cortar{background:#ffb9cf}.p.Adiar{background:#cfd6e6}.rec button .p{margin-right:8px}
+@media(max-width:700px){.rec{display:block}.rec .tabs{margin-top:4px}#nav{position:static}.f{grid-template-columns:1fr 1fr}.f input{grid-column:1/-1}}
 </style>
 <div id="nav"><div class="w"><div class="tabs" id="tabs"></div><div class="f">
 <input id="q" type="search" placeholder="Buscar por ID, título ou texto" aria-label="Buscar">
 <select id="eu" aria-label="Quem é você"></select><select id="fase" aria-label="Fase"></select>
-<select id="prop" aria-label="Proposta"><option value="">Toda proposta</option><option>Decidir</option><option>Manter</option><option>Simplificar</option><option>Cortar</option><option>Adiar</option></select></div></div></div>
+</div>
+<div class="rec"><b id="rl">Recomendação</b><div class="tabs" id="recs" role="group" aria-labelledby="rl"></div></div><p id="rx" aria-live="polite"></p></div></div>
 <style>
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 6px}
 #ls h2{font-size:26px;margin:34px 0 4px}
-article{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px 36px;scroll-margin-top:150px}article:target{background:var(--soft);box-shadow:0 0 0 14px var(--soft)}
+article{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px 36px;scroll-margin-top:230px}article:target{background:var(--soft);box-shadow:0 0 0 14px var(--soft)}
 article h3{font-size:20px;margin:4px 0 10px}.id{font-weight:600;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}.id b{color:var(--ink)}
 article p+p,article dl{margin-top:10px}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px;margin-bottom:0}dt{font-weight:600}dd{margin:0;max-width:62ch}
 details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}.ag{background:var(--soft);border-radius:6px;padding:14px;font-size:15px;margin-top:6px;overflow-wrap:anywhere}.ag button{margin-top:10px}
@@ -64,7 +67,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:15px;mi
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const REPO='ichirofsk/ERPmanutenc',publicado=/\.github\.io$/.test(location.hostname);
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('erp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('erp-'+k,JSON.stringify(v))}catch{}}};
-let P=[],R=[],D=[],E={},eu=mem.get('eu',''),r=mem.get('rasc',{}),aba=mem.get('aba','mim'),sub=null,bulkOk=false;
+let P=[],R=[],D=[],E={},eu=mem.get('eu',''),r=mem.get('rasc',{}),aba=mem.get('aba','mim'),rec=mem.get('rec',''),sub=null,bulkOk=false;
 
 async function ler(f){
   if(publicado)for(const [u,h] of [[`https://api.github.com/repos/${REPO}/contents/${f}?ref=main`,{Accept:'application/vnd.github.raw+json'}],[`https://raw.githubusercontent.com/${REPO}/main/${f}`,{}]])
@@ -78,11 +81,12 @@ function estado(p){
   return{v,falta,e:Object.values(v).some(x=>x.d=='reprovado')?'reprovado':falta.length?'aberto':'fechado'};
 }
 const ABAS={mim:['Esperando por mim',p=>eu?!E[p.id].v[eu]&&E[p.id].e!='reprovado':E[p.id].e=='aberto'],rep:['Não aprovados',p=>E[p.id].e=='reprovado'],fec:['Fechados',p=>E[p.id].e=='fechado'],tod:['Todos',()=>true]};
-const lista=()=>{const q=$('q').value.toLowerCase(),f=$('fase').value,pr=$('prop').value;return P.filter(p=>ABAS[aba][1](p)&&(!f||p.fase==f)&&(!pr||p.proposta==pr)&&(!q||[p.id,p.titulo,p.motivo,p.argumento,p.para_agente].join(' ').toLowerCase().includes(q)))};
+const RX={Decidir:'Escolhas gerais que vocês precisam fazer. Cada uma diz o que aprovar significa.',Manter:'Eu faria a tarefa como está no plano.',Simplificar:'Eu faria a tarefa com um escopo menor.',Cortar:'Eu tiraria a tarefa do plano de vez.',Adiar:'Eu deixaria a tarefa para depois do lançamento.'};
+const base=()=>{const q=$('q').value.toLowerCase(),f=$('fase').value;return P.filter(p=>ABAS[aba][1](p)&&(!f||p.fase==f)&&(!q||[p.id,p.titulo,p.motivo,p.argumento,p.para_agente].join(' ').toLowerCase().includes(q)))},lista=()=>base().filter(p=>!rec||p.proposta==rec);
 const rasc=()=>Object.entries(r).filter(([i,x])=>P.some(p=>p.id==i&&p.versao==x.v));
 
 function votos(p){
-  const s=E[p.id];let h=Object.entries(s.v).map(([q,l])=>`<p class="st"><b>${esc(q)}</b> ${l.d=='aprovado'?'aprovou':'não aprovou'} em ${esc(l.quando.slice(0,10).split('-').reverse().join('/'))}${l.m!='-'?`: ${esc(l.m)}`:''}</p>`).join('');
+  const s=E[p.id];let h=Object.entries(s.v).map(([q,l])=>`<p class="st"><b>${esc(q)}</b> ${l.d=='aprovado'?'aprovou':'não aprovou'} em ${esc(l.quando.slice(0,10).split('-').reverse().join('/'))}${l.m!='-'?`: ${esc(l.m)}`:''} ${/^#\d+$/.test(l.o)?`<a target="_blank" rel="noopener" href="https://github.com/${REPO}/issues/${l.o.slice(1)}">ver a prova</a>`:''}</p>`).join('');
   if(s.e=='aberto')h+=`<p class="st">Falta: <b>${esc(s.falta.join(' e '))}</b></p>`;
   if(s.e=='fechado')h+=`<p class="st"><b>${p.condicao&&E[p.condicao]?.e!='fechado'?`Aprovado, mas só vale quando ${esc(p.condicao)} fechar`:'Fechado'}</b></p>`;
   if(s.e=='reprovado')h+=`<button data-nova="${p.id}">Escrever nova versão</button>`;
@@ -91,7 +95,7 @@ function votos(p){
 function cartao(p){
   const x=r[p.id]?.v==p.versao?r[p.id]:null;
   const hrs=p.antes==null?'':p.depois==null?`<span>${p.antes} h hoje</span>`:p.antes==p.depois?`<span>${p.antes} h</span>`:`<span>${p.antes} h → ${p.depois} h</span>`;
-  return `<article id="${p.id}"><div><div class="id"><b>${p.id}</b><span>${esc(p.proposta)}</span>${hrs}${p.versao>1?`<span>versão ${p.versao}</span>`:''}${p.condicao?`<a href="#${p.condicao}">depende de ${p.condicao}</a>`:''}</div>
+  return `<article id="${p.id}"><div><div class="id"><b>${p.id}</b><span class="p ${esc(p.proposta)}">${esc(p.proposta)}</span>${hrs}${p.versao>1?`<span>versão ${p.versao}</span>`:''}${p.condicao?`<a href="#${p.condicao}">depende de ${p.condicao}</a>`:''}</div>
 <h3>${esc(p.titulo)}</h3><p><b>${esc(p.motivo)}</b></p>${p.argumento?`<p>${esc(p.argumento)}</p>`:''}
 <dl>${p.risco?`<dt>${p.proposta=='Manter'?'Risco de tirar':'O que se perde'}</dt><dd>${esc(p.risco)}</dd>`:''}${p.rever?`<dt>Rever se</dt><dd>${esc(p.rever)}</dd>`:''}</dl>
 <details><summary>Texto para agentes</summary><div class="ag" data-para-agente="${p.id}"><p>${esc(p.para_agente)}</p><button data-cp="${p.id}">Copiar</button></div></details></div>
@@ -113,6 +117,9 @@ function tudo(){
 function desenha(){
   bulkOk=false;$('bulk').textContent='Aprovar os desta lista';
   $('tabs').innerHTML=Object.entries(ABAS).map(([k,[t,f]])=>`<button data-aba="${k}" aria-pressed="${k==aba}">${t} (${P.filter(f).length})</button>`).join('');
+  const bs=base();$('recs').innerHTML=`<button data-rec="" aria-pressed="${!rec}">Todas (${bs.length})</button>`+Object.keys(RX).map(k=>`<button data-rec="${k}" aria-pressed="${k==rec}"><span class="p ${k}">${k}</span>${bs.filter(p=>p.proposta==k).length}</button>`).join('');
+  const so=(k,a)=>a.reduce((n,p)=>n+(p[k]||0),0),hs=lista();
+  $('rx').textContent=rec?RX[rec]+(rec!='Decidir'&&hs.length?` Horas destas tarefas: ${so('antes',hs)} hoje, ${so('depois',hs)} na proposta.`:''):'';
   const l=lista();$('cont').textContent=l.length?`${l.length} ${l.length==1?'parecer':'pareceres'}`:'';
   $('bulk').hidden=!l.length||aba=='fec'||aba=='rep';
   let f='';$('ls').innerHTML=l.map(p=>(p.fase!=f?`<h2>${esc(f=p.fase)}</h2>`:'')+cartao(p)).join('')||`<p style="padding:40px 0">${aba=='rep'?'Nenhum parecer reprovado.':aba=='fec'?'Nenhuma decisão fechada ainda.':aba=='mim'&&!$('q').value?'Nada esperando por você.':'Nada encontrado com esses filtros.'}</p>`;
@@ -137,10 +144,12 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(d.v!=null){const i=d.i,p=P.find(x=>x.id==i),v=+d.v;if(r[i]?.d===v&&r[i].v==p.versao)delete r[i];else r[i]={v:p.versao,d:v,m:r[i]?.m||''};troca(i);if(!v&&r[i])$('m-'+i)?.focus();else $(i)?.querySelector(`[data-v="${v}"]`)?.focus()}
   else if(d.aba){aba=d.aba;mem.set('aba',aba);desenha()}
+  else if(d.rec!=null){rec=d.rec;mem.set('rec',rec);desenha();document.querySelector(`[data-rec="${rec}"]`)?.focus()}
   else if(d.cp)copia(b,P.find(p=>p.id==d.cp).para_agente);
   else if(d.nova)formulario(P.find(p=>p.id==d.nova));
   else if(d.env!=null){const u=R.at(-1)?.n||0;for(const[i]of pacotes()[d.env])r[i].env=u;setTimeout(barra,300)}
-  else if(d.ir||/^#(TASK|DEC)-\d+$/.test(b.getAttribute('href')||'')){const i=(d.ir||b.getAttribute('href').slice(1));if(!$(i)){aba='tod';$('q').value=$('fase').value=$('prop').value='';desenha()}}
+  else if(b.target=='_blank');
+  else if(d.ir||/^#(TASK|DEC)-\d+$/.test(b.getAttribute('href')||'')){const i=(d.ir||b.getAttribute('href').slice(1));if(!$(i)){aba='tod';$('q').value=$('fase').value=rec='';desenha()}}
   else if(b.id=='bulk'){const l=lista().filter(p=>r[p.id]?.d!==0||r[p.id].v!=p.versao);if(!bulkOk){bulkOk=true;b.textContent=`Confirmar: aprovar ${l.length}`}else{for(const p of l)r[p.id]={v:p.versao,d:1,m:''};desenha()}}
   else if(b.id=='nv')formulario();else if(b.id=='fc')$('form').hidden=true;
   else if(b.id=='cpt')copia(b,pacotes().flat().map(x=>x[1]).join('\n'));
@@ -149,7 +158,7 @@ document.addEventListener('click',e=>{
   else if(b.id=='at')carrega();
 });
 document.addEventListener('input',e=>{const i=e.target.dataset.m;if(i){r[i].m=e.target.value;const x=e.target.nextElementSibling;if(x?.className=='er')x.hidden=!!e.target.value.trim();barra()}else if(e.target.id=='q')desenha()});
-for(const i of['fase','prop'])$(i).onchange=desenha;
+$('fase').onchange=desenha;
 $('eu').onchange=()=>{eu=$('eu').value;mem.set('eu',eu);desenha()};
 $('form').onsubmit=e=>{e.preventDefault();const g=k=>$('n-'+k).value.trim().replace(/\s+/g,' ');if(!g('titulo')||!g('defesa')||!g('agente')){$('fe').textContent='Preencha título, defesa e texto para agentes.';return}
   corpoNovo=['titulo','proposta','defesa','risco','rever','agente'].filter(k=>g(k)).map(k=>`${k}: ${g(k)}`).concat(sub?`substitui: ${sub}`:[]).join('\n');const t=`[novo] ${sub?sub+': ':''}${g('titulo')}`,u=link(t,corpoNovo),longo=u.length>7800;
