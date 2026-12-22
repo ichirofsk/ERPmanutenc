@@ -87,8 +87,18 @@ class Falha(Exception):
     pass
 
 
+def insistir(f, *a, **k):
+    """No Windows, um arquivo recém-trocado pode ficar preso por um instante. Tenta por até 2 segundos."""
+    for _ in range(40):
+        try:
+            return f(*a, **k)
+        except PermissionError:
+            time.sleep(0.05)
+    return f(*a, **k)
+
+
 def ler(p):
-    return json.loads(pathlib.Path(p).read_text("utf-8"))
+    return json.loads(insistir(pathlib.Path(p).read_text, "utf-8"))
 
 
 def gravar(p, x):
@@ -96,7 +106,7 @@ def gravar(p, x):
     p.parent.mkdir(parents=True, exist_ok=True)
     t = p.with_name(p.name + ".tmp")
     t.write_text(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False, indent=1), "utf-8")
-    os.replace(t, p)
+    insistir(os.replace, t, p)
 
 
 def config():
@@ -248,7 +258,7 @@ def trabalhador(papel, simular=False):
             time.sleep(0.05 if simular else 1)
             continue
         j, em, t0 = ler(ped[0]), ped[0].with_suffix(".exec"), time.time()
-        os.replace(ped[0], em)
+        insistir(os.replace, ped[0], em)
         print(f"{time.strftime('%H:%M')}  {j['nome']}: {j['passo']} ...", flush=True)
         res = {}
         for tent in (1, 2):
@@ -262,7 +272,7 @@ def trabalhador(papel, simular=False):
                 res = {"erro": str(e)}
                 print(f"        tentativa {tent}: {e}", flush=True)
         gravar(DADOS / "resposta" / f"{j['chave']}.json", res)
-        em.unlink(missing_ok=True)
+        insistir(em.unlink, missing_ok=True)
         print(f"        {'pronto' if 'ok' in res else 'FALHOU'} em {time.time() - t0:.0f}s", flush=True)
     print("Fim do trabalho.")
 
@@ -328,7 +338,7 @@ class Condutor:
         if arq.exists():
             print(f"    {passo}: já feito")
             return ler(arq)
-        resp.unlink(missing_ok=True)
+        insistir(resp.unlink, missing_ok=True)
         fila, t0 = DADOS / "fila" / papel, time.time()
         gravar(fila / f"{chave}.json", dict(nome=nome, ids=ids, passo=passo, texto=texto, chave=chave))
         print(f"    {passo}: {TITULO[papel]} ...", end="", flush=True)
@@ -341,7 +351,7 @@ class Condutor:
                 raise Falha(f"{passo} demorou demais")
             time.sleep(0.05)
         o = ler(resp)
-        resp.unlink()
+        insistir(resp.unlink)
         if "erro" in o:
             print(" falhou")
             raise Falha(f"{nome}, {passo}: {o['erro']}")
@@ -490,7 +500,12 @@ def comando_windows(ps):
 
 
 def perguntar(t):
-    return input(t).strip() if sys.stdin.isatty() else ""
+    if not sys.stdin.isatty():
+        return ""
+    try:
+        return input(t).strip()
+    except EOFError:  # no Windows, a entrada vazia (NUL) também se diz terminal
+        return ""
 
 
 def escolher_conta():
