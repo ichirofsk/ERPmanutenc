@@ -1,0 +1,7 @@
+# ERPmanutenc
+
+> Decisões sobre o plano do ERP, com proposta, defesa e texto para agentes.
+
+- [Como agir](AGENTS.md)
+- [Registro oficial](DECISOES.md)
+- [Pareceres completos](pareceres.json)

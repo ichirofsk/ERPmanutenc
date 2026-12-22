@@ -1,0 +1,29 @@
+# ERPmanutenc
+
+Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta, a defesa e um texto para agentes.
+
+**Site:** https://ichirofsk.github.io/ERPmanutenc/ · **Registro oficial:** [DECISOES.md](DECISOES.md)
+
+> Este repositório é público. Não escreva nomes de clientes, domínios, contas, valores ou detalhes de segurança. O detalhe fica no GitLab.
+
+## Como uma decisão anda
+
+1. Você abre o site, escolhe quem é e marca **Aprovar** ou **Não aprovar**. Não aprovar exige o motivo.
+2. **Enviar pelo GitHub** abre uma issue já preenchida. Você só confirma. A conta que abre a issue prova quem decidiu.
+3. A automação confere a conta, grava em `DECISOES.md`, responde na issue e a fecha.
+4. Com os dois votos a favor, o parecer fecha. Com um voto contra, ele volta para **Não aprovados**, à espera de uma nova versão.
+5. Uma nova versão, ou uma decisão nova, entra pelo próprio site e zera os votos daquele parecer.
+6. A skill de cada um mostra o que mudou e, a cada parecer fechado, pergunta se vira merge request no ERP ou se fica só documentado.
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `DECISOES.md` | Registro numerado, só com acréscimos. É a fonte oficial. |
+| `pareceres.json` | Texto de cada parecer, com `para_agente`. |
+| `config.json` | Quem pode decidir. |
+| `scripts/estado.py` | Mostra o estado e o que mudou desde um número. |
+| `scripts/registrar.py` | Usado pela automação para gravar as decisões. |
+| `.claude/skills/` | Skills `erp-decisoes-ichiro` e `erp-decisoes-wagner`. |
+
+Testes: `python3 -m unittest discover tests`

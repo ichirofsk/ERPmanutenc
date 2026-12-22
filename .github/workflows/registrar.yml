@@ -1,0 +1,46 @@
+name: Registrar decisões
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# Uma execução por vez. Cada uma trata todas as issues abertas, então nenhuma se perde.
+concurrency:
+  group: registrar-decisoes
+
+jobs:
+  registrar:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[decisao]') || startsWith(github.event.issue.title, '[novo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ler as issues abertas
+        run: gh issue list --state open --limit 200 --json number,title,body,author > "$RUNNER_TEMP/issues.json"
+      - name: Gravar no registro
+        run: python3 scripts/registrar.py "$RUNNER_TEMP/issues.json" "$RUNNER_TEMP/respostas.json"
+      - name: Enviar para a main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DECISOES.md pareceres.json
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(decisoes): registra decisões enviadas pelo site"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Responder e fechar as issues
+        run: |
+          python3 - "$RUNNER_TEMP/respostas.json" <<'PY'
+          import json, subprocess, sys
+          for r in json.load(open(sys.argv[1], encoding="utf-8")):
+              subprocess.run(["gh", "issue", "close", str(r["numero"]), "--comment", r["texto"]], check=True)
+          PY

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decisões do ERP</title>
+<meta name="claude:search" content="Painel de decisões do plano de um ERP. Lista cada parecer com proposta, defesa e texto para agentes, e botões para aprovar ou não aprovar com motivo. Um mapa de quadrados mostra o estado de cada parecer. Azul-escuro, branco e magenta.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="alternate" type="text/markdown" href="DECISOES.md" title="Registro oficial"><link rel="alternate" type="text/plain" href="llms.txt" title="Para agentes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e8edfb);--mut:light-dark(#4d5c80,#a5b2d3);--line:light-dark(#cfd6e6,#2a3966);--soft:light-dark(#eef1f8,#111d40);--band:#0b1f4b;--hot:light-dark(#c70d50,#ff5c97);--ok:light-dark(#1553c7,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}p{margin:0;max-width:70ch}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+button,.b{font:600 15px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:inherit;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.b:hover{background:var(--soft)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,textarea,select{font:16px "Red Hat Text",system-ui,sans-serif;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-height:44px}
+.go{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#070f26)}.go:hover{background:var(--hot);filter:brightness(1.08)}
+a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding-block:clamp(28px,4vw,48px)}header h1{font-size:clamp(32px,5vw,50px)}header p{margin-top:10px;color:#cdd8f3}
+#map{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin-top:26px}#map h2{font:600 14px "Red Hat Text",sans-serif;color:#cdd8f3;margin-bottom:6px}
+.sq{display:flex;flex-wrap:wrap;gap:3px}.sq a{width:14px;height:14px;border-radius:2px;background:#3b5190}.sq a.fechado{background:#fff}.sq a.reprovado{background:#ff4d8d}.sq a.meio{background:linear-gradient(135deg,#fff 50%,#3b5190 50%)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:#cdd8f3}.key span{display:flex;gap:7px;align-items:center}
+</style>
+<header><div class="w"><h1 id="tit">Decisões do ERP</h1><p id="sub">Carregando os pareceres…</p><div id="map"></div>
+<div class="key sq"><span><a></a>aguardando os dois</span><span><a class="meio"></a>falta um voto</span><span><a class="fechado"></a>fechado</span><span><a class="reprovado"></a>não aprovado</span></div></div></header>
+<style>
+#nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-block:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:3px}.tabs button{flex:none;border-color:var(--line)}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+@media(max-width:700px){#nav{position:static}.f{grid-template-columns:1fr 1fr}.f input{grid-column:1/-1}}
+</style>
+<div id="nav"><div class="w"><div class="tabs" id="tabs"></div><div class="f">
+<input id="q" type="search" placeholder="Buscar por ID, título ou texto" aria-label="Buscar">
+<select id="eu" aria-label="Quem é você"></select><select id="fase" aria-label="Fase"></select>
+<select id="prop" aria-label="Proposta"><option value="">Toda proposta</option><option>Decidir</option><option>Manter</option><option>Simplificar</option><option>Cortar</option><option>Adiar</option></select></div></div></div>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 6px}
+#ls h2{font-size:26px;margin:34px 0 4px}
+article{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px 36px;scroll-margin-top:150px}article:target{background:var(--soft);box-shadow:0 0 0 14px var(--soft)}
+article h3{font-size:20px;margin:4px 0 10px}.id{font-weight:600;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}.id b{color:var(--ink)}
+article p+p,article dl{margin-top:10px}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px;margin-bottom:0}dt{font-weight:600}dd{margin:0;max-width:62ch}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}.ag{background:var(--soft);border-radius:6px;padding:14px;font-size:15px;margin-top:6px;overflow-wrap:anywhere}.ag button{margin-top:10px}
+.v{display:grid;gap:8px;align-content:start}.v .r{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v button{padding-inline:8px}.v .s1{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#070f26)}.v .s0{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#070f26)}
+.st{font-size:14px;color:var(--mut)}.st b{color:var(--ink)}.er{color:var(--hot);font-size:14px;font-weight:600}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr);scroll-margin-top:16px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:4px}}
+</style>
+<main class="w"><div class="top"><p id="cont" aria-live="polite"></p><span><button id="bulk">Aprovar os desta lista</button> <button id="nv">Nova decisão</button></span></div>
+<style>#form{background:var(--soft);border-radius:8px;padding:20px;display:grid;gap:12px;margin-block:12px}#form label{display:grid;gap:4px;font-weight:600;font-size:15px}#form h2{font-size:24px}#form div{display:flex;gap:8px;flex-wrap:wrap}</style>
+<form id="form" hidden><h2 id="ft">Nova decisão</h2><p id="fx">Público: não escreva nomes de clientes, domínios, contas ou detalhes de segurança.</p>
+<label>Título<input id="n-titulo" maxlength="160" required></label>
+<label>Proposta<select id="n-proposta"><option>Decidir</option><option>Manter</option><option>Simplificar</option><option>Cortar</option><option>Adiar</option></select></label>
+<label>Defesa: por que esta é a melhor escolha<textarea id="n-defesa" rows="3" maxlength="900" required></textarea></label>
+<label>O que se perde<input id="n-risco" maxlength="300"></label><label>Quando rever<input id="n-rever" maxlength="300"></label>
+<label>Texto para agentes: o que fazer, o que não fazer e quando está pronto<textarea id="n-agente" rows="3" maxlength="900" required></textarea></label>
+<p class="er" id="fe" role="alert"></p><div><button class="go" id="fg">Preparar envio</button><button type="button" id="fc">Cancelar</button></div><div id="fl"></div></form>
+<div id="ls"></div></main>
+<style>#bar{position:fixed;inset:auto 0 0;background:var(--band);color:#fff;padding:14px 0 max(14px,env(safe-area-inset-bottom));z-index:3}#bar .w{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}#bar button,#bar .b{border-color:#fff}#bar button:hover{background:#1b3470}#bar .go{border-color:#ff4d8d;background:#ff4d8d;color:#070f26}#bar span{display:flex;gap:8px;flex-wrap:wrap}</style>
+<div id="bar" hidden><div class="w"><p id="bt" aria-live="polite"></p><span id="bb"></span></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const REPO='ichirofsk/ERPmanutenc',publicado=/\.github\.io$/.test(location.hostname);
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('erp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('erp-'+k,JSON.stringify(v))}catch{}}};
+let P=[],R=[],D=[],E={},eu=mem.get('eu',''),r=mem.get('rasc',{}),aba=mem.get('aba','mim'),sub=null,bulkOk=false;
+
+async function ler(f){
+  if(publicado)for(const [u,h] of [[`https://api.github.com/repos/${REPO}/contents/${f}?ref=main`,{Accept:'application/vnd.github.raw+json'}],[`https://raw.githubusercontent.com/${REPO}/main/${f}`,{}]])
+    try{const x=await fetch(u,{headers:h,cache:'no-store'});if(x.ok)return await x.text()}catch{}
+  const x=await fetch(f,{cache:'no-store'});if(!x.ok)throw Error(f);return x.text();
+}
+const registro=md=>md.split('<!-- registro:inicio -->')[1].split('<!-- registro:fim -->')[0].split('\n').map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim())).filter(c=>c.length==8&&/^\d+$/.test(c[0])).map(c=>({n:+c[0],quando:c[1],id:c[2],v:+c[3].slice(1),quem:c[4],d:c[5],m:c[6],o:c[7]}));
+function estado(p){
+  const v={};for(const l of R)if(l.id==p.id&&l.v==p.versao&&/^(aprovado|reprovado)$/.test(l.d))v[l.quem]=l;
+  const falta=D.filter(n=>!v[n]);
+  return{v,falta,e:Object.values(v).some(x=>x.d=='reprovado')?'reprovado':falta.length?'aberto':'fechado'};
+}
+const ABAS={mim:['Esperando por mim',p=>eu?!E[p.id].v[eu]&&E[p.id].e!='reprovado':E[p.id].e=='aberto'],rep:['Não aprovados',p=>E[p.id].e=='reprovado'],fec:['Fechados',p=>E[p.id].e=='fechado'],tod:['Todos',()=>true]};
+const lista=()=>{const q=$('q').value.toLowerCase(),f=$('fase').value,pr=$('prop').value;return P.filter(p=>ABAS[aba][1](p)&&(!f||p.fase==f)&&(!pr||p.proposta==pr)&&(!q||[p.id,p.titulo,p.motivo,p.argumento,p.para_agente].join(' ').toLowerCase().includes(q)))};
+const rasc=()=>Object.entries(r).filter(([i,x])=>P.some(p=>p.id==i&&p.versao==x.v));
+
+function votos(p){
+  const s=E[p.id];let h=Object.entries(s.v).map(([q,l])=>`<p class="st"><b>${esc(q)}</b> ${l.d=='aprovado'?'aprovou':'não aprovou'} em ${esc(l.quando.slice(0,10).split('-').reverse().join('/'))}${l.m!='-'?`: ${esc(l.m)}`:''}</p>`).join('');
+  if(s.e=='aberto')h+=`<p class="st">Falta: <b>${esc(s.falta.join(' e '))}</b></p>`;
+  if(s.e=='fechado')h+=`<p class="st"><b>${p.condicao&&E[p.condicao]?.e!='fechado'?`Aprovado, mas só vale quando ${esc(p.condicao)} fechar`:'Fechado'}</b></p>`;
+  if(s.e=='reprovado')h+=`<button data-nova="${p.id}">Escrever nova versão</button>`;
+  return h;
+}
+function cartao(p){
+  const x=r[p.id]?.v==p.versao?r[p.id]:null;
+  const hrs=p.antes==null?'':p.depois==null?`<span>${p.antes} h hoje</span>`:p.antes==p.depois?`<span>${p.antes} h</span>`:`<span>${p.antes} h → ${p.depois} h</span>`;
+  return `<article id="${p.id}"><div><div class="id"><b>${p.id}</b><span>${esc(p.proposta)}</span>${hrs}${p.versao>1?`<span>versão ${p.versao}</span>`:''}${p.condicao?`<a href="#${p.condicao}">depende de ${p.condicao}</a>`:''}</div>
+<h3>${esc(p.titulo)}</h3><p><b>${esc(p.motivo)}</b></p>${p.argumento?`<p>${esc(p.argumento)}</p>`:''}
+<dl>${p.risco?`<dt>${p.proposta=='Manter'?'Risco de tirar':'O que se perde'}</dt><dd>${esc(p.risco)}</dd>`:''}${p.rever?`<dt>Rever se</dt><dd>${esc(p.rever)}</dd>`:''}</dl>
+<details><summary>Texto para agentes</summary><div class="ag" data-para-agente="${p.id}"><p>${esc(p.para_agente)}</p><button data-cp="${p.id}">Copiar</button></div></details></div>
+<div class="v"><div class="r"><button data-v="1" data-i="${p.id}" class="${x?.d==1?'s1':''}" aria-pressed="${x?.d==1}">Aprovar</button><button data-v="0" data-i="${p.id}" class="${x?.d===0?'s0':''}" aria-pressed="${x?.d===0}">Não aprovar</button></div>
+${x?.d===0?`<label class="st" for="m-${p.id}"><b>Por que não?</b> O texto fica público.</label><textarea id="m-${p.id}" data-m="${p.id}" rows="3" maxlength="500">${esc(x.m)}</textarea>${x.m?.trim()?'':'<p class="er">Escreva o motivo para enviar.</p>'}`:''}${votos(p)}</div></article>`;
+}
+function tudo(){
+  for(const p of P)E[p.id]=estado(p);
+  // tira do rascunho o que já chegou ao registro
+  if(eu)for(const[i,x]of Object.entries(r)){const l=E[i]?.v[eu];if(x.env!=null&&l&&l.n>x.env&&l.d==(x.d?'aprovado':'reprovado'))delete r[i]}
+  const c=k=>P.filter(p=>E[p.id].e==k).length;
+  $('tit').textContent=c('fechado')==P.length?'Todas as decisões fechadas':`${P.length-c('fechado')} decisões para fechar`;
+  $('sub').textContent=`${c('fechado')} de ${P.length} fechadas. Um parecer fecha quando ${D.join(' e ')} aprovam a mesma versão.${publicado?'':' Prévia: o envio liga quando o repositório existir.'}`;
+  const fs=[...new Set(P.map(p=>p.fase))];
+  $('map').innerHTML=fs.map(f=>`<div><h2>${esc(f)}</h2><div class="sq">${P.filter(p=>p.fase==f).map(p=>{const s=E[p.id];return`<a href="#${p.id}" data-ir="${p.id}" title="${p.id}: ${esc(p.titulo)}" aria-label="${p.id}" class="${s.e!='aberto'?s.e:s.falta.length<D.length?'meio':''}"></a>`}).join('')}</div></div>`).join('');
+  if(!$('fase').options.length)$('fase').innerHTML='<option value="">Toda fase</option>'+fs.map(f=>`<option>${esc(f)}</option>`).join('');
+  desenha();
+}
+function desenha(){
+  bulkOk=false;$('bulk').textContent='Aprovar os desta lista';
+  $('tabs').innerHTML=Object.entries(ABAS).map(([k,[t,f]])=>`<button data-aba="${k}" aria-pressed="${k==aba}">${t} (${P.filter(f).length})</button>`).join('');
+  const l=lista();$('cont').textContent=l.length?`${l.length} ${l.length==1?'parecer':'pareceres'}`:'';
+  $('bulk').hidden=!l.length||aba=='fec'||aba=='rep';
+  let f='';$('ls').innerHTML=l.map(p=>(p.fase!=f?`<h2>${esc(f=p.fase)}</h2>`:'')+cartao(p)).join('')||`<p style="padding:40px 0">${aba=='rep'?'Nenhum parecer reprovado.':aba=='fec'?'Nenhuma decisão fechada ainda.':aba=='mim'&&!$('q').value?'Nada esperando por você.':'Nada encontrado com esses filtros.'}</p>`;
+  barra();
+}
+function pacotes(){ // o GitHub aceita endereços de até cerca de 8 mil caracteres
+  const ls=rasc().filter(([,x])=>x.d||x.m?.trim()).map(([i,x])=>[i,`${x.d?'aprovado':'reprovado'} ${i} v${x.v}${x.d?'':' :: '+x.m.trim().replace(/\s+/g,' ')}`]);
+  const out=[];let a=[],n=0;for(const k of ls){const t=encodeURIComponent(k[1]+'\n').length;if(a.length&&n+t>6000){out.push(a);a=[];n=0}a.push(k);n+=t}if(a.length)out.push(a);return out;
+}
+const link=(t,b)=>`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`;
+function barra(){
+  mem.set('rasc',r);const n=rasc(),sem=n.filter(([,x])=>!x.d&&!x.m?.trim()).length,pk=pacotes(),env=n.filter(([,x])=>x.env!=null).length;
+  $('bar').hidden=!n.length;if(!n.length)return;
+  $('bt').textContent=`${n.length} ${n.length==1?'decisão marcada':'decisões marcadas'}${sem?`, ${sem} sem motivo`:''}${env?`, ${env} em envio`:''}`;
+  $('bb').innerHTML=(!eu?'<b>Escolha quem você é para enviar</b>':publicado?pk.map((k,i)=>`<a class="b go" target="_blank" rel="noopener" data-env="${i}" href="${esc(link(`[decisao] ${eu}: ${k.length} parecer(es)`,k.map(x=>x[1]).join('\n')))}">Enviar${pk.length>1?` parte ${i+1} de ${pk.length}`:' pelo GitHub'}</a>`).join(''):'')+(env&&publicado?'<button id="at">Atualizar</button>':'')+`<button id="cpt">Copiar</button><button id="lim">Limpar</button>`;
+}
+async function copia(b,t){try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent='Copiar',1500)}
+function troca(i){const a=$(i),p=P.find(x=>x.id==i);if(a)a.outerHTML=cartao(p);barra()}
+function formulario(p){sub=p?.id||null;$('ft').textContent=p?`Nova versão de ${p.id}`:'Nova decisão';$('n-titulo').value=p?.titulo||'';$('n-proposta').value=p?.proposta||'Decidir';$('n-defesa').value='';$('n-risco').value=p?.risco||'';$('n-rever').value=p?.rever||'';$('n-agente').value=p?.para_agente||'';$('fe').textContent='';$('fl').innerHTML='';$('form').hidden=false;$('form').scrollIntoView({block:'center'});$('n-titulo').focus()}
+let corpoNovo='';
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.v!=null){const i=d.i,p=P.find(x=>x.id==i),v=+d.v;if(r[i]?.d===v&&r[i].v==p.versao)delete r[i];else r[i]={v:p.versao,d:v,m:r[i]?.m||''};troca(i);if(!v&&r[i])$('m-'+i)?.focus();else $(i)?.querySelector(`[data-v="${v}"]`)?.focus()}
+  else if(d.aba){aba=d.aba;mem.set('aba',aba);desenha()}
+  else if(d.cp)copia(b,P.find(p=>p.id==d.cp).para_agente);
+  else if(d.nova)formulario(P.find(p=>p.id==d.nova));
+  else if(d.env!=null){const u=R.at(-1)?.n||0;for(const[i]of pacotes()[d.env])r[i].env=u;setTimeout(barra,300)}
+  else if(d.ir||/^#(TASK|DEC)-\d+$/.test(b.getAttribute('href')||'')){const i=(d.ir||b.getAttribute('href').slice(1));if(!$(i)){aba='tod';$('q').value=$('fase').value=$('prop').value='';desenha()}}
+  else if(b.id=='bulk'){const l=lista().filter(p=>r[p.id]?.d!==0||r[p.id].v!=p.versao);if(!bulkOk){bulkOk=true;b.textContent=`Confirmar: aprovar ${l.length}`}else{for(const p of l)r[p.id]={v:p.versao,d:1,m:''};desenha()}}
+  else if(b.id=='nv')formulario();else if(b.id=='fc')$('form').hidden=true;
+  else if(b.id=='cpt')copia(b,pacotes().flat().map(x=>x[1]).join('\n'));
+  else if(b.id=='cpn')copia(b,corpoNovo);
+  else if(b.id=='lim'){r={};desenha()}
+  else if(b.id=='at')carrega();
+});
+document.addEventListener('input',e=>{const i=e.target.dataset.m;if(i){r[i].m=e.target.value;const x=e.target.nextElementSibling;if(x?.className=='er')x.hidden=!!e.target.value.trim();barra()}else if(e.target.id=='q')desenha()});
+for(const i of['fase','prop'])$(i).onchange=desenha;
+$('eu').onchange=()=>{eu=$('eu').value;mem.set('eu',eu);desenha()};
+$('form').onsubmit=e=>{e.preventDefault();const g=k=>$('n-'+k).value.trim().replace(/\s+/g,' ');if(!g('titulo')||!g('defesa')||!g('agente')){$('fe').textContent='Preencha título, defesa e texto para agentes.';return}
+  corpoNovo=['titulo','proposta','defesa','risco','rever','agente'].filter(k=>g(k)).map(k=>`${k}: ${g(k)}`).concat(sub?`substitui: ${sub}`:[]).join('\n');const t=`[novo] ${sub?sub+': ':''}${g('titulo')}`,u=link(t,corpoNovo),longo=u.length>7800;
+  $('fe').textContent=longo?'Texto longo demais para o envio direto. Encurte a defesa ou o texto para agentes.':'';
+  $('fl').innerHTML=(publicado&&!longo?`<a class="b go" target="_blank" rel="noopener" href="${esc(u)}">Enviar pelo GitHub</a>`:'')+'<button type="button" id="cpn">Copiar</button>'};
+async function carrega(){
+  try{const[a,b,c]=await Promise.all(['pareceres.json','DECISOES.md','config.json'].map(ler));P=JSON.parse(a);R=registro(b);D=JSON.parse(c).decisores.map(x=>x.nome);
+    P.sort((x,y)=>(y.fase=='Decisões gerais')-(x.fase=='Decisões gerais'));
+    if(!D.includes(eu))eu='';$('eu').innerHTML='<option value="">Quem é você?</option>'+D.map(n=>`<option${n==eu?' selected':''}>${esc(n)}</option>`).join('');tudo();
+    const h=location.hash.slice(1);if(/^(TASK|DEC)-\d+$/.test(h)){if(!$(h)){aba='tod';desenha()}$(h)?.scrollIntoView()}
+  }catch(x){$('sub').textContent='Não consegui carregar os pareceres. Recarregue a página.';console.error(x)}
+}
+addEventListener('claude:export',e=>e.detail.setRows('#ls',P.map(p=>({ID:p.id,Título:p.titulo,Proposta:p.proposta,Defesa:[p.motivo,p.argumento].join(' '),'Texto para agentes':p.para_agente,Estado:E[p.id].e,Rascunho:r[p.id]?(r[p.id].d?'aprovar':'não aprovar: '+r[p.id].m):''}))));
+carrega();
+}
+</script></body></html>
