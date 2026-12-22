@@ -32,16 +32,15 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Por que esta recomendação:** Aprovar significa descer o nível de segurança do projeto de N3 para N2. O N3 veio de duas respostas do questionário: dado financeiro de clientes e impacto alto de um vazamento. As demais apontaram N2. O sistema tem uma usuária, não emite nota e não movimenta dinheiro. O N3 é a maior fonte de complexidade do projeto.
 - **O que se perde:** A classificação menor exige aceitar formalmente um risco maior. É decisão também dos responsáveis pela empresa e pelos dados, não só de vocês dois.
 - **Rever se:** entrarem mais usuários, dados mais sensíveis ou movimentação de dinheiro
-- **Análise dos orquestradores (não é voto):** sugere falta informacao, confiança media. Defendo não votar este parecer agora e manter o nível atual de segurança enquanto um levantamento curto é feito. A economia de descer de nível não pode ser medida, porque a regra oficial do que o nível menor dispensa não está disponível. O custo de ficar no nível atual também não foi medido. Faltam o esforço das tarefas pendentes e a lista de pareceres que dependem desta decisão. Até lá, a implementação segue só com o que vale nos dois níveis, e depois a decisão é votada com dados.
-  - A favor: A proteção dos dados financeiros de clientes não cai enquanto se decide.
-  - A favor: A implementação não para. Segue com o que é comum aos dois níveis: infraestrutura básica, login, trilha de auditoria, criptografia e backup.
-  - A favor: A decisão final terá base nos dois lados, e não só em um.
-  - A favor: Corrige uma premissa incompleta do parecer: o nível atual não veio só de duas respostas do questionário.
-  - Contra: Atrasa a decisão. Sem dono e sem prazo, pode virar adiamento sem fim.
-  - Contra: Quanto mais a implementação avança, mais cara pode ficar uma mudança de nível depois.
-  - Contra: Os pareceres que dependem desta decisão ficam sem base definida por um tempo.
-  - Contra: Obter a regra oficial depende de algo fora do projeto, com prazo desconhecido.
-  - Objeção mais forte: A análise inicial recomendava manter o nível atual e reprovar o parecer porque a economia do nível menor não foi medida. Mas ela cobrava prova só de um lado. O custo de manter o nível atual também não foi medido: nem o trabalho que falta, nem o retrabalho dos pareceres ligados à decisão. Resposta: A objeção foi aceita e mudou a recomendação. Em vez de reprovar já, propõe-se um levantamento curto dos dois lados. Depois dele, há dois caminhos. Se a economia for pequena ou a mudança for cara, manter o nível atual com um único pacote fechado de ajustes, aprovado antes de programar. Se a economia for grande e a mudança barata, descer de nível com aceite formal escrito dos responsáveis. Também não sabemos se um modelo misto ou a retirada de dados do sistema seriam possíveis, porque isso depende de regras externas e da rotina de trabalho.
+- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança media. Defendo não aprovar a descida e manter o projeto no nível N3. Esta análise foi atualizada com um retorno da equipe do projeto: os documentos já foram revisados no nível atual, e mudar agora obrigaria a refazer muita coisa. A economia de descer continua sem prova, porque a regra oficial do que o nível menor dispensa não está disponível. O peso do N3 deve ser tratado com um pacote único de exceções, justificado e aceito pelo responsável pelos dados antes de programar. As propostas que dependiam da descida perdem essa base: cada uma só se sustenta se couber nesse pacote ou se fizer sentido também no N3.
+  - A favor: A proteção dos dados financeiros de clientes não cai.
+  - A favor: Não reabre as etapas já revisadas nem atrasa a implementação.
+  - A favor: Evita descer agora e ter de subir de novo se uma fase futura exigir mais segurança.
+  - A favor: Um pacote único de exceções alivia o trabalho sem criar ajustes soltos no meio do código.
+  - Contra: 58 tarefas tinham propostas que dependiam da descida. Até 207 horas de economia ficam em dúvida.
+  - Contra: O pacote de exceções ainda não foi montado nem aceito.
+  - Contra: Exceções demais podem deixar o N3 só no papel.
+  - Objeção mais forte: O custo de manter o N3 também não foi medido: nem o trabalho que falta, nem o de refazer as propostas que dependiam da descida. Resposta: A objeção procede em parte. As 58 tarefas afetadas estão identificadas e serão reavaliadas uma a uma, com o N3 como base. O retorno da equipe confirma que refazer os documentos custaria caro, e a economia do nível menor segue sem prova.
 - **Ichiro:** ainda não votou.
 - **Wagner:** ainda não votou.
 
