@@ -32,13 +32,13 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Por que esta recomendação:** Aprovar significa descer o nível de segurança do projeto de N3 para N2. O N3 veio de duas respostas do questionário: dado financeiro de clientes e impacto alto de um vazamento. As demais apontaram N2. O sistema tem uma usuária, não emite nota e não movimenta dinheiro. O N3 é a maior fonte de complexidade do projeto.
 - **O que se perde:** A classificação menor exige aceitar formalmente um risco maior. É decisão também dos responsáveis pela empresa e pelos dados, não só de vocês dois.
 - **Rever se:** entrarem mais usuários, dados mais sensíveis ou movimentação de dinheiro
-- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança media. Defendo não aprovar a descida e manter o projeto no nível N3. Esta análise foi atualizada com um retorno da equipe do projeto: os documentos já foram revisados no nível atual, e mudar agora obrigaria a refazer muita coisa. A economia de descer continua sem prova, porque a regra oficial do que o nível menor dispensa não está disponível. O peso do N3 deve ser tratado com um pacote único de exceções, justificado e aceito pelo responsável pelos dados antes de programar. As propostas que dependiam da descida perdem essa base: cada uma só se sustenta se couber nesse pacote ou se fizer sentido também no N3.
+- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança alta. Defendo não aprovar a descida e manter o projeto no nível N3. Mudar agora obrigaria a refazer documentos já revisados, o que a equipe do projeto confirmou. O peso do N3 será tratado com um pacote único de exceções, que corta trabalho redundante, como alarmes e métricas em excesso. O responsável pelos dados aceitou esse caminho e vai auditar o pacote antes do ok final. Até lá, nenhuma exceção vale, e cada proposta que dependia da descida só se sustenta se couber no pacote ou se fizer sentido também no N3.
   - A favor: A proteção dos dados financeiros de clientes não cai.
   - A favor: Não reabre as etapas já revisadas nem atrasa a implementação.
   - A favor: Evita descer agora e ter de subir de novo se uma fase futura exigir mais segurança.
   - A favor: Um pacote único de exceções alivia o trabalho sem criar ajustes soltos no meio do código.
-  - Contra: 58 tarefas tinham propostas que dependiam da descida. Até 207 horas de economia ficam em dúvida.
-  - Contra: O pacote de exceções ainda não foi montado nem aceito.
+  - Contra: 58 tarefas tinham propostas que dependiam da descida. Até 207 horas de economia dependem agora do pacote.
+  - Contra: O pacote ainda precisa ser montado e auditado.
   - Contra: Exceções demais podem deixar o N3 só no papel.
   - Objeção mais forte: O custo de manter o N3 também não foi medido: nem o trabalho que falta, nem o de refazer as propostas que dependiam da descida. Resposta: A objeção procede em parte. As 58 tarefas afetadas estão identificadas e serão reavaliadas uma a uma, com o N3 como base. O retorno da equipe confirma que refazer os documentos custaria caro, e a economia do nível menor segue sem prova.
 - **Ichiro:** ainda não votou.
