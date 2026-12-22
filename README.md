@@ -8,7 +8,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 ## Como uma decisão anda
 
-1. Você abre o site, escolhe quem é e marca **Aprovar** ou **Não aprovar**. Não aprovar exige o motivo.
+1. Você abre o site e marca **Aprovar** ou **Não aprovar**. Não aprovar exige o motivo.
 2. **Enviar pelo GitHub** abre uma issue já preenchida. Você só confirma. A conta que abre a issue prova quem decidiu.
 3. A automação confere a conta, grava em `DECISOES.md`, responde na issue e a fecha.
 4. Com os dois votos a favor, o parecer fecha. Com um voto contra, ele volta para **Não aprovados**, à espera de uma nova versão.
@@ -17,7 +17,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 ## Como se sabe quem aprovou
 
-- O menu "Quem é você?" só organiza a tela. Ele não prova nada e não entra na gravação.
+- O site não pergunta quem você é. O voto é da conta do GitHub que envia.
 - Quem conta é a conta do GitHub que abriu a issue. A automação lê esse dado do próprio GitHub e só aceita as contas de `config.json`.
 - Cada voto no site tem o link "ver a prova", que abre a issue com o autor e o horário.
 - Limite: quem tem permissão de escrita no repositório consegue editar `DECISOES.md` à mão. A mudança aparece no histórico do git, com autor, e não terá uma issue que a comprove.

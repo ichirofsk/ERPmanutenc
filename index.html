@@ -29,14 +29,14 @@ header{background:var(--band);color:#fff;padding-block:clamp(28px,4vw,48px)}head
 <style>
 #nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;padding-block:12px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:3px}.tabs button{flex:none;border-color:var(--line)}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-top:10px}
 .rec{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px}.rec .tabs{flex:1}#rx{font-size:15px;color:var(--mut);margin-top:6px}#rx:empty{display:none}
 .p{padding:1px 9px;border-radius:4px;color:#0b1f4b;font-weight:600}.p.Decidir{background:#d9ccff}.p.Manter{background:#bfe3c8}.p.Simplificar{background:#ffe08a}.p.Cortar{background:#ffb9cf}.p.Adiar{background:#cfd6e6}.rec button .p{margin-right:8px}
-@media(max-width:700px){.rec{display:block}.rec .tabs{margin-top:4px}#nav{position:static}.f{grid-template-columns:1fr 1fr}.f input{grid-column:1/-1}}
+@media(max-width:700px){.rec{display:block}.rec .tabs{margin-top:4px}#nav{position:static}.f{grid-template-columns:1fr}}
 </style>
 <div id="nav"><div class="w"><div class="tabs" id="tabs"></div><div class="f">
 <input id="q" type="search" placeholder="Buscar por ID, título ou texto" aria-label="Buscar">
-<select id="eu" aria-label="Quem é você"></select><select id="fase" aria-label="Fase"></select>
+<select id="fase" aria-label="Fase"></select>
 </div>
 <div class="rec"><b id="rl">Recomendação</b><div class="tabs" id="recs" role="group" aria-labelledby="rl"></div></div><p id="rx" aria-live="polite"></p></div></div>
 <style>
@@ -67,7 +67,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:15px;mi
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const REPO='ichirofsk/ERPmanutenc',publicado=/\.github\.io$/.test(location.hostname);
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('erp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('erp-'+k,JSON.stringify(v))}catch{}}};
-let P=[],R=[],D=[],E={},eu=mem.get('eu',''),r=mem.get('rasc',{}),aba=mem.get('aba','mim'),rec=mem.get('rec',''),sub=null,bulkOk=false;
+let P=[],R=[],D=[],E={},r=mem.get('rasc',{}),aba=mem.get('aba','abe'),rec=mem.get('rec',''),sub=null,bulkOk=false;
 
 async function ler(f){
   if(publicado)for(const [u,h] of [[`https://api.github.com/repos/${REPO}/contents/${f}?ref=main`,{Accept:'application/vnd.github.raw+json'}],[`https://raw.githubusercontent.com/${REPO}/main/${f}`,{}]])
@@ -80,7 +80,7 @@ function estado(p){
   const falta=D.filter(n=>!v[n]);
   return{v,falta,e:Object.values(v).some(x=>x.d=='reprovado')?'reprovado':falta.length?'aberto':'fechado'};
 }
-const ABAS={mim:['Esperando por mim',p=>eu?!E[p.id].v[eu]&&E[p.id].e!='reprovado':E[p.id].e=='aberto'],rep:['Não aprovados',p=>E[p.id].e=='reprovado'],fec:['Fechados',p=>E[p.id].e=='fechado'],tod:['Todos',()=>true]};
+let ABAS={};const montaAbas=()=>ABAS={abe:['Em aberto',p=>E[p.id].e=='aberto'],...Object.fromEntries(D.map(n=>['f-'+n,[`Falta o ${n}`,p=>E[p.id].e=='aberto'&&E[p.id].falta.includes(n)]])),rep:['Não aprovados',p=>E[p.id].e=='reprovado'],fec:['Fechados',p=>E[p.id].e=='fechado'],tod:['Todos',()=>true]};
 const RX={Decidir:'Escolhas gerais que vocês precisam fazer. Cada uma diz o que aprovar significa.',Manter:'Eu faria a tarefa como está no plano.',Simplificar:'Eu faria a tarefa com um escopo menor.',Cortar:'Eu tiraria a tarefa do plano de vez.',Adiar:'Eu deixaria a tarefa para depois do lançamento.'};
 const base=()=>{const q=$('q').value.toLowerCase(),f=$('fase').value;return P.filter(p=>ABAS[aba][1](p)&&(!f||p.fase==f)&&(!q||[p.id,p.titulo,p.motivo,p.argumento,p.para_agente].join(' ').toLowerCase().includes(q)))},lista=()=>base().filter(p=>!rec||p.proposta==rec);
 const rasc=()=>Object.entries(r).filter(([i,x])=>P.some(p=>p.id==i&&p.versao==x.v));
@@ -105,10 +105,10 @@ ${x?.d===0?`<label class="st" for="m-${p.id}"><b>Por que não?</b> O texto fica 
 function tudo(){
   for(const p of P)E[p.id]=estado(p);
   // tira do rascunho o que já chegou ao registro
-  if(eu)for(const[i,x]of Object.entries(r)){const l=E[i]?.v[eu];if(x.env!=null&&l&&l.n>x.env&&l.d==(x.d?'aprovado':'reprovado'))delete r[i]}
+  for(const[i,x]of Object.entries(r))if(x.env!=null&&R.some(l=>l.id==i&&l.v==x.v&&l.n>x.env&&l.d==(x.d?'aprovado':'reprovado')))delete r[i];
   const c=k=>P.filter(p=>E[p.id].e==k).length;
   $('tit').textContent=c('fechado')==P.length?'Todas as decisões fechadas':`${P.length-c('fechado')} decisões para fechar`;
-  $('sub').textContent=`${c('fechado')} de ${P.length} fechadas. Um parecer fecha quando ${D.join(' e ')} aprovam a mesma versão.${publicado?'':' Prévia: o envio liga quando o repositório existir.'}`;
+  $('sub').textContent=`${c('fechado')} de ${P.length} fechadas. Um parecer fecha quando ${D.join(' e ')} aprovam a mesma versão. O voto vale para a conta do GitHub que enviar.${publicado?'':' Prévia: o envio liga quando o repositório existir.'}`;
   const fs=[...new Set(P.map(p=>p.fase))];
   $('map').innerHTML=fs.map(f=>`<div><h2>${esc(f)}</h2><div class="sq">${P.filter(p=>p.fase==f).map(p=>{const s=E[p.id];return`<a href="#${p.id}" data-ir="${p.id}" title="${p.id}: ${esc(p.titulo)}" aria-label="${p.id}" class="${s.e!='aberto'?s.e:s.falta.length<D.length?'meio':''}"></a>`}).join('')}</div></div>`).join('');
   if(!$('fase').options.length)$('fase').innerHTML='<option value="">Toda fase</option>'+fs.map(f=>`<option>${esc(f)}</option>`).join('');
@@ -122,7 +122,7 @@ function desenha(){
   $('rx').textContent=rec?RX[rec]+(rec!='Decidir'&&hs.length?` Horas destas tarefas: ${so('antes',hs)} hoje, ${so('depois',hs)} na proposta.`:''):'';
   const l=lista();$('cont').textContent=l.length?`${l.length} ${l.length==1?'parecer':'pareceres'}`:'';
   $('bulk').hidden=!l.length||aba=='fec'||aba=='rep';
-  let f='';$('ls').innerHTML=l.map(p=>(p.fase!=f?`<h2>${esc(f=p.fase)}</h2>`:'')+cartao(p)).join('')||`<p style="padding:40px 0">${aba=='rep'?'Nenhum parecer reprovado.':aba=='fec'?'Nenhuma decisão fechada ainda.':aba=='mim'&&!$('q').value?'Nada esperando por você.':'Nada encontrado com esses filtros.'}</p>`;
+  let f='';$('ls').innerHTML=l.map(p=>(p.fase!=f?`<h2>${esc(f=p.fase)}</h2>`:'')+cartao(p)).join('')||`<p style="padding:40px 0">${aba=='rep'?'Nenhum parecer reprovado.':aba=='fec'?'Nenhuma decisão fechada ainda.':/^(abe|f-)/.test(aba)&&!$('q').value&&!rec&&!$('fase').value?'Nada pendente aqui.':'Nada encontrado com esses filtros.'}</p>`;
   barra();
 }
 function pacotes(){ // o GitHub aceita endereços de até cerca de 8 mil caracteres
@@ -134,7 +134,7 @@ function barra(){
   mem.set('rasc',r);const n=rasc(),sem=n.filter(([,x])=>!x.d&&!x.m?.trim()).length,pk=pacotes(),env=n.filter(([,x])=>x.env!=null).length;
   $('bar').hidden=!n.length;if(!n.length)return;
   $('bt').textContent=`${n.length} ${n.length==1?'decisão marcada':'decisões marcadas'}${sem?`, ${sem} sem motivo`:''}${env?`, ${env} em envio`:''}`;
-  $('bb').innerHTML=(!eu?'<b>Escolha quem você é para enviar</b>':publicado?pk.map((k,i)=>`<a class="b go" target="_blank" rel="noopener" data-env="${i}" href="${esc(link(`[decisao] ${eu}: ${k.length} parecer(es)`,k.map(x=>x[1]).join('\n')))}">Enviar${pk.length>1?` parte ${i+1} de ${pk.length}`:' pelo GitHub'}</a>`).join(''):'')+(env&&publicado?'<button id="at">Atualizar</button>':'')+`<button id="cpt">Copiar</button><button id="lim">Limpar</button>`;
+  $('bb').innerHTML=(publicado?pk.map((k,i)=>`<a class="b go" target="_blank" rel="noopener" data-env="${i}" href="${esc(link(`[decisao] ${k.length} parecer(es)`,k.map(x=>x[1]).join('\n')))}">Enviar${pk.length>1?` parte ${i+1} de ${pk.length}`:' pelo GitHub'}</a>`).join(''):'')+(env&&publicado?'<button id="at">Atualizar</button>':'')+`<button id="cpt">Copiar</button><button id="lim">Limpar</button>`;
 }
 async function copia(b,t){try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent='Copiar',1500)}
 function troca(i){const a=$(i),p=P.find(x=>x.id==i);if(a)a.outerHTML=cartao(p);barra()}
@@ -159,7 +159,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const i=e.target.dataset.m;if(i){r[i].m=e.target.value;const x=e.target.nextElementSibling;if(x?.className=='er')x.hidden=!!e.target.value.trim();barra()}else if(e.target.id=='q')desenha()});
 $('fase').onchange=desenha;
-$('eu').onchange=()=>{eu=$('eu').value;mem.set('eu',eu);desenha()};
 $('form').onsubmit=e=>{e.preventDefault();const g=k=>$('n-'+k).value.trim().replace(/\s+/g,' ');if(!g('titulo')||!g('defesa')||!g('agente')){$('fe').textContent='Preencha título, defesa e texto para agentes.';return}
   corpoNovo=['titulo','proposta','defesa','risco','rever','agente'].filter(k=>g(k)).map(k=>`${k}: ${g(k)}`).concat(sub?`substitui: ${sub}`:[]).join('\n');const t=`[novo] ${sub?sub+': ':''}${g('titulo')}`,u=link(t,corpoNovo),longo=u.length>7800;
   $('fe').textContent=longo?'Texto longo demais para o envio direto. Encurte a defesa ou o texto para agentes.':'';
@@ -167,7 +166,7 @@ $('form').onsubmit=e=>{e.preventDefault();const g=k=>$('n-'+k).value.trim().repl
 async function carrega(){
   try{const[a,b,c]=await Promise.all(['pareceres.json','DECISOES.md','config.json'].map(ler));P=JSON.parse(a);R=registro(b);D=JSON.parse(c).decisores.map(x=>x.nome);
     P.sort((x,y)=>(y.fase=='Decisões gerais')-(x.fase=='Decisões gerais'));
-    if(!D.includes(eu))eu='';$('eu').innerHTML='<option value="">Quem é você?</option>'+D.map(n=>`<option${n==eu?' selected':''}>${esc(n)}</option>`).join('');tudo();
+    montaAbas();if(!ABAS[aba])aba='abe';tudo();
     const h=location.hash.slice(1);if(/^(TASK|DEC)-\d+$/.test(h)){if(!$(h)){aba='tod';desenha()}$(h)?.scrollIntoView()}
   }catch(x){$('sub').textContent='Não consegui carregar os pareceres. Recarregue a página.';console.error(x)}
 }
