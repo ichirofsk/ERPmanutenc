@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 120
-- Em revisão: 82
+- A decidir: 119
+- Em revisão: 83
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -878,6 +878,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. (#14)
 - **Wagner:** ainda não revisou.
 
+#### TASK-106: Consultar notas e total em aberto
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Ichiro aprovou. Por quê:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. (#18)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -1059,5 +1069,6 @@ Horários em UTC.
 | 171 | 2026-12-23 06:15 | TASK-65 | v2 | Ichiro | aprovado | Decido manter a verificação de saúde e de versão, mas num formato só. Hoje a lista de tarefas e o documento de infraestrutura descrevem endereços e formatos diferentes. Depois de cada publicação, uma checagem automática usa essa verificação e, se falhar, desfaz a publicação. Com formatos diferentes, ela poderia desfazer uma versão boa. Vale o formato do documento de infraestrutura. O que se perde: Nada da tarefa sai. Rever se: a checagem automática após cada publicação, ou a volta automática de versão, sair do plano. Próximo passo: Corrigir a lista de tarefas para usar o formato do documento de infraestrutura. | #17 |
 | 172 | 2026-12-23 06:15 | TASK-82 | v2 | Ichiro | nova versão | Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas | #17 |
 | 173 | 2026-12-23 06:15 | TASK-82 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. | #17 |
+| 174 | 2026-12-23 07:26 | TASK-106 | v1 | Ichiro | aprovado | Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. | #18 |
 
 <!-- registro:fim -->
