@@ -1660,6 +1660,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a tela de regras de vencimento. Registrar e importar notas depende de as regras de prazo existirem no sistema. A tela deixa a usuária mudar uma regra sem depender do único desenvolvedor. O custo é pequeno, até 4 horas. A justificativa do parecer é genérica, e por isso a confiança é média até sabermos quanto as regras mudam.
+  - A favor: A usuária ajusta prazos sozinha.
+  - A favor: Registro e importação de notas ficam com a base de que precisam.
+  - A favor: Esforço pequeno.
+  - Contra: São só três empresas, e as regras podem quase nunca mudar.
+  - Contra: O parecer não traz prova de uso.
+  - Contra: Mais uma tela para testar e manter.
+  - Objeção mais forte: Se as regras das três empresas são quase fixas, basta gravá-las uma vez no início, sem construir tela. Resposta: É possível, mas aí cada mudança de prazo vira pedido ao único desenvolvedor. Como a tela custa pouco, aprovo agora e reviso se a usuária mostrar que as regras não mudam.
 - **Ichiro aprovou. Por quê:** Decido aprovar a tela de regras de vencimento. O requisito do produto pede essa tela como obrigatória. O registro e a importação de notas usam essas regras para calcular o vencimento sozinhos. Com a tela, a usuária ajusta uma regra sem pedir ao desenvolvedor. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas e a manutenção de uma tela que pode ser pouco usada, se as regras quase nunca mudarem. Rever se: a usuária mostrar que as regras das três empresas quase nunca mudam, ou que trabalha de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho estiverem fechadas. (#30)
 - **Wagner:** ainda não revisou.
 
@@ -1670,6 +1678,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar o formulário de nota como está. Ele é a forma principal de a usuária lançar notas no sistema e largar a planilha. Ele também traz uma proteção contra textos maliciosos nos campos. O custo é pequeno, até 4 horas. A ordem do trabalho continua sendo a que as decisões gerais já definem.
+  - A favor: Peça central para trocar a planilha.
+  - A favor: Traz uma proteção de segurança necessária.
+  - A favor: Esforço pequeno.
+  - Contra: A justificativa do parecer é genérica.
+  - Contra: Não sabemos quanto a usuária digita e quanto importa.
+  - Objeção mais forte: Aprovar sem condições pode liberar o trabalho antes de corrigir a lista de tarefas e encerrar a pausa, gerando retrabalho. Resposta: A pausa e a correção da lista são decisões gerais, e a instrução da tarefa já manda consultar o estado das decisões antes de agir. O texto desta tela não traz nenhum endereço a corrigir. Por isso não é preciso repetir essas condições aqui.
 - **Ichiro aprovou. Por quê:** Decido aprovar o formulário de nota. É por ele que a usuária lança cada nota no sistema, e isso é o centro da troca da planilha. O formulário também protege contra textos maliciosos digitados nos campos. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária mostrar no uso real que não lança notas uma a uma. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
 - **Wagner:** ainda não revisou.
 
@@ -1680,6 +1695,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo não votar ainda a tela de importação. O parecer não mostra que a usuária importa planilhas no dia a dia. Com cerca de 110 notas por mês, lançar uma a uma pode bastar, e uma carga única do histórico pode ser feita pelo desenvolvedor sem tela. Telas de envio de arquivos costumam ter muitos casos difíceis, e esse custo só se paga se o uso for frequente. Uma pergunta simples à usuária resolve.
+  - A favor: Evita construir e manter uma tela que pode ser usada uma vez só.
+  - A favor: A resposta é rápida de obter.
+  - Contra: A tela fica parada até a resposta.
+  - Contra: Se a importação for mensal, a usuária espera mais para largar a planilha.
+  - Objeção mais forte: Sem a importação, a usuária pode continuar presa à planilha, porque é ali que as notas chegam. Resposta: Pode ser, mas não temos prova disso. Se a usuária confirmar que recebe planilhas todo mês, aprovo a tela como está.
 - **Ichiro aprovou. Por quê:** Decido aprovar a tela de importação. O requisito do produto pede essa tela como obrigatória: a usuária envia todo mês a planilha que ela já gera hoje, sem digitar nota por nota. A mesma tela serve para trazer as notas antigas antes de o sistema entrar em uso. O esforço é de até 4 horas. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária parar de gerar a planilha, ou se o formato dela mudar. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
 - **Wagner:** ainda não revisou.
 
@@ -1690,6 +1711,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar a tela de consulta como está. Consultar, filtrar e ver o total em aberto é essencial para largar a planilha. A tela segue a decisão geral de manter as duas formas de consulta, o que evita refazer testes prontos. O custo é pequeno, até 4 horas. A ordem do trabalho continua sendo a que as decisões gerais já definem.
+  - A favor: Essencial para o controle diário das notas.
+  - A favor: Protege a busca por nome de cliente.
+  - A favor: Alinhada à decisão geral sobre consultas.
+  - Contra: Depende de duas tarefas de testes separadas.
+  - Contra: A justificativa do parecer é genérica.
+  - Objeção mais forte: Manter duas formas de consulta para cerca de 110 notas por mês é mais do que o necessário. Resposta: Isso já foi decidido em separado: juntar as duas não melhora a proteção e obriga a refazer testes prontos. Simplificar merece um parecer próprio, não esta tela.
 - **Ichiro aprovou. Por quê:** Decido aprovar a tela de consulta. Nela a usuária procura notas, filtra e vê quanto está em aberto, que é o que ela hoje faz na planilha. A busca por nome de cliente não aparece no endereço da página, o que protege os dados. As duas formas de consulta seguem o que já foi decidido. O esforço é de até 4 horas. O que se perde: Até 4 horas, mais duas tarefas de testes ligadas a esta tela. Rever se: a usuária mostrar no uso real que consulta as notas de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
 - **Wagner:** ainda não revisou.
 
