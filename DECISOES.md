@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 89
-- Em revisão: 113
+- A decidir: 79
+- Em revisão: 123
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -938,6 +938,76 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido aprovar o corte, com o texto corrigido. A ideia é boa: gravar cada baixa de uma vez só acaba com a rotina que desfaz lotes parados e com o tempo em que notas aparecem pagas sem estar. Mas o texto promete 50 notas por envio, e a decisão geral já mostrou que cabem 49, ou 48. Ele também esquece partes do plano que dependem dessa rotina, como alarmes e a regra de voltar a versão anterior. O que se perde: A usuária não poderá baixar mais de 49 notas de uma vez. Um mês com mais notas pede mais de um envio. Rever se: o volume passar de umas 300 notas por mês, ou se a usuária achar o limite incômodo. Próximo passo: Confirmar com a usuária quantas notas ela baixa por vez e somar as horas de ajuste nas outras tarefas. (#19)
 - **Wagner:** ainda não revisou.
 
+#### TASK-89: Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. O sistema tem uma única conta real, e o bloqueio dela já dispara outro aviso, que continua no plano. Cada bloqueio segue gravado no registro de segurança.
+- **O que se perde:** Um ataque contra contas que não existem só aparece no registro, sem aviso próprio.
+- **Rever se:** entrar uma segunda usuária, ou uma tentativa de ataque passar despercebida
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso que ele alimentava. O sistema tem uma única conta real, e o bloqueio dela já tem um aviso próprio, que continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os bloqueios continuam gravados no registro de segurança. O que se perde: Um aviso próprio para bloqueios de contas que não existem. Rever se: entrar uma segunda usuária, ou se uma tentativa de ataque passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-90: Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. Quando o aviso tocaria, o sistema já recusou o acesso. Cada recusa continua gravada no registro de segurança, para investigar.
+- **O que se perde:** Muitas tentativas recusadas em pouco tempo só aparecem para quem abrir o registro.
+- **Rever se:** entrar uma segunda usuária, ou uma tentativa de acesso indevido passar despercebida
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso que ele alimentava. Quando ele tocaria, o sistema já recusou o acesso, então o aviso só copia o que fica no registro de segurança. É o tipo de aviso que a DEC-01 mandou tirar. Os avisos que mostram algo fora do normal na conta da usuária continuam no plano. O que se perde: Um aviso rápido quando houver muitas recusas em pouco tempo. Rever se: entrar uma segunda usuária, ou se uma tentativa de acesso indevido passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-91: Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. Se a falha afetar a usuária, ela aparece como erro do sistema, e o aviso geral de erros continua. Os registros da falha ficam guardados para investigar.
+- **O que se perde:** Uma falha que o sistema contorna sem mostrar erro só aparece para quem abrir os registros.
+- **Rever se:** uma falha desse tipo passar despercebida, ou o volume crescer muito
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e os testes que só existiam por causa dele. Se a falha afetar a usuária, ela vira erro do sistema, e o aviso geral de erros continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os registros continuam guardados. O que se perde: Um aviso rápido quando um serviço de apoio falha sem derrubar o sistema. Rever se: uma falha desse tipo passar despercebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-92: Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. As mesmas falhas contam no aviso geral de erros do sistema, que continua no plano. Com uma só pessoa usando o sistema, alguns minutos a mais são aceitáveis.
+- **O que se perde:** Se o sistema ficar fora do ar, o aviso pode levar cerca de 10 minutos, em vez de 5.
+- **Rever se:** uma parada demorar a ser percebida, ou o volume crescer muito
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que só existiam por causa dele. As mesmas falhas contam no aviso geral de erros, que continua no plano. É uma repetição, como a DEC-01 definiu. O aviso geral pode demorar alguns minutos a mais, e isso é aceitável com uma só usuária. O que se perde: Alguns minutos na chegada do aviso quando o sistema fica fora do ar. Rever se: uma parada do sistema demorar a ser percebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-93: Cortar o aviso de falha do limite por usuária e manter os limites
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. O limite por usuária continua no plano, na TASK-83, e os outros limites também. Só sai o aviso de que esse limite falhou por um momento.
+- **O que se perde:** Uma falha desse limite só aparece para quem abrir os registros. Os outros limites continuam valendo.
+- **Rever se:** entrar uma segunda usuária, ou o padrão de segurança exigir este aviso
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar. O que se perde: O aviso de que o limite por usuária parou de funcionar por um momento. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-94: Manter o sinal que avisa o responsável quando o histórico de alterações falha e a gravação é barrada
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 2 horas. Quando o histórico de alterações falha, o sistema barra a gravação para não perder o registro, e a usuária vê um erro na hora. Esta tarefa gera o sinal que permite avisar o responsável, porque uma pessoa sozinha pode tentar de novo e não comunicar o problema. É um aviso raro sobre algo grave, não um alarme em excesso. O envio do aviso fica na tarefa de alarmes, que precisa continuar com ele.
+- **Risco de tirar:** Se o aviso não chegar ou ninguém ler, a falha pode durar mais. Mesmo assim, nada é gravado sem registro no histórico.
+- **Rever se:** Se o aviso sair do plano de alarmes, se o nível de segurança mudar ou se ficar provado que o erro na tela basta para alguém agir.
+- **Ichiro aprovou. Por quê:** Decido manter o sinal que permite avisar o responsável quando o histórico de alterações falha, com até 2 horas. Nessa falha, o sistema não grava nada e mostra um erro à usuária na hora. Como só uma pessoa usa o sistema, ela pode tentar de novo e não avisar ninguém. O aviso é raro e importante, não um alarme em excesso. O envio do aviso fica em outra tarefa, que precisa continuar com ele. O que se perde: Nada sai do plano. Corrijo a justificativa, que antes falava em reduzir alarmes e olhar o problema depois. Rever se: o aviso sair do plano de alarmes, se o nível de segurança mudar ou se o erro na tela bastar para alguém agir. Próximo passo: Manter na tarefa de alarmes o aviso ligado a este sinal. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-95: Manter o aviso ao desenvolvedor quando uma importação para no meio
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa cria o sinal que avisa o desenvolvedor quando uma importação de planilha para no meio. A usuária já vê na tela quais linhas entraram, mas pode só tentar de novo e não avisar ninguém. O aviso não repete outro e não está na lista dos que saem.
+- **Risco de tirar:** Custa até 2 horas para um caso que deve ser raro.
+- **Rever se:** a importação passar a ser rara, ou a usuária preferir avisar por conta própria
+- **Ichiro aprovou. Por quê:** Decido manter este sinal. Ele avisa o desenvolvedor quando uma importação para no meio, e nenhum outro aviso faz isso. A proposta de corte trocava o aviso por um combinado com a usuária, que ainda não existe. Além disso, a lista de avisos que saem já foi fechada, e este não está nela. O que se perde: A economia de 2 horas. Rever se: a importação passar a ser rara, ou se a usuária preferir avisar por conta própria. Próximo passo: Manter a tarefa no plano com o texto e as horas atuais. (#22)
+- **Wagner:** ainda não revisou.
+
 #### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
 
 - **Recomendação:** Simplificar (versão 2)
@@ -976,6 +1046,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa até 2 horas. Se for mal configurado, pode tocar sem motivo e precisar de ajuste.
 - **Rever se:** Quando surgir outro aviso imediato que cubra acessos abertos fora do caminho normal de entrada.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela alimenta o aviso que toca na primeira vez que aparece um acesso aberto por fora do caminho normal de entrada, um sinal de invasão. Deixar isso só guardado nos registros depende de alguém lê-los, e isso não acontece todo dia. Outra tarefa e um teste já pronto dependem dela. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso imediato para acessos abertos por fora do caminho normal de entrada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 4 horas. Ela calcula a data de vencimento de cada nota e guarda as regras usadas no cálculo. É parte central para a usuária deixar a planilha, e o registro de notas depende dela. A tarefa segue o padrão único de endereços internos do sistema, para bater com os testes já prontos. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **Risco de tirar:** Se as regras não refletirem o jeito real da usuária, os vencimentos saem errados e a planilha continua em uso.
+- **Rever se:** Se a usuária mostrar no uso real que calcula o vencimento de outro jeito, ou que quase nunca muda as regras.
+- **Ichiro aprovou. Por quê:** Decido manter o cálculo da data de vencimento das notas e o cadastro das regras, com até 4 horas. É parte central para a usuária deixar a planilha, e o registro de notas depende dele. A tarefa precisa seguir o padrão único de endereços já decidido. Do contrário, o trabalho não bate com os testes prontos e precisa ser refeito. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Só se troca a ordem de seguir o texto antigo pela de seguir o padrão já decidido. Rever se: a usuária mostrar no uso real que calcula o vencimento de outro jeito ou que quase nunca muda as regras. Próximo passo: Conferir as regras com a planilha real da usuária e confirmar que a lista de tarefas já usa o padrão de endereços. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-98: Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 8 horas. Ela grava cada nota de uma vez, com a data de vencimento calculada e o histórico de alterações. Sem ela, a usuária continua na planilha. A proteção contra o registro em dobro fica, como outra decisão já definiu, e a tarefa segue o padrão único de endereços internos. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **Risco de tirar:** Depende de seis tarefas anteriores. Se alguma mudar, esta tarefa pode atrasar ou passar das 8 horas.
+- **Rever se:** Se uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar no uso real que registra notas de outro jeito.
+- **Ichiro aprovou. Por quê:** Decido manter o registro de notas, com até 8 horas. É o coração do sistema: sem ele, a usuária continua na planilha. Mantenho a proteção contra o registro em dobro, que outra decisão já preservou. Não há decisão formal para tirá-la. A tarefa segue o padrão único de endereços já decidido. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra registro em dobro, que contrariava outra decisão. Rever se: uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar que registra notas de outro jeito. Próximo passo: Conferir os campos com a planilha real da usuária antes de começar. (#22)
+- **Wagner:** ainda não revisou.
+
+#### TASK-99: Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A contagem do prazo de guarda fica no plano de lançamento. Ela recalcula o prazo sempre que uma nota é registrada ou alterada. Duas rotinas de limpeza e os testes principais dependem dela. O histórico pode trazer notas antigas já fora do prazo, e elas precisam entrar marcadas. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
+- **Rever se:** se o esforço real medido ficar muito acima de 4 horas, ou se a regra do prazo de guarda mudar
+- **Ichiro aprovou. Por quê:** Decido manter a contagem do prazo de guarda antes do lançamento. O pedido de adiar parte de uma premissa errada. Ele diz que dá para calcular o prazo uma vez por ano, mas o plano pede recalcular a cada mudança de nota. Ele também esquece duas tarefas de limpeza que dependem desta. E a decisão geral sobre limpeza de dados já mandou manter essas rotinas no plano. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se o esforço real medido ficar muito acima de 4 horas ou se a regra do prazo de guarda mudar. Próximo passo: O desenvolvedor mede o esforço real e confirma quais tarefas dependem desta. (#22)
 - **Wagner:** ainda não revisou.
 
 #### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
@@ -1430,5 +1530,25 @@ Horários em UTC.
 | 232 | 2026-12-23 07:27 | TASK-86 | v2 | Ichiro | aprovado | Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui. O que se perde: Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa. Rever se: o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende. Próximo passo: Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos. | #21 |
 | 233 | 2026-12-23 07:27 | TASK-87 | v2 | Ichiro | nova versão | Manter a proteção contra registro em dobro | #21 |
 | 234 | 2026-12-23 07:27 | TASK-87 | v2 | Ichiro | aprovado | Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter. O que se perde: Não economizamos agora até 4 horas. A proteção também continua onde ela sobra. Rever se: Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez. Próximo passo: Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória. | #21 |
+| 235 | 2026-12-23 07:27 | TASK-89 | v2 | Ichiro | nova versão | Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio | #22 |
+| 236 | 2026-12-23 07:27 | TASK-89 | v2 | Ichiro | aprovado | Decido cortar este sinal e, junto, o aviso que ele alimentava. O sistema tem uma única conta real, e o bloqueio dela já tem um aviso próprio, que continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os bloqueios continuam gravados no registro de segurança. O que se perde: Um aviso próprio para bloqueios de contas que não existem. Rever se: entrar uma segunda usuária, ou se uma tentativa de ataque passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. | #22 |
+| 237 | 2026-12-23 07:27 | TASK-90 | v2 | Ichiro | nova versão | Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança | #22 |
+| 238 | 2026-12-23 07:27 | TASK-90 | v2 | Ichiro | aprovado | Decido cortar este sinal e, junto, o aviso que ele alimentava. Quando ele tocaria, o sistema já recusou o acesso, então o aviso só copia o que fica no registro de segurança. É o tipo de aviso que a DEC-01 mandou tirar. Os avisos que mostram algo fora do normal na conta da usuária continuam no plano. O que se perde: Um aviso rápido quando houver muitas recusas em pouco tempo. Rever se: entrar uma segunda usuária, ou se uma tentativa de acesso indevido passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. | #22 |
+| 239 | 2026-12-23 07:27 | TASK-91 | v2 | Ichiro | nova versão | Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele | #22 |
+| 240 | 2026-12-23 07:27 | TASK-91 | v2 | Ichiro | aprovado | Decido cortar este sinal e, junto, o aviso e os testes que só existiam por causa dele. Se a falha afetar a usuária, ela vira erro do sistema, e o aviso geral de erros continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os registros continuam guardados. O que se perde: Um aviso rápido quando um serviço de apoio falha sem derrubar o sistema. Rever se: uma falha desse tipo passar despercebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. | #22 |
+| 241 | 2026-12-23 07:27 | TASK-92 | v2 | Ichiro | nova versão | Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso | #22 |
+| 242 | 2026-12-23 07:27 | TASK-92 | v2 | Ichiro | aprovado | Decido cortar este sinal e, junto, o aviso e o teste que só existiam por causa dele. As mesmas falhas contam no aviso geral de erros, que continua no plano. É uma repetição, como a DEC-01 definiu. O aviso geral pode demorar alguns minutos a mais, e isso é aceitável com uma só usuária. O que se perde: Alguns minutos na chegada do aviso quando o sistema fica fora do ar. Rever se: uma parada do sistema demorar a ser percebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. | #22 |
+| 243 | 2026-12-23 07:27 | TASK-93 | v2 | Ichiro | nova versão | Cortar o aviso de falha do limite por usuária e manter os limites | #22 |
+| 244 | 2026-12-23 07:27 | TASK-93 | v2 | Ichiro | aprovado | Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar. O que se perde: O aviso de que o limite por usuária parou de funcionar por um momento. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. | #22 |
+| 245 | 2026-12-23 07:27 | TASK-94 | v2 | Ichiro | nova versão | Manter o sinal que avisa o responsável quando o histórico de alterações falha e a gravação é barrada | #22 |
+| 246 | 2026-12-23 07:27 | TASK-94 | v2 | Ichiro | aprovado | Decido manter o sinal que permite avisar o responsável quando o histórico de alterações falha, com até 2 horas. Nessa falha, o sistema não grava nada e mostra um erro à usuária na hora. Como só uma pessoa usa o sistema, ela pode tentar de novo e não avisar ninguém. O aviso é raro e importante, não um alarme em excesso. O envio do aviso fica em outra tarefa, que precisa continuar com ele. O que se perde: Nada sai do plano. Corrijo a justificativa, que antes falava em reduzir alarmes e olhar o problema depois. Rever se: o aviso sair do plano de alarmes, se o nível de segurança mudar ou se o erro na tela bastar para alguém agir. Próximo passo: Manter na tarefa de alarmes o aviso ligado a este sinal. | #22 |
+| 247 | 2026-12-23 07:27 | TASK-95 | v2 | Ichiro | nova versão | Manter o aviso ao desenvolvedor quando uma importação para no meio | #22 |
+| 248 | 2026-12-23 07:27 | TASK-95 | v2 | Ichiro | aprovado | Decido manter este sinal. Ele avisa o desenvolvedor quando uma importação para no meio, e nenhum outro aviso faz isso. A proposta de corte trocava o aviso por um combinado com a usuária, que ainda não existe. Além disso, a lista de avisos que saem já foi fechada, e este não está nela. O que se perde: A economia de 2 horas. Rever se: a importação passar a ser rara, ou se a usuária preferir avisar por conta própria. Próximo passo: Manter a tarefa no plano com o texto e as horas atuais. | #22 |
+| 249 | 2026-12-23 07:27 | TASK-97 | v2 | Ichiro | nova versão | Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento | #22 |
+| 250 | 2026-12-23 07:27 | TASK-97 | v2 | Ichiro | aprovado | Decido manter o cálculo da data de vencimento das notas e o cadastro das regras, com até 4 horas. É parte central para a usuária deixar a planilha, e o registro de notas depende dele. A tarefa precisa seguir o padrão único de endereços já decidido. Do contrário, o trabalho não bate com os testes prontos e precisa ser refeito. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Só se troca a ordem de seguir o texto antigo pela de seguir o padrão já decidido. Rever se: a usuária mostrar no uso real que calcula o vencimento de outro jeito ou que quase nunca muda as regras. Próximo passo: Conferir as regras com a planilha real da usuária e confirmar que a lista de tarefas já usa o padrão de endereços. | #22 |
+| 251 | 2026-12-23 07:27 | TASK-98 | v2 | Ichiro | nova versão | Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços | #22 |
+| 252 | 2026-12-23 07:27 | TASK-98 | v2 | Ichiro | aprovado | Decido manter o registro de notas, com até 8 horas. É o coração do sistema: sem ele, a usuária continua na planilha. Mantenho a proteção contra o registro em dobro, que outra decisão já preservou. Não há decisão formal para tirá-la. A tarefa segue o padrão único de endereços já decidido. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra registro em dobro, que contrariava outra decisão. Rever se: uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar que registra notas de outro jeito. Próximo passo: Conferir os campos com a planilha real da usuária antes de começar. | #22 |
+| 253 | 2026-12-23 07:27 | TASK-99 | v2 | Ichiro | nova versão | Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota | #22 |
+| 254 | 2026-12-23 07:27 | TASK-99 | v2 | Ichiro | aprovado | Decido manter a contagem do prazo de guarda antes do lançamento. O pedido de adiar parte de uma premissa errada. Ele diz que dá para calcular o prazo uma vez por ano, mas o plano pede recalcular a cada mudança de nota. Ele também esquece duas tarefas de limpeza que dependem desta. E a decisão geral sobre limpeza de dados já mandou manter essas rotinas no plano. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se o esforço real medido ficar muito acima de 4 horas ou se a regra do prazo de guarda mudar. Próximo passo: O desenvolvedor mede o esforço real e confirma quais tarefas dependem desta. | #22 |
 
 <!-- registro:fim -->
