@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 72
-- Em revisão: 130
+- A decidir: 62
+- Em revisão: 140
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1305,6 +1305,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, então ela é a base do resto. A correção dos endereços na lista de tarefas já está em outra decisão geral, e a implementação só começa depois que os pareceres fecharem. O que se perde: Gasto até 4 horas, mais o trabalho de manter a conferência sempre que a descrição técnica do sistema mudar. Rever se: manter a conferência der mais trabalho do que os erros que ela encontra, ou se a nova baixa em lote mudar a descrição técnica. Próximo passo: Confirmar que a descrição técnica já segue a nova baixa em lote antes de rodar a conferência completa. (#24)
 - **Wagner:** ainda não revisou.
 
+#### TASK-110: Manter os roteiros de teste com a conferência automática de cada caso previsto, em 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho os roteiros de teste como estão no plano. A conferência automática avisa quando um caso de teste previsto não rodou. Ela vem de uma regra do padrão interno e é exigida para fechar a fase. Ela atende seis fases do projeto. Conferir na mão custaria mais que as 2 horas que o corte pouparia.
+- **Risco de tirar:** A conferência pode exigir ajustes quando a lista de casos de teste mudar.
+- **Rever se:** se surgir outro jeito automático de avisar quando um caso de teste previsto não rodou
+- **Ichiro aprovou. Por quê:** Decido manter os roteiros de teste completos, com 4 horas. O corte tiraria a conferência automática que avisa quando um teste previsto não rodou. Essa conferência vem de uma regra do padrão interno e é exigida para fechar a fase. Ela serve a seis fases do projeto, não só a esta. Sem ela, um teste esquecido passa sem aviso, ou alguém confere na mão, o que custa mais que as 2 horas poupadas. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outro jeito automático de avisar quando um teste previsto não rodou. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-111: Manter os dados de teste com as 3 contas, as 8 notas e as 8 horas atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho os dados de teste como estão no plano. Eles já são poucos: 3 contas e 8 notas. Cada conta representa uma situação diferente que os testes usam. A tarefa também inclui proteções e conferências desses dados. Encolher mais tiraria essas proteções ou mandaria o trabalho para outras tarefas.
+- **Risco de tirar:** Algum item dos dados de teste pode não ter uso e continuar no plano.
+- **Rever se:** se alguém mostrar um item dos dados de teste que nenhuma tarefa usa
+- **Ichiro aprovou. Por quê:** Decido manter os dados de teste como estão, com 8 horas. O parecer pede poucas contas e notas, mas o plano já tem só 3 contas e 8 notas. Cada conta mostra uma situação diferente que os testes precisam. A tarefa também inclui proteções e conferências desses dados, e o parecer não diz como tudo caberia em 3 horas. Cortar mais pode obrigar as outras tarefas a criar seus próprios dados. O que se perde: Deixo de economizar 5 horas que, pelo que conferi, não têm de onde sair sem perder algo. Rever se: alguém mostrar um item dos dados de teste que nenhuma tarefa usa. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
+- **Wagner:** ainda não revisou.
+
 #### TASK-112: Testes das regras de negócio
 
 - **Recomendação:** Manter (versão 1)
@@ -1315,6 +1335,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter os testes das regras de base, com até 4 horas. Eles conferem o prazo de vencimento, o número da nota, as validações e a guarda de senhas e códigos de acesso, sempre nos limites de cada regra. Erro nessas regras vira vencimento ou valor errado. A ligação com a tarefa de guarda de dados só sai se ela sair, e os casos dela não estão na lista desta. O que se perde: Gasto até 4 horas, e alguns casos ficam repetidos em outras tarefas até alguém escolher um único dono para cada um. Rever se: Quando a lista de tarefas der um único dono a cada caso de teste, ou se um defeito escapar para a usuária. Próximo passo: Escolher um único dono para os casos repetidos com as tarefas de login e de lote. (#24)
 - **Wagner:** ainda não revisou.
 
+#### TASK-113: Manter os testes de entrada no sistema e de sessão, com até 8 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas. É a área mais sensível: os dados são financeiros e o sistema fica na internet, então uma senha vazada bastaria para ver e alterar notas. A tarefa continua ligada à que registra sessões desconhecidas, porque nenhuma decisão registrada a retirou e um dos casos desta depende dela. Se essa tarefa sair do plano, o caso ligado a ela sai junto desta lista.
+- **Risco de tirar:** Se a tarefa que registra sessões desconhecidas sair sem esse ajuste, um caso de teste daqui não terá como passar.
+- **Rever se:** Se o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano.
+- **Ichiro aprovou. Por quê:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas, porque é a área mais sensível e os dados são financeiros. Corrigi o texto porque o anterior manda retirar a ligação com a tarefa que registra sessões desconhecidas e, ao mesmo tempo, exige um caso de teste que depende dela. Mantenho a ligação enquanto essa tarefa estiver no plano. Se ela sair, o caso sai junto. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes do próprio login até alguém escolher um dono. Rever se: o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano. Próximo passo: Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-114: Manter os testes de registro, edição e pagamento de notas, com até 8 horas, alinhados à nova baixa em lote
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter os testes do fluxo principal de notas, com até 8 horas: registro, edição, pagamento, desfazer pagamento e cancelamento. Erro aqui vira valor ou vencimento errado. A tarefa continua ligada à proteção contra registro em dobro, que outra decisão geral manteve, e à tarefa de guarda de dados enquanto ela estiver no plano. Ela só começa depois que a lista de tarefas trouxer a nova baixa em lote e os endereços corrigidos.
+- **Risco de tirar:** Se a nova baixa em lote mudar o pagamento ou o desfazer de uma nota sozinha, alguns casos daqui precisarão ser refeitos.
+- **Rever se:** Se um defeito escapar para a usuária, ou se a decisão sobre a proteção contra registro em dobro mudar.
+- **Ichiro aprovou. Por quê:** Decido manter os testes do fluxo principal de notas, com até 8 horas, porque erro aqui vira valor ou vencimento errado. Corrigi o texto porque o anterior parte da ideia de que a proteção contra registro em dobro vai sair, mas outra decisão geral a manteve. A versão que aprovo mantém essa ligação e só começa depois que a lista de tarefas trouxer a nova baixa em lote e os endereços corrigidos. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes dos próprios módulos até alguém escolher um dono. Rever se: um defeito escapar para a usuária, ou se a decisão sobre a proteção contra registro em dobro mudar. Próximo passo: Alinhar a lista de tarefas à nova baixa em lote e conferir se algum caso de desfazer pagamento deixou de existir. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-115: Manter os testes de importação e de PDF, tirando só os da verificação de vírus
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os testes conferem a importação da planilha, o envio e o download do PDF. Saem só os da verificação de vírus, porque decidi tirar essa verificação na TASK-38. Ficam os que provam que o sistema recusa arquivo que não é PDF e só entrega o arquivo como download. Se a TASK-38 não for adiante, a tarefa fica como está hoje.
+- **O que se perde:** Os testes da verificação de vírus deixam de existir junto com ela.
+- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
+- **Ichiro aprovou. Por quê:** Decido tirar destes testes só a parte da verificação de vírus, porque já decidi tirar essa verificação na TASK-38. Os testes de importação, de envio e de download continuam. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, a tarefa fica como está. O que se perde: Os testes da verificação de vírus. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar os testes junto com a TASK-38. (#25)
+- **Wagner:** ainda não revisou.
+
 #### TASK-116: Testes de consulta e histórico
 
 - **Recomendação:** Manter (versão 1)
@@ -1323,6 +1373,56 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
 - **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
 - **Ichiro aprovou. Por quê:** Decido manter os testes de consulta e histórico de notas, com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. O que se perde: Gasto até 4 horas, e alguns casos seguem repetidos com outra tarefa de consulta até alguém escolher um dono. Rever se: Quando sair a decisão sobre a varredura dos documentos, ou se manter esses testes custar mais do que os erros que eles pegam. Próximo passo: Escolher um único dono para os casos repetidos com a outra tarefa de consulta. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-117: Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho os testes das respostas de erro como estão no plano. Eles cobrem o limite de tentativas, a ordem em que os erros aparecem e o formato padrão das mensagens de erro. A ligação com a proteção contra registro em dobro continua, porque essa proteção segue no plano. Também corrijo no plano uma referência que aponta dois testes para esta tarefa, quando eles são de outra.
+- **Risco de tirar:** Alguns casos de erro podem ser parecidos entre si e gastar tempo de teste.
+- **Rever se:** se a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar casos de erro repetidos
+- **Ichiro aprovou. Por quê:** Decido manter as tabelas de erro completas, com 4 horas, e a ligação com a proteção contra registro em dobro. O parecer tira essa ligação sem pôr isso como condição, e uma decisão geral já manteve essa proteção. Ele também não diz o que é uma amostra por tipo de erro. Assim, podem ficar sem teste a ordem dos erros e o limite de tentativas, que faz parte do nível de segurança atual. O que se perde: Deixo de economizar 2 horas, numa estimativa que não tem conta por trás. Rever se: a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar quais casos de erro são repetidos. Próximo passo: Manter a tarefa e corrigir no plano a referência de dois testes que aponta para a tarefa errada. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-118: Manter o teste dos eventos internos que gravam o histórico das notas e o prazo de guarda
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os eventos internos continuam no sistema. Eles gravam o histórico de cada nota e recontam o prazo de guarda dos dados. Este teste é o único que confere esses 20 casos. Por isso ele fica, com as mesmas 4 horas. Se os eventos saírem um dia, o teste sai junto, com uma decisão própria.
+- **Risco de tirar:** A fila de testes fica 4 horas maior do que seria com o corte.
+- **Rever se:** Se uma decisão tirar os eventos internos do sistema, ou se outra tarefa passar a conferir os mesmos casos.
+- **Ichiro aprovou. Por quê:** Decido manter o teste dos eventos internos. O parecer diz que essa peça sai do sistema, mas ela continua no plano. É ela que grava o histórico de cada nota e reconta o prazo de guarda dos dados. Este teste é o único que confere 20 casos desse comportamento. Cortar não tiraria um teste repetido. Tiraria o único. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar os eventos internos do sistema, ou se outro teste passar a conferir os mesmos 20 casos. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-121: Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa testa duas coisas exigidas pelo nível de segurança do projeto: que a entrada no sistema não revele quais contas existem e que nenhum dado pessoal apareça nos registros. O projeto segue no nível de segurança atual, e esta tarefa não está entre as que a decisão geral corta. Ela continua ligada às tarefas de que depende e que seguem no plano. Testar permissões e restauração fica nas tarefas que já cuidam disso.
+- **Risco de tirar:** Se a estimativa estiver folgada, o plano reserva até 2 horas a mais do que o necessário.
+- **Rever se:** a decisão geral sobre o nível de segurança mudar
+- **Ichiro aprovou. Por quê:** Decido manter a verificação de segurança do acesso e da privacidade como está, com 4 horas. Ela já tem só os dois testes que a proposta chamava de escopo menor, então nada sairia de fato. A proposta supunha baixar o nível de segurança, mas a decisão geral mantém o nível atual. Ela também não corta esta tarefa. O que se perde: Deixo de ganhar até 2 horas na estimativa, e não há prova de que essa economia existiria. Rever se: a decisão geral sobre o nível de segurança mudar. Próximo passo: Manter a tarefa como está e ajustar só a ligação com o teste de antivírus, se ele sair. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-122: Manter a conferência automática após cada subida de versão com as 12 verificações atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Após cada subida de versão, uma conferência automática testa 12 pontos de funcionamento e de proteção. Se algum falhar depois de três tentativas, o sistema volta sozinho à versão anterior e a conferência confirma qual versão ficou no ar. Os pontos de proteção seguem porque o nível de segurança do projeto continua o mesmo. As tarefas que usam esta conferência continuam como estão.
+- **Risco de tirar:** Se os itens de proteção e de funcionamento custarem pouco, o plano reserva até 2 horas a mais do que o necessário.
+- **Rever se:** uma estimativa separada mostrar que os itens extras custam horas relevantes, ou outra etapa passar a conferir esses itens antes da produção
+- **Ichiro aprovou. Por quê:** Decido manter a conferência automática após cada subida de versão, com as 12 verificações atuais e 4 horas. Qualquer falha nessa conferência faz o sistema voltar sozinho à versão anterior. A proposta tirava parte das verificações de proteção e de funcionamento, e isso enfraquece esse aviso. A economia de até 2 horas não tem prova, porque o trabalho maior é montar a conferência, não cada item dela. O que se perde: Deixo de ganhar até 2 horas, se elas existirem de verdade. Rever se: uma estimativa separada mostrar que os itens extras custam muitas horas, ou se outra etapa passar a conferir esses itens. Próximo passo: Corrigir o endereço da verificação de saúde, como na TASK-65, e manter o resto. (#25)
+- **Wagner:** ainda não revisou.
+
+#### TASK-123: Manter o roteiro de subida local do sistema como tarefa própria, na fase de testes do servidor, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O roteiro de subida local ensina, passo a passo, a colocar o sistema no ar numa máquina de desenvolvimento. Ele só pode ser escrito depois que o sistema e a conferência automática existirem, por isso fica na fase de testes do servidor. Quatro tarefas usam este roteiro. O roteiro de preparação da máquina continua separado, no começo do projeto, e cuida só da instalação.
+- **Risco de tirar:** Se o formato atual do roteiro for mais longo do que o necessário, o plano gasta até 2 horas a mais.
+- **Rever se:** o padrão interno deixar de exigir o formato atual do roteiro e as tarefas dependentes não precisarem dele
+- **Ichiro aprovou. Por quê:** Decido manter como tarefa própria o roteiro para subir o sistema na máquina local, na fase de testes do servidor, com 4 horas. Juntá-lo ao roteiro de preparação da máquina, que é a primeira tarefa do projeto, obrigaria a escrever o passo a passo antes de o sistema existir. Quatro tarefas dependem deste roteiro, e a proposta não dizia o que muda nelas nem nas horas da outra tarefa. O que se perde: Deixo de ganhar até 2 horas, e o projeto segue com dois roteiros em vez de um. Rever se: o padrão interno deixar de exigir o formato atual do roteiro e as tarefas que dependem dele não precisarem desse formato. Próximo passo: Manter a tarefa e ajustar só a ligação com a TASK-124, que decidi cortar. (#25)
 - **Wagner:** ainda não revisou.
 
 #### TASK-125: Estrutura das telas
@@ -1642,5 +1742,25 @@ Horários em UTC.
 | 267 | 2026-12-23 12:35 | TASK-127 | v1 | Ichiro | aprovado | Decido manter mensagens e acessibilidade como estão, com até 4 horas. A tarefa cria um lugar único para as mensagens de erro e sucesso e as ferramentas para usar o sistema pelo teclado e com bom contraste. O documento de requisitos exige isso por regra interna, e a decisão geral manteve o nível de exigência atual. Cortar exigiria um desvio formal, e não sei se a regra permite. O que se perde: Até 4 horas nesta tarefa, e um pouco de trabalho a mais em cada tela para seguir as regras de acessibilidade. Rever se: a regra interna permitir desvio formal e a usuária não tiver necessidade de acessibilidade. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. | #24 |
 | 268 | 2026-12-23 12:35 | TASK-128 | v1 | Ichiro | aprovado | Decido manter a tela de login como está, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A decisão geral manteve o nível de segurança atual, com senha e segundo fator. Sem esta tela, ninguém entra. Servidor, especificação e testes já foram escritos para este login. O que se perde: Até 8 horas de um único desenvolvedor numa tela usada por uma pessoa. Rever se: surgir um plano real, com prazo, de login único para toda a empresa. Próximo passo: Executar depois da base das telas e da ligação com o servidor, quando a pausa geral for liberada. | #24 |
 | 269 | 2026-12-23 12:35 | TASK-213 | v1 | Ichiro | aprovado | Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. | #24 |
+| 270 | 2026-12-23 12:36 | TASK-110 | v2 | Ichiro | nova versão | Manter os roteiros de teste com a conferência automática de cada caso previsto, em 4 horas | #25 |
+| 271 | 2026-12-23 12:36 | TASK-110 | v2 | Ichiro | aprovado | Decido manter os roteiros de teste completos, com 4 horas. O corte tiraria a conferência automática que avisa quando um teste previsto não rodou. Essa conferência vem de uma regra do padrão interno e é exigida para fechar a fase. Ela serve a seis fases do projeto, não só a esta. Sem ela, um teste esquecido passa sem aviso, ou alguém confere na mão, o que custa mais que as 2 horas poupadas. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outro jeito automático de avisar quando um teste previsto não rodou. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. | #25 |
+| 272 | 2026-12-23 12:36 | TASK-111 | v2 | Ichiro | nova versão | Manter os dados de teste com as 3 contas, as 8 notas e as 8 horas atuais | #25 |
+| 273 | 2026-12-23 12:36 | TASK-111 | v2 | Ichiro | aprovado | Decido manter os dados de teste como estão, com 8 horas. O parecer pede poucas contas e notas, mas o plano já tem só 3 contas e 8 notas. Cada conta mostra uma situação diferente que os testes precisam. A tarefa também inclui proteções e conferências desses dados, e o parecer não diz como tudo caberia em 3 horas. Cortar mais pode obrigar as outras tarefas a criar seus próprios dados. O que se perde: Deixo de economizar 5 horas que, pelo que conferi, não têm de onde sair sem perder algo. Rever se: alguém mostrar um item dos dados de teste que nenhuma tarefa usa. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. | #25 |
+| 274 | 2026-12-23 12:36 | TASK-113 | v2 | Ichiro | nova versão | Manter os testes de entrada no sistema e de sessão, com até 8 horas | #25 |
+| 275 | 2026-12-23 12:36 | TASK-113 | v2 | Ichiro | aprovado | Decido manter os testes de entrada no sistema e de sessão, com até 8 horas, porque é a área mais sensível e os dados são financeiros. Corrigi o texto porque o anterior manda retirar a ligação com a tarefa que registra sessões desconhecidas e, ao mesmo tempo, exige um caso de teste que depende dela. Mantenho a ligação enquanto essa tarefa estiver no plano. Se ela sair, o caso sai junto. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes do próprio login até alguém escolher um dono. Rever se: o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano. Próximo passo: Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter. | #25 |
+| 276 | 2026-12-23 12:36 | TASK-114 | v2 | Ichiro | nova versão | Manter os testes de registro, edição e pagamento de notas, com até 8 horas, alinhados à nova baixa em lote | #25 |
+| 277 | 2026-12-23 12:36 | TASK-114 | v2 | Ichiro | aprovado | Decido manter os testes do fluxo principal de notas, com até 8 horas, porque erro aqui vira valor ou vencimento errado. Corrigi o texto porque o anterior parte da ideia de que a proteção contra registro em dobro vai sair, mas outra decisão geral a manteve. A versão que aprovo mantém essa ligação e só começa depois que a lista de tarefas trouxer a nova baixa em lote e os endereços corrigidos. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes dos próprios módulos até alguém escolher um dono. Rever se: um defeito escapar para a usuária, ou se a decisão sobre a proteção contra registro em dobro mudar. Próximo passo: Alinhar a lista de tarefas à nova baixa em lote e conferir se algum caso de desfazer pagamento deixou de existir. | #25 |
+| 278 | 2026-12-23 12:36 | TASK-115 | v2 | Ichiro | nova versão | Manter os testes de importação e de PDF, tirando só os da verificação de vírus | #25 |
+| 279 | 2026-12-23 12:36 | TASK-115 | v2 | Ichiro | aprovado | Decido tirar destes testes só a parte da verificação de vírus, porque já decidi tirar essa verificação na TASK-38. Os testes de importação, de envio e de download continuam. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, a tarefa fica como está. O que se perde: Os testes da verificação de vírus. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar os testes junto com a TASK-38. | #25 |
+| 280 | 2026-12-23 12:36 | TASK-117 | v2 | Ichiro | nova versão | Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro | #25 |
+| 281 | 2026-12-23 12:36 | TASK-117 | v2 | Ichiro | aprovado | Decido manter as tabelas de erro completas, com 4 horas, e a ligação com a proteção contra registro em dobro. O parecer tira essa ligação sem pôr isso como condição, e uma decisão geral já manteve essa proteção. Ele também não diz o que é uma amostra por tipo de erro. Assim, podem ficar sem teste a ordem dos erros e o limite de tentativas, que faz parte do nível de segurança atual. O que se perde: Deixo de economizar 2 horas, numa estimativa que não tem conta por trás. Rever se: a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar quais casos de erro são repetidos. Próximo passo: Manter a tarefa e corrigir no plano a referência de dois testes que aponta para a tarefa errada. | #25 |
+| 282 | 2026-12-23 12:36 | TASK-118 | v2 | Ichiro | nova versão | Manter o teste dos eventos internos que gravam o histórico das notas e o prazo de guarda | #25 |
+| 283 | 2026-12-23 12:36 | TASK-118 | v2 | Ichiro | aprovado | Decido manter o teste dos eventos internos. O parecer diz que essa peça sai do sistema, mas ela continua no plano. É ela que grava o histórico de cada nota e reconta o prazo de guarda dos dados. Este teste é o único que confere 20 casos desse comportamento. Cortar não tiraria um teste repetido. Tiraria o único. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar os eventos internos do sistema, ou se outro teste passar a conferir os mesmos 20 casos. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. | #25 |
+| 284 | 2026-12-23 12:36 | TASK-121 | v2 | Ichiro | nova versão | Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações | #25 |
+| 285 | 2026-12-23 12:36 | TASK-121 | v2 | Ichiro | aprovado | Decido manter a verificação de segurança do acesso e da privacidade como está, com 4 horas. Ela já tem só os dois testes que a proposta chamava de escopo menor, então nada sairia de fato. A proposta supunha baixar o nível de segurança, mas a decisão geral mantém o nível atual. Ela também não corta esta tarefa. O que se perde: Deixo de ganhar até 2 horas na estimativa, e não há prova de que essa economia existiria. Rever se: a decisão geral sobre o nível de segurança mudar. Próximo passo: Manter a tarefa como está e ajustar só a ligação com o teste de antivírus, se ele sair. | #25 |
+| 286 | 2026-12-23 12:36 | TASK-122 | v2 | Ichiro | nova versão | Manter a conferência automática após cada subida de versão com as 12 verificações atuais | #25 |
+| 287 | 2026-12-23 12:36 | TASK-122 | v2 | Ichiro | aprovado | Decido manter a conferência automática após cada subida de versão, com as 12 verificações atuais e 4 horas. Qualquer falha nessa conferência faz o sistema voltar sozinho à versão anterior. A proposta tirava parte das verificações de proteção e de funcionamento, e isso enfraquece esse aviso. A economia de até 2 horas não tem prova, porque o trabalho maior é montar a conferência, não cada item dela. O que se perde: Deixo de ganhar até 2 horas, se elas existirem de verdade. Rever se: uma estimativa separada mostrar que os itens extras custam muitas horas, ou se outra etapa passar a conferir esses itens. Próximo passo: Corrigir o endereço da verificação de saúde, como na TASK-65, e manter o resto. | #25 |
+| 288 | 2026-12-23 12:36 | TASK-123 | v2 | Ichiro | nova versão | Manter o roteiro de subida local do sistema como tarefa própria, na fase de testes do servidor, com 4 horas | #25 |
+| 289 | 2026-12-23 12:36 | TASK-123 | v2 | Ichiro | aprovado | Decido manter como tarefa própria o roteiro para subir o sistema na máquina local, na fase de testes do servidor, com 4 horas. Juntá-lo ao roteiro de preparação da máquina, que é a primeira tarefa do projeto, obrigaria a escrever o passo a passo antes de o sistema existir. Quatro tarefas dependem deste roteiro, e a proposta não dizia o que muda nelas nem nas horas da outra tarefa. O que se perde: Deixo de ganhar até 2 horas, e o projeto segue com dois roteiros em vez de um. Rever se: o padrão interno deixar de exigir o formato atual do roteiro e as tarefas que dependem dele não precisarem desse formato. Próximo passo: Manter a tarefa e ajustar só a ligação com a TASK-124, que decidi cortar. | #25 |
 
 <!-- registro:fim -->
