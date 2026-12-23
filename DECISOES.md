@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 193
-- Em revisão: 9
+- A decidir: 192
+- Em revisão: 10
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -120,6 +120,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões. O que se perde: um começo mais rápido, porque o plano vem antes da implementação. Rever se: for preciso começar alguma parte antes de todas as decisões fecharem. Próximo passo: fechar as decisões e, em seguida, montar o plano. (#6)
 - **Wagner:** ainda não revisou.
 
+#### TASK-171: Spike: serviço de senhas vazadas
+
+- **Recomendação:** Cortar (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** É uma chamada opcional que falha aberta. Testar junto com o login. Verificar premissas antes de construir evita retrabalho, mas só vale para as que podem derrubar o desenho. As outras aparecem de graça nos primeiros testes.
+- **O que se perde:** Uma premissa errada pode aparecer mais tarde, já com código escrito.
+- **Rever se:** a mesma premissa falhar em um teste, ou o desenho voltar a depender dela
+- **Ichiro aprovou. Por quê:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas. O que se perde: A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar. Rever se: o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema. Próximo passo: Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema. (#7)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -157,5 +167,6 @@ Horários em UTC.
 | 27 | 2026-12-23 02:12 | DEC-09 | v2 | Ichiro | aprovado | Decido não refazer os documentos do planejamento por enquanto. A última grande mudança levou a lista de 160 para 192 tarefas, e refazer tudo antes de fechar as decisões repetiria esse trabalho. A espera termina quando as decisões estiverem fechadas e o plano de implementação estiver pronto. O que se perde: por um tempo, os documentos ficam desatualizados em relação às decisões. Rever se: surgir um prazo que obrigue a atualizar algum documento antes. Próximo passo: fechar as decisões que ainda estão abertas. | #6 |
 | 28 | 2026-12-23 02:12 | DEC-10 | v2 | Ichiro | nova versão | Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema | #6 |
 | 29 | 2026-12-23 02:12 | DEC-10 | v2 | Ichiro | aprovado | Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões. O que se perde: um começo mais rápido, porque o plano vem antes da implementação. Rever se: for preciso começar alguma parte antes de todas as decisões fecharem. Próximo passo: fechar as decisões e, em seguida, montar o plano. | #6 |
+| 30 | 2026-12-23 05:02 | TASK-171 | v1 | Ichiro | aprovado | Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas. O que se perde: A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar. Rever se: o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema. Próximo passo: Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema. | #7 |
 
 <!-- registro:fim -->
