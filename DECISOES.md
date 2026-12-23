@@ -1322,6 +1322,15 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Evita divergência entre tela, API e documento. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter esta tarefa com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, e por isso ela é a base do resto. Ela não garante sozinha que a tela siga a mesma descrição, mas isso não muda o voto. A correção dos endereços na lista de tarefas já é tratada por outra decisão geral.
+  - A favor: É a base de sete outras tarefas de teste.
+  - A favor: Pega cedo respostas do sistema que fogem do combinado.
+  - A favor: A descrição técnica e os testes já concordam entre si sobre os endereços.
+  - Contra: Não garante sozinha que a tela siga a mesma descrição.
+  - Contra: As 4 horas são um teto de faixa, não uma medição.
+  - Contra: Parte dos casos aparece também em outra tarefa, sem dono definido.
+  - Contra: Exige manutenção sempre que a descrição técnica mudar.
+  - Objeção mais forte: A conferência cobre todos os pontos de acesso, mas a lista de tarefas ainda não traz os endereços corrigidos nem a nova baixa em lote. Executar como está pode travar o aceite ou gerar retrabalho. Resposta: A conferência compara o sistema com a descrição técnica, que já usa os endereços certos. A lista de tarefas é corrigida por decisão própria. O risco real é a descrição técnica ainda não refletir a nova baixa em lote, e por isso conferir isso é o próximo passo antes de rodar.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, então ela é a base do resto. A correção dos endereços na lista de tarefas já está em outra decisão geral, e a implementação só começa depois que os pareceres fecharem. O que se perde: Gasto até 4 horas, mais o trabalho de manter a conferência sempre que a descrição técnica do sistema mudar. Rever se: manter a conferência der mais trabalho do que os erros que ela encontra, ou se a nova baixa em lote mudar a descrição técnica. Próximo passo: Confirmar que a descrição técnica já segue a nova baixa em lote antes de rodar a conferência completa. (#24)
 - **Wagner:** ainda não revisou.
 
@@ -1352,6 +1361,15 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Vencimento e valores precisam estar certos. Teste bom é o que falha quando o sistema quebra. Cobrir uma vez cada fluxo e cada regra importante dá confiança, e repetir o mesmo caso em três lugares só atrasa.
 - **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
 - **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter estes testes com até 4 horas. Eles conferem as regras de que tudo depende: prazo de vencimento, número da nota, validações e guarda de senhas e códigos de acesso. Erro nessas regras vira vencimento ou valor errado. O texto só retira a ligação com outra tarefa se ela sair, e os casos dela não estão nesta lista. Há casos repetidos com outras tarefas, mas isso se resolve dando um dono a cada caso, não cortando estes testes.
+  - A favor: Protege as regras que afetam valores e prazos.
+  - A favor: Testa os pontos de limite, onde os erros costumam aparecer.
+  - A favor: A instrução sobre a outra tarefa é condicional e não quebra o aceite.
+  - Contra: Alguns casos se repetem em outras tarefas.
+  - Contra: O texto do parecer é genérico e o título não cita a parte de senhas e códigos.
+  - Contra: A lista de feriados vai só até 2027 e precisará ser atualizada.
+  - Contra: As 4 horas são um teto de faixa, não uma medição.
+  - Objeção mais forte: O parecer diz que repetir testes atrasa, mas aprova uma tarefa com casos repetidos em até três lugares, e os próprios módulos já têm testes. O único desenvolvedor pagaria duas vezes pelo mesmo teste. Resposta: A repetição existe e deve ser limpa, dando um único dono a cada caso. Mas essas regras são as que mais afetam dinheiro e prazo. Sem medição do custo, cortar a tarefa inteira tira proteção para economizar um tempo que ninguém mediu.
 - **Ichiro aprovou. Por quê:** Decido manter os testes das regras de base, com até 4 horas. Eles conferem o prazo de vencimento, o número da nota, as validações e a guarda de senhas e códigos de acesso, sempre nos limites de cada regra. Erro nessas regras vira vencimento ou valor errado. A ligação com a tarefa de guarda de dados só sai se ela sair, e os casos dela não estão na lista desta. O que se perde: Gasto até 4 horas, e alguns casos ficam repetidos em outras tarefas até alguém escolher um único dono para cada um. Rever se: Quando a lista de tarefas der um único dono a cada caso de teste, ou se um defeito escapar para a usuária. Próximo passo: Escolher um único dono para os casos repetidos com as tarefas de login e de lote. (#24)
 - **Wagner:** ainda não revisou.
 
@@ -1392,6 +1410,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Fluxo principal. Teste bom é o que falha quando o sistema quebra. Cobrir uma vez cada fluxo e cada regra importante dá confiança, e repetir o mesmo caso em três lugares só atrasa.
 - **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
 - **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter estes testes com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. Os casos repetidos com outra tarefa devem ganhar um único dono.
+  - A favor: Texto sem contradição com as decisões gerais.
+  - A favor: Cobre a parte do sistema que mostra as notas e o histórico.
+  - A favor: Custo pequeno: até 4 horas.
+  - Contra: Consulta tem risco menor que pagamento e recebe o mesmo tipo de argumento.
+  - Contra: Alguns casos se repetem com outra tarefa de consulta.
+  - Contra: Ainda falta uma decisão sobre a varredura dos documentos.
+  - Objeção mais forte: Consulta é só leitura, com risco bem menor de perda financeira. Para uma usuária e cerca de 110 notas por mês, não há prova de que dezenas de casos automáticos compensem o custo de manter. Resposta: O risco é menor, mas também não há medição de que o custo seja alto. As 4 horas são um teto. Sem dado para cortar, mantenho, e reviso se a manutenção pesar mais que os erros encontrados.
 - **Ichiro aprovou. Por quê:** Decido manter os testes de consulta e histórico de notas, com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. O que se perde: Gasto até 4 horas, e alguns casos seguem repetidos com outra tarefa de consulta até alguém escolher um dono. Rever se: Quando sair a decisão sobre a varredura dos documentos, ou se manter esses testes custar mais do que os erros que eles pegam. Próximo passo: Escolher um único dono para os casos repetidos com a outra tarefa de consulta. (#24)
 - **Wagner:** ainda não revisou.
 
@@ -1542,6 +1568,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Base da interface. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a estrutura das telas como está. Ela é a base de todas as outras telas e custa no máximo 4 horas. O que ela pede é pouco e tem critério de pronto claro. O teste em vários navegadores fica em outra tarefa, então a decisão sobre navegadores não trava esta. A justificativa do texto é genérica, mas isso não muda o que será feito.
+  - A favor: Evita que cada tela invente sua própria estrutura.
+  - A favor: Já traz uma proteção da página contra código estranho desde o início.
+  - A favor: Critério de pronto simples e conferível.
+  - Contra: As 4 horas são um teto estimado, não uma medição.
+  - Contra: O texto não descreve o que a tarefa realmente faz.
+  - Contra: A instrução de execução cita a própria tarefa como condição, o que pode confundir.
+  - Objeção mais forte: O texto não cita o vínculo com o teste em quatro navegadores nem a pausa geral da implementação. Resposta: O critério de pronto desta tarefa não envolve navegadores; esse teste está em outra tarefa. A pausa geral vale para todas as tarefas e é conferida no arquivo de decisões antes de executar.
 - **Ichiro aprovou. Por quê:** Decido manter a estrutura das telas como está, com até 4 horas. É a base que todas as outras telas usam. Feita uma vez e de forma simples, evita que cada tela resolva o mesmo problema de um jeito diferente. A tarefa já inclui uma proteção da página contra código estranho, e o critério de pronto é claro. O teste em vários navegadores não faz parte dela: fica em outra tarefa. O que se perde: Gasto até 4 horas antes de existir qualquer tela útil para a usuária. Rever se: a decisão sobre navegadores mudar o que esta base precisa entregar, ou se o esforço passar muito das 4 horas. Próximo passo: Executar a tarefa quando a pausa geral da implementação for liberada. (#24)
 - **Wagner:** ainda não revisou.
 
@@ -1562,6 +1596,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Exigido no PRD. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar mensagens e acessibilidade como estão. O documento de requisitos exige telas usáveis pelo teclado, com bom contraste e mensagens claras, por regra interna. A decisão geral manteve o nível de exigência atual e mandou cortar só o que está repetido, e isto não é repetido. A tarefa custa no máximo 4 horas e evita mensagens soltas e diferentes em cada tela. Se a regra admitir desvio e a usuária não precisar, a tarefa pode ser revista.
+  - A favor: Mensagens claras e iguais em todas as telas ajudam no dia a dia.
+  - A favor: Cumpre uma exigência do documento de requisitos.
+  - A favor: Feita no início, sai mais barata do que ajustar cada tela depois.
+  - Contra: O custo real vai além das 4 horas, porque cada tela precisa seguir as regras e passar na verificação.
+  - Contra: Não se sabe se a usuária precisa desses recursos.
+  - Contra: A justificativa do texto não explica o que a tarefa faz.
+  - Objeção mais forte: Para uma única usuária sem necessidade conhecida, seria melhor pedir um desvio formal e ficar só com mensagens claras. Resposta: Não sei se a regra interna aceita esse desvio. Enquanto isso não for confirmado, a exigência vale. Se for aceito, a tarefa pode ser revista.
 - **Ichiro aprovou. Por quê:** Decido manter mensagens e acessibilidade como estão, com até 4 horas. A tarefa cria um lugar único para as mensagens de erro e sucesso e as ferramentas para usar o sistema pelo teclado e com bom contraste. O documento de requisitos exige isso por regra interna, e a decisão geral manteve o nível de exigência atual. Cortar exigiria um desvio formal, e não sei se a regra permite. O que se perde: Até 4 horas nesta tarefa, e um pouco de trabalho a mais em cada tela para seguir as regras de acessibilidade. Rever se: a regra interna permitir desvio formal e a usuária não tiver necessidade de acessibilidade. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
 - **Wagner:** ainda não revisou.
 
@@ -1572,6 +1614,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Acesso ao sistema. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
 - **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
 - **Rever se:** o grupo adotar um login corporativo único
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar a tela de login como está. Os dados são financeiros e o sistema fica na internet, e a decisão geral manteve o nível de segurança atual. Esse nível exige senha e um código do celular a cada entrada, além de códigos de reserva e bloqueio após várias tentativas. Sem esta tela, ninguém entra no sistema. O servidor e os testes já foram planejados para este login.
+  - A favor: Uma senha vazada sozinha não basta para entrar.
+  - A favor: Cumpre o nível de segurança mantido pela decisão geral.
+  - A favor: Combina com o servidor e os testes já planejados.
+  - Contra: Até 8 horas para uma tela usada por uma pessoa.
+  - Contra: As 8 horas são um teto estimado, não uma medição.
+  - Contra: O texto não descreve o que a tarefa realmente faz.
+  - Objeção mais forte: Um login pronto, oferecido por terceiros, entregaria o mesmo segundo passo com menos código próprio. Resposta: Servidor, especificação e testes já foram escritos para o login próprio, que o documento de requisitos exige. Trocar pediria uma decisão nova e mais ampla, não um ajuste nesta tarefa.
 - **Ichiro aprovou. Por quê:** Decido manter a tela de login como está, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A decisão geral manteve o nível de segurança atual, com senha e segundo fator. Sem esta tela, ninguém entra. Servidor, especificação e testes já foram escritos para este login. O que se perde: Até 8 horas de um único desenvolvedor numa tela usada por uma pessoa. Rever se: surgir um plano real, com prazo, de login único para toda a empresa. Próximo passo: Executar depois da base das telas e da ligação com o servidor, quando a pausa geral for liberada. (#24)
 - **Wagner:** ainda não revisou.
 
@@ -1582,6 +1632,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** A usuária define a senha e o autenticador. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
 - **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
 - **Rever se:** o grupo adotar um login corporativo único
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a tela de primeiro acesso como está. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho, e a decisão geral manteve o nível de segurança atual. A tela custa caro para um uso raro, mas o servidor e os testes já contam com ela. Só vale trocar por um cadastro mais simples se a regra interna aceitar isso como desvio formal.
+  - A favor: Só a usuária conhece a própria senha e o código do celular.
+  - A favor: Gera os códigos de reserva para quando o celular faltar.
+  - A favor: Combina com o servidor e os testes já planejados.
+  - Contra: Até 8 horas para uma tela usada poucas vezes.
+  - Contra: As 8 horas são um teto estimado, não uma medição.
+  - Contra: A justificativa do texto não explica por que esta tela é necessária.
+  - Objeção mais forte: Uma tela usada uma única vez por uma pessoa não vale 8 horas; um cadastro inicial assistido resolveria. Resposta: O documento de requisitos exige que a própria usuária faça esse cadastro, e não se sabe se a regra aceita desvio. Se aceitar, a tarefa pode ser revista antes de começar.
 - **Ichiro aprovou. Por quê:** Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
 - **Wagner:** ainda não revisou.
 
