@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 119
-- Em revisão: 83
+- A decidir: 109
+- Em revisão: 93
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -878,6 +878,96 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. (#14)
 - **Wagner:** ainda não revisou.
 
+#### TASK-188: Gravar cada baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Cada baixa de notas passa a ser gravada de uma só vez: ou todas as notas do envio ficam pagas, ou nenhuma fica. O limite é de 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. Com isso, a rotina que roda a cada minuto para desfazer lotes parados deixa de ser necessária, e some o intervalo em que notas aparecem como pagas sem estar. A regra de negócio da baixa, os alarmes ligados à rotina e o critério de voltar a versão anterior são ajustados junto.
+- **O que se perde:** A usuária pode precisar de mais de um envio por mês. O custo dos ajustes em outras tarefas e testes ainda não foi somado.
+- **Rever se:** Se o volume passar de umas 300 notas por mês, se a usuária achar o limite incômodo, ou se os ajustes custarem mais que a economia.
+- **Ichiro aprovou. Por quê:** Decido aprovar o corte, com o texto corrigido. A ideia é boa: gravar cada baixa de uma vez só acaba com a rotina que desfaz lotes parados e com o tempo em que notas aparecem pagas sem estar. Mas o texto promete 50 notas por envio, e a decisão geral já mostrou que cabem 49, ou 48. Ele também esquece partes do plano que dependem dessa rotina, como alarmes e a regra de voltar a versão anterior. O que se perde: A usuária não poderá baixar mais de 49 notas de uma vez. Um mês com mais notas pede mais de um envio. Rever se: o volume passar de umas 300 notas por mês, ou se a usuária achar o limite incômodo. Próximo passo: Confirmar com a usuária quantas notas ela baixa por vez e somar as horas de ajuste nas outras tarefas. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa cria quatro sinais ligados ao acesso. Ficam os dois que mostram algo fora do normal na conta da usuária. Saem os dois que só avisam de algo que outra proteção já resolveu na hora. As proteções em si não mudam.
+- **O que se perde:** Dois acontecimentos raros do acesso só aparecem para quem abrir os registros.
+- **Rever se:** entrar uma segunda usuária, ou o padrão de segurança exigir um dos avisos retirados
+- **Ichiro aprovou. Por quê:** Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai. O que se perde: Dois avisos sobre casos raros, que continuam gravados nos registros. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados. Próximo passo: Ajustar a tarefa para dois sinais, depois do aceite do pacote interno. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-190: Manter o aviso automático para quando o registro de segurança parar de gravar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa. Ela é a fonte de um aviso crítico que toca quando o registro de segurança para de gravar. Sem esse aviso, a falha seria notada tarde e o período sem registro não poderia ser investigado. O aviso só toca quando há falha, então não gera ruído com o volume atual. Para gastar menos, ela pode ser feita junto com as outras duas métricas de segurança da mesma fase.
+- **Risco de tirar:** Custa até 2 horas. Se for mal configurado, o aviso pode tocar sem motivo e precisar de ajuste.
+- **Rever se:** Quando existir outro aviso automático, independente do próprio registro, que detecte a mesma falha.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria o único aviso que conheço para quando o registro de segurança para de gravar. O parecer diz que os registros continuam guardados para investigar, mas é exatamente esse registro que falha. O aviso só toca quando há falha, então o volume pequeno de notas não gera ruído. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando existir outro aviso automático, independente do próprio registro, que pegue a mesma falha. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 8 horas. Ela traz para o sistema o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem redigitar nada. A proteção contra envio em dobro é obrigatória, porque permite retomar uma importação interrompida sem duplicar notas. A tarefa segue o padrão único de endereços internos. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **Risco de tirar:** Se a planilha real tiver formato diferente do esperado, a importação falha e a usuária volta a digitar à mão.
+- **Rever se:** Se a importação for usada só uma vez, ou se o teste com uma planilha real mostrar que o formato não bate com o esperado.
+- **Ichiro aprovou. Por quê:** Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente. Rever se: a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera. Próximo passo: Testar uma planilha real da usuária antes de começar. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A usuária envia o PDF da nota, e o sistema confere o tipo pelo conteúdo e o tamanho. A espera pela verificação de vírus sai, porque decidi tirar essa verificação na TASK-38. A proteção contra envio repetido continua. Se a TASK-38 não for adiante, a espera fica como está hoje.
+- **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus, como descrito na TASK-38.
+- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
+- **Ichiro aprovou. Por quê:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Confirmar o antivírus no computador da usuária antes de mudar a tarefa. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Registrar e desfazer pagamento é parte do uso diário que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
+- **Risco de tirar:** Sem esta função, a usuária continua na planilha. Desfazer pagamento pode ter pouco uso real, o que ainda não foi medido.
+- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos.
+- **Ichiro aprovou. Por quê:** Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Faço a baixa em lote numa gravação única, com até 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. Assim, cada envio é tudo ou nada, sem rotina de desfazer e sem notas aparecendo como pagas sem estar. A proteção contra envio repetido continua. A regra de negócio da baixa passa a refletir esse limite.
+- **O que se perde:** A usuária faz cerca de três baixas por mês em vez de uma, e a estimativa de horas não tem conta detalhada.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a usuária achar o limite incômodo
+- **Ichiro aprovou. Por quê:** Decido fazer a baixa em lote numa gravação única, com até 49 notas por envio, como fixou a decisão geral, e não 50. Com 50, a gravação pode passar do limite do banco e falhar. Mantenho a proteção contra envio repetido, que outra decisão geral preserva. Some a janela em que notas aparecem como pagas sem estar. Com cerca de 110 notas por mês, a usuária fará três baixas em vez de uma. O que se perde: Perde-se a baixa de até 200 notas de uma vez; a usuária fará cerca de três envios por mês. Rever se: Quando o volume passar de umas 300 notas por mês, ou a usuária achar o limite incômodo. Próximo passo: Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Cancelar nota com motivo e trilha é parte da rotina que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
+- **Risco de tirar:** Sem esta função, a usuária mantém cancelamentos na planilha. A frequência real de cancelamentos ainda não foi medida.
+- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas.
+- **Ichiro aprovou. Por quê:** Decido manter o cancelamento de nota, com 4 horas, com o texto corrigido. Cancelar nota com motivo faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-105: Manter editar nota, ligado à proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Editar nota com conferência de versão e trilha é parte da rotina que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
+- **Risco de tirar:** Sem esta função, a usuária corrige notas fora do sistema. A frequência real de edição ainda não foi medida.
+- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas.
+- **Ichiro aprovou. Por quê:** Decido manter a edição de nota, com 4 horas, com o texto corrigido. Corrigir uma nota lançada faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
+- **Wagner:** ainda não revisou.
+
 #### TASK-106: Consultar notas e total em aberto
 
 - **Recomendação:** Manter (versão 1)
@@ -886,6 +976,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
 - **Ichiro aprovou. Por quê:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. (#18)
+- **Wagner:** ainda não revisou.
+
+#### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Ver a nota, seu histórico e baixar o arquivo faz parte da rotina que substitui a planilha. Hoje o download só é liberado depois da verificação de vírus. Quando a TASK-38 valer, essa regra muda junto, para os downloads não pararem. O arquivo continua saindo só como download.
+- **Risco de tirar:** Se a regra do download não mudar junto com a TASK-38, a usuária não consegue baixar os PDFs.
+- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
+- **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#19)
 - **Wagner:** ainda não revisou.
 
 ## Registro
@@ -1070,5 +1170,25 @@ Horários em UTC.
 | 172 | 2026-12-23 06:15 | TASK-82 | v2 | Ichiro | nova versão | Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas | #17 |
 | 173 | 2026-12-23 06:15 | TASK-82 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. | #17 |
 | 174 | 2026-12-23 07:26 | TASK-106 | v1 | Ichiro | aprovado | Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. | #18 |
+| 175 | 2026-12-23 07:26 | TASK-100 | v2 | Ichiro | nova versão | Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal | #19 |
+| 176 | 2026-12-23 07:26 | TASK-100 | v2 | Ichiro | aprovado | Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente. Rever se: a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera. Próximo passo: Testar uma planilha real da usuária antes de começar. | #19 |
+| 177 | 2026-12-23 07:26 | TASK-101 | v2 | Ichiro | nova versão | Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus | #19 |
+| 178 | 2026-12-23 07:26 | TASK-101 | v2 | Ichiro | aprovado | Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Confirmar o antivírus no computador da usuária antes de mudar a tarefa. | #19 |
+| 179 | 2026-12-23 07:26 | TASK-102 | v2 | Ichiro | nova versão | Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro | #19 |
+| 180 | 2026-12-23 07:26 | TASK-102 | v2 | Ichiro | aprovado | Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. | #19 |
+| 181 | 2026-12-23 07:26 | TASK-103 | v2 | Ichiro | nova versão | Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido | #19 |
+| 182 | 2026-12-23 07:26 | TASK-103 | v2 | Ichiro | aprovado | Decido fazer a baixa em lote numa gravação única, com até 49 notas por envio, como fixou a decisão geral, e não 50. Com 50, a gravação pode passar do limite do banco e falhar. Mantenho a proteção contra envio repetido, que outra decisão geral preserva. Some a janela em que notas aparecem como pagas sem estar. Com cerca de 110 notas por mês, a usuária fará três baixas em vez de uma. O que se perde: Perde-se a baixa de até 200 notas de uma vez; a usuária fará cerca de três envios por mês. Rever se: Quando o volume passar de umas 300 notas por mês, ou a usuária achar o limite incômodo. Próximo passo: Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa. | #19 |
+| 183 | 2026-12-23 07:26 | TASK-104 | v2 | Ichiro | nova versão | Manter cancelar nota, ligado à proteção contra registro em dobro | #19 |
+| 184 | 2026-12-23 07:26 | TASK-104 | v2 | Ichiro | aprovado | Decido manter o cancelamento de nota, com 4 horas, com o texto corrigido. Cancelar nota com motivo faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. | #19 |
+| 185 | 2026-12-23 07:26 | TASK-105 | v2 | Ichiro | nova versão | Manter editar nota, ligado à proteção contra registro em dobro | #19 |
+| 186 | 2026-12-23 07:26 | TASK-105 | v2 | Ichiro | aprovado | Decido manter a edição de nota, com 4 horas, com o texto corrigido. Corrigir uma nota lançada faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. | #19 |
+| 187 | 2026-12-23 07:26 | TASK-107 | v2 | Ichiro | nova versão | Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38 | #19 |
+| 188 | 2026-12-23 07:26 | TASK-107 | v2 | Ichiro | aprovado | Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. | #19 |
+| 189 | 2026-12-23 07:26 | TASK-188 | v2 | Ichiro | nova versão | Gravar cada baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados | #19 |
+| 190 | 2026-12-23 07:26 | TASK-188 | v2 | Ichiro | aprovado | Decido aprovar o corte, com o texto corrigido. A ideia é boa: gravar cada baixa de uma vez só acaba com a rotina que desfaz lotes parados e com o tempo em que notas aparecem pagas sem estar. Mas o texto promete 50 notas por envio, e a decisão geral já mostrou que cabem 49, ou 48. Ele também esquece partes do plano que dependem dessa rotina, como alarmes e a regra de voltar a versão anterior. O que se perde: A usuária não poderá baixar mais de 49 notas de uma vez. Um mês com mais notas pede mais de um envio. Rever se: o volume passar de umas 300 notas por mês, ou se a usuária achar o limite incômodo. Próximo passo: Confirmar com a usuária quantas notas ela baixa por vez e somar as horas de ajuste nas outras tarefas. | #19 |
+| 191 | 2026-12-23 07:26 | TASK-189 | v2 | Ichiro | nova versão | Manter só os dois avisos que mostram algo fora do normal na conta da usuária | #19 |
+| 192 | 2026-12-23 07:26 | TASK-189 | v2 | Ichiro | aprovado | Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai. O que se perde: Dois avisos sobre casos raros, que continuam gravados nos registros. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados. Próximo passo: Ajustar a tarefa para dois sinais, depois do aceite do pacote interno. | #19 |
+| 193 | 2026-12-23 07:26 | TASK-190 | v2 | Ichiro | nova versão | Manter o aviso automático para quando o registro de segurança parar de gravar | #19 |
+| 194 | 2026-12-23 07:26 | TASK-190 | v2 | Ichiro | aprovado | Decido manter a tarefa. Ela cria o único aviso que conheço para quando o registro de segurança para de gravar. O parecer diz que os registros continuam guardados para investigar, mas é exatamente esse registro que falha. O aviso só toca quando há falha, então o volume pequeno de notas não gera ruído. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando existir outro aviso automático, independente do próprio registro, que pegue a mesma falha. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. | #19 |
 
 <!-- registro:fim -->
