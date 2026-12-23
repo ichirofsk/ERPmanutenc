@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 163
-- Em revisão: 39
+- A decidir: 160
+- Em revisão: 42
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -118,6 +118,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **O que se perde:** A implementação começa um pouco depois, porque o plano vem antes.
 - **Rever se:** for preciso começar alguma parte antes de todas as decisões fecharem
 - **Ichiro aprovou. Por quê:** Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões. O que se perde: um começo mais rápido, porque o plano vem antes da implementação. Rever se: for preciso começar alguma parte antes de todas as decisões fecharem. Próximo passo: fechar as decisões e, em seguida, montar o plano. (#6)
+- **Wagner:** ainda não revisou.
+
+#### TASK-161: Verificar antes só as regras do lugar onde os PDFs ficam guardados
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A verificação continua, mas menor. Ela confere quatro regras do lugar onde os PDFs ficam guardados, como apagar versões antigas e aceitar só o formato certo. Se uma delas falhar depois, duas tarefas precisam ser refeitas. A parte da busca de vírus sai, junto com a TASK-38.
+- **O que se perde:** Cerca de 2 horas de verificação continuam no plano.
+- **Rever se:** essas regras já forem conferidas em outra tarefa, ou a verificação de vírus voltar ao plano
+- **Ichiro aprovou. Por quê:** Decido manter uma verificação menor. Ela confere regras de guarda dos PDFs que continuam no plano, como apagar versões antigas e aceitar só o formato certo. Descobrir uma falha nelas mais tarde obrigaria a refazer duas tarefas. A parte da busca de vírus sai, porque decidi tirar essa verificação do sistema. O que se perde: cerca de 2 horas continuam no plano. Rever se: essas regras já forem conferidas em outra tarefa. Próximo passo: reduzir a tarefa às quatro regras que continuam valendo. (#11)
 - **Wagner:** ainda não revisou.
 
 #### TASK-162: Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto
@@ -317,6 +327,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela cria cinco avisos sobre acessos e permissões. Um deles está marcado como exigido pelo nível de segurança atual. Só um dos cinco repete outro aviso, e cortar todos, junto com a tarefa vizinha, poderia deixar um evento grave sem aviso. Três tarefas dependem desta, e a regra geral de cortar só o que está repetido não a inclui. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: uma proposta própria mostrar, aviso por aviso, qual repete outro ou só gera barulho, com aval de quem responde pelos padrões. Próximo passo: Seguir com a tarefa como está no plano e confirmar quem age quando um aviso de segurança chega. (#10)
 - **Wagner:** ainda não revisou.
 
+#### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. Uma única pessoa envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
+- **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus. Se a regra de liberação não mudar junto, os downloads param.
+- **Rever se:** outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
+- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Só uma pessoa envia os PDFs, com acesso em duas etapas, e a condição que eu tinha posto para essa mudança foi confirmada. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: outra pessoa passar a enviar arquivos, ou se os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. (#11)
+- **Wagner:** ainda não revisou.
+
 #### TASK-41: Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema
 
 - **Recomendação:** Manter (versão 2)
@@ -355,6 +375,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **O que se perde:** Alguns problemas podem ser percebidos um pouco mais tarde, porque passam a depender de um aviso mais geral.
 - **Rever se:** um problema passar despercebido, um aviso tocar sem ninguém agir ou entrarem mais usuários
 - **Ichiro aprovou. Por quê:** Decido encolher esta tarefa, e não apagá-la. Saem só os avisos repetidos, como já decidi na DEC-01. Continuam os avisos de falha grave e de segurança, porque com uma pessoa só cuidando do sistema um problema pode passar muito tempo sem ninguém ver. O que se perde: a economia cai de 8 para cerca de 3 horas. Rever se: um problema passar despercebido, ou se um aviso tocar sem ninguém agir. Próximo passo: ajustar a lista de avisos e os testes ligados a eles no plano de implementação. (#10)
+- **Wagner:** ainda não revisou.
+
+#### TASK-49: Manter o aviso de senha exposta no registro do sistema e tirar só o de vírus
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa cria dois avisos. O primeiro toca se uma senha ou chave aparecer por engano no registro do sistema, e ele fica, porque é o único que mostra isso. O segundo avisa de arquivo infectado e sai junto com a verificação de vírus dos PDFs.
+- **O que se perde:** Não haverá aviso de arquivo infectado, porque a verificação sai do sistema.
+- **Rever se:** a verificação de vírus voltar ao plano
+- **Ichiro aprovou. Por quê:** Decido manter o aviso que toca quando uma senha ou chave aparece por engano no registro do sistema. É raro, mas grave, e nenhuma outra tarefa avisa disso. O aviso de arquivo infectado sai, porque a verificação de vírus também sai. O que se perde: a economia cai de 4 para cerca de 2 horas. Rever se: a verificação de vírus voltar ao plano. Próximo passo: ajustar a tarefa e os testes para um aviso só. (#11)
 - **Wagner:** ainda não revisou.
 
 #### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
@@ -523,5 +553,11 @@ Horários em UTC.
 | 86 | 2026-12-23 05:03 | TASK-52 | v2 | Ichiro | aprovado | Decido manter as varreduras de segurança como estão no plano. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível e deixou esta tarefa fora dos cortes. As varreduras que sairiam olham código e configuração que continuam existindo. Elas também são exigidas para liberar o sistema para uso. Poupar duas horas não compensa. O que se perde: Deixo de poupar duas horas nesta tarefa. Rever se: o nível de segurança do projeto mudar por uma nova decisão geral. Próximo passo: Manter a tarefa como está no plano, sem reescrever o backlog. | #10 |
 | 87 | 2026-12-23 05:03 | TASK-59 | v2 | Ichiro | nova versão | Manter a tarefa que limita o assistente automático a ler só o necessário para operar o sistema | #10 |
 | 88 | 2026-12-23 05:03 | TASK-59 | v2 | Ichiro | aprovado | Decido manter esta tarefa. Ela garante que o assistente automático leia só o necessário para operar. A decisão geral de segurança manteve o nível atual e só cortou trabalho repetido, e esta tarefa não está entre os cortes. A tarefa para onde o parecer mandava o trabalho só cria papéis vazios. Além disso, cinco tarefas dependem desta, e não uma só. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria reduzir o nível de segurança, ou se o assistente automático deixar de ter acesso ao ambiente de produção. Próximo passo: Manter a tarefa como está. Se quiserem, abrir um parecer próprio sobre tirar o assistente do ambiente de produção. | #10 |
+| 89 | 2026-12-23 06:02 | TASK-161 | v2 | Ichiro | nova versão | Verificar antes só as regras do lugar onde os PDFs ficam guardados | #11 |
+| 90 | 2026-12-23 06:02 | TASK-161 | v2 | Ichiro | aprovado | Decido manter uma verificação menor. Ela confere regras de guarda dos PDFs que continuam no plano, como apagar versões antigas e aceitar só o formato certo. Descobrir uma falha nelas mais tarde obrigaria a refazer duas tarefas. A parte da busca de vírus sai, porque decidi tirar essa verificação do sistema. O que se perde: cerca de 2 horas continuam no plano. Rever se: essas regras já forem conferidas em outra tarefa. Próximo passo: reduzir a tarefa às quatro regras que continuam valendo. | #11 |
+| 91 | 2026-12-23 06:02 | TASK-38 | v2 | Ichiro | nova versão | Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | #11 |
+| 92 | 2026-12-23 06:02 | TASK-38 | v2 | Ichiro | aprovado | Decido tirar a verificação de vírus do sistema. Só uma pessoa envia os PDFs, com acesso em duas etapas, e a condição que eu tinha posto para essa mudança foi confirmada. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: outra pessoa passar a enviar arquivos, ou se os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. | #11 |
+| 93 | 2026-12-23 06:02 | TASK-49 | v2 | Ichiro | nova versão | Manter o aviso de senha exposta no registro do sistema e tirar só o de vírus | #11 |
+| 94 | 2026-12-23 06:02 | TASK-49 | v2 | Ichiro | aprovado | Decido manter o aviso que toca quando uma senha ou chave aparece por engano no registro do sistema. É raro, mas grave, e nenhuma outra tarefa avisa disso. O aviso de arquivo infectado sai, porque a verificação de vírus também sai. O que se perde: a economia cai de 4 para cerca de 2 horas. Rever se: a verificação de vírus voltar ao plano. Próximo passo: ajustar a tarefa e os testes para um aviso só. | #11 |
 
 <!-- registro:fim -->
