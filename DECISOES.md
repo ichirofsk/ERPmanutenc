@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 79
-- Em revisão: 123
+- A decidir: 72
+- Em revisão: 130
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1295,6 +1295,76 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere se não há notas duplicadas nem histórico faltando. O manual de restauração só descreve esse roteiro, não o substitui. A conferência final antes de liberar o sistema exige que ele rode sem erro. Trocar isso por passos à mão, feitos por uma pessoa só durante uma emergência, aumenta a chance de erro. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar. Próximo passo: Fazer o roteiro automático junto com o manual de restauração, num só passo, sem mexer na conferência final. (#21)
 - **Wagner:** ainda não revisou.
 
+#### TASK-108: Teste de contrato da API
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Evita divergência entre tela, API e documento. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, então ela é a base do resto. A correção dos endereços na lista de tarefas já está em outra decisão geral, e a implementação só começa depois que os pareceres fecharem. O que se perde: Gasto até 4 horas, mais o trabalho de manter a conferência sempre que a descrição técnica do sistema mudar. Rever se: manter a conferência der mais trabalho do que os erros que ela encontra, ou se a nova baixa em lote mudar a descrição técnica. Próximo passo: Confirmar que a descrição técnica já segue a nova baixa em lote antes de rodar a conferência completa. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-112: Testes das regras de negócio
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Vencimento e valores precisam estar certos. Teste bom é o que falha quando o sistema quebra. Cobrir uma vez cada fluxo e cada regra importante dá confiança, e repetir o mesmo caso em três lugares só atrasa.
+- **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
+- **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
+- **Ichiro aprovou. Por quê:** Decido manter os testes das regras de base, com até 4 horas. Eles conferem o prazo de vencimento, o número da nota, as validações e a guarda de senhas e códigos de acesso, sempre nos limites de cada regra. Erro nessas regras vira vencimento ou valor errado. A ligação com a tarefa de guarda de dados só sai se ela sair, e os casos dela não estão na lista desta. O que se perde: Gasto até 4 horas, e alguns casos ficam repetidos em outras tarefas até alguém escolher um único dono para cada um. Rever se: Quando a lista de tarefas der um único dono a cada caso de teste, ou se um defeito escapar para a usuária. Próximo passo: Escolher um único dono para os casos repetidos com as tarefas de login e de lote. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-116: Testes de consulta e histórico
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Fluxo principal. Teste bom é o que falha quando o sistema quebra. Cobrir uma vez cada fluxo e cada regra importante dá confiança, e repetir o mesmo caso em três lugares só atrasa.
+- **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
+- **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
+- **Ichiro aprovou. Por quê:** Decido manter os testes de consulta e histórico de notas, com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. O que se perde: Gasto até 4 horas, e alguns casos seguem repetidos com outra tarefa de consulta até alguém escolher um dono. Rever se: Quando sair a decisão sobre a varredura dos documentos, ou se manter esses testes custar mais do que os erros que eles pegam. Próximo passo: Escolher um único dono para os casos repetidos com a outra tarefa de consulta. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-125: Estrutura das telas
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Base da interface. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Ichiro aprovou. Por quê:** Decido manter a estrutura das telas como está, com até 4 horas. É a base que todas as outras telas usam. Feita uma vez e de forma simples, evita que cada tela resolva o mesmo problema de um jeito diferente. A tarefa já inclui uma proteção da página contra código estranho, e o critério de pronto é claro. O teste em vários navegadores não faz parte dela: fica em outra tarefa. O que se perde: Gasto até 4 horas antes de existir qualquer tela útil para a usuária. Rever se: a decisão sobre navegadores mudar o que esta base precisa entregar, ou se o esforço passar muito das 4 horas. Próximo passo: Executar a tarefa quando a pausa geral da implementação for liberada. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-127: Mensagens e acessibilidade
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Exigido no PRD. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Ichiro aprovou. Por quê:** Decido manter mensagens e acessibilidade como estão, com até 4 horas. A tarefa cria um lugar único para as mensagens de erro e sucesso e as ferramentas para usar o sistema pelo teclado e com bom contraste. O documento de requisitos exige isso por regra interna, e a decisão geral manteve o nível de exigência atual. Cortar exigiria um desvio formal, e não sei se a regra permite. O que se perde: Até 4 horas nesta tarefa, e um pouco de trabalho a mais em cada tela para seguir as regras de acessibilidade. Rever se: a regra interna permitir desvio formal e a usuária não tiver necessidade de acessibilidade. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-128: Tela de login
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Acesso ao sistema. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
+- **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
+- **Rever se:** o grupo adotar um login corporativo único
+- **Ichiro aprovou. Por quê:** Decido manter a tela de login como está, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A decisão geral manteve o nível de segurança atual, com senha e segundo fator. Sem esta tela, ninguém entra. Servidor, especificação e testes já foram escritos para este login. O que se perde: Até 8 horas de um único desenvolvedor numa tela usada por uma pessoa. Rever se: surgir um plano real, com prazo, de login único para toda a empresa. Próximo passo: Executar depois da base das telas e da ligação com o servidor, quando a pausa geral for liberada. (#24)
+- **Wagner:** ainda não revisou.
+
+#### TASK-213: Tela de primeiro acesso
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A usuária define a senha e o autenticador. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
+- **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
+- **Rever se:** o grupo adotar um login corporativo único
+- **Ichiro aprovou. Por quê:** Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -1565,5 +1635,12 @@ Horários em UTC.
 | 260 | 2026-12-23 07:28 | TASK-175 | v3 | Ichiro | aprovado | Decido manter as oito tabelas do banco. Três das que o parecer corta guardam coisas centrais: a proteção contra lançar a mesma nota duas vezes, a trava usada na manutenção e o cadastro de clientes. Nenhum documento diz para onde isso iria. O próprio texto do parecer defende manter essa proteção. E a decisão que ele cita como condição trata de outro assunto. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: o banco ou o volume de notas mudarem, ou se um novo desenho mostrar outro lugar seguro para esses dados. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #23 |
 | 261 | 2026-12-23 07:28 | TASK-47 | v3 | Ichiro | nova versão | Manter os alarmes do plano e tirar só o que vigiava a rotina de desfazer baixas | #23 |
 | 262 | 2026-12-23 07:28 | TASK-47 | v3 | Ichiro | aprovado | Decido manter os alarmes do plano e tirar só um: o que vigiava a rotina de desfazer baixas, que decidi cortar na TASK-176. A lista da proposta não bate com a tarefa, porque dois dos cinco alarmes que ela manteria nem fazem parte dela. O corte também tiraria alarmes que garantem que os avisos cheguem a quem cuida do sistema. O ganho seria de uma hora, sem confirmação. O que se perde: Não ganhamos a cerca de 1 hora que o parecer previa. Não consegui confirmar esse número no plano. Rever se: um parecer novo mostrar, alarme por alarme, quais são repetidos, ou se alarmes demais forem ignorados no uso real. Próximo passo: Ajustar a tarefa quando a TASK-176 fechar. | #23 |
+| 263 | 2026-12-23 12:35 | TASK-108 | v1 | Ichiro | aprovado | Decido manter esta tarefa, com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, então ela é a base do resto. A correção dos endereços na lista de tarefas já está em outra decisão geral, e a implementação só começa depois que os pareceres fecharem. O que se perde: Gasto até 4 horas, mais o trabalho de manter a conferência sempre que a descrição técnica do sistema mudar. Rever se: manter a conferência der mais trabalho do que os erros que ela encontra, ou se a nova baixa em lote mudar a descrição técnica. Próximo passo: Confirmar que a descrição técnica já segue a nova baixa em lote antes de rodar a conferência completa. | #24 |
+| 264 | 2026-12-23 12:35 | TASK-112 | v1 | Ichiro | aprovado | Decido manter os testes das regras de base, com até 4 horas. Eles conferem o prazo de vencimento, o número da nota, as validações e a guarda de senhas e códigos de acesso, sempre nos limites de cada regra. Erro nessas regras vira vencimento ou valor errado. A ligação com a tarefa de guarda de dados só sai se ela sair, e os casos dela não estão na lista desta. O que se perde: Gasto até 4 horas, e alguns casos ficam repetidos em outras tarefas até alguém escolher um único dono para cada um. Rever se: Quando a lista de tarefas der um único dono a cada caso de teste, ou se um defeito escapar para a usuária. Próximo passo: Escolher um único dono para os casos repetidos com as tarefas de login e de lote. | #24 |
+| 265 | 2026-12-23 12:35 | TASK-116 | v1 | Ichiro | aprovado | Decido manter os testes de consulta e histórico de notas, com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. O que se perde: Gasto até 4 horas, e alguns casos seguem repetidos com outra tarefa de consulta até alguém escolher um dono. Rever se: Quando sair a decisão sobre a varredura dos documentos, ou se manter esses testes custar mais do que os erros que eles pegam. Próximo passo: Escolher um único dono para os casos repetidos com a outra tarefa de consulta. | #24 |
+| 266 | 2026-12-23 12:35 | TASK-125 | v1 | Ichiro | aprovado | Decido manter a estrutura das telas como está, com até 4 horas. É a base que todas as outras telas usam. Feita uma vez e de forma simples, evita que cada tela resolva o mesmo problema de um jeito diferente. A tarefa já inclui uma proteção da página contra código estranho, e o critério de pronto é claro. O teste em vários navegadores não faz parte dela: fica em outra tarefa. O que se perde: Gasto até 4 horas antes de existir qualquer tela útil para a usuária. Rever se: a decisão sobre navegadores mudar o que esta base precisa entregar, ou se o esforço passar muito das 4 horas. Próximo passo: Executar a tarefa quando a pausa geral da implementação for liberada. | #24 |
+| 267 | 2026-12-23 12:35 | TASK-127 | v1 | Ichiro | aprovado | Decido manter mensagens e acessibilidade como estão, com até 4 horas. A tarefa cria um lugar único para as mensagens de erro e sucesso e as ferramentas para usar o sistema pelo teclado e com bom contraste. O documento de requisitos exige isso por regra interna, e a decisão geral manteve o nível de exigência atual. Cortar exigiria um desvio formal, e não sei se a regra permite. O que se perde: Até 4 horas nesta tarefa, e um pouco de trabalho a mais em cada tela para seguir as regras de acessibilidade. Rever se: a regra interna permitir desvio formal e a usuária não tiver necessidade de acessibilidade. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. | #24 |
+| 268 | 2026-12-23 12:35 | TASK-128 | v1 | Ichiro | aprovado | Decido manter a tela de login como está, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A decisão geral manteve o nível de segurança atual, com senha e segundo fator. Sem esta tela, ninguém entra. Servidor, especificação e testes já foram escritos para este login. O que se perde: Até 8 horas de um único desenvolvedor numa tela usada por uma pessoa. Rever se: surgir um plano real, com prazo, de login único para toda a empresa. Próximo passo: Executar depois da base das telas e da ligação com o servidor, quando a pausa geral for liberada. | #24 |
+| 269 | 2026-12-23 12:35 | TASK-213 | v1 | Ichiro | aprovado | Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. | #24 |
 
 <!-- registro:fim -->
