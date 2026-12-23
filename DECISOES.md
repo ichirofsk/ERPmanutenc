@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 99
-- Em revisão: 103
+- A decidir: 89
+- Em revisão: 113
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -801,6 +801,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. (#13)
 - **Wagner:** ainda não revisou.
 
+#### TASK-63: Manter a base de registro de eventos com o escopo atual e 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a base de registros, a ocultação de dados pessoais e os avisos automáticos como estão no plano. Outras 17 tarefas usam essa base. A decisão geral de segurança não a inclui entre os cortes. Não há clareza sobre qual parte poderia sair sem afetar as outras tarefas.
+- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, sem economia nesta tarefa.
+- **Rever se:** o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai e mostre que nada depende disso
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa como está, com 4 horas. A decisão geral sobre segurança lista quais tarefas saem ou encolhem, e esta não está na lista. Ela diz que as demais seguem como estão. Esta tarefa é a base de registro de eventos que outras 17 tarefas usam. O corte proposto não deixa claro o que sairia, e cortar sem saber o que sai pode quebrar outras partes. O que se perde: Perde-se uma economia estimada de 1 hora, que não tem conta por trás. Rever se: Quando o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. (#21)
+- **Wagner:** ainda não revisou.
+
 #### TASK-64: Rotas, erros e cabeçalhos de segurança
 
 - **Recomendação:** Manter (versão 1)
@@ -828,6 +838,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a verificação de saúde e de versão, mas num formato só. Hoje a lista de tarefas e o documento de infraestrutura descrevem endereços e formatos diferentes. Depois de cada publicação, uma checagem automática usa essa verificação e, se falhar, desfaz a publicação. Com formatos diferentes, ela poderia desfazer uma versão boa. Vale o formato do documento de infraestrutura. O que se perde: Nada da tarefa sai. Rever se: a checagem automática após cada publicação, ou a volta automática de versão, sair do plano. Próximo passo: Corrigir a lista de tarefas para usar o formato do documento de infraestrutura. (#17)
 - **Wagner:** ainda não revisou.
 
+#### TASK-66: Manter os avisos internos simples, no mesmo programa, com formato único e sem dados pessoais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantemos uma base pequena para os avisos internos do sistema. Tudo roda no mesmo programa, sem estruturas pesadas, como o plano já exige. Essa base dá um formato único aos avisos e impede que eles levem dados pessoais. Outras três tarefas e vinte testes dependem dela.
+- **Risco de tirar:** Custa até 4 horas. Se crescer além de avisos simples, a tarefa precisa de um novo parecer.
+- **Rever se:** o time crescer, o projeto ganhar mais ambientes ou outra tarefa passar a barrar dados pessoais nos avisos
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com um nome que diga o que ela é. Ela cria um jeito único e simples de avisar as outras partes do sistema quando algo acontece, tudo dentro do mesmo programa. O corte partia da ideia de que ela criava uma estrutura pesada, mas o plano já proíbe isso. Ela também é a única parte que impede dados pessoais nesses avisos. Outras três tarefas e vinte testes dependem dela. O que se perde: Não economizamos agora até 4 horas. Esse número é o limite da estimativa, não uma medida. Rever se: a execução mostrar que ela pede algo pesado, ou se outra tarefa passar a barrar dados pessoais nos avisos. Próximo passo: Trocar o nome da tarefa, para deixar claro que é simples e roda no mesmo programa. (#21)
+- **Wagner:** ainda não revisou.
+
 #### TASK-82: Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas
 
 - **Recomendação:** Manter (versão 2)
@@ -836,6 +856,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Sem a tarefa, e-mails e endereços de acesso ficariam visíveis nos índices do banco. A operação interna que gera o código também ficaria sem base.
 - **Rever se:** o responsável pelos dados dispensar esse disfarce, ou a operação interna de geração de código (TASK-194) sair do plano
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. (#17)
+- **Wagner:** ainda não revisou.
+
+#### TASK-83: Manter todos os limites de tentativas e de uso, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho os quatro limites de tentativas e de uso como estão no plano. O limite para quem já entrou no sistema faz parte do padrão do nível de segurança mantido pela decisão geral. Ele já está em quatro documentos revisados. A economia de tirá-lo seria pequena e daria retrabalho.
+- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, sem economia nesta tarefa.
+- **Rever se:** houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança
+- **Ichiro aprovou. Por quê:** Decido manter os quatro limites de tentativas e de uso, com 4 horas. A decisão geral de segurança mantém o nível atual e não põe esta tarefa entre os cortes. O limite por usuária logada faz parte do padrão de segurança desse nível. Ele também está escrito em quatro documentos já revisados. A economia estimada é de 1 hora, sem conta por trás, e tirar esse limite obrigaria a refazer esses documentos. O que se perde: Perde-se uma economia estimada de 1 hora nesta tarefa. Rever se: Quando houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança. Próximo passo: Manter a tarefa no plano com os quatro limites e as horas atuais. (#21)
 - **Wagner:** ainda não revisou.
 
 #### TASK-184: Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio
@@ -876,6 +906,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Sem este fluxo, a usuária não teria um jeito seguro de criar ou recuperar a senha. Uma sessão mal controlada poderia continuar aberta depois de trocar a senha.
 - **Rever se:** o login próprio (TASK-186) sair, a empresa adotar login único ou o teste no navegador da usuária mostrar falha de sessão
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-86: Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 4 horas. A cada pedido ao sistema, ela confere se o acesso da pessoa ainda vale e se a conta está ativa, e recusa quando não estiver. Assim, quem encerrou o acesso ou teve a conta desligada não continua usando o sistema. Os dados são financeiros e o sistema fica na internet, então essa é uma proteção básica. Senha e segundo código de acesso são outra tarefa.
+- **Risco de tirar:** Sem esta conferência, um acesso já encerrado ou de conta desligada continuaria aceito até expirar sozinho.
+- **Rever se:** Se o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende.
+- **Ichiro aprovou. Por quê:** Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui. O que se perde: Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa. Rever se: o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende. Próximo passo: Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos. (#21)
+- **Wagner:** ainda não revisou.
+
+#### TASK-87: Manter a proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantemos a proteção contra registro em dobro como está no plano. Ela é necessária na importação da planilha e na baixa de várias notas de uma vez. Nessas operações, ela evita dois envios ao mesmo tempo e permite retomar depois de uma falha. Limitar a proteção a essas duas operações fica para um parecer próprio.
+- **Risco de tirar:** A proteção continua também nas operações que já têm outra trava, com um pouco de trabalho a mais até sair o parecer de redução.
+- **Rever se:** sair o parecer próprio que limita a proteção à importação e à baixa em lote, ou mudar o desenho da baixa em lote
+- **Ichiro aprovou. Por quê:** Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter. O que se perde: Não economizamos agora até 4 horas. A proteção também continua onde ela sobra. Rever se: Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez. Próximo passo: Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória. (#21)
 - **Wagner:** ainda não revisou.
 
 #### TASK-188: Gravar cada baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
@@ -1018,6 +1068,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#19)
 - **Wagner:** ainda não revisou.
 
+#### TASK-245: Manter a lista curta de destinos externos que o sistema pode chamar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa. Ela faz o sistema só se conectar aos serviços externos que ele realmente usa. Essa limitação fica no próprio programa. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e qualquer simplificação precisa de uma proposta própria, feita depois de ler as regras de segurança de rede.
+- **Risco de tirar:** Custa até 4 horas. Se um destino novo for preciso e ninguém atualizar a lista, a chamada falha até alguém ajustar.
+- **Rever se:** Quando a rede passar a fazer essa limitação, ou se uma proposta própria mostrar que uma versão mais simples basta.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela limita a quais serviços externos o sistema pode se conectar, e essa limitação fica no próprio programa. O parecer fala de outra coisa, a porta de entrada, e por isso não pode valer como está. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e a decisão geral que o parecer cita não a inclui entre os cortes. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando a rede passar a fazer essa limitação, ou se um parecer próprio mostrar que uma versão mais simples basta. Próximo passo: Manter a tarefa no plano como está e não mexer nas seis tarefas que dependem dela. (#21)
+- **Wagner:** ainda não revisou.
+
 #### TASK-195: Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso
 
 - **Recomendação:** Manter (versão 2)
@@ -1086,6 +1146,46 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
 - **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
 - **Ichiro aprovou. Por quê:** Decido manter o roteiro que registra pedidos de titulares que não podem ser atendidos. Um pedido pode chegar no primeiro dia. Se as notas ainda estiverem no prazo de guarda, o pedido precisa ficar registrado no sistema com canal e data. O guia de atendimento a pedidos depende deste roteiro. O registro manual paralelo que o pedido de adiar sugere não tem aval do encarregado de dados. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num roteiro mais simples que os outros. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma que este roteiro cobre o pedido recusado por nota no prazo e mede o esforço. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-202: Manter o roteiro que entrega ao cliente os dados dele, completo e sem esperar outra decisão
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter o roteiro como está. Ele entrega ao cliente um arquivo com o cadastro, as notas e o histórico, registra o pedido antes da entrega e só entrega por meio protegido, dentro do prazo de 15 dias. A tarefa não depende da decisão sobre limpeza de dados antigos, porque as duas tratam de coisas diferentes.
+- **Risco de tirar:** O roteiro pode levar até 4 horas para pedidos que talvez sejam raros.
+- **Rever se:** mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados
+- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está, sem depender da decisão sobre limpeza de dados antigos. Uma consulta simples não cumpre a regra de atendimento ao cliente que pede seus dados: o que entra no arquivo, o registro antes da entrega, a entrega protegida e o prazo de 15 dias. A ligação com a limpeza não aparece em nenhum documento. O roteiro de atendimento já depende desta tarefa como está. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e não foi medida. Rever se: Quando mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais, sem a condição ligada à limpeza. (#21)
+- **Wagner:** ainda não revisou.
+
+#### TASK-204: Manter a carga de dados com cópia de segurança antes e trava contra repetir a mesma carga
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a tarefa como está. Ela roda as cargas de dados, começando pelas 3 regras de vencimento. Antes de cada carga faz uma cópia de segurança, limita o que pode ser alterado e impede repetir a mesma carga. Isso garante que a carga possa ser refeita na limpeza antes do uso e desfeita se der errado.
+- **Risco de tirar:** O mecanismo pode levar até 4 horas e ser mais completo do que o sistema vai precisar, se houver poucas cargas.
+- **Rever se:** houver mais de uma pessoa fazendo entregas, entregas toda semana, ou a cópia de segurança antes das cargas sair do plano
+- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está. Ela não é só carregar 3 regras: é o mecanismo que roda cargas de dados com segurança. Ele faz uma cópia de segurança antes, limita o que a carga pode alterar e impede rodar a mesma carga duas vezes. A limpeza antes de entrar em uso roda essa carga de novo. As tarefas da cópia e do limite não foram cortadas por nenhuma decisão. O que se perde: Perde-se uma economia de até 3 horas, que era só estimada e não foi medida. Rever se: Quando houver mais de uma pessoa fazendo entregas, entregas toda semana, ou se a cópia de segurança antes das cargas sair do plano. Próximo passo: Manter a tarefa no plano com o texto, as horas, o critério de aceite e as ligações atuais. (#21)
+- **Wagner:** ainda não revisou.
+
+#### TASK-205: Manter a limpeza dos dados de teste antes da carga real, só com a trava de produção ativa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a limpeza que apaga os dados de teste antes de carregar o histórico de notas reais. Ela só roda com a trava de produção, que confere o ambiente e exige autorização registrada. A limpeza apaga tabelas e arquivos inteiros, então essa trava é obrigatória. Se a trava for cortada, a limpeza espera até haver outra proteção aprovada. O esforço máximo é de 4 horas.
+- **Risco de tirar:** Sem a limpeza, dados de teste se misturam às notas reais; sem a trava, um engano pode apagar dados reais.
+- **Rever se:** os testes passarem a rodar num ambiente separado, sem tocar o sistema final
+- **Ichiro aprovou. Por quê:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, mas sempre atrás da trava de produção. O texto antigo mandava tirar essa trava e falava de outro assunto. A limpeza apaga tabelas e arquivos inteiros. Sem a trava, um engano de ambiente pode apagar dados reais. Se a trava for cortada em outra decisão, esta limpeza espera até existir outra trava aprovada. O que se perde: A limpeza pode atrasar se a trava de produção não estiver pronta ou for cortada. Rever se: os testes passarem a rodar num ambiente separado, sem tocar o sistema final. Próximo passo: Fazer a limpeza só depois que a trava de produção, que decidi manter, estiver pronta. (#21)
+- **Wagner:** ainda não revisou.
+
+#### TASK-206: Manter o roteiro automático que confere o banco após uma restauração, feito junto com o manual
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere contagens, evita notas duplicadas e refaz as configurações perdidas. O manual de restauração descreve esse roteiro, e a conferência final antes de liberar o sistema exige que ele rode sem erro. Fazer à mão, numa emergência e com uma pessoa só, aumenta o risco de erro. Para gastar menos, o roteiro e o manual podem ser feitos juntos, num só passo.
+- **Risco de tirar:** Custa até 4 horas. Se o roteiro ficar desatualizado em relação ao banco, ele pode falhar na hora da restauração.
+- **Rever se:** Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere se não há notas duplicadas nem histórico faltando. O manual de restauração só descreve esse roteiro, não o substitui. A conferência final antes de liberar o sistema exige que ele rode sem erro. Trocar isso por passos à mão, feitos por uma pessoa só durante uma emergência, aumenta a chance de erro. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar. Próximo passo: Fazer o roteiro automático junto com o manual de restauração, num só passo, sem mexer na conferência final. (#21)
 - **Wagner:** ainda não revisou.
 
 ## Registro
@@ -1310,5 +1410,25 @@ Horários em UTC.
 | 212 | 2026-12-23 07:26 | TASK-200 | v2 | Ichiro | aprovado | Decido manter o roteiro que elimina registros vencidos do histórico de operações no plano de lançamento. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O roteiro já é manual. O pedido de adiar afirma que nada vence antes de 5 anos, mas não confirmei como esse prazo conta para dados antigos importados. Ele também usa um gatilho de revisão que não serve aqui e não tem data de retorno. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, talvez num caso que só ocorra daqui a anos. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma como conta o vencimento desses registros e mede o esforço real. | #20 |
 | 213 | 2026-12-23 07:26 | TASK-201 | v2 | Ichiro | nova versão | Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos | #20 |
 | 214 | 2026-12-23 07:26 | TASK-201 | v2 | Ichiro | aprovado | Decido manter o roteiro que registra pedidos de titulares que não podem ser atendidos. Um pedido pode chegar no primeiro dia. Se as notas ainda estiverem no prazo de guarda, o pedido precisa ficar registrado no sistema com canal e data. O guia de atendimento a pedidos depende deste roteiro. O registro manual paralelo que o pedido de adiar sugere não tem aval do encarregado de dados. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num roteiro mais simples que os outros. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma que este roteiro cobre o pedido recusado por nota no prazo e mede o esforço. | #20 |
+| 215 | 2026-12-23 07:27 | TASK-202 | v2 | Ichiro | nova versão | Manter o roteiro que entrega ao cliente os dados dele, completo e sem esperar outra decisão | #21 |
+| 216 | 2026-12-23 07:27 | TASK-202 | v2 | Ichiro | aprovado | Decido não aprovar e manter a tarefa como está, sem depender da decisão sobre limpeza de dados antigos. Uma consulta simples não cumpre a regra de atendimento ao cliente que pede seus dados: o que entra no arquivo, o registro antes da entrega, a entrega protegida e o prazo de 15 dias. A ligação com a limpeza não aparece em nenhum documento. O roteiro de atendimento já depende desta tarefa como está. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e não foi medida. Rever se: Quando mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais, sem a condição ligada à limpeza. | #21 |
+| 217 | 2026-12-23 07:27 | TASK-204 | v2 | Ichiro | nova versão | Manter a carga de dados com cópia de segurança antes e trava contra repetir a mesma carga | #21 |
+| 218 | 2026-12-23 07:27 | TASK-204 | v2 | Ichiro | aprovado | Decido não aprovar e manter a tarefa como está. Ela não é só carregar 3 regras: é o mecanismo que roda cargas de dados com segurança. Ele faz uma cópia de segurança antes, limita o que a carga pode alterar e impede rodar a mesma carga duas vezes. A limpeza antes de entrar em uso roda essa carga de novo. As tarefas da cópia e do limite não foram cortadas por nenhuma decisão. O que se perde: Perde-se uma economia de até 3 horas, que era só estimada e não foi medida. Rever se: Quando houver mais de uma pessoa fazendo entregas, entregas toda semana, ou se a cópia de segurança antes das cargas sair do plano. Próximo passo: Manter a tarefa no plano com o texto, as horas, o critério de aceite e as ligações atuais. | #21 |
+| 219 | 2026-12-23 07:27 | TASK-205 | v2 | Ichiro | nova versão | Manter a limpeza dos dados de teste antes da carga real, só com a trava de produção ativa | #21 |
+| 220 | 2026-12-23 07:27 | TASK-205 | v2 | Ichiro | aprovado | Decido manter a limpeza dos dados de teste antes de carregar as notas reais, mas sempre atrás da trava de produção. O texto antigo mandava tirar essa trava e falava de outro assunto. A limpeza apaga tabelas e arquivos inteiros. Sem a trava, um engano de ambiente pode apagar dados reais. Se a trava for cortada em outra decisão, esta limpeza espera até existir outra trava aprovada. O que se perde: A limpeza pode atrasar se a trava de produção não estiver pronta ou for cortada. Rever se: os testes passarem a rodar num ambiente separado, sem tocar o sistema final. Próximo passo: Fazer a limpeza só depois que a trava de produção, que decidi manter, estiver pronta. | #21 |
+| 221 | 2026-12-23 07:27 | TASK-206 | v2 | Ichiro | nova versão | Manter o roteiro automático que confere o banco após uma restauração, feito junto com o manual | #21 |
+| 222 | 2026-12-23 07:27 | TASK-206 | v2 | Ichiro | aprovado | Decido manter a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere se não há notas duplicadas nem histórico faltando. O manual de restauração só descreve esse roteiro, não o substitui. A conferência final antes de liberar o sistema exige que ele rode sem erro. Trocar isso por passos à mão, feitos por uma pessoa só durante uma emergência, aumenta a chance de erro. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar. Próximo passo: Fazer o roteiro automático junto com o manual de restauração, num só passo, sem mexer na conferência final. | #21 |
+| 223 | 2026-12-23 07:27 | TASK-245 | v2 | Ichiro | nova versão | Manter a lista curta de destinos externos que o sistema pode chamar | #21 |
+| 224 | 2026-12-23 07:27 | TASK-245 | v2 | Ichiro | aprovado | Decido manter a tarefa. Ela limita a quais serviços externos o sistema pode se conectar, e essa limitação fica no próprio programa. O parecer fala de outra coisa, a porta de entrada, e por isso não pode valer como está. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e a decisão geral que o parecer cita não a inclui entre os cortes. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando a rede passar a fazer essa limitação, ou se um parecer próprio mostrar que uma versão mais simples basta. Próximo passo: Manter a tarefa no plano como está e não mexer nas seis tarefas que dependem dela. | #21 |
+| 225 | 2026-12-23 07:27 | TASK-63 | v2 | Ichiro | nova versão | Manter a base de registro de eventos com o escopo atual e 4 horas | #21 |
+| 226 | 2026-12-23 07:27 | TASK-63 | v2 | Ichiro | aprovado | Decido manter a tarefa como está, com 4 horas. A decisão geral sobre segurança lista quais tarefas saem ou encolhem, e esta não está na lista. Ela diz que as demais seguem como estão. Esta tarefa é a base de registro de eventos que outras 17 tarefas usam. O corte proposto não deixa claro o que sairia, e cortar sem saber o que sai pode quebrar outras partes. O que se perde: Perde-se uma economia estimada de 1 hora, que não tem conta por trás. Rever se: Quando o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. | #21 |
+| 227 | 2026-12-23 07:27 | TASK-66 | v2 | Ichiro | nova versão | Manter os avisos internos simples, no mesmo programa, com formato único e sem dados pessoais | #21 |
+| 228 | 2026-12-23 07:27 | TASK-66 | v2 | Ichiro | aprovado | Decido manter a tarefa, com um nome que diga o que ela é. Ela cria um jeito único e simples de avisar as outras partes do sistema quando algo acontece, tudo dentro do mesmo programa. O corte partia da ideia de que ela criava uma estrutura pesada, mas o plano já proíbe isso. Ela também é a única parte que impede dados pessoais nesses avisos. Outras três tarefas e vinte testes dependem dela. O que se perde: Não economizamos agora até 4 horas. Esse número é o limite da estimativa, não uma medida. Rever se: a execução mostrar que ela pede algo pesado, ou se outra tarefa passar a barrar dados pessoais nos avisos. Próximo passo: Trocar o nome da tarefa, para deixar claro que é simples e roda no mesmo programa. | #21 |
+| 229 | 2026-12-23 07:27 | TASK-83 | v2 | Ichiro | nova versão | Manter todos os limites de tentativas e de uso, com 4 horas | #21 |
+| 230 | 2026-12-23 07:27 | TASK-83 | v2 | Ichiro | aprovado | Decido manter os quatro limites de tentativas e de uso, com 4 horas. A decisão geral de segurança mantém o nível atual e não põe esta tarefa entre os cortes. O limite por usuária logada faz parte do padrão de segurança desse nível. Ele também está escrito em quatro documentos já revisados. A economia estimada é de 1 hora, sem conta por trás, e tirar esse limite obrigaria a refazer esses documentos. O que se perde: Perde-se uma economia estimada de 1 hora nesta tarefa. Rever se: Quando houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança. Próximo passo: Manter a tarefa no plano com os quatro limites e as horas atuais. | #21 |
+| 231 | 2026-12-23 07:27 | TASK-86 | v2 | Ichiro | nova versão | Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema | #21 |
+| 232 | 2026-12-23 07:27 | TASK-86 | v2 | Ichiro | aprovado | Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui. O que se perde: Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa. Rever se: o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende. Próximo passo: Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos. | #21 |
+| 233 | 2026-12-23 07:27 | TASK-87 | v2 | Ichiro | nova versão | Manter a proteção contra registro em dobro | #21 |
+| 234 | 2026-12-23 07:27 | TASK-87 | v2 | Ichiro | aprovado | Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter. O que se perde: Não economizamos agora até 4 horas. A proteção também continua onde ela sobra. Rever se: Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez. Próximo passo: Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória. | #21 |
 
 <!-- registro:fim -->
