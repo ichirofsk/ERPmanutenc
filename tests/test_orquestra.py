@@ -6,15 +6,15 @@ subprocess.run(["git", "init", "-q", "--bare", "-b", "main", T / "remoto"], chec
 subprocess.run(["git", "clone", "-q", T / "remoto", T / "site"], check=True, capture_output=True)
 for f in ("pareceres.json", "DECISOES.md", "config.json"):
     shutil.copy(R / f, T / "site")
-# as análises já publicadas não podem mudar o resultado dos testes
-_p = [{k: v for k, v in p.items() if k != "analise"} for p in json.loads((R / "pareceres.json").read_text("utf-8"))]
-(T / "site/pareceres.json").write_text(json.dumps(_p, ensure_ascii=False), "utf-8")
+sys.path[:0] = [str(R / "orquestra"), str(R / "scripts"), str(R / "tests")]
+from base import pareceres
+from registrar import montar, processar
+(T / "site/pareceres.json").write_text(json.dumps(pareceres(), ensure_ascii=False), "utf-8")
+(T / "site/DECISOES.md").write_text(montar(json.loads((R / "config.json").read_text("utf-8")), pareceres(), []), "utf-8")
 for c in (["config", "user.name", "t"], ["config", "user.email", "t@t"], ["checkout", "-qB", "main"], ["add", "."], ["commit", "-qm", "i"], ["push", "-q", "origin", "main"]):
     subprocess.run(["git", "-C", T / "site", *c], check=True, capture_output=True)
 os.environ["ORQ_RAIZ"], os.environ["ORQ_DADOS"] = str(T / "site"), str(T / "dados")
-sys.path[:0] = [str(R / "orquestra"), str(R / "scripts")]
 import orquestra as o
-from registrar import processar
 
 
 def remoto(f):
@@ -74,8 +74,9 @@ class Orquestra(unittest.TestCase):
         self.addCleanup(setattr, o, "gh", real)
         cfg = dict(o.config(), votar_por="ichirofsk")
         ids = ["TASK-161", "TASK-163", "TASK-172", "TASK-24", "TASK-25", "TASK-30"]
-        ds = [dict(o.simulado("final", [i]), versao=1, rodadas=1, sugestao="nao aprovar", confianca="alta", depende_de_resposta=False, parecer_do_voto=dict(porque="Porque sim. " + "x" * 580, o_que_se_perde="nada", quando_rever="mudar", proximo_passo="FIM")) for i in ids]
-        o.publicar(ds, cfg)
+        ds = [dict(o.simulado("final", [i]), versao=1, rodadas=1, sugestao="aprovar", confianca="alta", depende_de_resposta=False, parecer_do_voto=dict(porque="Porque sim. " + "x" * 580, o_que_se_perde="nada", quando_rever="mudar", proximo_passo="FIM")) for i in ids]
+        ds.append(dict(ds[0], id="DEC-04", versao=1, sugestao="nao aprovar", nova_versao=dict(titulo="Outra", proposta="Decidir", defesa="d", risco="", rever="", agente="a", horas=0)))
+        ds.append(dict(ds[-1], id="DEC-06", nova_versao=None))
         ds[1]["depende_de_resposta"] = True
         ds[2]["confianca"] = "baixa"
         ds[3]["parecer_do_voto"]["porque"] = "A Fulana pediu"
@@ -83,10 +84,12 @@ class Orquestra(unittest.TestCase):
         del ds[5]["depende_de_resposta"]
         self.assertEqual(o.votar(ds, o.config()), [])  # sem autorização, nada sai
         self.assertEqual(chamadas, [])
-        self.assertEqual(o.votar(ds, cfg), ["TASK-161"])
-        corpo = next(e for a, e in chamadas if a == ("issue", "create"))
-        self.assertTrue(corpo.startswith("reprovado TASK-161 v1 :: Porque sim. "))
-        processar(T / "site", [dict(number=9002, title="[decisao] 1", body=corpo, author=dict(login="ichirofsk"))])
+        self.assertEqual(o.votar(ds, cfg), ["TASK-161", "DEC-04"])
+        corpo, novo = [e for a, e in chamadas if a == ("issue", "create")]
+        self.assertTrue(corpo.startswith("aprovado TASK-161 v1 :: Porque sim. "))
+        self.assertIn("substitui: DEC-04\ncondicao: nenhuma\nparecer: Porque sim. ", novo)
+        processar(T / "site", [dict(number=9002, title="[decisao] 1", body=corpo, author=dict(login="ichirofsk")), dict(number=9003, title="[novo] 1", body=novo, author=dict(login="ichirofsk"))])
+        self.assertEqual(next(p for p in o.carregar(T / "site")[1] if p["id"] == "DEC-04")["versao"], 2)
         self.assertTrue(o.carregar(T / "site")[2][-1]["motivo"].endswith("O que se perde: nada. Rever se: mudar. Próximo passo: FIM."))  # sem corte
         self.assertEqual(o.votar(ds, cfg), [])  # não troca nem repete um voto
         subprocess.run(["git", "-C", T / "site", "checkout", "-q", "."], check=True)

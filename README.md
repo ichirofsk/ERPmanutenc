@@ -8,10 +8,10 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 ## Como uma decisão anda
 
-1. Você abre o site e marca **Aprovar** ou **Não aprovar**. Escreva o porquê: ele é obrigatório para não aprovar. Se você aprovar sem escrever, o registro diz que você aceitou a defesa do parecer.
+1. Ichiro publica a decisão dele, com a explicação. Wagner abre a [tela dele](https://ichirofsk.github.io/ERPmanutenc/?para=wagner), que mostra só isso, e marca **Aprovar** ou **Não aprovar**. Aprovar não pede texto. Ao não aprovar o que o outro já aprovou, a observação é opcional; nos outros casos, o motivo é obrigatório.
 2. **Enviar pelo GitHub** abre uma issue já preenchida. Você só confirma. A conta que abre a issue prova quem decidiu.
 3. A automação confere a conta, grava em `DECISOES.md`, responde na issue e a fecha.
-4. Com os dois votos a favor, o parecer vai para **Aprovados**. Com um a favor e um contra, ele vai para **Divergências**, com os dois argumentos lado a lado. Com os dois contra, ele espera uma nova versão.
+4. Com os dois votos a favor, o parecer vai para **Aprovados**. Com um a favor e um contra, ele vai para **Divergências**, e os dois alinham em conversa. Com os dois contra, ele espera uma nova versão.
 5. Uma nova versão, ou uma decisão nova, entra pelo próprio site e zera os votos daquele parecer.
 6. A skill de cada um mostra o que mudou e, a cada parecer aprovado pelos dois, pergunta se vira merge request no ERP ou se fica só documentado.
 
@@ -47,7 +47,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 As decisões gerais passam pelo debate completo, da DEC-01 em diante. As tarefas vão em lotes de até 5. A análise pronta entra no site e em `DECISOES.md`, mas **não conta como voto**. Texto que cite dado interno não é publicado.
 
-Um decisor pode autorizar o orquestrador a votar por ele, com `configurar --votar-por LOGIN`. O voto sai pela conta do GitHub dessa pessoa, segue a análise e leva um parecer: a decisão e o porquê, o que se perde, quando rever e o próximo passo. O orquestrador não vota quando a confiança é baixa, quando falta informação ou quando a decisão depende da resposta de alguém. Ele nunca troca um voto que já existe. A pessoa pode mudar o voto no site a qualquer momento.
+Um decisor pode autorizar o orquestrador a votar por ele, com `configurar --votar-por LOGIN`. O voto sai pela conta do GitHub dessa pessoa. Se a análise sugere aprovar, ele aprova o parecer. Se não, publica a decisão como nova versão, já aprovada por essa pessoa. Os dois casos levam um parecer em linguagem simples: a decisão e o porquê, o que se perde, quando rever e o próximo passo. O orquestrador não vota quando a confiança é baixa, quando falta informação ou quando a decisão depende da resposta de alguém. Ele nunca troca um voto que já existe. A pessoa pode mudar o voto no site a qualquer momento.
 
 Para abrir no Windows, rode `iniciar.cmd` dentro de um painel do herdr. Ele confere o que falta e cria o workspace "Decisoes ERP". A primeira vez faz só a DEC-01. As seguintes continuam de onde parou. `iniciar.cmd --tudo` inclui as tarefas.
 

@@ -48,7 +48,7 @@ def um_de(*v):
 
 
 CONF = um_de("baixa", "media", "alta")
-VERSAO = obj(titulo=TXT, proposta=um_de("Manter", "Simplificar", "Cortar", "Adiar", "Decidir"), defesa=TXT, risco=TXT, rever=TXT, agente=TXT)
+VERSAO = obj(titulo=TXT, proposta=um_de("Manter", "Simplificar", "Cortar", "Adiar", "Decidir"), defesa=TXT, risco=TXT, rever=TXT, agente=TXT, horas={"type": "integer"})
 PARECER = obj(porque=TXT, o_que_se_perde=TXT, quando_rever=TXT, proximo_passo=TXT)
 FINAL = obj(id=TXT, sugestao=um_de("aprovar", "nao aprovar", "falta informacao"), confianca=CONF, evidencias=LST, perguntas_para_voces=LST,
             depende_de_resposta=SIM, parecer_do_voto=PARECER,
@@ -78,7 +78,9 @@ Em publico.defesa, enuncie a decisão que você defende e por quê, em até 5 fr
 evidencias (com a fonte) e perguntas_para_voces ficam só no computador de quem rodou. Em perguntas_para_voces, ponha só o que uma pessoa precisa responder.
 depende_de_resposta: true se alguma resposta que só uma pessoa tem pode mudar a sugestao. Na dúvida, true.
 parecer_do_voto: explica a sugestao a quem não leu o debate, em primeira pessoa e só com fatos conferidos. porque: a decisão e a razão dela, em até 500 caracteres. o_que_se_perde, quando_rever e proximo_passo: uma frase cada, até 200 caracteres. Vai para o site público, com as mesmas regras de publico.
-nova_versao: preencha só se a sugestão for nao aprovar e houver um texto melhor. Nos outros casos, null."""
+nova_versao: obrigatória se a sugestao for nao aprovar, porque é ela que vira a decisão. Nos outros casos, null. titulo diz a decisão em até 120 caracteres. O texto tem de valer sozinho: não o descreva como correção do anterior. horas é o esforço da tarefa com essa decisão: 0 se cortar, igual a antes se nada mudar, 0 nas decisões gerais.
+Se o parecer tem condicao que decisoes_gerais já não sustenta, a sugestao é nao aprovar, e a nova_versao diz o que fazer sem depender dela.
+Quem lê parecer_do_voto, titulo e defesa não é técnico: explique com palavras do dia a dia, sem siglas nem nomes de ferramenta. O parecer_do_voto defende a decisão final: o parecer, se a sugestao for aprovar, ou a nova_versao. Escreva como quem já decidiu ('Decido...')."""
 PEDIDO = {
     "pauta": "Você é o maestro. Não dê sua opinião sobre a decisão. Monte a pauta que leva à melhor decisão: o problema por trás do parecer, de 3 a 5 critérios com peso de 1 a 5, as perguntas que precisam de evidência e as alternativas a comparar, incluindo a de não fazer nada.",
     "investigacao": "Você investiga. Identifique o problema real e responda às perguntas da pauta com fatos. {erp} Cada fato leva a fonte: arquivo e seção, ou 'parecer'. O que não achar vai em nao_encontrado. Não recomende nada ainda.",
@@ -339,7 +341,9 @@ def parecer_do_voto(d):
     partes = [("", "porque", 600), ("O que se perde: ", "o_que_se_perde", 250), ("Rever se: ", "quando_rever", 250), ("Próximo passo: ", "proximo_passo", 250)]
     if not all(limpo(p.get(k)) for _, k, _ in partes):
         return ""
-    return " ".join(rot + limpo(p[k], n).rstrip(".") + "." for rot, k, n in partes)
+    texto = {k: limpo(p[k], n).rstrip(".") for _, k, n in partes}
+    texto["quando_rever"] = re.sub(r"^(rever )?se ", "", texto["quando_rever"], flags=re.I)
+    return " ".join(rot + texto[k] + "." for rot, k, _ in partes)
 
 
 def falta_para_votar(d):
@@ -350,11 +354,24 @@ def falta_para_votar(d):
         return "confiança baixa"
     if d.get("depende_de_resposta", True):  # análise antiga não traz o campo: fica para a pessoa
         return "depende da resposta de alguém"
+    if d["sugestao"] == "nao aprovar" and not d["nova_versao"]:
+        return "falta o texto da decisão"
     return "" if parecer_do_voto(d) else "sem parecer completo"
 
 
+def texto_novo(d):
+    """A decisão de quem autorizou, como nova versão já com o voto dela."""
+    nv = d["nova_versao"]
+    campos = [(k, nv[k]) for k in ("titulo", "proposta", "defesa", "risco", "rever", "agente")]
+    campos += [("horas", nv.get("horas") or 0)] if d["id"].startswith("TASK-") else []
+    campos += [("substitui", d["id"]), ("condicao", "nenhuma"), ("parecer", parecer_do_voto(d))]
+    return "\n".join(f"{k}: {limpo(str(v), 1500)}" for k, v in campos)
+
+
 def votar(fins, cfg):
-    """Envia o voto pela conta de quem autorizou. Só entra o que já está no site e é confiável."""
+    """Registra a decisão pela conta de quem autorizou. Só entra o que é confiável.
+    Se a análise sugere aprovar, vota no parecer. Se não, publica a decisão como nova versão, já aprovada por essa pessoa.
+    Assim os outros só precisam dizer se concordam."""
     login = cfg["votar_por"]
     if not login or not fins:
         return []
@@ -364,29 +381,41 @@ def votar(fins, cfg):
         raise Falha(f"{login} não está na lista de decisores")
     if gh("api", "user", "--jq", ".login").lower() != login.lower():
         raise Falha(f"o GitHub deste computador não está na conta {login}. Cada pessoa só vota pela própria conta")
-    ix, linhas, foi = {p["id"]: p for p in par}, [], []
+    ix, linhas, novos, foi = {p["id"]: p for p in par}, [], [], []
     for d in fins:
-        p, motivo = ix[d["id"]], parecer_do_voto(d)
-        falta = falta_para_votar(d)
-        if not falta and (p["versao"] != d["versao"] or not p.get("analise")):
-            falta = "a análise desta versão não está no site"
-        if not falta and protege(motivo, cfg) != motivo:
+        p, falta = ix[d["id"]], falta_para_votar(d)
+        novo = d["sugestao"] == "nao aprovar"
+        texto = "" if falta else texto_novo(d) if novo else f"aprovado {d['id']} v{d['versao']} :: {parecer_do_voto(d)}"
+        if not falta and p["versao"] != d["versao"]:
+            falta = "o parecer mudou de versão"
+        if not falta and protege(texto, cfg) != texto:
             falta = "o parecer cita dado interno"
         if not falta and nome in estado(p, reg, c)["votos"]:
             falta = f"{nome} já votou"
         if falta:
             print(f"    {d['id']}: sem voto ({falta})")
             continue
-        linhas.append(f"{'aprovado' if d['sugestao'] == 'aprovar' else 'reprovado'} {d['id']} v{d['versao']} :: {motivo}")
+        (novos if novo else linhas).append(texto)
         foi.append(d["id"])
-    if not foi:
-        return []
-    url = gh("issue", "create", "-R", c["repo"], "--title", f"[decisao] {len(foi)} parecer(es)", "--body-file", "-", entrada="\n".join(linhas))
+    if linhas:
+        registrar_issue(c["repo"], f"[decisao] {len(linhas)} parecer(es)", "\n".join(linhas))
+    for k in range(0, len(novos), 10):
+        registrar_issue(c["repo"], f"[novo] {len(novos[k:k + 10])} decisão(ões)", "\n===\n".join(novos[k:k + 10]))
+    if foi:
+        agora = {p["id"]: p["versao"] for p in ler(RAIZ / "pareceres.json")}
+        for d in fins:  # a análise já virou a versão atual: não refaz
+            if d["id"] in foi:
+                gravar(DADOS / "dossies" / f"{d['id']}.json", dict(d, versao=agora[d["id"]]))
+        print(f"    decisão de {nome}: {', '.join(foi)}")
+    return foi
+
+
+def registrar_issue(repo, titulo, corpo):
+    url = gh("issue", "create", "-R", repo, "--title", titulo, "--body-file", "-", entrada=corpo)
     for _ in range(30):  # espera o registro, para a próxima publicação não disputar o mesmo arquivo
         if gh("issue", "view", url, "--json", "state", "--jq", ".state") == "CLOSED":
             git("pull", "--rebase", "origin", "main")
-            print(f"    voto de {nome}: {', '.join(foi)}")
-            return foi
+            return
         time.sleep(5)
     raise Falha(f"o voto foi enviado, mas o registro não terminou. Veja {url}")
 
@@ -455,7 +484,8 @@ class Condutor:
         s.salvar([i], [P("final", pauta=pauta, fatos=inv, analise=an, debate=debate, veredito=ver)], len(debate))
 
     def lote(s, nome, ids):
-        gerais = [{"id": d["id"], "sugestao": d["sugestao"], "defesa": d["publico"]["defesa"]} for d in s.prontos() if d["id"].startswith("DEC-")]
+        s.par = {p["id"]: p for p in ler(RAIZ / "pareceres.json")}  # pode ter entrado decisão durante a rodada
+        gerais = [{"id": d["id"], "decisao": (d["nova_versao"] or {}).get("titulo") or f"{d['sugestao']}: {s.par[d['id']]['titulo']}", "defesa": d["publico"]["defesa"]} for d in s.prontos() if d["id"].startswith("DEC-")]
         partes = {"pareceres": [s.ficha(i) for i in ids], "decisoes_gerais": gerais}
         partes["pauta"] = s.pedir(nome, ids, "pauta", partes)
         partes["fatos"] = s.pedir(nome, ids, "investigacao", partes)
@@ -470,7 +500,7 @@ class Condutor:
         for i, d in zip(ids, fins):
             nv = d["nova_versao"] if d["sugestao"] == "nao aprovar" else None
             pub = {k: [limpo(x, 1500) for x in v] if isinstance(v, list) else limpo(v, 1500) for k, v in d["publico"].items()}
-            d = dict(d, id=i, versao=s.par[i]["versao"], rodadas=rodadas, publico=pub, nova_versao=nv and {k: limpo(v, 900) for k, v in nv.items()})
+            d = dict(d, id=i, versao=s.par[i]["versao"], rodadas=rodadas, publico=pub, nova_versao=nv and {k: limpo(v, 1500) if isinstance(v, str) else v for k, v in nv.items()})
             gravar(DADOS / "dossies" / f"{i}.json", d)
             gravar(DADOS / "dossies" / f"{i}.md", dossie(d, s.par[i]))
             prontos.append(d)
@@ -478,8 +508,8 @@ class Condutor:
             s.enviar(prontos)
 
     def enviar(s, ds):
-        foi = publicar(ds, s.cfg) or []
-        votar([d for d in ds if d["id"] in foi], s.cfg)
+        foi = votar(ds, s.cfg)
+        publicar([d for d in ds if d["id"] not in foi or d["sugestao"] == "aprovar"], s.cfg)
 
     def prontos(s):
         ds = [ler(a) for a in sorted((DADOS / "dossies").glob("*.json"))]

@@ -44,7 +44,7 @@ def estado(p, registro, cfg):
         e = "divergencia"
     else:
         e = "fechado" if ds == {"aprovado"} else "reprovado"
-    return dict(estado=e, votos=votos, falta=falta)
+    return dict(estado=e, votos=votos, falta=falta, versao=p["versao"])
 
 
 def rotulo(p, est, estados):
@@ -52,10 +52,13 @@ def rotulo(p, est, estados):
         return "reprovado por todos: precisa de nova versão"
     if est["estado"] == "divergencia":
         lado = lambda d: " e ".join(q for q, v in est["votos"].items() if v["decisao"] == d)
-        return f"divergência: {lado('aprovado')} aprova, {lado('reprovado')} não aprova"
+        return f"divergência: {lado('aprovado')} aprova, {lado('reprovado')} não aprova. Vão alinhar em conversa"
     if est["estado"] == "aberto":
         return "aguardando " + " e ".join(est["falta"])
     c = p.get("condicao")
+    # a condição vale para o texto que existia quando ela foi escrita: outra versão pode decidir o contrário
+    if c and estados.get(c, {}).get("versao", 1) != p.get("condicao_versao", 1):
+        return f"aprovado, mas não vale: {c} mudou de versão, e este parecer precisa de uma nova"
     if c and estados.get(c, {}).get("estado") != "fechado":
         return f"aprovado, mas só vale quando {c} for aprovado pelos dois"
     return "aprovado pelos dois"

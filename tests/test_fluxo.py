@@ -1,7 +1,8 @@
 import json, pathlib, shutil, sys, tempfile, unittest
 R = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(R / "scripts"))
-from estado import carregar, estado
+sys.path[:0] = [str(R / "scripts"), str(R / "tests")]
+from base import pareceres
+from estado import carregar, estado, rotulo
 from registrar import montar, processar
 
 
@@ -13,7 +14,7 @@ class Fluxo(unittest.TestCase):
     def setUp(self):
         self.d = pathlib.Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.d)
-        par = [p for p in json.loads((R / "pareceres.json").read_text("utf-8")) if p["versao"] == 1][:40]
+        par = pareceres()[:40]
         cfg = dict(decisores=[dict(nome="Ichiro", login="ichirofsk"), dict(nome="Wagner", login="w")])
         (self.d / "config.json").write_text(json.dumps(cfg))
         (self.d / "pareceres.json").write_text(json.dumps(par))
@@ -56,6 +57,37 @@ class Fluxo(unittest.TestCase):
         self.assertEqual(self.est("DEC-02"), "aberto")
         r = processar(self.d, [iss(4, "aprovado DEC-02 v1")])
         self.assertIn("versão 2", r[0][1])
+
+    def test_decisao_publicada_ja_vem_votada(self):
+        """Quem decide publica o texto já aprovado; o outro só diz se concorda."""
+        bloco = "titulo: Manter\nproposta: Decidir\nsubstitui: {}\ndefesa: d\nagente: a\ncondicao: nenhuma\nhoras: 7\nparecer: Decido manter."
+        r = processar(self.d, [iss(1, "\n===\n".join(bloco.format(i) for i in ("DEC-01", "DEC-02", "TASK-161")), tit="[novo] 3")])
+        self.assertIn("6 registro(s)", r[0][1])
+        t = next(p for p in carregar(self.d)[1] if p["id"] == "TASK-161")
+        self.assertEqual((t["versao"], t["condicao"], t["depois"]), (2, None, 7))
+        self.assertEqual(self.est("DEC-01"), "aberto")
+        processar(self.d, [iss(2, "aprovado DEC-01 v2\nreprovado DEC-02 v2", "w")])  # sem escrever nada
+        self.assertEqual((self.est("DEC-01"), self.est("DEC-02")), ("fechado", "divergencia"))
+        self.assertIn("não deixou observação; vão alinhar em conversa", (self.d / "DECISOES.md").read_text("utf-8"))
+        processar(self.d, [iss(3, "aprovado DEC-02 v2", "w")])
+        self.assertEqual(self.est("DEC-02"), "fechado")
+
+    def test_condicao_so_vale_na_versao_original(self):
+        """Fechar 'manter o N3' não pode liberar cortes que supunham a descida."""
+        i, par = "TASK-161", carregar(self.d)[1]
+        next(p for p in par if p["id"] == i)["condicao"] = "DEC-01"
+        (self.d / "pareceres.json").write_text(json.dumps(par))
+        votos = f"aprovado {i} v1"
+        processar(self.d, [iss(1, votos + "\naprovado DEC-01 v1"), iss(2, votos + "\naprovado DEC-01 v1", "w")])
+
+        def rot():
+            c, par, reg = carregar(self.d)
+            es = {p["id"]: estado(p, reg, c) for p in par}
+            return rotulo(next(p for p in par if p["id"] == i), es[i], es)
+        self.assertEqual(rot(), "aprovado pelos dois")
+        processar(self.d, [iss(3, "titulo: Manter\nproposta: Decidir\nsubstitui: DEC-01\ndefesa: d\nagente: a\nparecer: p", tit="[novo] x"), iss(4, "aprovado DEC-01 v2", "w")])
+        self.assertEqual(self.est("DEC-01"), "fechado")
+        self.assertIn("não vale", rot())
 
     def test_conta_estranha_nao_conta(self):
         r = processar(self.d, [iss(1, "aprovado DEC-01 v1", "intruso")])
