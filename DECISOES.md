@@ -479,12 +479,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
 
-- **Recomendação:** Cortar (versão 3)
+- **Recomendação:** Cortar (versão 4)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. Assumimos que o computador da usuária tem antivírus ativo, o que ainda será confirmado. Ela é a única pessoa que envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
+- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. O computador da usuária tem antivírus ativo. Ela é a única pessoa que envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
 - **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus. Se a regra de liberação não mudar junto, os downloads param.
-- **Rever se:** o computador da usuária não tiver antivírus ativo, outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
-- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Assumimos que o computador da usuária tem antivírus ativo, e vou confirmar isso antes de qualquer mudança. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: a confirmação do antivírus não vier, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: confirmar o antivírus no computador da usuária e ter o aceite de quem responde pelos dados. (#12)
+- **Rever se:** o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
+- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Confirmei que o computador da usuária tem antivírus ativo. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. (#28)
 - **Wagner:** ainda não revisou.
 
 #### TASK-40: Manter a troca do segredo do sistema por roteiro automático
@@ -1090,12 +1090,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
 
-- **Recomendação:** Simplificar (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
 - **Por que esta recomendação:** A usuária envia o PDF da nota, e o sistema confere o tipo pelo conteúdo e o tamanho. A espera pela verificação de vírus sai, porque decidi tirar essa verificação na TASK-38. A proteção contra envio repetido continua. Se a TASK-38 não for adiante, a espera fica como está hoje.
 - **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus, como descrito na TASK-38.
 - **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
-- **Ichiro aprovou. Por quê:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Confirmar o antivírus no computador da usuária antes de mudar a tarefa. (#19)
+- **Ichiro aprovou. Por quê:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar o envio no mesmo passo da TASK-38. (#28)
 - **Wagner:** ainda não revisou.
 
 #### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
@@ -1167,12 +1167,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Manter (versão 3)
 - **Estado:** em revisão (Wagner)
 - **Por que esta recomendação:** Ver a nota, seu histórico e baixar o arquivo faz parte da rotina que substitui a planilha. Hoje o download só é liberado depois da verificação de vírus. Quando a TASK-38 valer, essa regra muda junto, para os downloads não pararem. O arquivo continua saindo só como download.
 - **Risco de tirar:** Se a regra do download não mudar junto com a TASK-38, a usuária não consegue baixar os PDFs.
 - **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
-- **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#19)
+- **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#28)
 - **Wagner:** ainda não revisou.
 
 #### TASK-245: Manter a lista curta de destinos externos que o sistema pode chamar
@@ -1395,12 +1395,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-115: Manter os testes de importação e de PDF, tirando só os da verificação de vírus
 
-- **Recomendação:** Simplificar (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
 - **Por que esta recomendação:** Os testes conferem a importação da planilha, o envio e o download do PDF. Saem só os da verificação de vírus, porque decidi tirar essa verificação na TASK-38. Ficam os que provam que o sistema recusa arquivo que não é PDF e só entrega o arquivo como download. Se a TASK-38 não for adiante, a tarefa fica como está hoje.
 - **O que se perde:** Os testes da verificação de vírus deixam de existir junto com ela.
 - **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
-- **Ichiro aprovou. Por quê:** Decido tirar destes testes só a parte da verificação de vírus, porque já decidi tirar essa verificação na TASK-38. Os testes de importação, de envio e de download continuam. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, a tarefa fica como está. O que se perde: Os testes da verificação de vírus. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar os testes junto com a TASK-38. (#25)
+- **Ichiro aprovou. Por quê:** Decido tirar destes testes só a parte da verificação de vírus, porque já decidi tirar essa verificação na TASK-38. Os testes de importação, de envio e de download continuam. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Até lá, a tarefa fica como está. O que se perde: Os testes da verificação de vírus. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar os testes junto com a TASK-38. (#28)
 - **Wagner:** ainda não revisou.
 
 #### TASK-116: Testes de consulta e histórico
@@ -1523,12 +1523,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-235: Cortar o teste de download com antivírus, junto com a verificação de vírus
 
-- **Recomendação:** Cortar (versão 2)
+- **Recomendação:** Cortar (versão 3)
 - **Estado:** em revisão (Wagner)
 - **Por que esta recomendação:** Este teste só confere se o download espera a verificação de vírus. Como decidi tirar essa verificação na TASK-38, o teste perde a função e sai junto. O teste que prova que o arquivo só sai como download fica na TASK-115. Se a TASK-38 não for adiante, este teste continua.
 - **O que se perde:** Nenhum além do que já está descrito na TASK-38.
 - **Rever se:** a TASK-38 mudar, ou a verificação de vírus voltar ao plano
-- **Ichiro aprovou. Por quê:** Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. (#27)
+- **Ichiro aprovou. Por quê:** Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. (#28)
 - **Wagner:** ainda não revisou.
 
 #### TASK-122: Manter a conferência automática após cada subida de versão com as 12 verificações atuais
@@ -1964,5 +1964,15 @@ Horários em UTC.
 | 311 | 2026-12-23 12:36 | TASK-234 | v2 | Ichiro | aprovado | Decido manter a checagem de permissões em contas. O parecer depende de uma decisão geral que mantém a segurança atual e não manda cortar isso. Não achei nenhum documento que tire os acessos que esta tarefa confere. A conferência parecida que existe só roda com o sistema já no ar. Esta tarefa confere antes, e custa só 2 horas. O que se perde: Não economizo as 2 horas desta tarefa agora. Rever se: os acessos testados saírem do sistema, ou se a conferência em produção passar a cobri-los. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. | #27 |
 | 312 | 2026-12-23 12:36 | TASK-235 | v2 | Ichiro | nova versão | Cortar o teste de download com antivírus, junto com a verificação de vírus | #27 |
 | 313 | 2026-12-23 12:36 | TASK-235 | v2 | Ichiro | aprovado | Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. | #27 |
+| 314 | 2026-12-23 13:08 | TASK-38 | v4 | Ichiro | nova versão | Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | #28 |
+| 315 | 2026-12-23 13:08 | TASK-38 | v4 | Ichiro | aprovado | Decido tirar a verificação de vírus do sistema. Confirmei que o computador da usuária tem antivírus ativo. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. | #28 |
+| 316 | 2026-12-23 13:08 | TASK-101 | v3 | Ichiro | nova versão | Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus | #28 |
+| 317 | 2026-12-23 13:08 | TASK-101 | v3 | Ichiro | aprovado | Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar o envio no mesmo passo da TASK-38. | #28 |
+| 318 | 2026-12-23 13:08 | TASK-107 | v3 | Ichiro | nova versão | Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38 | #28 |
+| 319 | 2026-12-23 13:08 | TASK-107 | v3 | Ichiro | aprovado | Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. | #28 |
+| 320 | 2026-12-23 13:08 | TASK-115 | v3 | Ichiro | nova versão | Manter os testes de importação e de PDF, tirando só os da verificação de vírus | #28 |
+| 321 | 2026-12-23 13:08 | TASK-115 | v3 | Ichiro | aprovado | Decido tirar destes testes só a parte da verificação de vírus, porque já decidi tirar essa verificação na TASK-38. Os testes de importação, de envio e de download continuam. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Até lá, a tarefa fica como está. O que se perde: Os testes da verificação de vírus. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar os testes junto com a TASK-38. | #28 |
+| 322 | 2026-12-23 13:08 | TASK-235 | v3 | Ichiro | nova versão | Cortar o teste de download com antivírus, junto com a verificação de vírus | #28 |
+| 323 | 2026-12-23 13:08 | TASK-235 | v3 | Ichiro | aprovado | Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. | #28 |
 
 <!-- registro:fim -->
