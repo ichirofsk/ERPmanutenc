@@ -56,6 +56,20 @@ class Orquestra(unittest.TestCase):
         o.Condutor().lote(nome, ids)
         self.assertEqual(remoto("DECISOES.md").count("(não é voto)"), 2 + len(ids))
 
+    def test_3b_lote_grande_se_divide(self):
+        c, feitos = o.Condutor(), []
+        c.par.update({i: dict(c.par["TASK-161"], id=i) for i in "ABCDEF"})
+        c.relatorio = lambda: ""
+        c.alvos = lambda so, modo: [("lote-A", ["A", "B", "C", "D", "E"]), ("lote-F", ["F"])]
+
+        def lote(nome, ids):
+            if len(ids) > 2:
+                raise o.Falha(f"{nome}, rebate: texto grande demais para o Gemini")
+            feitos.append((nome, ids))
+        c.lote = lote
+        c.conduzir(modo="tarefas")
+        self.assertEqual(feitos, [("lote-A", ["A", "B"]), ("lote-C", ["C"]), ("lote-D", ["D", "E"]), ("lote-F", ["F"])])
+
     def test_4_dado_interno_nao_sai(self):
         self.assertEqual(o.protege("A Acme usa x.acme.me e conta 123456789012, fulana@a.com", o.config()), "A [interno] usa [interno] e conta [interno], [interno]")
         d = dict(o.simulado("final", ["DEC-05"]), versao=1, rodadas=1)

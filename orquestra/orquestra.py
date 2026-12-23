@@ -541,6 +541,11 @@ class Condutor:
                 s.lote(nome, ids) if nome.startswith("lote-") else s.completa(ids[0])
                 erros = 0
             except Falha as e:
+                if "grande demais" in str(e) and len(ids) > 1:  # texto longo: divide o lote e tenta de novo
+                    m = len(ids) // 2
+                    alvo[k:k] = [("lote-" + p[0], p) for p in (ids[:m], ids[m:])]
+                    print(f"    {e}: dividi em dois lotes menores")
+                    continue
                 erros += 1
                 print(f"    PAROU AQUI: {e}")
                 if erros == 2:
