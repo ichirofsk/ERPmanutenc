@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 137
-- Em revisão: 65
+- A decidir: 127
+- Em revisão: 75
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -487,6 +487,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Assumimos que o computador da usuária tem antivírus ativo, e vou confirmar isso antes de qualquer mudança. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: a confirmação do antivírus não vier, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: confirmar o antivírus no computador da usuária e ter o aceite de quem responde pelos dados. (#12)
 - **Wagner:** ainda não revisou.
 
+#### TASK-40: Manter a troca do segredo do sistema por roteiro automático
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O segredo do sistema continua sendo gravado e trocado por um roteiro automático, que guarda a versão anterior e impede trocas indevidas. Isso segue as regras de segurança e permite troca rápida em emergência.
+- **Risco de tirar:** O roteiro precisa ser feito, testado e mantido.
+- **Rever se:** Uma exceção às regras de segurança ser aprovada, ou o roteiro se mostrar caro demais de manter.
+- **Ichiro aprovou. Por quê:** Decido manter a troca do segredo do sistema por um roteiro automático. As regras do nível de segurança mantido pedem isso. Também pedem uma troca rápida em caso de suspeita de vazamento. Fazer à mão, sem roteiro escrito, cria risco de erro e de derrubar o sistema. A troca se repete a cada três meses, então o trabalho manual não acaba. O texto do parecer foi copiado de outra tarefa. O que se perde: Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma exceção às regras de segurança for aprovada, ou se o roteiro automático se mostrar caro demais de manter. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#16)
+- **Wagner:** ainda não revisou.
+
 #### TASK-41: Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema
 
 - **Recomendação:** Manter (versão 2)
@@ -507,6 +517,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido cortar a rotina que desfaz baixas interrompidas, mas com limite de 49 notas por baixa, não 50. Cada baixa grava também um item contra envio repetido, e 50 notas não cabem numa gravação só. O corte também obriga a mudar a regra da baixa, que hoje aceita 200 notas, e a ajustar alarmes, permissões e testes de outras quatro tarefas. Por isso o corte só vale depois de um teste real do limite. O que se perde: A usuária perde a baixa de muitas notas de uma vez e pode precisar de duas ou três baixas por mês. Rever se: o volume passar de umas 300 notas por mês, se a usuária achar o limite incômodo ou se o teste do limite falhar. Próximo passo: Testar na prática quantas notas cabem numa gravação única e confirmar se a conferência de conta ativa entra nela. (#9)
 - **Wagner:** ainda não revisou.
 
+#### TASK-42: Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho as funções que rodam o sistema com o conteúdo do plano. Elas continuam ligadas à tarefa que registra quem mexeu nos dados. Nesta fase, a tarefa só prepara e confere a montagem; a montagem real fica para a etapa 11. A ida ao ar também espera o que for decidido sobre a rede do banco.
+- **Risco de tirar:** Esperar o plano atrasa o início, mas o sistema ainda não está em uso.
+- **Rever se:** O time crescer, surgirem mais ambientes, ou DECISOES.md registrar corte aprovado de TASK-172.
+- **Ichiro aprovou. Por quê:** Decido manter as funções que rodam o sistema, mas não com o texto anterior. Sem elas o sistema não funciona. O texto anterior mandava soltar a ligação com a tarefa que registra quem mexeu nos dados, e eu decidi manter essa tarefa. Ele também mandava executar logo, contra a pausa. A nova versão corrige os dois pontos e faz a ida ao ar esperar a decisão sobre a rede do banco. O que se perde: Nada do conteúdo. Só se perde a pressa: a tarefa espera o plano ficar pronto. Rever se: o time crescer, surgirem mais ambientes, ou for aprovado o corte da tarefa de registro de acesso aos dados. Próximo passo: Esperar o plano de implementação e a decisão sobre a rede do banco. (#16)
+- **Wagner:** ainda não revisou.
+
+#### TASK-43: Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a porta de entrada por onde chegam todos os pedidos ao sistema. Os endereços seguem o padrão já decidido: um grupo com versão para o negócio e outro sem versão para o login. O login ganha o limite de tentativas previsto na regra de segurança. A execução espera essas correções na lista de tarefas e o fechamento do plano.
+- **Risco de tirar:** Sem o limite próprio no login, tentativas repetidas de senha ficam menos contidas. Se executar antes da correção, há retrabalho.
+- **Rever se:** O time crescer, surgirem mais ambientes, ou o padrão de endereços mudar por nova decisão.
+- **Ichiro aprovou. Por quê:** Decido manter a porta de entrada do sistema, mas não com o texto atual. O texto manda executar como está na lista de tarefas, e essa lista ainda usa um padrão de endereços diferente do que já foi decidido. Executar assim garante retrabalho. A lista também deixa de fora o limite de tentativas no login, previsto na regra de segurança. A nova versão exige as duas correções antes de executar. O que se perde: Nada da tarefa. Só se perde a pressa: ela espera a correção dos endereços na lista e o fechamento do plano. Rever se: o time crescer, surgirem mais ambientes, ou o padrão de endereços mudar por nova decisão. Próximo passo: Corrigir os endereços e o limite de login desta tarefa no plano de implementação. (#16)
+- **Wagner:** ainda não revisou.
+
 #### TASK-177: Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção
 
 - **Recomendação:** Manter (versão 2)
@@ -515,6 +545,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa 4 horas de um desenvolvedor. Sem a cópia, um erro numa correção manual poderia apagar dados sem um ponto exato para voltar.
 - **Rever se:** as regras do nível de segurança confirmarem que a recuperação automática basta e um teste real mostrar restauração em até 24 horas
 - **Ichiro aprovou. Por quê:** Decido manter a cópia de segurança feita antes de correções manuais de dados. O pedido de corte dizia que a recuperação automática de 14 dias cobre essa cópia, mas o plano trata as duas como proteções separadas. A cópia é exigida antes das rotinas que apagam ou escondem dados pessoais, que não têm volta. Oito tarefas dependem dela, não três. E a justificativa do pedido falava de outro assunto. O que se perde: Ficam no plano as 4 horas de trabalho que o corte pouparia. Rever se: as regras de segurança confirmarem que a recuperação automática basta e um teste real provar a restauração em até 24 horas. Próximo passo: Deixar a tarefa pronta antes da primeira correção manual de dados ou rotina de anonimização em produção. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-45: Manter um canal único de avisos por e-mail para problemas do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho um canal único que envia por e-mail os avisos de problema do sistema. Ele é simples e barato, e basta para o tamanho do sistema. A tarefa só cria o canal e confirma que o e-mail chega; os alarmes que usam o canal ficam em outra tarefa. A execução espera o plano fechar.
+- **Risco de tirar:** Os avisos vão para uma só pessoa. Se ela estiver ausente, um problema pode demorar a ser notado.
+- **Rever se:** Um problema passar despercebido, o volume crescer muito, ou o responsável ficar ausente por longo tempo.
+- **Ichiro aprovou. Por quê:** Decido manter o canal único de avisos por e-mail. Ele é simples, barato e basta para o tamanho do sistema. Não aprovo o texto atual porque ele fala como se estivesse cortando alarmes, quando a tarefa só cria o canal e os alarmes ficam em outra tarefa. Ele também manda executar logo, contra a pausa até o plano fechar. A nova versão diz o que a tarefa faz de verdade. O que se perde: Nada da tarefa. Só se perde a pressa: ela espera o plano fechar. Rever se: um problema passar despercebido, o volume crescer muito ou o responsável ficar ausente por longo tempo. Próximo passo: Fazer a tarefa quando o plano liberar e ajustar as ligações com os alarmes que saírem. (#16)
+- **Wagner:** ainda não revisou.
+
+#### TASK-46: Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a tarefa que dá prazo de validade e proteção por chave a todos os registros do sistema. Os prazos estão no documento de requisitos: um ano para eventos de segurança e seis meses para registros de acesso e de funcionamento. O encarregado de dados já aprovou esses prazos. A tarefa custa até 2 horas e impede que registros com dados pessoais fiquem guardados sem fim. Ela só termina quando cada registro tem o prazo certo e a proteção ativa.
+- **Risco de tirar:** Os prazos vêm de padrão interno, não de lei. Guardar registros por até um ano tem custo mensal que ainda não foi medido.
+- **Rever se:** Se os prazos exigidos mudarem, se o custo de guarda ficar alto ou se o volume do sistema crescer muito.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com um texto que a descreve de verdade. O texto anterior falava de cortar alarmes, que é outro assunto, e apontava o lugar errado da lista de tarefas. A tarefa real dá prazo de validade e proteção por chave aos registros do sistema. Os prazos estão no documento de requisitos e já têm o aval do encarregado de dados. Custa até 2 horas e evita registros guardados para sempre. O que se perde: Nada da tarefa se perde. Só se gasta um pouco de tempo para acertar o texto e o critério de aceite. Rever se: os prazos de guarda exigidos mudarem, se o custo de guardar os registros subir ou se o volume do sistema crescer muito. Próximo passo: Atualizar a descrição e o critério de aceite da tarefa na lista do projeto. (#16)
+- **Wagner:** ainda não revisou.
+
+#### TASK-47: Manter os doze alarmes do plano até um parecer novo mostrar quais são repetidos
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os doze alarmes ficam como estão no plano. Eles cobrem erros do sistema, lentidão, vencimento de certificado e a entrega dos próprios avisos. Um corte só deve vir com a lista exata do que é repetido.
+- **Risco de tirar:** Alguns avisos podem tocar sem exigir ação e acabar ignorados.
+- **Rever se:** Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real.
+- **Ichiro aprovou. Por quê:** Decido manter os doze alarmes do plano. A lista do parecer não bate com a tarefa: dois dos cinco alarmes que ele manteria nem fazem parte dela. O corte também tiraria alarmes que garantem que os avisos cheguem a quem cuida do sistema. A decisão geral de segurança não incluiu esta tarefa nos cortes. E o ganho é de uma hora, sem confirmação. O que se perde: Não ganhamos a cerca de 1 hora que o parecer previa. Não consegui confirmar esse número no plano. Rever se: um parecer novo mostrar, alarme por alarme, quais são repetidos, ou se alarmes demais forem ignorados no uso real. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#16)
 - **Wagner:** ainda não revisou.
 
 #### TASK-48: Ficar só com os avisos do sistema que não se repetem
@@ -567,6 +627,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter os seis alarmes desta tarefa. O motivo dado era 'o mesmo de outra tarefa', mas essa outra tarefa continua no plano e não foi cortada. Parte dos alarmes é exigida pelo nível de segurança que o projeto manteve. Outra parte dá avisos que não existem em nenhum outro lugar. Só um alarme repete outro, e o próprio plano decidiu manter os dois. O que se perde: Deixo de economizar até 4 horas, que é o teto da estimativa, e um custo mensal de poucos centavos. Rever se: o nível de segurança mudar por decisão formal. Próximo passo: manter a tarefa como está no plano. (#9)
 - **Wagner:** ainda não revisou.
 
+#### TASK-50: Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a tarefa como está no plano. Ela monta o painel e as buscas prontas que sustentam o guia de investigação de falhas, do qual dependem outras tarefas. A especificação pede que esse painel seja escrito junto com a infraestrutura. A decisão sobre o nível de segurança não cortou esta tarefa.
+- **Risco de tirar:** Gasto de até 4 horas antes do lançamento. O painel visual pode ter pouco uso no início.
+- **Rever se:** se uma conta mostrar que separar as buscas prontas do painel economiza tempo, sem quebrar o guia de investigação
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa do painel antes do lançamento. Ela não serve só para ver gráficos. Ela também guarda as buscas prontas que o guia de investigação de falhas usa, e outras três tarefas dependem desse guia. O pedido de adiar critica excesso de avisos, mas esta tarefa não cria avisos. Além disso, ela não entrou na lista de cortes da decisão sobre o nível de segurança. O que se perde: Gasto até 4 horas antes do lançamento numa tarefa que não traz função nova para a usuária. Rever se: uma conta mostrar que separar as buscas prontas do painel economiza tempo de verdade, sem quebrar o guia de investigação. Próximo passo: O desenvolvedor faz a tarefa no fim da fase de preparação da infraestrutura, como já está no plano. (#16)
+- **Wagner:** ainda não revisou.
+
+#### TASK-51: Manter a conferência automática de cada mudança no código, sem acesso à nuvem e provando que barra erros
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a conferência automática que roda a cada mudança no código, com até 8 horas de esforço. Ela confere qualidade, montagem, testes e contrato, os mesmos passos que o desenvolvedor roda no próprio computador. Assim, nenhum erro passa por esquecimento ou pressa. Ela não publica o sistema; isso fica em outras tarefas. A conferência não usa acesso à nuvem e só termina quando prova que barra uma mudança com erro.
+- **Risco de tirar:** Custa até 8 horas para um único desenvolvedor e mantém dois fluxos automáticos separados, com mais manutenção.
+- **Rever se:** Se mais de uma pessoa passar a mexer no código, ou se os padrões internos aceitarem um fluxo automático único.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com um texto fiel a ela. O texto anterior dizia que ela garante a publicação segura do sistema. Na verdade, ela só confere de forma automática cada mudança no código; a publicação fica em outras tarefas. A lista de tarefas também se contradiz com o desenho da infraestrutura num ponto de segurança. Mantenho até 8 horas porque a tarefa está no caminho que define o prazo da primeira fase. O que se perde: Não se corta nada. Perde-se um pouco de tempo para acertar o texto, e a ideia de um fluxo único fica para depois. Rever se: mais de uma pessoa passar a mexer no código, ou se os padrões internos aceitarem um fluxo automático único. Próximo passo: Corrigir na lista do projeto a parte que valida a infraestrutura e fazer a tarefa quando o plano liberar. (#16)
+- **Wagner:** ainda não revisou.
+
+#### TASK-53: Manter antes do lançamento o aviso semanal de atualizações das peças prontas do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a tarefa como está no plano. Ela mantém atualizadas as peças prontas que o sistema usa, com aviso semanal de correções de segurança. Ela faz parte da proteção que a decisão sobre segurança preservou, e um teste automático já escrito depende dela. Peço já o acesso que falta, para a tarefa não atrasar.
+- **Risco de tirar:** Gasto de até 4 horas antes do lançamento. Se o acesso que outra equipe precisa criar atrasar, a fase de preparação pode atrasar junto.
+- **Rever se:** se o acesso necessário não sair até o fim da fase de preparação, ou se o padrão de segurança aceitar uma checagem semanal mais simples
+- **Ichiro aprovou. Por quê:** Decido manter antes do lançamento a tarefa que avisa, toda semana, quando há versão nova das peças prontas que o sistema usa, inclusive correções de segurança. O pedido de adiar fala de entregas do sistema, que é outro assunto. Sem esta tarefa, um teste automático já escrito fica sem o que conferir, e a fase de preparação não fecha. Ela também não entrou na lista de cortes da decisão sobre segurança. O que se perde: Gasto até 4 horas antes do lançamento e dependo de um acesso que outra equipe ainda precisa criar. Rever se: esse acesso não sair até o fim da fase de preparação, ou se o padrão de segurança aceitar uma checagem semanal mais simples no lugar. Próximo passo: Pedir já o acesso necessário à outra equipe e fazer a tarefa na fase de preparação, como está no plano. (#16)
+- **Wagner:** ainda não revisou.
+
 #### TASK-244: Manter a trava que exige autorização registrada antes de qualquer operação no sistema em uso
 
 - **Recomendação:** Manter (versão 2)
@@ -575,6 +665,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Cada operação no sistema em uso fica um pouco mais lenta, porque exige registrar a autorização antes.
 - **Rever se:** Se o arquiteto aprovar por escrito outra trava automática que faça as mesmas conferências em toda execução.
 - **Ichiro aprovou. Por quê:** Decido manter a trava que bloqueia qualquer operação no sistema em uso sem uma autorização registrada. O parecer descreveu a tarefa errado e propôs um substituto que o arquiteto do projeto já recusou. Esse substituto não confere se a operação vai para o lugar certo nem limita os testes. Com uma pessoa só operando, essa conferência automática evita um erro grave por descuido. E 17 tarefas dependem dela, não 11. O que se perde: Deixo de economizar até 4 horas, que é o teto da estimativa, não uma medida. Rever se: o arquiteto aprovar por escrito outra trava que faça as mesmas conferências automáticas. Próximo passo: manter a tarefa como está no plano. (#10)
+- **Wagner:** ainda não revisou.
+
+#### TASK-54: Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O processo de publicação fica como está no plano, com suas 10 partes. A autorização para publicar é dada por escrito e conferida de forma automática, sem aprovação manual na ferramenta. Ficam a trava que exige o aval do encarregado de dados, a cópia de segurança antes de publicar e os limites da parte que mexe em dados. Isso importa porque a volta rápida à versão anterior desfaz o programa, mas não os dados. Qualquer corte futuro precisa listar cada parte que sai e o que a substitui.
+- **Risco de tirar:** A tarefa custa até 8 horas e pode ter partes que são excesso para o porte do sistema.
+- **Rever se:** Se um parecer novo listar cada parte que sai e o que a substitui, ou se a forma de autorizar a publicação for mudada por escrito.
+- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está no plano. O parecer pede uma aprovação manual que o projeto já recusou: hoje a autorização para publicar é dada por escrito e conferida de forma automática. Ele também não diz quais das 10 partes saem. Uma delas trava a publicação sem o aval do encarregado de dados. Outra faz a cópia de segurança antes de publicar. Cortar sem uma lista pode tirar proteções que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 3 horas, que não foi medida. Rever se: Quando um novo parecer listar cada parte que sai e o que a substitui. Próximo passo: Seguir a tarefa como está no plano, com as ligações para a cópia de segurança, os dados e a trava de produção. (#16)
 - **Wagner:** ainda não revisou.
 
 #### TASK-183: Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes
@@ -834,5 +934,25 @@ Horários em UTC.
 | 137 | 2026-12-23 06:14 | TASK-34 | v2 | Ichiro | aprovado | Decido manter as chaves próprias de proteção como estão no plano. A decisão geral sobre segurança manteve o nível atual e deixou esta tarefa fora dos cortes. As regras desse nível pedem chave própria para os registros e para a auditoria, e o arquiteto confirmou essas chaves. O parecer cita uma chave que não existe na tarefa. E a economia de horas não foi conferida. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma exceção às regras de segurança for aprovada e registrada, ou se uma auditoria pedir outra forma de organizar as chaves. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #15 |
 | 138 | 2026-12-23 06:14 | TASK-37 | v2 | Ichiro | nova versão | Manter os seis espaços de guarda de arquivos, todos privados e protegidos | #15 |
 | 139 | 2026-12-23 06:14 | TASK-37 | v2 | Ichiro | aprovado | Decido manter os seis espaços de guarda de arquivos previstos no plano. O parecer deixaria só dois. Os outros quatro guardam o histórico de auditoria, os registros de segurança e a base da própria estrutura. Nenhum documento diz para onde iriam. A decisão geral de segurança não liberou este corte. E o texto do parecer foi copiado de outra tarefa, sem falar do risco real. O que se perde: Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #15 |
+| 140 | 2026-12-23 06:15 | TASK-40 | v2 | Ichiro | nova versão | Manter a troca do segredo do sistema por roteiro automático | #16 |
+| 141 | 2026-12-23 06:15 | TASK-40 | v2 | Ichiro | aprovado | Decido manter a troca do segredo do sistema por um roteiro automático. As regras do nível de segurança mantido pedem isso. Também pedem uma troca rápida em caso de suspeita de vazamento. Fazer à mão, sem roteiro escrito, cria risco de erro e de derrubar o sistema. A troca se repete a cada três meses, então o trabalho manual não acaba. O texto do parecer foi copiado de outra tarefa. O que se perde: Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma exceção às regras de segurança for aprovada, ou se o roteiro automático se mostrar caro demais de manter. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #16 |
+| 142 | 2026-12-23 06:15 | TASK-42 | v2 | Ichiro | nova versão | Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados | #16 |
+| 143 | 2026-12-23 06:15 | TASK-42 | v2 | Ichiro | aprovado | Decido manter as funções que rodam o sistema, mas não com o texto anterior. Sem elas o sistema não funciona. O texto anterior mandava soltar a ligação com a tarefa que registra quem mexeu nos dados, e eu decidi manter essa tarefa. Ele também mandava executar logo, contra a pausa. A nova versão corrige os dois pontos e faz a ida ao ar esperar a decisão sobre a rede do banco. O que se perde: Nada do conteúdo. Só se perde a pressa: a tarefa espera o plano ficar pronto. Rever se: o time crescer, surgirem mais ambientes, ou for aprovado o corte da tarefa de registro de acesso aos dados. Próximo passo: Esperar o plano de implementação e a decisão sobre a rede do banco. | #16 |
+| 144 | 2026-12-23 06:15 | TASK-43 | v2 | Ichiro | nova versão | Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login | #16 |
+| 145 | 2026-12-23 06:15 | TASK-43 | v2 | Ichiro | aprovado | Decido manter a porta de entrada do sistema, mas não com o texto atual. O texto manda executar como está na lista de tarefas, e essa lista ainda usa um padrão de endereços diferente do que já foi decidido. Executar assim garante retrabalho. A lista também deixa de fora o limite de tentativas no login, previsto na regra de segurança. A nova versão exige as duas correções antes de executar. O que se perde: Nada da tarefa. Só se perde a pressa: ela espera a correção dos endereços na lista e o fechamento do plano. Rever se: o time crescer, surgirem mais ambientes, ou o padrão de endereços mudar por nova decisão. Próximo passo: Corrigir os endereços e o limite de login desta tarefa no plano de implementação. | #16 |
+| 146 | 2026-12-23 06:15 | TASK-45 | v2 | Ichiro | nova versão | Manter um canal único de avisos por e-mail para problemas do sistema | #16 |
+| 147 | 2026-12-23 06:15 | TASK-45 | v2 | Ichiro | aprovado | Decido manter o canal único de avisos por e-mail. Ele é simples, barato e basta para o tamanho do sistema. Não aprovo o texto atual porque ele fala como se estivesse cortando alarmes, quando a tarefa só cria o canal e os alarmes ficam em outra tarefa. Ele também manda executar logo, contra a pausa até o plano fechar. A nova versão diz o que a tarefa faz de verdade. O que se perde: Nada da tarefa. Só se perde a pressa: ela espera o plano fechar. Rever se: um problema passar despercebido, o volume crescer muito ou o responsável ficar ausente por longo tempo. Próximo passo: Fazer a tarefa quando o plano liberar e ajustar as ligações com os alarmes que saírem. | #16 |
+| 148 | 2026-12-23 06:15 | TASK-46 | v2 | Ichiro | nova versão | Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados | #16 |
+| 149 | 2026-12-23 06:15 | TASK-46 | v2 | Ichiro | aprovado | Decido manter a tarefa, mas com um texto que a descreve de verdade. O texto anterior falava de cortar alarmes, que é outro assunto, e apontava o lugar errado da lista de tarefas. A tarefa real dá prazo de validade e proteção por chave aos registros do sistema. Os prazos estão no documento de requisitos e já têm o aval do encarregado de dados. Custa até 2 horas e evita registros guardados para sempre. O que se perde: Nada da tarefa se perde. Só se gasta um pouco de tempo para acertar o texto e o critério de aceite. Rever se: os prazos de guarda exigidos mudarem, se o custo de guardar os registros subir ou se o volume do sistema crescer muito. Próximo passo: Atualizar a descrição e o critério de aceite da tarefa na lista do projeto. | #16 |
+| 150 | 2026-12-23 06:15 | TASK-47 | v2 | Ichiro | nova versão | Manter os doze alarmes do plano até um parecer novo mostrar quais são repetidos | #16 |
+| 151 | 2026-12-23 06:15 | TASK-47 | v2 | Ichiro | aprovado | Decido manter os doze alarmes do plano. A lista do parecer não bate com a tarefa: dois dos cinco alarmes que ele manteria nem fazem parte dela. O corte também tiraria alarmes que garantem que os avisos cheguem a quem cuida do sistema. A decisão geral de segurança não incluiu esta tarefa nos cortes. E o ganho é de uma hora, sem confirmação. O que se perde: Não ganhamos a cerca de 1 hora que o parecer previa. Não consegui confirmar esse número no plano. Rever se: um parecer novo mostrar, alarme por alarme, quais são repetidos, ou se alarmes demais forem ignorados no uso real. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #16 |
+| 152 | 2026-12-23 06:15 | TASK-50 | v2 | Ichiro | nova versão | Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas | #16 |
+| 153 | 2026-12-23 06:15 | TASK-50 | v2 | Ichiro | aprovado | Decido manter a tarefa do painel antes do lançamento. Ela não serve só para ver gráficos. Ela também guarda as buscas prontas que o guia de investigação de falhas usa, e outras três tarefas dependem desse guia. O pedido de adiar critica excesso de avisos, mas esta tarefa não cria avisos. Além disso, ela não entrou na lista de cortes da decisão sobre o nível de segurança. O que se perde: Gasto até 4 horas antes do lançamento numa tarefa que não traz função nova para a usuária. Rever se: uma conta mostrar que separar as buscas prontas do painel economiza tempo de verdade, sem quebrar o guia de investigação. Próximo passo: O desenvolvedor faz a tarefa no fim da fase de preparação da infraestrutura, como já está no plano. | #16 |
+| 154 | 2026-12-23 06:15 | TASK-51 | v2 | Ichiro | nova versão | Manter a conferência automática de cada mudança no código, sem acesso à nuvem e provando que barra erros | #16 |
+| 155 | 2026-12-23 06:15 | TASK-51 | v2 | Ichiro | aprovado | Decido manter a tarefa, mas com um texto fiel a ela. O texto anterior dizia que ela garante a publicação segura do sistema. Na verdade, ela só confere de forma automática cada mudança no código; a publicação fica em outras tarefas. A lista de tarefas também se contradiz com o desenho da infraestrutura num ponto de segurança. Mantenho até 8 horas porque a tarefa está no caminho que define o prazo da primeira fase. O que se perde: Não se corta nada. Perde-se um pouco de tempo para acertar o texto, e a ideia de um fluxo único fica para depois. Rever se: mais de uma pessoa passar a mexer no código, ou se os padrões internos aceitarem um fluxo automático único. Próximo passo: Corrigir na lista do projeto a parte que valida a infraestrutura e fazer a tarefa quando o plano liberar. | #16 |
+| 156 | 2026-12-23 06:15 | TASK-53 | v2 | Ichiro | nova versão | Manter antes do lançamento o aviso semanal de atualizações das peças prontas do sistema | #16 |
+| 157 | 2026-12-23 06:15 | TASK-53 | v2 | Ichiro | aprovado | Decido manter antes do lançamento a tarefa que avisa, toda semana, quando há versão nova das peças prontas que o sistema usa, inclusive correções de segurança. O pedido de adiar fala de entregas do sistema, que é outro assunto. Sem esta tarefa, um teste automático já escrito fica sem o que conferir, e a fase de preparação não fecha. Ela também não entrou na lista de cortes da decisão sobre segurança. O que se perde: Gasto até 4 horas antes do lançamento e dependo de um acesso que outra equipe ainda precisa criar. Rever se: esse acesso não sair até o fim da fase de preparação, ou se o padrão de segurança aceitar uma checagem semanal mais simples no lugar. Próximo passo: Pedir já o acesso necessário à outra equipe e fazer a tarefa na fase de preparação, como está no plano. | #16 |
+| 158 | 2026-12-23 06:15 | TASK-54 | v2 | Ichiro | nova versão | Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática | #16 |
+| 159 | 2026-12-23 06:15 | TASK-54 | v2 | Ichiro | aprovado | Decido não aprovar e manter a tarefa como está no plano. O parecer pede uma aprovação manual que o projeto já recusou: hoje a autorização para publicar é dada por escrito e conferida de forma automática. Ele também não diz quais das 10 partes saem. Uma delas trava a publicação sem o aval do encarregado de dados. Outra faz a cópia de segurança antes de publicar. Cortar sem uma lista pode tirar proteções que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 3 horas, que não foi medida. Rever se: Quando um novo parecer listar cada parte que sai e o que a substitui. Próximo passo: Seguir a tarefa como está no plano, com as ligações para a cópia de segurança, os dados e a trava de produção. | #16 |
 
 <!-- registro:fim -->
