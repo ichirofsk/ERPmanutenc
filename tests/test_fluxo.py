@@ -101,6 +101,18 @@ class Fluxo(unittest.TestCase):
         self.assertEqual([l["n"] for l in reg], [1, 2])
         self.assertEqual(reg[-1]["decisao"], "reprovado")
 
+    def test_um_decide_o_outro_revisa(self):
+        et = lambda: (lambda c, par, reg: estado(next(p for p in par if p["id"] == "DEC-04"), reg, c)["etapa"])(*carregar(self.d))
+        self.assertEqual(et(), "a decidir")
+        processar(self.d, [iss(1, "aprovado DEC-04 v1")])
+        self.assertEqual(et(), "em revisão")
+        md = (self.d / "DECISOES.md").read_text("utf-8")
+        self.assertIn("- Em revisão: 1", md)
+        self.assertIn("### Em revisão", md)
+        self.assertIn("ainda não revisou", md)
+        processar(self.d, [iss(2, "aprovado DEC-04 v1", "w")])
+        self.assertIsNone(et())
+
     def test_voto_igual_nao_repete(self):
         processar(self.d, [iss(1, "aprovado DEC-01 v1")])
         processar(self.d, [iss(2, "aprovado DEC-01 v1\naprovado DEC-03 v1")])

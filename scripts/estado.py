@@ -30,7 +30,7 @@ def ler_registro(md):
 
 
 def estado(p, registro, cfg):
-    """aberto: falta voto. fechado: todos aprovaram. reprovado: todos reprovaram. divergencia: votos opostos."""
+    """O primeiro decisor da lista decide; o outro revisa. aberto: falta voto. fechado: todos aprovaram. reprovado: todos reprovaram. divergencia: votos opostos."""
     votos = {}
     for l in registro:  # o último voto de cada um vale
         if l["parecer"] == p["id"] and l["versao"] == p["versao"] and l["decisao"] in ("aprovado", "reprovado"):
@@ -44,7 +44,8 @@ def estado(p, registro, cfg):
         e = "divergencia"
     else:
         e = "fechado" if ds == {"aprovado"} else "reprovado"
-    return dict(estado=e, votos=votos, falta=falta, versao=p["versao"])
+    etapa = None if e != "aberto" else "a decidir" if nomes[0] in falta else "em revisão"
+    return dict(estado=e, etapa=etapa, votos=votos, falta=falta, versao=p["versao"])
 
 
 def rotulo(p, est, estados):
@@ -54,7 +55,7 @@ def rotulo(p, est, estados):
         lado = lambda d: " e ".join(q for q, v in est["votos"].items() if v["decisao"] == d)
         return f"divergência: {lado('aprovado')} aprova, {lado('reprovado')} não aprova. Vão alinhar em conversa"
     if est["estado"] == "aberto":
-        return "aguardando " + " e ".join(est["falta"])
+        return f"{est['etapa']} ({est['falta'][0]})"
     c = p.get("condicao")
     # a condição vale para o texto que existia quando ela foi escrita: outra versão pode decidir o contrário
     if c and estados.get(c, {}).get("versao", 1) != p.get("condicao_versao", 1):
@@ -73,7 +74,7 @@ def main():
     cfg, par, reg = carregar(o.raiz)
     es = {p["id"]: estado(p, reg, cfg) for p in par}
     cont = {k: sum(e["estado"] == k for e in es.values()) for k in ("fechado", "aberto", "divergencia", "reprovado")}
-    print(f"{len(par)} pareceres: {cont['fechado']} aprovados pelos dois, {cont['aberto']} abertos, {cont['divergencia']} em divergência, {cont['reprovado']} reprovados pelos dois. Último registro: nº {reg[-1]['n'] if reg else 0}")
+    print(f"{len(par)} pareceres: {cont['fechado']} aprovados pelos dois, {sum(e['etapa'] == 'a decidir' for e in es.values())} a decidir, {sum(e['etapa'] == 'em revisão' for e in es.values())} em revisão, {cont['divergencia']} em divergência, {cont['reprovado']} reprovados pelos dois. Último registro: nº {reg[-1]['n'] if reg else 0}")
     if o.desde is None:
         return
     novas = [l for l in reg if l["n"] > o.desde]
@@ -89,7 +90,7 @@ def main():
         if p:
             print(f"  Estado agora: {rotulo(p, es[p['id']], es)}")
             if o.para and o.para in es[p["id"]]["falta"]:
-                print(f"  Falta o voto de {o.para}")
+                print(f"  {'Falta a decisão' if es[p['id']]['etapa'] == 'a decidir' else 'Falta a revisão'} de {es[p['id']]['falta'][0]}")
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ Agrupe as linhas do mesmo parecer e mostre, nesta ordem: as divergências, o que
 
 - **ID e título**, com a proposta;
 - **o que mudou**: quem decidiu, o quê e o motivo, se houver;
-- **estado agora**: fechado, aguardando alguém, em divergência ou reprovado pelos dois;
+- **estado agora**: fechado, a decidir (falta Ichiro), em revisão (falta Wagner), em divergência ou reprovado pelos dois;
 - **o que isso pede de Wagner**: votar, escrever uma nova proposta ou nada.
 
 Regras do estado: fechado = Ichiro e Wagner aprovaram a versão atual; divergência = um aprovou e o outro não; reprovado = os dois não aprovaram; vale o último voto de cada um; uma versão nova zera os votos; se o parecer tem `condicao`, ele só vale quando a condição também fechar.
