@@ -1145,6 +1145,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
 - **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
 - **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a consulta de notas e do total em aberto como está. É a função que mostra à usuária o que ainda falta receber, o coração da planilha atual. Ela não depende de nenhuma regra ainda em disputa. Os ajustes de endereço e de momento de execução já estão cobertos por decisões gerais. O ponto fraco é o custo de 8 horas, que pode cair se a usuária precisar de menos filtros.
+  - A favor: É a função mais usada para largar a planilha.
+  - A favor: Não depende de regras em disputa.
+  - A favor: Serve de base para a segunda forma de consulta já mantida no plano.
+  - Contra: Custa o dobro das outras tarefas e o plano não explica por quê.
+  - Contra: Não há prova de que todos os filtros sejam necessários no início.
+  - Objeção mais forte: O texto manda seguir o plano como está, e o plano ainda tem endereços fora do padrão, além de não citar a pausa geral. Resposta: A correção dos endereços foi decidida para o plano em si, então seguir o plano corrigido resolve. A pausa geral vale para todas as tarefas e não precisa ser repetida em cada parecer.
 - **Ichiro aprovou. Por quê:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. (#18)
 - **Wagner:** ainda não revisou.
 
