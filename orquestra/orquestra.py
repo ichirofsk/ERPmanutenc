@@ -297,7 +297,7 @@ def publicar(fins, cfg):
     """Põe a análise em pareceres.json e DECISOES.md e envia. Não cria voto nem mexe no registro."""
     bons = []
     for d in fins:
-        pub = {"sugestao": d["sugestao"], "confianca": d["confianca"], "rodadas": d["rodadas"], **d["publico"], "nova_versao": d["nova_versao"]}
+        pub = {"sugestao": d["sugestao"], "confianca": d["confianca"], "rodadas": d["rodadas"], "depende_de_resposta": d.get("depende_de_resposta", True), **d["publico"], "nova_versao": d["nova_versao"]}
         if protege(json.dumps(pub, ensure_ascii=False), cfg) != json.dumps(pub, ensure_ascii=False):
             print(f"    {d['id']}: NÃO publicado, porque o texto cita dado interno. Está em dados/dossies/{d['id']}.md")
         else:

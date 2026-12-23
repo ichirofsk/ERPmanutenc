@@ -6,6 +6,9 @@ subprocess.run(["git", "init", "-q", "--bare", "-b", "main", T / "remoto"], chec
 subprocess.run(["git", "clone", "-q", T / "remoto", T / "site"], check=True, capture_output=True)
 for f in ("pareceres.json", "DECISOES.md", "config.json"):
     shutil.copy(R / f, T / "site")
+# as análises já publicadas não podem mudar o resultado dos testes
+_p = [{k: v for k, v in p.items() if k != "analise"} for p in json.loads((R / "pareceres.json").read_text("utf-8"))]
+(T / "site/pareceres.json").write_text(json.dumps(_p, ensure_ascii=False), "utf-8")
 for c in (["config", "user.name", "t"], ["config", "user.email", "t@t"], ["checkout", "-qB", "main"], ["add", "."], ["commit", "-qm", "i"], ["push", "-q", "origin", "main"]):
     subprocess.run(["git", "-C", T / "site", *c], check=True, capture_output=True)
 os.environ["ORQ_RAIZ"], os.environ["ORQ_DADOS"] = str(T / "site"), str(T / "dados")

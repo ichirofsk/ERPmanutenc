@@ -23,6 +23,14 @@ class Fluxo(unittest.TestCase):
         c, p, r = carregar(self.d)
         return estado(next(x for x in p if x["id"] == i), r, c)["estado"]
 
+    def test_analise_incerta_pede_resposta(self):
+        c, par, reg = carregar(self.d)
+        base = dict(rodadas=1, defesa="d", pros=[], contras=[], objecao_mais_forte="o", resposta="r", nova_versao=None)
+        for p, (s, conf) in zip(par, [("aprovar", "alta"), ("falta informacao", "media"), ("nao aprovar", "baixa"), ("nao aprovar", "media")]):
+            p["analise"] = dict(base, sugestao=s, confianca=conf)
+        par[3]["analise"]["depende_de_resposta"] = True
+        self.assertIn(f"precisam da resposta de uma pessoa: 3 ({par[1]['id']}, {par[2]['id']}, {par[3]['id']})", montar(c, par, reg))
+
     def test_dois_votos_fecham(self):
         processar(self.d, [iss(1, "aprovado DEC-01 v1")])
         self.assertEqual(self.est("DEC-01"), "aberto")

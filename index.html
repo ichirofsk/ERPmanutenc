@@ -36,7 +36,7 @@ header{background:var(--band);color:#fff;padding-block:clamp(32px,5vw,64px) clam
 <style>#como{background:var(--card);border-bottom:1px solid var(--line);padding-block:28px}#como h2{font-size:24px;margin-bottom:16px}#como ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px}#como h3{font-size:17px;margin-bottom:4px}#como p{font-size:15px;color:var(--mut)}#como details{margin-top:18px}#como dl{margin-top:8px}@media(max-width:860px){#como ol{grid-template-columns:1fr 1fr}}@media(max-width:480px){#como ol{grid-template-columns:1fr}}</style>
 <section id="como"><div class="w"><h2>Como uma decisão é tomada</h2><ol>
 <li><h3>Parecer</h3><p>Cada card traz uma recomendação, a defesa dela e o que se perde.</p></li>
-<li><h3>Debate</h3><p>Agentes de IA buscam fatos e tentam derrubar a recomendação. Eles não votam.</p></li>
+<li><h3>Debate</h3><p>Agentes de IA buscam fatos e tentam derrubar a recomendação. A análise não é voto. Um agente só envia o voto de quem autorizou, pela conta da própria pessoa.</p></li>
 <li><h3>Voto</h3><p>Ichiro e Wagner aprovam ou não, cada um com a própria conta do GitHub, e dizem por quê.</p></li>
 <li><h3>Registro</h3><p>Tudo fica em <a href="https://github.com/ichirofsk/ERPmanutenc/blob/main/DECISOES.md">DECISOES.md</a>. Só vale o que os dois aprovaram.</p></li></ol>
 <details><summary>O que significa cada recomendação</summary><dl><dt><span class="p Decidir">Decidir</span></dt><dd>Escolha geral, que afeta várias tarefas. O card diz o que aprovar significa.</dd><dt><span class="p Manter">Manter</span></dt><dd>Fazer a tarefa como está no plano.</dd><dt><span class="p Simplificar">Simplificar</span></dt><dd>Fazer com um escopo menor.</dd><dt><span class="p Cortar">Cortar</span></dt><dd>Tirar do plano de vez.</dd><dt><span class="p Adiar">Adiar</span></dt><dd>Deixar para depois do lançamento.</dd></dl></details></div></section>
@@ -65,7 +65,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:15px;mi
 .st{font-size:14px;color:var(--mut)}.st b{color:var(--ink)}.er{color:var(--hot);font-size:14px;font-weight:600}
 @media(max-width:760px){article{grid-template-columns:minmax(0,1fr);padding:18px 16px}.v{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:4px}}
 </style>
-<main class="w"><div id="al" hidden><b id="at2"></b><button data-aba="div">Ver divergências</button></div><div class="top"><p id="cont" aria-live="polite"></p><span><button id="bulk">Aprovar os desta lista</button> <button id="nv">Nova decisão</button></span></div>
+<main class="w"><div id="al" hidden><b id="at2"></b><button data-aba="div">Ver divergências</button></div><div class="top"><p id="cont" aria-live="polite"></p><span><button id="sug" hidden></button> <button id="bulk">Aprovar os desta lista</button> <button id="nv">Nova decisão</button></span></div>
 <style>#form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px;margin-block:12px}#form label{display:grid;gap:4px;font-weight:600;font-size:15px}#form h2{font-size:24px}#form div{display:flex;gap:8px;flex-wrap:wrap}</style>
 <form id="form" hidden><h2 id="ft">Nova decisão</h2><p id="fx">Público: não escreva nomes de clientes, domínios, contas ou detalhes de segurança.</p>
 <label>Título<input id="n-titulo" maxlength="160" required></label>
@@ -100,7 +100,10 @@ function estado(p){
   const ds=new Set(Object.values(v).map(x=>x.d));
   return{v,falta,e:falta.length?'aberto':ds.size>1?'divergencia':ds.has('aprovado')?'fechado':'reprovado'};
 }
-let ABAS={};const montaAbas=()=>ABAS={abe:['Em aberto',p=>E[p.id].e=='aberto'],...Object.fromEntries(D.map(n=>['f-'+n,[`Falta o ${n}`,p=>E[p.id].e=='aberto'&&E[p.id].falta.includes(n)]])),div:['Divergências',p=>E[p.id].e=='divergencia'],rep:['Reprovados',p=>E[p.id].e=='reprovado'],fec:['Aprovados',p=>E[p.id].e=='fechado'],tod:['Todos',()=>true]};
+// a análise não bastou: fica sem marcar até uma pessoa responder
+const incerta=p=>!!p.analise&&(p.analise.sugestao=='falta informacao'||p.analise.confianca=='baixa'||!!p.analise.depende_de_resposta);
+const marcaveis=()=>P.filter(p=>p.analise&&!incerta(p)&&E[p.id].e=='aberto'&&r[p.id]?.v!=p.versao);
+let ABAS={};const montaAbas=()=>ABAS={abe:['Em aberto',p=>E[p.id].e=='aberto'],voc:['Precisa de resposta',p=>E[p.id].e=='aberto'&&incerta(p)],...Object.fromEntries(D.map(n=>['f-'+n,[`Falta o ${n}`,p=>E[p.id].e=='aberto'&&E[p.id].falta.includes(n)]])),div:['Divergências',p=>E[p.id].e=='divergencia'],rep:['Reprovados',p=>E[p.id].e=='reprovado'],fec:['Aprovados',p=>E[p.id].e=='fechado'],tod:['Todos',()=>true]};
 const RX={Decidir:'Escolhas gerais que vocês precisam fazer. Cada uma diz o que aprovar significa.',Manter:'Eu faria a tarefa como está no plano.',Simplificar:'Eu faria a tarefa com um escopo menor.',Cortar:'Eu tiraria a tarefa do plano de vez.',Adiar:'Eu deixaria a tarefa para depois do lançamento.'};
 const base=()=>{const q=$('q').value.toLowerCase(),f=$('fase').value;return P.filter(p=>ABAS[aba][1](p)&&(!f||p.fase==f)&&(!q||[p.id,p.titulo,p.motivo,p.argumento,p.para_agente].join(' ').toLowerCase().includes(q)))},lista=()=>base().filter(p=>!rec||p.proposta==rec);
 const rasc=()=>Object.entries(r).filter(([i,x])=>P.some(p=>p.id==i&&p.versao==x.v));
@@ -152,6 +155,7 @@ function desenha(){
   const so=(k,a)=>a.reduce((n,p)=>n+(p[k]||0),0),hs=lista();
   $('rx').textContent=rec?RX[rec]+(rec!='Decidir'&&hs.length?` Horas destas tarefas: ${so('antes',hs)} hoje, ${so('depois',hs)} na proposta.`:''):'';
   const l=lista();$('cont').textContent=l.length?`${l.length} ${l.length==1?'parecer':'pareceres'}`:'';
+  const mk=marcaveis().length;$('sug').hidden=!mk;$('sug').textContent=`Marcar as sugestões confiáveis (${mk})`;
   $('bulk').hidden=!l.length||/^(fec|rep|div|tod)$/.test(aba);
   const nd=P.filter(ABAS.div[1]).length;$('ex').hidden=aba!='div'||!nd;$('al').hidden=!nd||aba=='div';$('at2').textContent=`${nd} ${nd==1?'parecer em divergência':'pareceres em divergência'}`;
   let f='';$('ls').innerHTML=l.map(p=>(p.fase!=f?`<h2>${esc(f=p.fase)}</h2>`:'')+cartao(p)).join('')||`<p style="padding:40px 0">${aba=='div'?'Nenhuma divergência. Quando um aprovar e o outro não, o parecer aparece aqui.':aba=='rep'?'Nenhum parecer reprovado pelos dois.':aba=='fec'?'Nenhum parecer aprovado pelos dois ainda.':/^(abe|f-)/.test(aba)&&!$('q').value&&!rec&&!$('fase').value?'Nada pendente aqui.':'Nada encontrado com esses filtros.'}</p>`;
@@ -183,6 +187,7 @@ document.addEventListener('click',e=>{
   else if(b.target=='_blank');
   else if(d.ir||/^#(TASK|DEC)-\d+$/.test(b.getAttribute('href')||'')){const i=(d.ir||b.getAttribute('href').slice(1));if(!$(i)){aba='tod';$('q').value=$('fase').value=rec='';desenha()}}
   else if(b.id=='bulk'){const l=lista().filter(p=>r[p.id]?.d!==0||r[p.id].v!=p.versao);if(!bulkOk){bulkOk=true;b.textContent=`Confirmar: aprovar ${l.length}`}else{for(const p of l)r[p.id]={v:p.versao,d:1,m:''};desenha()}}
+  else if(b.id=='sug'){for(const p of marcaveis()){const s=p.analise.sugestao=='aprovar';r[p.id]={v:p.versao,d:s?1:0,m:s?'':p.analise.defesa.slice(0,500)}}desenha()}
   else if(b.id=='nv')formulario();else if(b.id=='fc')$('form').hidden=true;
   else if(b.id=='cpt')copia(b,pacotes().flat().map(x=>x[1]).join('\n'));
   else if(b.id=='cpn')copia(b,corpoNovo);
