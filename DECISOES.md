@@ -297,14 +297,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter as varreduras de segurança como estão no plano. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível e deixou esta tarefa fora dos cortes. As varreduras que sairiam olham código e configuração que continuam existindo. Elas também são exigidas para liberar o sistema para uso. Poupar duas horas não compensa. O que se perde: Deixo de poupar duas horas nesta tarefa. Rever se: o nível de segurança do projeto mudar por uma nova decisão geral. Próximo passo: Manter a tarefa como está no plano, sem reescrever o backlog. (#10)
 - **Wagner:** ainda não revisou.
 
-#### TASK-172: Manter o registro, fora do sistema, de quem grava nos dados de auditoria, notas e clientes
+#### TASK-172: Manter o registro de quem grava nos dados e resolver antes uma contradição do plano
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Manter (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O registro guarda quem escreve nas tabelas de dados sensíveis, inclusive por fora do sistema. Ele é uma das proteções do plano e é base de um aviso de escrita indevida. Não é repetição de outra tarefa, por isso fica no plano.
-- **Risco de tirar:** Custa 4 horas e uma aplicação manual única. Se for mal aplicado, o aviso que depende dele não funciona.
-- **Rever se:** Se quem responde pela arquitetura aprovar outra proteção equivalente.
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela não é uma trilha extra de alarmes, como dizia o pedido de corte. Ela guarda, fora do sistema, o registro de quem grava nos dados de auditoria, notas e clientes. Esse registro é uma das proteções combinadas do plano. A regra geral de manter o nível atual e cortar só o que está repetido não inclui esta tarefa. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem responde pela arquitetura aprovar outra proteção equivalente. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências e testes. (#9)
+- **Por que esta recomendação:** O registro de quem grava nas tabelas sensíveis continua, porque um aviso de escrita indevida depende dele. Mas achei uma contradição: a tarefa confere uma trilha que só é criada em outra, depois dela. Além disso, a especificação descreve esta parte com outro conteúdo. Quem responde pela arquitetura precisa dizer qual versão vale antes da execução.
+- **Risco de tirar:** Custa 4 horas e uma aplicação manual única. Enquanto a contradição não for resolvida, a tarefa fica parada.
+- **Rever se:** quem responde pela arquitetura aprovar outra proteção equivalente
+- **Ichiro aprovou. Por quê:** Mantenho a tarefa, porque ela mostra quem mexeu nos dados por fora do sistema. Mas o plano se contradiz sobre o que ela faz e quando. Não quero escolher sozinho um ponto de arquitetura, então deixo a pergunta escrita e a execução espera a resposta. O que se perde: Nada do plano. A tarefa só espera uma resposta. Rever se: Quem responde pela arquitetura aprovar outra proteção equivalente. Próximo passo: Perguntar a quem responde pela arquitetura qual versão vale. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-19: Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem
@@ -367,14 +367,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela cria um teto de permissões para as automações do projeto. Esse teto impede, por exemplo, que uma automação desligue o registro de auditoria, mesmo por erro. Ele é uma das proteções combinadas do plano. O próprio pedido de corte mandava conferir antes com quem administra a conta, e isso não foi feito. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem responde pela arquitetura aprovar outra trava equivalente. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências e testes. (#10)
 - **Wagner:** ainda não revisou.
 
-#### TASK-25: Manter as permissões dos papéis do assistente automático até haver proposta própria de redução
+#### TASK-25: Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa completa as permissões dos papéis que outra tarefa cria. Seis tarefas dependem dela, e sem ela os passos que pedem permissão nova param. Uma redução de papéis só faz sentido revisando criação e permissões juntas.
-- **Risco de tirar:** Custa 8 horas e pode manter papéis que um projeto pequeno não usa.
-- **Rever se:** Quando houver proposta própria que revise juntas a criação e as permissões dos papéis, com base no que as tarefas dependentes realmente exigem.
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O pedido de corte dizia que um papel só de leitura bastava, mas a tarefa citada é a que cria todos os papéis, não um papel de leitura. Esta tarefa dá a esses papéis as permissões de que precisam. Sem ela, os passos que pedem permissão nova ficam parados, e seis tarefas dependem dela. Enxugar os papéis pode fazer sentido, mas numa proposta própria que revise junto a criação deles. O que se perde: Ficam no plano 8 horas de trabalho que o corte economizaria. Rever se: uma proposta própria reduzir os papéis já na criação, mostrando que as tarefas dependentes funcionam com menos. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências. (#10)
+- **Por que esta recomendação:** A tarefa fala em seis papéis de acesso, mas as permissões de dois deles já são feitas em outras duas tarefas. Aqui sobram quatro. Reservar tempo para os seis conta o mesmo trabalho duas vezes. Nenhum papel sai e nenhuma permissão muda.
+- **O que se perde:** As 5 horas são estimativa, pela proporção dos papéis. Juntar as partes prontas também gasta algum tempo.
+- **Rever se:** a quantidade de papéis mudar, ou o tempo real passar de 5 horas
+- **Ichiro aprovou. Por quê:** Decido manter os seis papéis e ajustar as horas. Antes eu disse que uma redução pedia olhar criação e permissões juntas. Olhei: as permissões de dois papéis já são o trabalho de outras duas tarefas. Aqui ficam só as quatro restantes. O que se perde: A folga de tempo contada duas vezes. Nenhum controle de acesso sai. Rever se: A quantidade de papéis mudar, ou o tempo real passar de 5 horas. Próximo passo: Fazer as duas tarefas que entregam as permissões prontas antes desta. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-26: Manter as travas de acesso do processo automático de publicação como estão no plano
@@ -397,14 +397,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a trilha de auditoria própria do sistema, como está no plano. A proposta depende da decisão geral de manter o nível de segurança, mas essa decisão não lista esta tarefa entre os cortes. A ideia de reaproveitar outra trilha já foi analisada e descartada no projeto. A regra pede um registro que nem quem administra consegue editar. Dez tarefas dependem desta. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outra trilha que cumpra formalmente todas as exigências, ou se o volume crescer muito. Próximo passo: Executar a tarefa como está no plano, mantendo antes dela a verificação técnica já prevista. (#15)
 - **Wagner:** ainda não revisou.
 
-#### TASK-28: Manter o canal de alertas de segurança, a chave da auditoria e o alerta de orçamento
+#### TASK-28: Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa cria três coisas: o canal que recebe alertas graves de segurança, a chave que protege os registros de auditoria e o alerta de orçamento mensal. Os alertas graves são poucos e só tocam em caso sério. A tarefa fica na fase em que já está, antes das tarefas que dependem dela.
-- **Risco de tirar:** A tarefa custa 4 horas e há um canal de alertas a mais para cuidar.
-- **Rever se:** os alertas de segurança gerarem ruído frequente, ou surgir proposta de canal único criado nesta mesma fase
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira: o canal de alertas de segurança, a chave que protege a auditoria e o alerta de orçamento. Ao manter só o orçamento, a proposta apaga sem avisar a chave da auditoria e deixa sem destino alertas graves, que só tocam em caso sério. Ela também faz esta tarefa esperar outra que vem duas fases depois, o que trava o plano. Cinco tarefas dependem desta. O que se perde: Deixo de economizar até 3 horas nesta tarefa. Rever se: os alertas de segurança gerarem ruído frequente, ou se surgir proposta de canal único criado nesta mesma fase. Próximo passo: Executar a tarefa como está no plano, com canal de segurança, chave da auditoria e alerta de orçamento. (#15)
+- **Por que esta recomendação:** O canal que recebe alertas graves e o aviso de orçamento ficam. A chave que protege o canal também aparece em outra tarefa, que cria todas as chaves do sistema. Duas tarefas criando a mesma chave dá erro na montagem. Deixo a chave com um dono só e corrijo a ordem: primeiro a chave, depois o canal.
+- **O que se perde:** As 3 horas são estimativa. O canal passa a esperar a tarefa das chaves ficar pronta.
+- **Rever se:** os alertas gerarem ruído frequente, ou surgir proposta de canal único
+- **Ichiro aprovou. Por quê:** Mantenho o canal e o aviso de orçamento. Encontrei um erro no plano: a mesma chave aparece em duas tarefas, e o canal não esperava por ela. Escolho a tarefa das chaves como dona, acerto a ordem e tiro 1 hora daqui. O que se perde: Nada. A chave continua no plano, em um lugar só. Rever se: Os alertas gerarem ruído frequente, ou surgir proposta de canal único. Próximo passo: Colocar a tarefa das chaves antes desta na ordem. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-29: Manter os registros de segurança com cópia protegida contra apagamento por um ano
@@ -417,14 +417,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a cópia dos registros de segurança que ninguém consegue apagar antes do prazo. As regras do projeto pedem registro que não pode ser alterado, guardado por um ano. A proposta depende da decisão geral de manter o nível de segurança, que não liberou este corte. O argumento dela fala de alarmes e não trata do risco de alguém com acesso indevido apagar as provas. Cinco tarefas usam o local de guarda criado aqui. O que se perde: Deixo de economizar 3 horas nesta tarefa. Rever se: houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros. Próximo passo: Executar a tarefa como está no plano, com a cópia protegida contra apagamento. (#15)
 - **Wagner:** ainda não revisou.
 
-#### TASK-30: Manter os dois avisos de segurança da conta no próprio projeto
+#### TASK-30: Manter os dois avisos de segurança da conta, com 2 horas
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os dois avisos cobrem situações graves que não ocorrem no uso normal, então não geram barulho. Ficam no próprio projeto e não há confirmação de cobertura em outro lugar. O custo mensal é quase zero.
-- **Risco de tirar:** Custa 4 horas. Se ninguém agir quando o aviso chegar, ele não serve para nada.
-- **Rever se:** Se quem administra a conta confirmar por escrito que mantém avisos equivalentes, com responsável definido para agir.
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O pedido dizia que ela cabe a quem administra a conta na nuvem, mas o plano a coloca no próprio projeto, e não há confirmação de que esses avisos existam em outro lugar. São só dois avisos, para fatos que não acontecem no uso normal, então não geram barulho. Custam quase nada por mês. A regra geral de cortar só o que está repetido não inclui esta tarefa. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem administra a conta confirmar por escrito que mantém os mesmos avisos, com uma pessoa definida para agir. Próximo passo: Seguir com a tarefa como está no plano e confirmar quem age quando um aviso de segurança chega. (#10)
+- **Por que esta recomendação:** Os dois avisos cobrem situações graves que não ocorrem no uso normal, por isso ficam. Só ajusto as horas. Tarefas do mesmo tipo montam cinco e seis avisos em 4 horas, e esta monta dois.
+- **O que se perde:** As 2 horas são estimativa. Se ninguém agir quando o aviso chegar, ele não serve para nada.
+- **Rever se:** quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas
+- **Ichiro aprovou. Por quê:** Mantenho os dois avisos, porque eles mostram uso indevido da conta principal e mudança no registro de auditoria. Reduzo as horas: outras tarefas montam cinco ou seis avisos iguais no tempo que esta reserva para dois. O que se perde: Só a folga de tempo. Os dois avisos continuam. Rever se: Quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas. Próximo passo: Montar os dois junto com os outros avisos de auditoria. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-31: Manter os cinco avisos de acesso e permissão até revisão aviso por aviso
@@ -519,12 +519,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-176: Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez
 
-- **Recomendação:** Cortar (versão 3)
+- **Recomendação:** Cortar (versão 4)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido cortar a rotina que desfaz baixas interrompidas. Cada envio aceita até 49 notas e é gravado de uma só vez: ou entram todas, ou nenhuma. A usuária continua selecionando até 200 notas e confirmando uma vez, e a tela divide em partes, como diz a DEC-02. Se uma parte falhar, a tela mostra o que faltou, e não é preciso desfazer nada. O corte só vale depois de um teste real confirmar quantas notas cabem numa gravação. Se a conferência de conta ativa entrar na gravação, o limite é 48.
-- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas. Se o teste mostrar que cabem menos notas, o limite por envio cai. Ajustar a regra da baixa, alarmes, permissões e testes custa horas em outras tarefas.
+- **Por que esta recomendação:** A rotina que desfaz baixas interrompidas continua cortada. Cada envio aceita até 49 notas e é gravado de uma só vez: ou entram todas, ou nenhuma. Corrijo só um ponto: o alarme que vigiava a rotina também vigia os lembretes automáticos, então ele e os testes dele ficam no plano.
+- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas. Se o teste mostrar que cabem menos notas, o limite por envio cai. Ajustar a regra da baixa, permissões e testes custa horas em outras tarefas.
 - **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar
-- **Ichiro aprovou. Por quê:** Decido cortar a rotina que desfaz baixas interrompidas, com até 49 notas por envio, e não 50, porque cada envio grava também um item contra repetição. A usuária continua dando baixa em até 200 notas com uma confirmação: a tela divide em partes e mostra o que faltou se algo falhar. O corte só vale depois de um teste real do limite. O que se perde: Se uma parte falhar, as anteriores não são desfeitas: continuam pagas, e a usuária repete só o que faltou. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se o teste do limite falhar. Próximo passo: Testar na prática quantas notas cabem numa gravação única e confirmar se a conferência de conta ativa entra nela. (#29)
+- **Ichiro aprovou. Por quê:** Continuo cortando a rotina que desfaz baixas: com cada envio gravado de uma vez, não há nada para desfazer. Corrijo um erro da versão anterior, que mandava tirar também um alarme e dois testes. Eles cobrem outras partes que continuam no plano. O que se perde: A volta automática das partes já pagas quando uma parte seguinte falha. Rever se: O volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar. Próximo passo: Rodar o teste que confirma quantas notas cabem numa gravação. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-42: Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados
@@ -577,14 +577,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com um texto que a descreve de verdade. O texto anterior falava de cortar alarmes, que é outro assunto, e apontava o lugar errado da lista de tarefas. A tarefa real dá prazo de validade e proteção por chave aos registros do sistema. Os prazos estão no documento de requisitos e já têm o aval do encarregado de dados. Custa até 2 horas e evita registros guardados para sempre. O que se perde: Nada da tarefa se perde. Só se gasta um pouco de tempo para acertar o texto e o critério de aceite. Rever se: os prazos de guarda exigidos mudarem, se o custo de guardar os registros subir ou se o volume do sistema crescer muito. Próximo passo: Atualizar a descrição e o critério de aceite da tarefa na lista do projeto. (#16)
 - **Wagner:** ainda não revisou.
 
-#### TASK-47: Manter os alarmes do plano e tirar só o que vigiava a rotina de desfazer baixas
+#### TASK-47: Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos
 
-- **Recomendação:** Manter (versão 3)
+- **Recomendação:** Manter (versão 4)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os alarmes ficam como estão no plano, menos um. Eles cobrem erros do sistema, lentidão, vencimento de certificado e a entrega dos próprios avisos. Sai só o que vigiava a rotina de desfazer baixas, porque decidi cortar essa rotina na TASK-176. Outro corte só deve vir com a lista exata do que é repetido.
+- **Por que esta recomendação:** Os alarmes ficam como estão no plano. Corrijo uma decisão minha: eu tinha tirado um alarme porque ele vigiava a rotina de desfazer baixas, que foi cortada. O mesmo alarme também avisa quando falha um dos quatro lembretes que continuam no plano, como o da troca de chaves. Por isso ele volta.
 - **Risco de tirar:** Alguns avisos podem tocar sem exigir ação e acabar ignorados.
-- **Rever se:** Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real.
-- **Ichiro aprovou. Por quê:** Decido manter os alarmes do plano e tirar só um: o que vigiava a rotina de desfazer baixas, que decidi cortar na TASK-176. A lista da proposta não bate com a tarefa, porque dois dos cinco alarmes que ela manteria nem fazem parte dela. O corte também tiraria alarmes que garantem que os avisos cheguem a quem cuida do sistema. O ganho seria de uma hora, sem confirmação. O que se perde: Não ganhamos a cerca de 1 hora que o parecer previa. Não consegui confirmar esse número no plano. Rever se: um parecer novo mostrar, alarme por alarme, quais são repetidos, ou se alarmes demais forem ignorados no uso real. Próximo passo: Ajustar a tarefa quando a TASK-176 fechar. (#23)
+- **Rever se:** um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real
+- **Ichiro aprovou. Por quê:** Corrijo um erro meu. Na versão anterior, tirei um alarme junto com a rotina de desfazer baixas. Conferindo a especificação, vi que ele também avisa quando um lembrete automático falha. Os lembretes ficam no plano, então o alarme também fica. O que se perde: Nada. O alarme volta ao plano. Rever se: Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real. Próximo passo: Ligar o alarme aos quatro lembretes. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-48: Ficar só com os avisos do sistema que não se repetem
@@ -1984,14 +1984,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido encolher o teste dos alarmes da aplicação, em vez de cortá-lo. A decisão geral de segurança tira só os alarmes repetidos. Os outros continuam no sistema e precisam de um teste real antes de ir ao ar. Outras tarefas contam com esse teste para se dar por prontas. Estimo 5 horas, em proporção ao número de alarmes que ficam. O que se perde: O teste dos alarmes que saem. A economia de cerca de 3 horas já estava na conta da decisão geral. Rever se: Quando a lista final de alarmes fechar, ou se um alarme falhar sem ser percebido. Próximo passo: Confirmar a lista final de alarmes e ajustar a tarefa junto com a TASK-48. (#35)
 - **Wagner:** ainda não revisou.
 
-#### TASK-222: Manter o teste dos alarmes de auditoria, com 8 horas, enquanto esses alarmes estiverem no plano
+#### TASK-222: Manter o teste de todos os alarmes de auditoria, inclusive o dos lembretes automáticos, com 8 horas
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Manter (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O teste prova, no sistema já no ar, que cada alarme de auditoria e de acesso dispara e avisa. Esses alarmes continuam no plano. O nível de segurança mantido exige um teste real para cada alarme ligado, e só esta tarefa faz isso. Sai apenas o teste do alarme que vigiava a rotina de desfazer baixas, porque essa rotina foi cortada. Reduzir outros alarmes pede uma decisão própria.
+- **Por que esta recomendação:** O teste prova, no sistema já no ar, que cada alarme de auditoria e de acesso dispara e avisa. O nível de segurança mantido exige essa prova, e só esta tarefa faz isso. Corrijo um ponto: o teste do alarme dos lembretes volta, porque os lembretes continuam no plano.
 - **Risco de tirar:** Custa 8 horas e pode testar alarmes pouco úteis para o tamanho do sistema.
-- **Rever se:** Se alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou se outra tarefa assumir estes testes.
-- **Ichiro aprovou. Por quê:** Decido manter o teste dos alarmes, com as mesmas 8 horas. O corte dizia que os alarmes foram removidos, mas estes alarmes continuam no plano. A decisão geral que mantém o nível de segurança cortou outros alarmes, que são testados em outra tarefa. Esse nível exige provar cada alarme com um evento real no sistema já no ar, e só esta tarefa faz isso. Sem ela, um alarme construído pode nunca tocar. O que se perde: Deixo de economizar 8 horas de trabalho do único desenvolvedor. Rever se: alguns desses alarmes saírem do plano, ou se outra tarefa passar a fazer estes mesmos testes. Próximo passo: Conferir na lista oficial de tarefas que o conteúdo é o mesmo dos rascunhos. (#33)
+- **Rever se:** alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou outra tarefa assumir estes testes
+- **Ichiro aprovou. Por quê:** Mantenho o teste completo. Na versão anterior, tirei a prova de um alarme que achei ligado só à rotina de desfazer baixas. Ele também vigia os lembretes automáticos, que ficam no plano, então o teste dele volta. O que se perde: Nada. O teste volta ao plano. Rever se: Alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou outra tarefa assumir estes testes. Próximo passo: Conferir a lista de alarmes junto com a tarefa que os cria. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-223: Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar
@@ -2633,5 +2633,19 @@ Horários em UTC.
 | 469 | 2026-12-23 17:14 | TASK-192 | v3 | Ichiro | aprovado | Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. | #39 |
 | 470 | 2026-12-23 17:14 | TASK-49 | v3 | Ichiro | nova versão | Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus | #39 |
 | 471 | 2026-12-23 17:14 | TASK-49 | v3 | Ichiro | aprovado | Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal. O que se perde: A folga de 1 hora e, se a verificação de vírus sair, o aviso dela. Rever se: A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora. Próximo passo: Montar este alarme junto com os da tarefa principal. | #39 |
+| 472 | 2026-12-23 17:15 | TASK-25 | v3 | Ichiro | nova versão | Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas | #40 |
+| 473 | 2026-12-23 17:15 | TASK-25 | v3 | Ichiro | aprovado | Decido manter os seis papéis e ajustar as horas. Antes eu disse que uma redução pedia olhar criação e permissões juntas. Olhei: as permissões de dois papéis já são o trabalho de outras duas tarefas. Aqui ficam só as quatro restantes. O que se perde: A folga de tempo contada duas vezes. Nenhum controle de acesso sai. Rever se: A quantidade de papéis mudar, ou o tempo real passar de 5 horas. Próximo passo: Fazer as duas tarefas que entregam as permissões prontas antes desta. | #40 |
+| 474 | 2026-12-23 17:15 | TASK-30 | v3 | Ichiro | nova versão | Manter os dois avisos de segurança da conta, com 2 horas | #40 |
+| 475 | 2026-12-23 17:15 | TASK-30 | v3 | Ichiro | aprovado | Mantenho os dois avisos, porque eles mostram uso indevido da conta principal e mudança no registro de auditoria. Reduzo as horas: outras tarefas montam cinco ou seis avisos iguais no tempo que esta reserva para dois. O que se perde: Só a folga de tempo. Os dois avisos continuam. Rever se: Quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas. Próximo passo: Montar os dois junto com os outros avisos de auditoria. | #40 |
+| 476 | 2026-12-23 17:15 | TASK-28 | v3 | Ichiro | nova versão | Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa | #40 |
+| 477 | 2026-12-23 17:15 | TASK-28 | v3 | Ichiro | aprovado | Mantenho o canal e o aviso de orçamento. Encontrei um erro no plano: a mesma chave aparece em duas tarefas, e o canal não esperava por ela. Escolho a tarefa das chaves como dona, acerto a ordem e tiro 1 hora daqui. O que se perde: Nada. A chave continua no plano, em um lugar só. Rever se: Os alertas gerarem ruído frequente, ou surgir proposta de canal único. Próximo passo: Colocar a tarefa das chaves antes desta na ordem. | #40 |
+| 478 | 2026-12-23 17:15 | TASK-172 | v3 | Ichiro | nova versão | Manter o registro de quem grava nos dados e resolver antes uma contradição do plano | #40 |
+| 479 | 2026-12-23 17:15 | TASK-172 | v3 | Ichiro | aprovado | Mantenho a tarefa, porque ela mostra quem mexeu nos dados por fora do sistema. Mas o plano se contradiz sobre o que ela faz e quando. Não quero escolher sozinho um ponto de arquitetura, então deixo a pergunta escrita e a execução espera a resposta. O que se perde: Nada do plano. A tarefa só espera uma resposta. Rever se: Quem responde pela arquitetura aprovar outra proteção equivalente. Próximo passo: Perguntar a quem responde pela arquitetura qual versão vale. | #40 |
+| 480 | 2026-12-23 17:15 | TASK-47 | v4 | Ichiro | nova versão | Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos | #40 |
+| 481 | 2026-12-23 17:15 | TASK-47 | v4 | Ichiro | aprovado | Corrijo um erro meu. Na versão anterior, tirei um alarme junto com a rotina de desfazer baixas. Conferindo a especificação, vi que ele também avisa quando um lembrete automático falha. Os lembretes ficam no plano, então o alarme também fica. O que se perde: Nada. O alarme volta ao plano. Rever se: Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real. Próximo passo: Ligar o alarme aos quatro lembretes. | #40 |
+| 482 | 2026-12-23 17:15 | TASK-176 | v4 | Ichiro | nova versão | Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez | #40 |
+| 483 | 2026-12-23 17:15 | TASK-176 | v4 | Ichiro | aprovado | Continuo cortando a rotina que desfaz baixas: com cada envio gravado de uma vez, não há nada para desfazer. Corrijo um erro da versão anterior, que mandava tirar também um alarme e dois testes. Eles cobrem outras partes que continuam no plano. O que se perde: A volta automática das partes já pagas quando uma parte seguinte falha. Rever se: O volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar. Próximo passo: Rodar o teste que confirma quantas notas cabem numa gravação. | #40 |
+| 484 | 2026-12-23 17:15 | TASK-222 | v3 | Ichiro | nova versão | Manter o teste de todos os alarmes de auditoria, inclusive o dos lembretes automáticos, com 8 horas | #40 |
+| 485 | 2026-12-23 17:15 | TASK-222 | v3 | Ichiro | aprovado | Mantenho o teste completo. Na versão anterior, tirei a prova de um alarme que achei ligado só à rotina de desfazer baixas. Ele também vigia os lembretes automáticos, que ficam no plano, então o teste dele volta. O que se perde: Nada. O teste volta ao plano. Rever se: Alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou outra tarefa assumir estes testes. Próximo passo: Conferir a lista de alarmes junto com a tarefa que os cria. | #40 |
 
 <!-- registro:fim -->
