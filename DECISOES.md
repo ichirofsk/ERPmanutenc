@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 127
-- Em revisão: 75
+- A decidir: 120
+- Em revisão: 82
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -677,6 +677,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está no plano. O parecer pede uma aprovação manual que o projeto já recusou: hoje a autorização para publicar é dada por escrito e conferida de forma automática. Ele também não diz quais das 10 partes saem. Uma delas trava a publicação sem o aval do encarregado de dados. Outra faz a cópia de segurança antes de publicar. Cortar sem uma lista pode tirar proteções que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 3 horas, que não foi medida. Rever se: Quando um novo parecer listar cada parte que sai e o que a substitui. Próximo passo: Seguir a tarefa como está no plano, com as ligações para a cópia de segurança, os dados e a trava de produção. (#16)
 - **Wagner:** ainda não revisou.
 
+#### TASK-55: Manter as cinco verificações automáticas que apoiam a publicação e a volta à versão anterior
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa mantém os cinco itens previstos no plano. Antes de publicar, eles conferem as configurações, barram mudanças feitas por fora e mostram um resumo do que vai mudar a quem autoriza. Depois de publicar, rodam o teste rápido e vigiam por 30 minutos os sinais que mandam voltar à versão anterior. Esses itens fazem parte do processo de publicação e por isso são decididos junto com ele.
+- **Risco de tirar:** A tarefa custa até 4 horas e a vigia de 30 minutos pode repetir avisos que já existem por outro caminho.
+- **Rever se:** Se um parecer analisar cada item e mostrar o que o substitui, ou se os alarmes mantidos cobrirem sozinhos os sinais de volta à versão anterior.
+- **Ichiro aprovou. Por quê:** Decido não aprovar e manter os cinco itens da tarefa. Três dos quatro itens que o parecer corta são usados pela própria publicação: um confere o plano antes de aplicar, outro barra a publicação se algo foi mudado por fora, e outro vigia por 30 minutos os sinais que mandam voltar à versão anterior. Sem eles, o processo de publicação não fecha. O parecer copia o argumento de outra tarefa e não analisa nenhum desses itens. O que se perde: Perde-se uma economia de até 3 horas, que não foi medida. Rever se: Quando um parecer analisar cada item e mostrar o que o substitui na publicação. Próximo passo: Fazer esta tarefa junto com a do processo de publicação, porque uma depende da outra. (#17)
+- **Wagner:** ainda não revisou.
+
 #### TASK-183: Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes
 
 - **Recomendação:** Manter (versão 2)
@@ -685,6 +695,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Gasta 4 horas que poderiam ir para outra tarefa.
 - **Rever se:** houver outra tarefa ativa que faça a checagem dos dados de teste e o controle da carga, com o aceite das tarefas dependentes já ajustado
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com as 4 horas previstas. Ela não serve só para carregar as 3 regras iniciais. Ela também impede que dados pessoais reais entrem nos dados de teste e exige uma cópia de segurança antes de mexer nos dados. Duas outras tarefas usam o que ela cria. Cortar a zero deixaria essas proteções sem dono, e o esforço só mudaria de lugar. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: Quando outra tarefa assumir a checagem dos dados de teste e o controle da carga, ou quando mais de uma pessoa publicar o sistema. Próximo passo: Manter a tarefa no plano, sem mudar o que ela faz nem as tarefas que dependem dela. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-56: Manter inteiras as proteções do código e a conferência delas a cada entrega
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa aplica uma vez, à mão, as proteções do código e das marcas de versão. Ela também prepara uma conferência que roda a cada entrega e bloqueia a entrega se algo mudar. Essas travas impedem mudanças sem revisão, sem as verificações de segurança ou sem a liberação para ir ao ar. Por isso ficam inteiras, como manda a regra geral de manter o nível de segurança e cortar só o repetido.
+- **Risco de tirar:** Custa até 4 horas num sistema pequeno. Parte do esforço pode parecer grande para uma única usuária.
+- **Rever se:** Quando ficar provado que o padrão interno de segurança dispensa algum desses controles e o desvio for registrado.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira. Ela não é trabalho repetido. Ela guarda as travas que impedem mudar o sistema sem revisão e sem as verificações automáticas de segurança. Ela também protege a marca que libera a ida ao ar. Essas travas são conferidas a cada entrega, e sem elas a entrega para. A regra geral já tomada só corta o que é repetido, e esta tarefa não está na lista. A configuração manual já está prevista: o corte tiraria só a conferência. O que se perde: Perde-se a economia de até 3 horas. Na prática, ela seria menor ou viraria retrabalho em outras tarefas. Rever se: Quando ficar provado que o padrão interno de segurança dispensa algum desses controles e o desvio for registrado. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. (#17)
+- **Wagner:** ainda não revisou.
+
+#### TASK-57: Manter inteira a preparação para voltar versão, com as listas de segurança
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa guarda as versões anteriores do sistema e define quando voltar para elas. Ela também cria duas listas de segurança. A primeira impede voltar para uma versão retirada por falha grave. A segunda confere, a cada entrega, em quais sistemas o ambiente confia. Voltar versão não mexe nos dados gravados, e se uma etapa de dados falhar a ordem é parar. Tudo fica no escopo porque é proteção, não repetição.
+- **Risco de tirar:** Custa até 4 horas. A conferência de confiança fica numa tarefa cujo nome fala de outro assunto.
+- **Rever se:** Quando outra tarefa assumir essas conferências, ou quando a decisão que criou a lista de versões proibidas for revogada.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira. Os dois arquivos que o parecer chama de controle não são papelada. Um impede voltar para uma versão retirada por falha grave de segurança. O outro confere, a cada entrega, em quais sistemas o ambiente confia. Esta é a única tarefa que cobre esse segundo ponto. Sem eles, uma volta de versão pode reativar uma versão perigosa. A regra geral só corta o que é repetido. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em outras partes do plano. Rever se: Quando outra tarefa assumir essas duas conferências, ou quando a decisão que criou a lista de versões proibidas for revogada. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. (#17)
+- **Wagner:** ainda não revisou.
+
+#### TASK-58: Manter inteiro o roteiro de volta de versão, testado e registrado
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa gera o roteiro de volta de versão em dois formatos: um para pessoas e um organizado, que outras tarefas leem. O roteiro traz quando voltar, a ordem dos passos, o que nunca fazer e como conferir que o sistema voltou funcionando. A tarefa só fica pronta depois que o roteiro é executado e o resultado é registrado. Assim, a volta de versão é testada antes de qualquer emergência.
+- **Risco de tirar:** Custa até 4 horas. Se o desenvolvedor estiver fora numa falha, o plano ainda não diz quem segue o roteiro.
+- **Rever se:** Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira. O roteiro de volta de versão não serve só para leitura. Outras tarefas usam o arquivo organizado que ela gera para definir permissões e conferir quem faz cada passo. O critério de pronto exige rodar o roteiro e registrar o resultado, o que prova que ele funciona antes de uma emergência. Trocar isso por uma página de comandos quebra essas tarefas e um padrão interno para poupar no máximo 2 horas. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em duas tarefas e nos critérios de pronto. Rever se: Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. (#17)
 - **Wagner:** ainda não revisou.
 
 #### TASK-59: Manter a tarefa que limita o assistente automático a ler só o necessário para operar o sistema
@@ -727,6 +767,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. (#13)
 - **Wagner:** ainda não revisou.
 
+#### TASK-61: Escrever o contrato das 24 operações do servidor com as regras já decididas de endereços, consultas e baixa em lote
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Escrever o contrato que descreve as 24 operações do servidor, com as regras já decididas. As operações de negócio ficam sob um prefixo com versão, e as de entrada no sistema ficam sem versão. As duas formas de consulta continuam, e a proteção contra registro em dobro também. A baixa em lote segue o limite por envio e a regra de tudo ou nada da decisão sobre baixa em lote. Nenhuma operação é retirada.
+- **Risco de tirar:** Se o limite da baixa em lote ficar em 48 e não em 49, o contrato precisa de um ajuste pequeno.
+- **Rever se:** Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações.
+- **Ichiro aprovou. Por quê:** Decido manter o contrato das 24 operações do servidor, mas sem cortes. O parecer falava em refletir cortes. Só que a decisão geral sobre registro em dobro mantém tudo, e ninguém achou que cortes seriam esses. O contrato passa a seguir as regras já decididas: padrão único de endereços, as duas formas de consulta e a baixa em lote com tudo ou nada em cada envio. Assim, as tarefas seguintes não se apoiam num contrato errado. O que se perde: Nada da tarefa sai. Perde-se só a ideia vaga de cortar partes do contrato, que não tinha base nos documentos. Rever se: Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações. Próximo passo: Começar depois da base do código, quando o plano de implementação liberar. (#17)
+- **Wagner:** ainda não revisou.
+
 #### TASK-62: Configuração e segredos
 
 - **Recomendação:** Manter (versão 1)
@@ -745,6 +795,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
 - **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. (#13)
+- **Wagner:** ainda não revisou.
+
+#### TASK-65: Criar a verificação de saúde e de versão num único formato, o mesmo que a checagem após cada publicação usa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Criar uma verificação simples que diga se o sistema está no ar e um registro que diga qual versão está publicada. O formato é um só: o que já está definido na etapa de infraestrutura. A lista de tarefas e a checagem automática passam a usar esse mesmo formato. Assim, a checagem não falha por desencontro e não desfaz uma publicação boa.
+- **Risco de tirar:** A lista de tarefas e a tarefa da checagem automática precisam ser corrigidas juntas. Se só uma mudar, o desencontro continua.
+- **Rever se:** Se a checagem automática após cada publicação, ou a volta automática de versão, sair do plano.
+- **Ichiro aprovou. Por quê:** Decido manter a verificação de saúde e de versão, mas num formato só. Hoje a lista de tarefas e o documento de infraestrutura descrevem endereços e formatos diferentes. Depois de cada publicação, uma checagem automática usa essa verificação e, se falhar, desfaz a publicação. Com formatos diferentes, ela poderia desfazer uma versão boa. Vale o formato do documento de infraestrutura. O que se perde: Nada da tarefa sai. Rever se: a checagem automática após cada publicação, ou a volta automática de versão, sair do plano. Próximo passo: Corrigir a lista de tarefas para usar o formato do documento de infraestrutura. (#17)
+- **Wagner:** ainda não revisou.
+
+#### TASK-82: Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com até 4 horas. Ela troca o e-mail e o endereço de acesso por um código antes de usá-los como índice no banco. Também organiza a paginação das listas. Outras partes do plano dependem dela, como a operação interna que gera esse código. O esforço é pequeno e evita espalhar dados pessoais pelos índices.
+- **Risco de tirar:** Sem a tarefa, e-mails e endereços de acesso ficariam visíveis nos índices do banco. A operação interna que gera o código também ficaria sem base.
+- **Rever se:** o responsável pelos dados dispensar esse disfarce, ou a operação interna de geração de código (TASK-194) sair do plano
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. (#17)
 - **Wagner:** ainda não revisou.
 
 #### TASK-184: Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio
@@ -954,5 +1024,19 @@ Horários em UTC.
 | 157 | 2026-12-23 06:15 | TASK-53 | v2 | Ichiro | aprovado | Decido manter antes do lançamento a tarefa que avisa, toda semana, quando há versão nova das peças prontas que o sistema usa, inclusive correções de segurança. O pedido de adiar fala de entregas do sistema, que é outro assunto. Sem esta tarefa, um teste automático já escrito fica sem o que conferir, e a fase de preparação não fecha. Ela também não entrou na lista de cortes da decisão sobre segurança. O que se perde: Gasto até 4 horas antes do lançamento e dependo de um acesso que outra equipe ainda precisa criar. Rever se: esse acesso não sair até o fim da fase de preparação, ou se o padrão de segurança aceitar uma checagem semanal mais simples no lugar. Próximo passo: Pedir já o acesso necessário à outra equipe e fazer a tarefa na fase de preparação, como está no plano. | #16 |
 | 158 | 2026-12-23 06:15 | TASK-54 | v2 | Ichiro | nova versão | Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática | #16 |
 | 159 | 2026-12-23 06:15 | TASK-54 | v2 | Ichiro | aprovado | Decido não aprovar e manter a tarefa como está no plano. O parecer pede uma aprovação manual que o projeto já recusou: hoje a autorização para publicar é dada por escrito e conferida de forma automática. Ele também não diz quais das 10 partes saem. Uma delas trava a publicação sem o aval do encarregado de dados. Outra faz a cópia de segurança antes de publicar. Cortar sem uma lista pode tirar proteções que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 3 horas, que não foi medida. Rever se: Quando um novo parecer listar cada parte que sai e o que a substitui. Próximo passo: Seguir a tarefa como está no plano, com as ligações para a cópia de segurança, os dados e a trava de produção. | #16 |
+| 160 | 2026-12-23 06:15 | TASK-55 | v2 | Ichiro | nova versão | Manter as cinco verificações automáticas que apoiam a publicação e a volta à versão anterior | #17 |
+| 161 | 2026-12-23 06:15 | TASK-55 | v2 | Ichiro | aprovado | Decido não aprovar e manter os cinco itens da tarefa. Três dos quatro itens que o parecer corta são usados pela própria publicação: um confere o plano antes de aplicar, outro barra a publicação se algo foi mudado por fora, e outro vigia por 30 minutos os sinais que mandam voltar à versão anterior. Sem eles, o processo de publicação não fecha. O parecer copia o argumento de outra tarefa e não analisa nenhum desses itens. O que se perde: Perde-se uma economia de até 3 horas, que não foi medida. Rever se: Quando um parecer analisar cada item e mostrar o que o substitui na publicação. Próximo passo: Fazer esta tarefa junto com a do processo de publicação, porque uma depende da outra. | #17 |
+| 162 | 2026-12-23 06:15 | TASK-56 | v2 | Ichiro | nova versão | Manter inteiras as proteções do código e a conferência delas a cada entrega | #17 |
+| 163 | 2026-12-23 06:15 | TASK-56 | v2 | Ichiro | aprovado | Decido manter a tarefa inteira. Ela não é trabalho repetido. Ela guarda as travas que impedem mudar o sistema sem revisão e sem as verificações automáticas de segurança. Ela também protege a marca que libera a ida ao ar. Essas travas são conferidas a cada entrega, e sem elas a entrega para. A regra geral já tomada só corta o que é repetido, e esta tarefa não está na lista. A configuração manual já está prevista: o corte tiraria só a conferência. O que se perde: Perde-se a economia de até 3 horas. Na prática, ela seria menor ou viraria retrabalho em outras tarefas. Rever se: Quando ficar provado que o padrão interno de segurança dispensa algum desses controles e o desvio for registrado. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. | #17 |
+| 164 | 2026-12-23 06:15 | TASK-57 | v2 | Ichiro | nova versão | Manter inteira a preparação para voltar versão, com as listas de segurança | #17 |
+| 165 | 2026-12-23 06:15 | TASK-57 | v2 | Ichiro | aprovado | Decido manter a tarefa inteira. Os dois arquivos que o parecer chama de controle não são papelada. Um impede voltar para uma versão retirada por falha grave de segurança. O outro confere, a cada entrega, em quais sistemas o ambiente confia. Esta é a única tarefa que cobre esse segundo ponto. Sem eles, uma volta de versão pode reativar uma versão perigosa. A regra geral só corta o que é repetido. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em outras partes do plano. Rever se: Quando outra tarefa assumir essas duas conferências, ou quando a decisão que criou a lista de versões proibidas for revogada. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. | #17 |
+| 166 | 2026-12-23 06:15 | TASK-58 | v2 | Ichiro | nova versão | Manter inteiro o roteiro de volta de versão, testado e registrado | #17 |
+| 167 | 2026-12-23 06:15 | TASK-58 | v2 | Ichiro | aprovado | Decido manter a tarefa inteira. O roteiro de volta de versão não serve só para leitura. Outras tarefas usam o arquivo organizado que ela gera para definir permissões e conferir quem faz cada passo. O critério de pronto exige rodar o roteiro e registrar o resultado, o que prova que ele funciona antes de uma emergência. Trocar isso por uma página de comandos quebra essas tarefas e um padrão interno para poupar no máximo 2 horas. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em duas tarefas e nos critérios de pronto. Rever se: Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. | #17 |
+| 168 | 2026-12-23 06:15 | TASK-61 | v2 | Ichiro | nova versão | Escrever o contrato das 24 operações do servidor com as regras já decididas de endereços, consultas e baixa em lote | #17 |
+| 169 | 2026-12-23 06:15 | TASK-61 | v2 | Ichiro | aprovado | Decido manter o contrato das 24 operações do servidor, mas sem cortes. O parecer falava em refletir cortes. Só que a decisão geral sobre registro em dobro mantém tudo, e ninguém achou que cortes seriam esses. O contrato passa a seguir as regras já decididas: padrão único de endereços, as duas formas de consulta e a baixa em lote com tudo ou nada em cada envio. Assim, as tarefas seguintes não se apoiam num contrato errado. O que se perde: Nada da tarefa sai. Perde-se só a ideia vaga de cortar partes do contrato, que não tinha base nos documentos. Rever se: Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações. Próximo passo: Começar depois da base do código, quando o plano de implementação liberar. | #17 |
+| 170 | 2026-12-23 06:15 | TASK-65 | v2 | Ichiro | nova versão | Criar a verificação de saúde e de versão num único formato, o mesmo que a checagem após cada publicação usa | #17 |
+| 171 | 2026-12-23 06:15 | TASK-65 | v2 | Ichiro | aprovado | Decido manter a verificação de saúde e de versão, mas num formato só. Hoje a lista de tarefas e o documento de infraestrutura descrevem endereços e formatos diferentes. Depois de cada publicação, uma checagem automática usa essa verificação e, se falhar, desfaz a publicação. Com formatos diferentes, ela poderia desfazer uma versão boa. Vale o formato do documento de infraestrutura. O que se perde: Nada da tarefa sai. Rever se: a checagem automática após cada publicação, ou a volta automática de versão, sair do plano. Próximo passo: Corrigir a lista de tarefas para usar o formato do documento de infraestrutura. | #17 |
+| 172 | 2026-12-23 06:15 | TASK-82 | v2 | Ichiro | nova versão | Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas | #17 |
+| 173 | 2026-12-23 06:15 | TASK-82 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. | #17 |
 
 <!-- registro:fim -->
