@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 52
-- Em revisão: 150
+- A decidir: 50
+- Em revisão: 152
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1485,6 +1485,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o teste de troca de segredos. O parecer depende de uma decisão geral que mantém o nível de segurança atual e não manda cortar este teste. Ele também fala de uma troca automática que não existe: a troca já é manual. O teste confere que, numa troca, o segredo antigo vale por pouco tempo e depois é recusado. Isso importa justamente numa troca de emergência. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar do sistema a janela de troca de segredos, ou se outra tarefa passar a conferi-la por inteiro. Próximo passo: Manter a tarefa no plano, com as mesmas horas e as três dependências. (#26)
 - **Wagner:** ainda não revisou.
 
+#### TASK-234: Manter a checagem de permissões em contas antes de o sistema ir ao ar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A decisão geral mantém o nível de segurança atual e não manda cortar esta checagem. Nenhum documento tira os acessos que ela confere. A conferência parecida que existe só roda com o sistema já no ar. Esta checagem pega um acesso indevido antes disso. Por isso ela fica, com as mesmas 2 horas.
+- **Risco de tirar:** A fila de testes fica 2 horas maior do que seria com o corte.
+- **Rever se:** os acessos testados saírem do sistema, ou a conferência em produção passar a cobri-los
+- **Ichiro aprovou. Por quê:** Decido manter a checagem de permissões em contas. O parecer depende de uma decisão geral que mantém a segurança atual e não manda cortar isso. Não achei nenhum documento que tire os acessos que esta tarefa confere. A conferência parecida que existe só roda com o sistema já no ar. Esta tarefa confere antes, e custa só 2 horas. O que se perde: Não economizo as 2 horas desta tarefa agora. Rever se: os acessos testados saírem do sistema, ou se a conferência em produção passar a cobri-los. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. (#27)
+- **Wagner:** ainda não revisou.
+
+#### TASK-235: Cortar o teste de download com antivírus, junto com a verificação de vírus
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Este teste só confere se o download espera a verificação de vírus. Como decidi tirar essa verificação na TASK-38, o teste perde a função e sai junto. O teste que prova que o arquivo só sai como download fica na TASK-115. Se a TASK-38 não for adiante, este teste continua.
+- **O que se perde:** Nenhum além do que já está descrito na TASK-38.
+- **Rever se:** a TASK-38 mudar, ou a verificação de vírus voltar ao plano
+- **Ichiro aprovou. Por quê:** Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. (#27)
+- **Wagner:** ainda não revisou.
+
 #### TASK-122: Manter a conferência automática após cada subida de versão com as 12 verificações atuais
 
 - **Recomendação:** Manter (versão 2)
@@ -1882,5 +1902,9 @@ Horários em UTC.
 | 307 | 2026-12-23 12:36 | TASK-212 | v2 | Ichiro | aprovado | Decido manter esta tarefa inteira, com 8 horas. Ela confere se cada nota só muda de situação do jeito permitido, e também testa entradas do sistema, login e consulta que nenhuma outra tarefa cobre. O parecer dizia que havia repetição com outra tarefa, mas os casos das duas não se cruzam. Sem prova de repetição, cortar apagaria testes únicos. O que se perde: Deixo de economizar 4 horas do desenvolvedor agora. Rever se: Quando uma comparação caso a caso mostrar repetição real com a outra tarefa. Próximo passo: Manter a tarefa como está no backlog. | #26 |
 | 308 | 2026-12-23 12:36 | TASK-233 | v2 | Ichiro | nova versão | Manter o teste que confere a troca segura de segredos do sistema | #26 |
 | 309 | 2026-12-23 12:36 | TASK-233 | v2 | Ichiro | aprovado | Decido manter o teste de troca de segredos. O parecer depende de uma decisão geral que mantém o nível de segurança atual e não manda cortar este teste. Ele também fala de uma troca automática que não existe: a troca já é manual. O teste confere que, numa troca, o segredo antigo vale por pouco tempo e depois é recusado. Isso importa justamente numa troca de emergência. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar do sistema a janela de troca de segredos, ou se outra tarefa passar a conferi-la por inteiro. Próximo passo: Manter a tarefa no plano, com as mesmas horas e as três dependências. | #26 |
+| 310 | 2026-12-23 12:36 | TASK-234 | v2 | Ichiro | nova versão | Manter a checagem de permissões em contas antes de o sistema ir ao ar | #27 |
+| 311 | 2026-12-23 12:36 | TASK-234 | v2 | Ichiro | aprovado | Decido manter a checagem de permissões em contas. O parecer depende de uma decisão geral que mantém a segurança atual e não manda cortar isso. Não achei nenhum documento que tire os acessos que esta tarefa confere. A conferência parecida que existe só roda com o sistema já no ar. Esta tarefa confere antes, e custa só 2 horas. O que se perde: Não economizo as 2 horas desta tarefa agora. Rever se: os acessos testados saírem do sistema, ou se a conferência em produção passar a cobri-los. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. | #27 |
+| 312 | 2026-12-23 12:36 | TASK-235 | v2 | Ichiro | nova versão | Cortar o teste de download com antivírus, junto com a verificação de vírus | #27 |
+| 313 | 2026-12-23 12:36 | TASK-235 | v2 | Ichiro | aprovado | Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. | #27 |
 
 <!-- registro:fim -->
