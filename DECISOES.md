@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 0
+- Aprovados pelos dois: 1
 - A decidir: 0
-- Em revisão: 202
+- Em revisão: 201
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -26,19 +26,21 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomendação, a análise dos orquestradores e o porquê de cada pessoa. Os demais estão em `pareceres.json`.
 
-### Em revisão
-
-Já decididos, à espera da revisão. Nada aqui pode ser executado.
+### Aprovados pelos dois
 
 #### DEC-01: Manter o nível de segurança atual e cortar só o que está repetido
 
 - **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** O projeto segue no nível de segurança mais alto, como já estava planejado. Saem apenas avisos automáticos que repetem outros avisos ou que só copiam o que já fica guardado no histórico do sistema.
 - **Risco de tirar:** A economia maior que viria de baixar o nível de segurança. Alguns avisos podem chegar um pouco mais tarde.
 - **Rever se:** entrarem mais usuários ou dados mais sensíveis, ou se o esforço inviabilizar o prazo
 - **Ichiro aprovou. Por quê:** Decido manter o nível de segurança atual. Mudar agora obrigaria a refazer documentos que já foram revisados. Além disso, a maior parte desse trabalho protege de verdade os dados dos clientes. O que dá para tirar são avisos automáticos repetidos, e isso economiza cerca de 23 horas. O que se perde: a economia maior que viria de baixar o nível, de até 207 horas. Rever se: o esforço inviabilizar o prazo, ou se entrarem mais usuários ou dados mais sensíveis. Próximo passo: fechar a lista do que sai com quem responde pela arquitetura e pelos dados. (#4)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#42)
+
+### Em revisão
+
+Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### DEC-02: Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada
 
@@ -2657,5 +2659,6 @@ Horários em UTC.
 | 493 | 2026-12-23 17:21 | TASK-210 | v3 | Ichiro | aprovado | Mantenho estes testes no lançamento. Só separo os que dependem dos dois roteiros adiados, porque não dá para testar o que ainda não existe. Eles serão feitos junto com os roteiros, e nenhum some do plano. O que se perde: Nada. Alguns testes mudam de data. Rever se: O adiamento dos dois roteiros não for aceito, outro roteiro sair do plano, ou mudar a regra de guarda de dados. Próximo passo: Marcar quais testes ficam com cada roteiro adiado. | #41 |
 | 494 | 2026-12-23 17:21 | TASK-227 | v3 | Ichiro | nova versão | Manter o guia das rotinas do administrador e anotar nele o prazo dos dois roteiros adiados | #41 |
 | 495 | 2026-12-23 17:21 | TASK-227 | v3 | Ichiro | aprovado | Mantenho o guia completo para tudo o que existe no lançamento. Os dois roteiros adiados ficam anotados com data limite, e a limpeza anual lembra de conferir. Assim o adiamento não depende da memória de ninguém. O que se perde: Nada. O guia recebe os dois roteiros quando eles forem feitos. Rever se: O adiamento dos dois roteiros não for aceito, a limpeza anual sair do plano, ou outra pessoa assumir a operação. Próximo passo: Escrever o passo que confere a data limite na rotina anual. | #41 |
+| 496 | 2026-12-23 20:21 | DEC-01 | v2 | Wagner | aprovado | - | #42 |
 
 <!-- registro:fim -->
