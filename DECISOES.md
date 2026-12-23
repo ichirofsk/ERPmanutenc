@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 157
-- Em revisão: 45
+- A decidir: 147
+- Em revisão: 55
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -237,6 +237,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas. O que se perde: A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar. Rever se: o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema. Próximo passo: Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema. (#7)
 - **Wagner:** ainda não revisou.
 
+#### TASK-14: Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O guia de montagem do computador de trabalho é a base de quase todas as tarefas seguintes. Ele precisa descrever o banco de dados que o sistema usa hoje e as contas que existem de fato. A tarefa só termina com uma revisão nova do guia e uma montagem nova feita com ela. Montagens anteriores não contam. Ela só começa quando o registro de decisões liberar a implementação.
+- **Risco de tirar:** Se o roteiro automático de instalação também estiver desatualizado, o esforço pode passar de 4 horas.
+- **Rever se:** Quando entrar mais gente no projeto, surgir outro ambiente ou o banco de dados mudar de novo.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com o texto refeito. O guia de montagem do computador de trabalho ainda descreve o banco de dados antigo, que foi trocado em dezembro. Já existe uma montagem marcada como concluída com esse guia velho. Pelo texto atual, a tarefa poderia ser dada como pronta sem corrigir nada. Por isso exijo um guia novo e uma montagem nova feita com ele. O que se perde: A montagem já registrada como concluída deixa de valer e terá de ser feita de novo. Rever se: Quando entrar mais gente no projeto, surgir outro ambiente ou o banco de dados mudar de novo. Próximo passo: Refazer o guia e montar tudo de novo com ele, quando o plano liberar o início da implementação. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-15: Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os roteiros do projeto precisam funcionar em qualquer computador. Uma regra de uma linha, guardada no próprio projeto, garante isso para todos e não depende da configuração de cada máquina. O trabalho é pequeno e pode ser feito junto com a proteção da pasta de segredos. Ele só começa quando o registro de decisões liberar a implementação.
+- **O que se perde:** Se já houver roteiros com formato errado no histórico, a correção leva mais tempo.
+- **Rever se:** Quando o projeto ganhar novos roteiros ou entrar alguém que use outro tipo de computador.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com instruções corrigidas e menos horas. Ela cria uma regra de uma linha para que os roteiros do projeto não quebrem em outro computador. A configuração atual protege só a máquina de hoje. O texto antigo mandava buscar a tarefa no lugar errado e ignorava a pausa da implementação. Duas horas é muito para uma mudança desse tamanho. O que se perde: Quase nada. Perde-se a folga de tempo, que pode faltar se houver arquivos antigos para corrigir. Rever se: Quando o projeto ganhar novos roteiros ou entrar alguém que trabalhe em outro tipo de computador. Próximo passo: Fazer a tarefa junto com a proteção da pasta de segredos, quando a implementação for liberada. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-16: Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Senhas e chaves usadas no trabalho ficam numa pasta local que nunca pode entrar no histórico do projeto. O assistente de programação também não pode ler essa pasta. Essa trava fica guardada no próprio projeto, para valer em qualquer cópia nova. A tarefa confere se nada vazou antes e testa cada proteção. Ela só começa quando o registro de decisões liberar a implementação.
+- **Risco de tirar:** Se a conferência achar uma senha já guardada no histórico, será preciso trocá-la e limpar o histórico, fora destas horas.
+- **Rever se:** Quando entrar mais gente no projeto ou o trabalho mudar de tipo de computador.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. Ela impede que senhas e chaves entrem por engano no histórico do projeto. Mas, do jeito que está, a trava que impede o assistente de ler essas senhas não seria guardada no projeto e sumiria numa cópia nova. A regra de pronto também não testa essa trava. A nova versão corrige isso e confere se nada vazou antes. O que se perde: Nada de proteção. Ganha-se um pouco de trabalho para ajustar a regra que hoje esconde as configurações do assistente. Rever se: Quando entrar mais gente no projeto ou o trabalho passar a ser feito em outro tipo de computador. Próximo passo: Fazer a tarefa junto com a regra de fim de linha, quando a implementação for liberada. (#14)
+- **Wagner:** ainda não revisou.
+
 #### TASK-17: Manter o roteiro de checagens com todas as verificações, inclusive as de segurança
 
 - **Recomendação:** Manter (versão 2)
@@ -325,6 +355,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa 4 horas e mantém um aviso repetido por enquanto.
 - **Rever se:** Quando houver proposta própria que revise aviso por aviso e confirme com quem responde pelos padrões qual repetido pode sair.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela cria cinco avisos sobre acessos e permissões. Um deles está marcado como exigido pelo nível de segurança atual. Só um dos cinco repete outro aviso, e cortar todos, junto com a tarefa vizinha, poderia deixar um evento grave sem aviso. Três tarefas dependem desta, e a regra geral de cortar só o que está repetido não a inclui. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: uma proposta própria mostrar, aviso por aviso, qual repete outro ou só gera barulho, com aval de quem responde pelos padrões. Próximo passo: Seguir com a tarefa como está no plano e confirmar quem age quando um aviso de segurança chega. (#10)
+- **Wagner:** ainda não revisou.
+
+#### TASK-173: Manter a proteção da entrada do sistema e corrigir o número usado no teste
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a proteção da entrada do sistema na internet. Ela aponta o endereço, limita tentativas repetidas, confere que o tráfego chega pela camada de proteção e exige segunda verificação no acesso à conta. O número do limite é o que já está na arquitetura, e o teste de aceite passa a usar esse número. A execução espera o plano fechar.
+- **Risco de tirar:** Por ser feita à mão, a configuração pode sair do combinado com o tempo. Sem conferência, a entrada perde proteção sem ninguém notar.
+- **Rever se:** Houver tentativa de acesso fora do normal, mais usuários, ou a configuração conferida não bater com o checklist.
+- **Ichiro aprovou. Por quê:** Decido manter a proteção da entrada do sistema, mas não com o texto atual. Ela faz mais do que apontar o endereço: limita tentativas, confere de onde vem o tráfego e protege a conta com uma segunda verificação. O texto atual descreve só o endereço e fala como se fosse cortar algo. E o teste de aceite usa um número diferente da regra de segurança. Vale o da regra, que já está na arquitetura, e o teste é corrigido. O que se perde: Nada da proteção. Só se perde a pressa: a tarefa espera o plano ficar pronto. Rever se: houver tentativa de acesso fora do normal, mais usuários, ou se a configuração manual sair do checklist. Próximo passo: Corrigir o número no teste de aceite, na lista de tarefas. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-174: Manter domínio, certificado e a proteção atual da porta de entrada do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O sistema mantém o domínio, o certificado e a proteção atual da porta de entrada. Só a borda autorizada consegue falar com o sistema, e o acesso direto fica fechado. A outra ponta dessa ligação e as tarefas que dependem desta seguem como estão no plano.
+- **Risco de tirar:** A tarefa custa 8 horas e o certificado pede renovação periódica.
+- **Rever se:** houver tentativa de acesso fora do normal, mais usuários, ou proposta com desenho completo de proteção equivalente
+- **Ichiro aprovou. Por quê:** Decido manter a proteção atual da porta de entrada do sistema na internet. A proposta troca essa proteção por outra 'mais simples', mas o desenho dela não foi apresentado. Opções simples já foram analisadas e descartadas no projeto. A decisão geral de manter o nível de segurança não liberou esta mudança. A troca ainda exigiria mexer na outra ponta da ligação e em seis tarefas que dependem desta. O que se perde: Deixo de economizar 4 horas nesta tarefa. Rever se: houver tentativa de acesso fora do normal, mais usuários, ou proposta com desenho completo de uma proteção equivalente. Próximo passo: Executar a tarefa como está no plano, junto com a outra ponta da ligação já prevista. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-175: Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** As oito tabelas ficam como estão no plano. Elas guardam as notas, os clientes, a proteção contra lançamento em dobro, a trava de manutenção e o histórico. Nada disso tem outro lugar previsto.
+- **Risco de tirar:** Mais estrutura para montar e cuidar no início.
+- **Rever se:** O banco ou o volume de notas mudarem, ou um novo desenho aprovado mostrar outro lugar seguro para esses dados.
+- **Ichiro aprovou. Por quê:** Decido manter as oito tabelas do banco. Três das que o parecer corta guardam coisas centrais: a proteção contra lançar a mesma nota duas vezes, a trava usada na manutenção e o cadastro de clientes. Nenhum documento diz para onde isso iria. O próprio texto do parecer defende manter essa proteção. E a decisão que ele cita como condição trata de outro assunto. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: o banco ou o volume de notas mudarem, ou se um novo desenho mostrar outro lugar seguro para esses dados. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#14)
 - **Wagner:** ainda não revisou.
 
 #### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
@@ -457,6 +517,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O parecer diz que o papel foi removido, mas o que saiu foi uma versão antiga. O papel atual continua no plano. Esta tarefa é a que limita esse papel a poucas informações de diagnóstico, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada, e quatro tarefas dependem dela. Cortá-la deixaria um acesso ativo sem a restrição prevista. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria retirar de fato esse papel do plano, ou reduzir o nível de segurança. Próximo passo: Manter a tarefa como está, com prioridade alta e as quatro tarefas que dependem dela. (#9)
 - **Wagner:** ainda não revisou.
 
+#### TASK-179: Manter os dois acessos separados e ajustar a tarefa ao plano de segurança e às decisões já fechadas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho o acesso dos roteiros manuais e o acesso só para testar alarmes, cada um com seu limite. As regras de segurança exigem testar os alarmes com evento real, e isso pede um acesso próprio e restrito. A tarefa passa a seguir o plano de infraestrutura nas permissões, sem nada a mais. Saem da lista os alarmes e o agendamento que outras decisões já tiraram do plano. O esforço continua de até 4 horas.
+- **Risco de tirar:** Fica um acesso a mais para cuidar. Se a lista de alarmes ou o agendamento mudarem de novo, a tarefa precisa de novo ajuste.
+- **Rever se:** Se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente no projeto e for preciso separar mais os acessos.
+- **Ichiro aprovou. Por quê:** Decido manter os dois acessos separados e não aprovar o corte. As regras de segurança que mantivemos exigem testar os alarmes com um evento de verdade. Esse teste precisa de um acesso próprio e limitado. O acesso que sobraria tem outro uso e não foi feito para testar alarmes. Juntar os dois aumenta o estrago se a senha vazar. A economia de 2 horas não está provada, e o corte obrigaria a refazer sete documentos. O que se perde: Perco a chance de economizar até 2 horas e de ter um acesso a menos para cuidar. Rever se: Revejo se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente e for preciso separar mais os acessos. Próximo passo: Corrigir o texto da tarefa no plano de implementação, depois que fecharem as decisões sobre as tarefas ligadas a ela. (#14)
+- **Wagner:** ainda não revisou.
+
 #### TASK-60: Estrutura do backend
 
 - **Recomendação:** Manter (versão 1)
@@ -485,6 +555,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
 - **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. (#13)
+- **Wagner:** ainda não revisou.
+
+#### TASK-184: Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas. Ela impede notas repetidas e grava cada mudança inteira ou nada. A baixa em lote fica limitada a 49 notas por envio, como já foi decidido. Uma nota repetida ou gravada pela metade destrói a confiança no sistema e é difícil de corrigir depois.
+- **Risco de tirar:** Sem essa base, poderia haver notas repetidas ou mudanças gravadas pela metade, difíceis de corrigir depois.
+- **Rever se:** o tipo de banco mudar, o volume de notas crescer muito ou o limite de notas por envio (DEC-02) ser revisto
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa é essencial: impede notas repetidas e grava cada mudança inteira de uma vez, sem meio-termo. Mas o parecer escreve 'garante duplicidade', o contrário do que quer dizer. E manda seguir a ficha atual, que ainda não traz o limite de 49 notas por envio já decidido. Executar assim daria retrabalho certo. O que se perde: Nenhuma proteção. Perde-se só a chance de começar já, antes de corrigir a ficha da tarefa. Rever se: o tipo de banco mudar, se o volume de notas crescer muito ou se o limite de notas por envio for revisto. Próximo passo: Atualizar a ficha com o limite de 49 notas e a proteção contra envio repetido, no plano de implementação. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-186: Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho o login com senha e segundo fator, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A checagem de senhas vazadas continua. O teste da consulta externa passa a ser feito aqui, porque decidi cortar a tarefa separada que fazia só isso. A tarefa que limita os destinos do sistema tem decisão própria, e a ligação com ela fica até lá.
+- **Risco de tirar:** Sem segundo fator, uma senha vazada bastaria para ver e alterar as notas. Login feito em casa exige cuidado constante de quem mantém.
+- **Rever se:** a empresa oferecer um login único com segundo fator, ou o sistema sair da internet aberta para acesso privado
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria. O que se perde: Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas. Rever se: a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado. Próximo passo: Incluir na ficha do login o teste da consulta de senhas vazadas. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-187: Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas, enquanto o login próprio existir. Ela cuida do link de acesso de uso único, da definição de senha, dos códigos de recuperação, da saída do sistema e do controle de sessão. Se o login próprio sair, esta tarefa sai junto. Definir e trocar a senha também usa a consulta de senhas vazadas, que será testada na tarefa de login.
+- **Risco de tirar:** Sem este fluxo, a usuária não teria um jeito seguro de criar ou recuperar a senha. Uma sessão mal controlada poderia continuar aberta depois de trocar a senha.
+- **Rever se:** o login próprio (TASK-186) sair, a empresa adotar login único ou o teste no navegador da usuária mostrar falha de sessão
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. (#14)
 - **Wagner:** ainda não revisou.
 
 ## Registro
@@ -594,5 +694,25 @@ Horários em UTC.
 | 97 | 2026-12-23 06:14 | TASK-60 | v1 | Ichiro | aprovado | Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. | #13 |
 | 98 | 2026-12-23 06:14 | TASK-62 | v1 | Ichiro | aprovado | Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. | #13 |
 | 99 | 2026-12-23 06:14 | TASK-64 | v1 | Ichiro | aprovado | Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. | #13 |
+| 100 | 2026-12-23 06:14 | TASK-14 | v2 | Ichiro | nova versão | Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele | #14 |
+| 101 | 2026-12-23 06:14 | TASK-14 | v2 | Ichiro | aprovado | Decido manter a tarefa, mas com o texto refeito. O guia de montagem do computador de trabalho ainda descreve o banco de dados antigo, que foi trocado em dezembro. Já existe uma montagem marcada como concluída com esse guia velho. Pelo texto atual, a tarefa poderia ser dada como pronta sem corrigir nada. Por isso exijo um guia novo e uma montagem nova feita com ele. O que se perde: A montagem já registrada como concluída deixa de valer e terá de ser feita de novo. Rever se: Quando entrar mais gente no projeto, surgir outro ambiente ou o banco de dados mudar de novo. Próximo passo: Refazer o guia e montar tudo de novo com ele, quando o plano liberar o início da implementação. | #14 |
+| 102 | 2026-12-23 06:14 | TASK-15 | v2 | Ichiro | nova versão | Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora | #14 |
+| 103 | 2026-12-23 06:14 | TASK-15 | v2 | Ichiro | aprovado | Decido manter a tarefa, com instruções corrigidas e menos horas. Ela cria uma regra de uma linha para que os roteiros do projeto não quebrem em outro computador. A configuração atual protege só a máquina de hoje. O texto antigo mandava buscar a tarefa no lugar errado e ignorava a pausa da implementação. Duas horas é muito para uma mudança desse tamanho. O que se perde: Quase nada. Perde-se a folga de tempo, que pode faltar se houver arquivos antigos para corrigir. Rever se: Quando o projeto ganhar novos roteiros ou entrar alguém que trabalhe em outro tipo de computador. Próximo passo: Fazer a tarefa junto com a proteção da pasta de segredos, quando a implementação for liberada. | #14 |
+| 104 | 2026-12-23 06:14 | TASK-16 | v2 | Ichiro | nova versão | Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente | #14 |
+| 105 | 2026-12-23 06:14 | TASK-16 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. Ela impede que senhas e chaves entrem por engano no histórico do projeto. Mas, do jeito que está, a trava que impede o assistente de ler essas senhas não seria guardada no projeto e sumiria numa cópia nova. A regra de pronto também não testa essa trava. A nova versão corrige isso e confere se nada vazou antes. O que se perde: Nada de proteção. Ganha-se um pouco de trabalho para ajustar a regra que hoje esconde as configurações do assistente. Rever se: Quando entrar mais gente no projeto ou o trabalho passar a ser feito em outro tipo de computador. Próximo passo: Fazer a tarefa junto com a regra de fim de linha, quando a implementação for liberada. | #14 |
+| 106 | 2026-12-23 06:14 | TASK-173 | v2 | Ichiro | nova versão | Manter a proteção da entrada do sistema e corrigir o número usado no teste | #14 |
+| 107 | 2026-12-23 06:14 | TASK-173 | v2 | Ichiro | aprovado | Decido manter a proteção da entrada do sistema, mas não com o texto atual. Ela faz mais do que apontar o endereço: limita tentativas, confere de onde vem o tráfego e protege a conta com uma segunda verificação. O texto atual descreve só o endereço e fala como se fosse cortar algo. E o teste de aceite usa um número diferente da regra de segurança. Vale o da regra, que já está na arquitetura, e o teste é corrigido. O que se perde: Nada da proteção. Só se perde a pressa: a tarefa espera o plano ficar pronto. Rever se: houver tentativa de acesso fora do normal, mais usuários, ou se a configuração manual sair do checklist. Próximo passo: Corrigir o número no teste de aceite, na lista de tarefas. | #14 |
+| 108 | 2026-12-23 06:14 | TASK-174 | v2 | Ichiro | nova versão | Manter domínio, certificado e a proteção atual da porta de entrada do sistema | #14 |
+| 109 | 2026-12-23 06:14 | TASK-174 | v2 | Ichiro | aprovado | Decido manter a proteção atual da porta de entrada do sistema na internet. A proposta troca essa proteção por outra 'mais simples', mas o desenho dela não foi apresentado. Opções simples já foram analisadas e descartadas no projeto. A decisão geral de manter o nível de segurança não liberou esta mudança. A troca ainda exigiria mexer na outra ponta da ligação e em seis tarefas que dependem desta. O que se perde: Deixo de economizar 4 horas nesta tarefa. Rever se: houver tentativa de acesso fora do normal, mais usuários, ou proposta com desenho completo de uma proteção equivalente. Próximo passo: Executar a tarefa como está no plano, junto com a outra ponta da ligação já prevista. | #14 |
+| 110 | 2026-12-23 06:14 | TASK-175 | v2 | Ichiro | nova versão | Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes | #14 |
+| 111 | 2026-12-23 06:14 | TASK-175 | v2 | Ichiro | aprovado | Decido manter as oito tabelas do banco. Três das que o parecer corta guardam coisas centrais: a proteção contra lançar a mesma nota duas vezes, a trava usada na manutenção e o cadastro de clientes. Nenhum documento diz para onde isso iria. O próprio texto do parecer defende manter essa proteção. E a decisão que ele cita como condição trata de outro assunto. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: o banco ou o volume de notas mudarem, ou se um novo desenho mostrar outro lugar seguro para esses dados. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #14 |
+| 112 | 2026-12-23 06:14 | TASK-179 | v2 | Ichiro | nova versão | Manter os dois acessos separados e ajustar a tarefa ao plano de segurança e às decisões já fechadas | #14 |
+| 113 | 2026-12-23 06:14 | TASK-179 | v2 | Ichiro | aprovado | Decido manter os dois acessos separados e não aprovar o corte. As regras de segurança que mantivemos exigem testar os alarmes com um evento de verdade. Esse teste precisa de um acesso próprio e limitado. O acesso que sobraria tem outro uso e não foi feito para testar alarmes. Juntar os dois aumenta o estrago se a senha vazar. A economia de 2 horas não está provada, e o corte obrigaria a refazer sete documentos. O que se perde: Perco a chance de economizar até 2 horas e de ter um acesso a menos para cuidar. Rever se: Revejo se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente e for preciso separar mais os acessos. Próximo passo: Corrigir o texto da tarefa no plano de implementação, depois que fecharem as decisões sobre as tarefas ligadas a ela. | #14 |
+| 114 | 2026-12-23 06:14 | TASK-184 | v2 | Ichiro | nova versão | Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio | #14 |
+| 115 | 2026-12-23 06:14 | TASK-184 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. A tarefa é essencial: impede notas repetidas e grava cada mudança inteira de uma vez, sem meio-termo. Mas o parecer escreve 'garante duplicidade', o contrário do que quer dizer. E manda seguir a ficha atual, que ainda não traz o limite de 49 notas por envio já decidido. Executar assim daria retrabalho certo. O que se perde: Nenhuma proteção. Perde-se só a chance de começar já, antes de corrigir a ficha da tarefa. Rever se: o tipo de banco mudar, se o volume de notas crescer muito ou se o limite de notas por envio for revisto. Próximo passo: Atualizar a ficha com o limite de 49 notas e a proteção contra envio repetido, no plano de implementação. | #14 |
+| 116 | 2026-12-23 06:14 | TASK-186 | v2 | Ichiro | nova versão | Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto | #14 |
+| 117 | 2026-12-23 06:14 | TASK-186 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria. O que se perde: Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas. Rever se: a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado. Próximo passo: Incluir na ficha do login o teste da consulta de senhas vazadas. | #14 |
+| 118 | 2026-12-23 06:14 | TASK-187 | v2 | Ichiro | nova versão | Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio | #14 |
+| 119 | 2026-12-23 06:14 | TASK-187 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. | #14 |
 
 <!-- registro:fim -->
