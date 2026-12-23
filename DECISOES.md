@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 36
-- Em revisão: 166
+- A decidir: 26
+- Em revisão: 176
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1783,6 +1783,106 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter como está a tarefa de segurança das telas. A decisão geral manteve o nível de segurança atual e não pôs esta tarefa na lista de cortes. O próprio texto dizia para rever o corte nesse caso. Além disso, o corte tiraria o teste do aviso de privacidade, embora o texto prometa manter a privacidade. Não achei nenhuma parte do sistema que tenha saído para justificar o corte. O que se perde: Cerca de 2 horas de esforço, fora do caminho que define o fim da fase. Rever se: o nível de segurança do projeto baixar, ou se a tela do aviso de privacidade sair do sistema. Próximo passo: Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões. (#31)
 - **Wagner:** ainda não revisou.
 
+#### TASK-143: Manter completa a verificação automática de acessibilidade das telas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A verificação de acessibilidade das telas continua completa e automática. Ela confere todas as telas, mensagens de erro e janelas. Também confere que dá para entrar, registrar uma nota e dar baixa em várias notas usando só o teclado. A revisão com leitor de tela continua fora desta tarefa, como já estava.
+- **Risco de tirar:** Nenhum risco novo. Só não há a economia de cerca de 2 horas.
+- **Rever se:** o documento de requisitos mudar a exigência de acessibilidade, ou surgir uma proposta que diga exatamente o que cortar
+- **Ichiro aprovou. Por quê:** Decido manter como está o teste de acessibilidade. O texto dizia passar o teste manual para a entrega, mas esta tarefa não tem teste manual. Tudo nela já roda sozinho, inclusive usar o sistema só pelo teclado. O documento de requisitos pede que isso seja verificado de forma automática. O ganho seria de no máximo 2 horas e não encurtava o fim da fase. O que se perde: Cerca de 2 horas de esforço, fora do caminho que define o fim da fase. Rever se: o documento de requisitos mudar a exigência de acessibilidade, ou se surgir uma proposta que diga o que cortar. Próximo passo: Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-144: Manter a tarefa que roda os testes rápidos de tela, até conferir o que depende dela
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa roda o roteiro de testes de tela, completa os testes rápidos de tela e confirma o teste de conta desativada. Duas outras tarefas dependem dela. Sem saber o que elas usam, cortar pode deixar partes do sistema sem verificação. A dispensa do roteiro escrito, que o nível de testes do projeto permite, deve ser decidida à parte, depois dessa conferência.
+- **Risco de tirar:** Se o roteiro escrito for mesmo dispensável, a tarefa segue custando até 4 horas que poderiam ser poupadas.
+- **Rever se:** Quando estiver registrado o que as duas tarefas dependentes usam desta e quais passos o roteiro tem além dos testes automáticos.
+- **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter a tarefa por enquanto. O parecer diz que ela só repete testes automáticos, mas ela também completa e roda os testes rápidos de tela e confirma o teste de conta desativada. Duas outras tarefas dependem dela, e o parecer só cita uma. Pode haver motivo para dispensar o roteiro escrito, porque o nível de testes do projeto não o exige, mas isso precisa de conferência e de um parecer próprio. O que se perde: Não se ganham agora as até 4 horas do corte, e a fase de testes de tela segue com essa tarefa no fim. Rever se: Quando se souber o que as duas tarefas dependentes usam dela e quais passos o roteiro tem além dos testes automáticos. Próximo passo: Conferir a lista oficial de tarefas e registrar o que cada tarefa dependente precisa desta, antes de qualquer novo pedido de corte. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-146: Manter a preparação da varredura do sistema no computador local, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa continua com o escopo, a estimativa e o critério de aceite atuais. Ela prepara um roteiro para repetir, no computador local, a varredura exigida antes de o sistema ir ao ar. A varredura em si e o tratamento do que ela encontrar ficam em outra tarefa. O nível de segurança atual foi mantido, e esta tarefa não foi apontada como repetida.
+- **Risco de tirar:** A estimativa pode ser maior que o esforço real, porque é o teto de uma faixa.
+- **Rever se:** Se o nível de segurança for rebaixado, ou se alguém apontar uma parte da preparação dispensável que não passe trabalho para a tarefa de execução.
+- **Ichiro aprovou. Por quê:** Decido manter como está, com 4 horas, a preparação da varredura que testa o sistema em funcionamento. Ela já é só um roteiro para rodar no computador local, e o documento de requisitos aceita isso. A varredura em si fica em outra tarefa. O pedido de reduzir não diz o que sairia. Então ou a economia é só no papel, ou o trabalho passa para outra tarefa. A regra geral mantém o nível de segurança atual e não lista esta tarefa entre os cortes. O que se perde: Perde-se uma economia estimada de até 2 horas. Esse número é o teto de uma faixa, não uma medição. Rever se: o nível de segurança for rebaixado ou se alguém apontar uma parte da preparação que seja mesmo dispensável. Próximo passo: Registrar a decisão no plano de implementação, sem mudar a tarefa. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-147: Rodar o teste de ataque simulado, tratar falhas graves e repetir o teste na versão que vai ao ar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com 4 horas, como está no plano. Ela roda o teste de ataque simulado no ambiente local, na fase de testes de segurança, e trata as falhas graves encontradas. O plano exige uma segunda rodada na versão que vai ao ar, e esta tarefa não a substitui. Se corrigir falhas graves passar do tempo, abre-se uma tarefa separada e a liberação espera o teste passar.
+- **Risco de tirar:** Ainda não há tarefa confirmada para a segunda rodada do teste. Falhas graves podem consumir mais que as 4 horas e atrasar a liberação.
+- **Rever se:** Se ficar confirmado onde está a segunda rodada, ou se a correção de falhas graves passar das 4 horas.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa do teste de ataque simulado, com as mesmas 4 horas, mas com outro texto. O texto antigo manda rodar o teste uma vez só. O plano do projeto pede duas rodadas: uma na fase de testes de segurança e outra na versão que vai ao ar. O texto antigo também fala de um risco que não existe mais, porque o nível de segurança foi mantido. E manda tirar uma tarefa anterior que não foi cortada. O que se perde: Não se perde proteção. O custo é revisar o texto e confirmar ou criar a tarefa da segunda rodada do teste. Rever se: a segunda rodada já estiver coberta em outra etapa, ou se a correção de falhas graves passar do tempo previsto. Próximo passo: Confirmar onde fica a segunda rodada do teste e o estado das tarefas anteriores no arquivo de decisões. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-150: Manter completo o teste da porta de entrada do sistema no ar, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O teste da porta de entrada fica com os seis casos atuais e 4 horas. O nível de segurança atual continua valendo, e um dos casos é exigência dele. Nenhum dos seis se repete em outra tarefa. As tarefas de que ele depende seguem no plano.
+- **Risco de tirar:** Gasto de 2 horas que poderia ser menor se o nível de segurança baixar no futuro.
+- **Rever se:** o nível de segurança baixar por decisão registrada, ou uma conferência mostrar caso de teste repetido nesta tarefa
+- **Ichiro aprovou. Por quê:** Decido manter o teste da entrada do sistema como está, com 4 horas. A proposta supunha baixar o nível de segurança, mas a decisão geral manteve o nível atual. Os seis testes cobrem coisas diferentes e não se repetem em outra tarefa. Um deles, o limite de tentativas na entrada, é exigido no nível atual. As tarefas de que este teste depende, como o roteiro de teste e a trava de autorização para testar com o sistema no ar, continuam no plano. O que se perde: Deixo de economizar 2 horas de trabalho, uma única vez, antes de o sistema ir ao ar. Rever se: o nível de segurança baixar por decisão registrada, ou se uma conferência achar teste repetido nesta tarefa. Próximo passo: Seguir com a tarefa como está no plano. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-152: Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com 2 horas, como está no plano. Ela confere, no sistema em uso, que os registros não guardam dado pessoal. Antes de rodar, precisam estar prontas as tarefas que dão autorização, controle e limpeza no ambiente real. A nota de teste criada é apagada no fim, seguindo o roteiro próprio.
+- **Risco de tirar:** A tarefa mexe no ambiente real. Se a limpeza falhar, pode sobrar dado de teste no sistema.
+- **Rever se:** Se alguma tarefa anterior sair do plano, ou se o texto oficial da tarefa for diferente do usado aqui.
+- **Ichiro aprovou. Por quê:** Decido manter a conferência de que os registros do sistema não guardam dado pessoal, com as mesmas 2 horas e todas as travas de segurança. O texto antigo manda tirar tarefas que protegem o ambiente real. Uma delas é exigida pelo próprio critério de pronto. Nenhuma foi cortada pela decisão geral. O texto também fala de um risco que não existe mais, porque o nível de segurança foi mantido. O que se perde: Não se perde proteção. O custo é só acertar o texto da tarefa. Rever se: o arquivo de decisões mostrar que alguma tarefa anterior saiu, ou se o texto oficial da tarefa for diferente do que li. Próximo passo: Conferir o estado das tarefas anteriores no arquivo de decisões antes de executar. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-153: Manter a revisão de privacidade: conferir a lista de dados pessoais e os serviços externos contra o programa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a revisão de privacidade com 2 horas. Ela confere se a lista de dados pessoais guardados e a lista de serviços externos que o sistema acessa batem com o que o programa faz de verdade. Uma parte roda na verificação automática, e uma pessoa revisa o resultado e arquiva o relatório. Pedidos de titulares e prazos de guarda ficam em outra tarefa. A tarefa continua presa às etapas de que depende no plano.
+- **Risco de tirar:** Sem ela, o sistema pode guardar um dado pessoal fora da lista ou falar com um serviço externo não previsto, sem ninguém notar antes de entrar no ar.
+- **Rever se:** mudarem os dados pessoais guardados ou os serviços externos usados, ou a verificação automática passar a cobrir também a revisão humana
+- **Ichiro aprovou. Por quê:** Decido manter a revisão de privacidade com 2 horas, com um texto novo. Ela confere se a lista de dados pessoais guardados e a lista de serviços externos batem com o que o programa faz. O texto antigo justificava a tarefa com pedidos de titulares e vazamentos, que ficam em outra tarefa. Ele também mandava soltar ligações de que a tarefa precisa para ser aceita. O que se perde: Nenhuma proteção se perde. Só sai a ideia de soltar ligações de que a tarefa precisa. Rever se: Quando mudarem os dados pessoais guardados ou os serviços externos que o sistema usa. Próximo passo: Conferir se a ficha oficial da tarefa é igual à usada aqui. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-154: Manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo. O plano tem várias contas técnicas, com poderes diferentes. As regras de segurança do projeto pedem esse mapa. A tarefa de preparar o ambiente local não cobre esse conteúdo. O custo é de 2 horas.
+- **Risco de tirar:** Gastar 2 horas num documento que pode ficar desatualizado se as contas técnicas mudarem.
+- **Rever se:** Se o número de contas técnicas cair muito, ou se a tarefa de preparação local passar a incluir este mapa com critério próprio.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. O motivo do corte fala em dois papéis. Mas o plano usa várias contas técnicas, cada uma com poderes diferentes. A tarefa que receberia o conteúdo não pede esse mapa. O corte só apaga a tarefa, sem levar nada para outro lugar. Assim, o mapa de quem faz cada passo sumiria, e as regras de segurança do projeto pedem esse mapa. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: Quando a tarefa de preparar o ambiente local passar a incluir este mapa, com critério próprio de conferência. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-155: Manter, em cada passo dos roteiros de operação, a indicação de qual conta técnica o executa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter, em cada passo dos roteiros de operação, a indicação de qual conta técnica o executa. A regra de pronto dos roteiros pede essa informação. Outra tarefa depende dela para definir as permissões de uma conta só de leitura. O plano tem várias contas técnicas, com poderes diferentes. O custo é de 2 horas.
+- **Risco de tirar:** Gastar 2 horas numa informação que pode ficar desatualizada se as contas mudarem.
+- **Rever se:** Se a regra de pronto dos roteiros mudar ou se as permissões da conta de leitura passarem a vir de outra fonte.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. O motivo do corte diz que há só dois papéis, mas o plano tem várias contas técnicas. A regra que define quando um roteiro está pronto pede que cada passo diga qual conta o executa, e essa regra cita esta tarefa. Outra tarefa usa essa informação para definir as permissões da conta só de leitura. Cortar travaria essa tarefa e iria contra a regra. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: a regra de pronto dos roteiros mudar ou se as permissões da conta de leitura passarem a vir de outra fonte. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-156: Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho o roteiro de atendimento a pedidos de clientes com todos os passos que a regra interna exige. Ele traz o prazo de 15 dias, quem responde, como entregar a cópia dos dados, como tornar os dados anônimos quando o prazo de guarda vence e como registrar todo pedido, mesmo o não atendido. Resposta a vazamento fica no roteiro próprio de incidentes. Assim o atendimento não depende de memória nem de improviso.
+- **Risco de tirar:** Custa até 4 horas estimadas, e o roteiro repete partes do guia das rotinas do administrador.
+- **Rever se:** mudar a regra interna de atendimento a clientes, ou anonimizar e registrar pedidos saírem do plano
+- **Ichiro aprovou. Por quê:** Decido não aprovar o encurtamento e manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados. A regra interna manda responder em 15 dias, entregar uma cópia dos dados, tornar os dados anônimos quando o prazo de guarda vence e registrar todo pedido, mesmo o não atendido. O texto curto ficava só com a consulta. A decisão geral sobre limpeza de dados mantém essas rotinas. Vazamento é tratado em outro roteiro. O que se perde: Deixo de poupar até 2 horas estimadas de escrita, num projeto com um só desenvolvedor. Rever se: a regra interna mudar o atendimento a clientes, ou se anonimizar e registrar pedidos saírem do plano com aval do encarregado. Próximo passo: Conferir o texto oficial da tarefa e manter nele o prazo de 15 dias, a cópia dos dados, a anonimização e o registro. (#32)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -2148,5 +2248,25 @@ Horários em UTC.
 | 355 | 2026-12-23 15:08 | TASK-141 | v2 | Ichiro | aprovado | Decido manter o teste automático da consulta, dos filtros e do detalhe da nota, mas alinhado às decisões gerais. O texto original mandava testar em quatro navegadores e tinha um critério de pronto com nomes de arquivo errados. Também não conferia se o teste usa os endereços internos e as formas de consulta já decididas. A consulta é como a usuária acha suas notas todo dia, então o teste vale, mas não com regras velhas. O que se perde: Saem os quatro navegadores e se gasta um pouco de tempo para acertar a tarefa antes de começar. Rever se: um erro de consulta escapar, ou se o teste quebrar com frequência por mudanças pequenas de tela. Próximo passo: Conferir as decisões fechadas e quais formas de consulta cada caso usa, e acertar a tarefa na lista. | #31 |
 | 356 | 2026-12-23 15:08 | TASK-142 | v2 | Ichiro | nova versão | Manter completa a verificação de segurança e privacidade das telas | #31 |
 | 357 | 2026-12-23 15:08 | TASK-142 | v2 | Ichiro | aprovado | Decido manter como está a tarefa de segurança das telas. A decisão geral manteve o nível de segurança atual e não pôs esta tarefa na lista de cortes. O próprio texto dizia para rever o corte nesse caso. Além disso, o corte tiraria o teste do aviso de privacidade, embora o texto prometa manter a privacidade. Não achei nenhuma parte do sistema que tenha saído para justificar o corte. O que se perde: Cerca de 2 horas de esforço, fora do caminho que define o fim da fase. Rever se: o nível de segurança do projeto baixar, ou se a tela do aviso de privacidade sair do sistema. Próximo passo: Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões. | #31 |
+| 358 | 2026-12-23 15:09 | TASK-143 | v2 | Ichiro | nova versão | Manter completa a verificação automática de acessibilidade das telas | #32 |
+| 359 | 2026-12-23 15:09 | TASK-143 | v2 | Ichiro | aprovado | Decido manter como está o teste de acessibilidade. O texto dizia passar o teste manual para a entrega, mas esta tarefa não tem teste manual. Tudo nela já roda sozinho, inclusive usar o sistema só pelo teclado. O documento de requisitos pede que isso seja verificado de forma automática. O ganho seria de no máximo 2 horas e não encurtava o fim da fase. O que se perde: Cerca de 2 horas de esforço, fora do caminho que define o fim da fase. Rever se: o documento de requisitos mudar a exigência de acessibilidade, ou se surgir uma proposta que diga o que cortar. Próximo passo: Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões. | #32 |
+| 360 | 2026-12-23 15:09 | TASK-144 | v2 | Ichiro | nova versão | Manter a tarefa que roda os testes rápidos de tela, até conferir o que depende dela | #32 |
+| 361 | 2026-12-23 15:09 | TASK-144 | v2 | Ichiro | aprovado | Decido não aprovar o corte e manter a tarefa por enquanto. O parecer diz que ela só repete testes automáticos, mas ela também completa e roda os testes rápidos de tela e confirma o teste de conta desativada. Duas outras tarefas dependem dela, e o parecer só cita uma. Pode haver motivo para dispensar o roteiro escrito, porque o nível de testes do projeto não o exige, mas isso precisa de conferência e de um parecer próprio. O que se perde: Não se ganham agora as até 4 horas do corte, e a fase de testes de tela segue com essa tarefa no fim. Rever se: Quando se souber o que as duas tarefas dependentes usam dela e quais passos o roteiro tem além dos testes automáticos. Próximo passo: Conferir a lista oficial de tarefas e registrar o que cada tarefa dependente precisa desta, antes de qualquer novo pedido de corte. | #32 |
+| 362 | 2026-12-23 15:09 | TASK-146 | v2 | Ichiro | nova versão | Manter a preparação da varredura do sistema no computador local, com 4 horas | #32 |
+| 363 | 2026-12-23 15:09 | TASK-146 | v2 | Ichiro | aprovado | Decido manter como está, com 4 horas, a preparação da varredura que testa o sistema em funcionamento. Ela já é só um roteiro para rodar no computador local, e o documento de requisitos aceita isso. A varredura em si fica em outra tarefa. O pedido de reduzir não diz o que sairia. Então ou a economia é só no papel, ou o trabalho passa para outra tarefa. A regra geral mantém o nível de segurança atual e não lista esta tarefa entre os cortes. O que se perde: Perde-se uma economia estimada de até 2 horas. Esse número é o teto de uma faixa, não uma medição. Rever se: o nível de segurança for rebaixado ou se alguém apontar uma parte da preparação que seja mesmo dispensável. Próximo passo: Registrar a decisão no plano de implementação, sem mudar a tarefa. | #32 |
+| 364 | 2026-12-23 15:09 | TASK-147 | v2 | Ichiro | nova versão | Rodar o teste de ataque simulado, tratar falhas graves e repetir o teste na versão que vai ao ar | #32 |
+| 365 | 2026-12-23 15:09 | TASK-147 | v2 | Ichiro | aprovado | Decido manter a tarefa do teste de ataque simulado, com as mesmas 4 horas, mas com outro texto. O texto antigo manda rodar o teste uma vez só. O plano do projeto pede duas rodadas: uma na fase de testes de segurança e outra na versão que vai ao ar. O texto antigo também fala de um risco que não existe mais, porque o nível de segurança foi mantido. E manda tirar uma tarefa anterior que não foi cortada. O que se perde: Não se perde proteção. O custo é revisar o texto e confirmar ou criar a tarefa da segunda rodada do teste. Rever se: a segunda rodada já estiver coberta em outra etapa, ou se a correção de falhas graves passar do tempo previsto. Próximo passo: Confirmar onde fica a segunda rodada do teste e o estado das tarefas anteriores no arquivo de decisões. | #32 |
+| 366 | 2026-12-23 15:09 | TASK-150 | v2 | Ichiro | nova versão | Manter completo o teste da porta de entrada do sistema no ar, com 4 horas | #32 |
+| 367 | 2026-12-23 15:09 | TASK-150 | v2 | Ichiro | aprovado | Decido manter o teste da entrada do sistema como está, com 4 horas. A proposta supunha baixar o nível de segurança, mas a decisão geral manteve o nível atual. Os seis testes cobrem coisas diferentes e não se repetem em outra tarefa. Um deles, o limite de tentativas na entrada, é exigido no nível atual. As tarefas de que este teste depende, como o roteiro de teste e a trava de autorização para testar com o sistema no ar, continuam no plano. O que se perde: Deixo de economizar 2 horas de trabalho, uma única vez, antes de o sistema ir ao ar. Rever se: o nível de segurança baixar por decisão registrada, ou se uma conferência achar teste repetido nesta tarefa. Próximo passo: Seguir com a tarefa como está no plano. | #32 |
+| 368 | 2026-12-23 15:09 | TASK-152 | v2 | Ichiro | nova versão | Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança | #32 |
+| 369 | 2026-12-23 15:09 | TASK-152 | v2 | Ichiro | aprovado | Decido manter a conferência de que os registros do sistema não guardam dado pessoal, com as mesmas 2 horas e todas as travas de segurança. O texto antigo manda tirar tarefas que protegem o ambiente real. Uma delas é exigida pelo próprio critério de pronto. Nenhuma foi cortada pela decisão geral. O texto também fala de um risco que não existe mais, porque o nível de segurança foi mantido. O que se perde: Não se perde proteção. O custo é só acertar o texto da tarefa. Rever se: o arquivo de decisões mostrar que alguma tarefa anterior saiu, ou se o texto oficial da tarefa for diferente do que li. Próximo passo: Conferir o estado das tarefas anteriores no arquivo de decisões antes de executar. | #32 |
+| 370 | 2026-12-23 15:09 | TASK-153 | v2 | Ichiro | nova versão | Manter a revisão de privacidade: conferir a lista de dados pessoais e os serviços externos contra o programa | #32 |
+| 371 | 2026-12-23 15:09 | TASK-153 | v2 | Ichiro | aprovado | Decido manter a revisão de privacidade com 2 horas, com um texto novo. Ela confere se a lista de dados pessoais guardados e a lista de serviços externos batem com o que o programa faz. O texto antigo justificava a tarefa com pedidos de titulares e vazamentos, que ficam em outra tarefa. Ele também mandava soltar ligações de que a tarefa precisa para ser aceita. O que se perde: Nenhuma proteção se perde. Só sai a ideia de soltar ligações de que a tarefa precisa. Rever se: Quando mudarem os dados pessoais guardados ou os serviços externos que o sistema usa. Próximo passo: Conferir se a ficha oficial da tarefa é igual à usada aqui. | #32 |
+| 372 | 2026-12-23 15:09 | TASK-154 | v2 | Ichiro | nova versão | Manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo | #32 |
+| 373 | 2026-12-23 15:09 | TASK-154 | v2 | Ichiro | aprovado | Decido manter a tarefa. O motivo do corte fala em dois papéis. Mas o plano usa várias contas técnicas, cada uma com poderes diferentes. A tarefa que receberia o conteúdo não pede esse mapa. O corte só apaga a tarefa, sem levar nada para outro lugar. Assim, o mapa de quem faz cada passo sumiria, e as regras de segurança do projeto pedem esse mapa. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: Quando a tarefa de preparar o ambiente local passar a incluir este mapa, com critério próprio de conferência. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. | #32 |
+| 374 | 2026-12-23 15:09 | TASK-155 | v2 | Ichiro | nova versão | Manter, em cada passo dos roteiros de operação, a indicação de qual conta técnica o executa | #32 |
+| 375 | 2026-12-23 15:09 | TASK-155 | v2 | Ichiro | aprovado | Decido manter a tarefa. O motivo do corte diz que há só dois papéis, mas o plano tem várias contas técnicas. A regra que define quando um roteiro está pronto pede que cada passo diga qual conta o executa, e essa regra cita esta tarefa. Outra tarefa usa essa informação para definir as permissões da conta só de leitura. Cortar travaria essa tarefa e iria contra a regra. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: a regra de pronto dos roteiros mudar ou se as permissões da conta de leitura passarem a vir de outra fonte. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. | #32 |
+| 376 | 2026-12-23 15:09 | TASK-156 | v2 | Ichiro | nova versão | Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados | #32 |
+| 377 | 2026-12-23 15:09 | TASK-156 | v2 | Ichiro | aprovado | Decido não aprovar o encurtamento e manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados. A regra interna manda responder em 15 dias, entregar uma cópia dos dados, tornar os dados anônimos quando o prazo de guarda vence e registrar todo pedido, mesmo o não atendido. O texto curto ficava só com a consulta. A decisão geral sobre limpeza de dados mantém essas rotinas. Vazamento é tratado em outro roteiro. O que se perde: Deixo de poupar até 2 horas estimadas de escrita, num projeto com um só desenvolvedor. Rever se: a regra interna mudar o atendimento a clientes, ou se anonimizar e registrar pedidos saírem do plano com aval do encarregado. Próximo passo: Conferir o texto oficial da tarefa e manter nele o prazo de 15 dias, a cópia dos dados, a anonimização e o registro. | #32 |
 
 <!-- registro:fim -->
