@@ -597,14 +597,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido encolher esta tarefa, e não apagá-la. Saem só os avisos repetidos, como já decidi na DEC-01. Continuam os avisos de falha grave e de segurança, porque com uma pessoa só cuidando do sistema um problema pode passar muito tempo sem ninguém ver. O que se perde: a economia cai de 8 para cerca de 3 horas. Rever se: um problema passar despercebido, ou se um aviso tocar sem ninguém agir. Próximo passo: ajustar a lista de avisos e os testes ligados a eles no plano de implementação. (#10)
 - **Wagner:** ainda não revisou.
 
-#### TASK-49: Manter o aviso de senha exposta no registro do sistema e tirar só o de vírus
+#### TASK-49: Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus
 
-- **Recomendação:** Simplificar (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa cria dois avisos. O primeiro toca se uma senha ou chave aparecer por engano no registro do sistema, e ele fica, porque é o único que mostra isso. O segundo avisa de arquivo infectado e sai junto com a verificação de vírus dos PDFs.
-- **O que se perde:** Não haverá aviso de arquivo infectado, porque a verificação sai do sistema.
-- **Rever se:** a verificação de vírus voltar ao plano
-- **Ichiro aprovou. Por quê:** Decido manter o aviso que toca quando uma senha ou chave aparece por engano no registro do sistema. É raro, mas grave, e nenhuma outra tarefa avisa disso. O aviso de arquivo infectado sai, porque a verificação de vírus também sai. O que se perde: a economia cai de 4 para cerca de 2 horas. Rever se: a verificação de vírus voltar ao plano. Próximo passo: ajustar a tarefa e os testes para um aviso só. (#11)
+- **Por que esta recomendação:** O aviso que toca se uma senha ou chave aparecer por engano no registro do sistema fica, porque é o único que mostra isso. O aviso de arquivo infectado sai junto com a verificação de vírus dos PDFs. Sobra um alarme só, montado da mesma forma que os da tarefa principal de alarmes, que custam bem menos de 1 hora cada.
+- **O que se perde:** Não haverá aviso de arquivo infectado, porque a verificação sai do sistema. A 1 hora é estimativa.
+- **Rever se:** a verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal. O que se perde: A folga de 1 hora e, se a verificação de vírus sair, o aviso dela. Rever se: A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora. Próximo passo: Montar este alarme junto com os da tarefa principal. (#39)
 - **Wagner:** ainda não revisou.
 
 #### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
@@ -998,24 +998,24 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar. O que se perde: O aviso de que o limite por usuária parou de funcionar por um momento. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
 - **Wagner:** ainda não revisou.
 
-#### TASK-94: Manter o sinal que avisa o responsável quando o histórico de alterações falha e a gravação é barrada
+#### TASK-94: Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa, com até 2 horas. Quando o histórico de alterações falha, o sistema barra a gravação para não perder o registro, e a usuária vê um erro na hora. Esta tarefa gera o sinal que permite avisar o responsável, porque uma pessoa sozinha pode tentar de novo e não comunicar o problema. É um aviso raro sobre algo grave, não um alarme em excesso. O envio do aviso fica na tarefa de alarmes, que precisa continuar com ele.
-- **Risco de tirar:** Se o aviso não chegar ou ninguém ler, a falha pode durar mais. Mesmo assim, nada é gravado sem registro no histórico.
-- **Rever se:** Se o aviso sair do plano de alarmes, se o nível de segurança mudar ou se ficar provado que o erro na tela basta para alguém agir.
-- **Ichiro aprovou. Por quê:** Decido manter o sinal que permite avisar o responsável quando o histórico de alterações falha, com até 2 horas. Nessa falha, o sistema não grava nada e mostra um erro à usuária na hora. Como só uma pessoa usa o sistema, ela pode tentar de novo e não avisar ninguém. O aviso é raro e importante, não um alarme em excesso. O envio do aviso fica em outra tarefa, que precisa continuar com ele. O que se perde: Nada sai do plano. Corrijo a justificativa, que antes falava em reduzir alarmes e olhar o problema depois. Rever se: o aviso sair do plano de alarmes, se o nível de segurança mudar ou se o erro na tela bastar para alguém agir. Próximo passo: Manter na tarefa de alarmes o aviso ligado a este sinal. (#22)
+- **Por que esta recomendação:** Quando o histórico de alterações falha, o sistema barra a gravação para não perder o registro. Este sinal avisa o responsável, porque a usuária pode só tentar de novo e não contar a ninguém. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se o aviso não chegar, a falha pode durar mais, mas nada é gravado sem registro. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** o aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o sinal, porque uma falha no histórico é grave e precisa chegar a quem cuida do sistema. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: O aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
 - **Wagner:** ainda não revisou.
 
-#### TASK-95: Manter o aviso ao desenvolvedor quando uma importação para no meio
+#### TASK-95: Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa cria o sinal que avisa o desenvolvedor quando uma importação de planilha para no meio. A usuária já vê na tela quais linhas entraram, mas pode só tentar de novo e não avisar ninguém. O aviso não repete outro e não está na lista dos que saem.
-- **Risco de tirar:** Custa até 2 horas para um caso que deve ser raro.
-- **Rever se:** a importação passar a ser rara, ou a usuária preferir avisar por conta própria
-- **Ichiro aprovou. Por quê:** Decido manter este sinal. Ele avisa o desenvolvedor quando uma importação para no meio, e nenhum outro aviso faz isso. A proposta de corte trocava o aviso por um combinado com a usuária, que ainda não existe. Além disso, a lista de avisos que saem já foi fechada, e este não está nela. O que se perde: A economia de 2 horas. Rever se: a importação passar a ser rara, ou se a usuária preferir avisar por conta própria. Próximo passo: Manter a tarefa no plano com o texto e as horas atuais. (#22)
+- **Por que esta recomendação:** O sinal avisa o desenvolvedor quando uma importação de planilha para no meio. A usuária vê na tela quais linhas entraram, mas pode só tentar de novo sem avisar ninguém. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** O caso deve ser raro, então o aviso pode quase nunca tocar. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** a importação passar a ser rara, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque uma importação incompleta pode deixar notas de fora sem ninguém perceber. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: A importação passar a ser rara, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
 - **Wagner:** ainda não revisou.
 
 #### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
@@ -1028,34 +1028,34 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai. O que se perde: Dois avisos sobre casos raros, que continuam gravados nos registros. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados. Próximo passo: Ajustar a tarefa para dois sinais, depois do aceite do pacote interno. (#19)
 - **Wagner:** ainda não revisou.
 
-#### TASK-190: Manter o aviso automático para quando o registro de segurança parar de gravar
+#### TASK-190: Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa. Ela é a fonte de um aviso crítico que toca quando o registro de segurança para de gravar. Sem esse aviso, a falha seria notada tarde e o período sem registro não poderia ser investigado. O aviso só toca quando há falha, então não gera ruído com o volume atual. Para gastar menos, ela pode ser feita junto com as outras duas métricas de segurança da mesma fase.
-- **Risco de tirar:** Custa até 2 horas. Se for mal configurado, o aviso pode tocar sem motivo e precisar de ajuste.
-- **Rever se:** Quando existir outro aviso automático, independente do próprio registro, que detecte a mesma falha.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria o único aviso que conheço para quando o registro de segurança para de gravar. O parecer diz que os registros continuam guardados para investigar, mas é exatamente esse registro que falha. O aviso só toca quando há falha, então o volume pequeno de notas não gera ruído. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando existir outro aviso automático, independente do próprio registro, que pegue a mesma falha. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#19)
+- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que toca quando o registro de segurança para de gravar. Sem ele, a falha seria notada tarde e o período sem registro não poderia ser investigado. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se for mal configurado, o aviso pode tocar sem motivo. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque os outros controles de segurança dependem de esse registro estar funcionando. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
 - **Wagner:** ainda não revisou.
 
-#### TASK-191: Manter o aviso de consulta anormal de notas, que pega uso de sessão roubada
+#### TASK-191: Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa. Ela alimenta um aviso crítico que percebe quando alguém puxa notas em volume anormal, como numa sessão roubada. Ter uma única usuária não elimina esse risco. Com o volume atual ele não gera ruído, e pode ser feito junto com as outras duas métricas de segurança da mesma fase.
-- **Risco de tirar:** Custa até 2 horas. Se o limite ficar mal ajustado, o aviso pode tocar sem motivo ou deixar passar abuso.
-- **Rever se:** Quando surgir outro aviso que cubra consulta em massa por sessão roubada.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela alimenta o aviso que percebe quando alguém puxa um volume anormal de notas com uma sessão roubada. Ter uma só usuária não impede esse roubo. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso que pegue consulta em massa por sessão roubada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#20)
+- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que percebe quando alguém puxa notas em volume anormal, como numa sessão roubada. Ter uma única usuária não elimina esse risco. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se o limite ficar mal ajustado, o aviso pode tocar sem motivo ou deixar passar abuso. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque é o que distingue uma sessão roubada do uso normal. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
 - **Wagner:** ainda não revisou.
 
-#### TASK-192: Manter o aviso imediato para acesso aberto por fora do caminho normal de entrada
+#### TASK-192: Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa. Ela alimenta um aviso crítico que toca na primeira vez que aparece um acesso aberto por fora do caminho normal de entrada. Esse é um sinal de invasão, e esperar alguém ler os registros atrasa a reação. Outra tarefa e testes já prontos dependem dela. O aviso não toca por volume de notas e pode ser feito junto com as outras duas métricas de segurança da mesma fase.
-- **Risco de tirar:** Custa até 2 horas. Se for mal configurado, pode tocar sem motivo e precisar de ajuste.
-- **Rever se:** Quando surgir outro aviso imediato que cubra acessos abertos fora do caminho normal de entrada.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela alimenta o aviso que toca na primeira vez que aparece um acesso aberto por fora do caminho normal de entrada, um sinal de invasão. Deixar isso só guardado nos registros depende de alguém lê-los, e isso não acontece todo dia. Outra tarefa e um teste já pronto dependem dela. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso imediato para acessos abertos por fora do caminho normal de entrada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#20)
+- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que toca na primeira vez que aparece um acesso aberto por fora da entrada normal. Isso indica invasão, e esperar alguém ler os registros atrasa a reação. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se for mal configurado, pode tocar sem motivo. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
 - **Wagner:** ainda não revisou.
 
 #### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
@@ -1964,14 +1964,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Mantenho o teste inteiro, porque ele prova que nenhuma conta passa do que pode fazer. Trago para cá uma leitura que estava na conferência final e olhava as mesmas permissões. Assim ela é feita uma vez só. O que se perde: Nada. Um teste muda de tarefa. Rever se: O nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar. Próximo passo: Incluir o teste que vem da conferência final. (#38)
 - **Wagner:** ainda não revisou.
 
-#### TASK-219: Teste de entrada e prazos de guarda: tirar só as conferências repetidas e manter o resto, com 4 horas
+#### TASK-219: Teste de entrada e prazos de guarda: tirar repetições e reunir aqui as leituras da proteção de entrada
 
-- **Recomendação:** Simplificar (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O teste de entrada e de prazos de guarda dos dados mantém seus quatro casos e 4 horas. Saem apenas as conferências que outro teste já faz: a criptografia do depósito de arquivos, a regra de limpeza diária desse depósito e o prazo de guarda da trilha de auditoria. Saem também os passos que se repetem entre dois casos desta mesma tarefa. Ficam a conferência da proteção na entrada e o teste do atendimento a quem pede seus dados. A recuperação de dados continua na tarefa própria dela.
-- **O que se perde:** Se o outro teste deixar de rodar, as conferências tiradas daqui ficam sem cobertura.
+- **Por que esta recomendação:** Esta tarefa já lê a configuração da proteção de entrada. Dois testes da conferência final leem a mesma configuração, por isso passam para cá e tudo é lido uma vez só. Continuam fora as conferências que o teste de permissões já faz. A recuperação de dados segue na tarefa própria dela.
+- **O que se perde:** Se esta tarefa ou o teste de permissões deixar de rodar, essas conferências ficam sem cobertura.
 - **Rever se:** a medição mostrar que a tarefa cabe em até 2 horas, ou o nível de segurança mudar por decisão registrada
-- **Ichiro aprovou. Por quê:** Decido manter o teste de entrada e de prazos de guarda dos dados, tirando só as conferências repetidas. A proposta tinha um erro: dizia testar a recuperação de dados, mas isso é feito em outra tarefa. E deixava de fora dois testes sem repetição, um deles o do atendimento a quem pede seus dados, exigido no nível atual. Mantenho 4 horas porque não sei quanto tempo os passos repetidos levam. O que se perde: Deixo de economizar até 2 horas, uma única vez, até que alguém meça o tempo real dos passos. Rever se: a medição mostrar que a tarefa cabe em até 2 horas, ou se o nível de segurança mudar por decisão registrada. Próximo passo: Marcar os passos repetidos como já cobertos no outro teste, no plano de implementação. (#33)
+- **Ichiro aprovou. Por quê:** Mantenho as 4 horas e reúno aqui todas as leituras da proteção de entrada. Hoje a mesma regra é lida em três testes, de duas tarefas. Lendo uma vez só, nada deixa de ser conferido. As outras repetições que eu já tinha tirado continuam de fora. O que se perde: As leituras repetidas da mesma configuração. Rever se: A medição mostrar que a tarefa cabe em até 2 horas, ou o nível de segurança mudar por decisão registrada. Próximo passo: Ajustar esta tarefa junto com a conferência final. (#39)
 - **Wagner:** ainda não revisou.
 
 #### TASK-221: Testar no sistema real só os alarmes da aplicação que continuam no plano
@@ -2619,5 +2619,19 @@ Horários em UTC.
 | 455 | 2026-12-23 17:14 | TASK-226 | v3 | Ichiro | aprovado | Decido tirar daqui três testes que outras duas tarefas já fazem. O plano dizia duas coisas ao mesmo tempo: uma ficha mandava rodá-los aqui e outra mandava rodá-los lá. Escolho um dono só. A liberação continua exigindo que todos passem. O que se perde: A repetição das mesmas leituras no fim. Rever se: A decisão da TASK-38 mudar, ou uma proteção conferida aqui for retirada. Próximo passo: Ajustar as três tarefas juntas. | #38 |
 | 456 | 2026-12-23 17:14 | TASK-218 | v3 | Ichiro | nova versão | Manter completo o teste de permissões e chaves e incluir a leitura final das permissões | #38 |
 | 457 | 2026-12-23 17:14 | TASK-218 | v3 | Ichiro | aprovado | Mantenho o teste inteiro, porque ele prova que nenhuma conta passa do que pode fazer. Trago para cá uma leitura que estava na conferência final e olhava as mesmas permissões. Assim ela é feita uma vez só. O que se perde: Nada. Um teste muda de tarefa. Rever se: O nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar. Próximo passo: Incluir o teste que vem da conferência final. | #38 |
+| 458 | 2026-12-23 17:14 | TASK-219 | v3 | Ichiro | nova versão | Teste de entrada e prazos de guarda: tirar repetições e reunir aqui as leituras da proteção de entrada | #39 |
+| 459 | 2026-12-23 17:14 | TASK-219 | v3 | Ichiro | aprovado | Mantenho as 4 horas e reúno aqui todas as leituras da proteção de entrada. Hoje a mesma regra é lida em três testes, de duas tarefas. Lendo uma vez só, nada deixa de ser conferido. As outras repetições que eu já tinha tirado continuam de fora. O que se perde: As leituras repetidas da mesma configuração. Rever se: A medição mostrar que a tarefa cabe em até 2 horas, ou o nível de segurança mudar por decisão registrada. Próximo passo: Ajustar esta tarefa junto com a conferência final. | #39 |
+| 460 | 2026-12-23 17:14 | TASK-94 | v3 | Ichiro | nova versão | Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora | #39 |
+| 461 | 2026-12-23 17:14 | TASK-94 | v3 | Ichiro | aprovado | Mantenho o sinal, porque uma falha no histórico é grave e precisa chegar a quem cuida do sistema. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: O aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. | #39 |
+| 462 | 2026-12-23 17:14 | TASK-95 | v3 | Ichiro | nova versão | Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora | #39 |
+| 463 | 2026-12-23 17:14 | TASK-95 | v3 | Ichiro | aprovado | Mantenho o aviso, porque uma importação incompleta pode deixar notas de fora sem ninguém perceber. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: A importação passar a ser rara, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. | #39 |
+| 464 | 2026-12-23 17:14 | TASK-190 | v3 | Ichiro | nova versão | Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora | #39 |
+| 465 | 2026-12-23 17:14 | TASK-190 | v3 | Ichiro | aprovado | Mantenho o aviso, porque os outros controles de segurança dependem de esse registro estar funcionando. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. | #39 |
+| 466 | 2026-12-23 17:14 | TASK-191 | v3 | Ichiro | nova versão | Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora | #39 |
+| 467 | 2026-12-23 17:14 | TASK-191 | v3 | Ichiro | aprovado | Mantenho o aviso, porque é o que distingue uma sessão roubada do uso normal. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. | #39 |
+| 468 | 2026-12-23 17:14 | TASK-192 | v3 | Ichiro | nova versão | Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora | #39 |
+| 469 | 2026-12-23 17:14 | TASK-192 | v3 | Ichiro | aprovado | Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. | #39 |
+| 470 | 2026-12-23 17:14 | TASK-49 | v3 | Ichiro | nova versão | Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus | #39 |
+| 471 | 2026-12-23 17:14 | TASK-49 | v3 | Ichiro | aprovado | Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal. O que se perde: A folga de 1 hora e, se a verificação de vírus sair, o aviso dela. Rever se: A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora. Próximo passo: Montar este alarme junto com os da tarefa principal. | #39 |
 
 <!-- registro:fim -->
