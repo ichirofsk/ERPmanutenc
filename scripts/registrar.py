@@ -92,7 +92,7 @@ def processar(raiz, issues, agora=None):
                     if re.match(r"^(aprovado|reprovado)\b", l):
                         erros.append(f"linha não entendida: {limpo(l, 80)}")
                     continue
-                dec, pid, v, mot = m[1], m[2], int(m[3]), limpo(m[4])
+                dec, pid, v, mot = m[1], m[2], int(m[3]), limpo(m[4], 1500)
                 if pid not in ix:
                     erros.append(f"{pid} não existe")
                 elif v != ix[pid]["versao"]:

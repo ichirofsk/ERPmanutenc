@@ -18,7 +18,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 ## Como se sabe quem aprovou
 
 - O site não pergunta quem você é. O voto é da conta do GitHub que envia.
-- Quem conta é a conta do GitHub que abriu a issue. A automação lê esse dado do próprio GitHub e só aceita as contas de `config.json`.
+- Quem conta é a conta do GitHub que abriu a issue. A automação lê esse dado do próprio GitHub e só aceita as contas de `config.json`. O voto pode ter sido enviado pelo orquestrador, se a pessoa autorizou (veja Orquestradores).
 - Cada voto no site tem o link "ver a prova", que abre a issue com o autor e o horário.
 - Limite: quem tem permissão de escrita no repositório consegue editar `DECISOES.md` à mão. A mudança aparece no histórico do git, com autor, e não terá uma issue que a comprove.
 
@@ -45,7 +45,9 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 | Mão na massa | Claude | Identifica o problema, busca fatos, pesa prós e contras, responde e fecha | O parecer e, só para leitura, os documentos do ERP |
 | Rebatedor | Gemini | Tenta derrubar a recomendação | Texto com os nomes internos removidos |
 
-As decisões gerais passam pelo debate completo, da DEC-01 em diante. As tarefas vão em lotes de até 6. A análise pronta entra no site e em `DECISOES.md`, mas **não conta como voto**. Texto que cite dado interno não é publicado.
+As decisões gerais passam pelo debate completo, da DEC-01 em diante. As tarefas vão em lotes de até 5. A análise pronta entra no site e em `DECISOES.md`, mas **não conta como voto**. Texto que cite dado interno não é publicado.
+
+Um decisor pode autorizar o orquestrador a votar por ele, com `configurar --votar-por LOGIN`. O voto sai pela conta do GitHub dessa pessoa, segue a análise e leva um parecer: a decisão e o porquê, o que se perde, quando rever e o próximo passo. O orquestrador não vota quando a confiança é baixa, quando falta informação ou quando a decisão depende da resposta de alguém. Ele nunca troca um voto que já existe. A pessoa pode mudar o voto no site a qualquer momento.
 
 Para abrir no Windows, rode `iniciar.cmd` dentro de um painel do herdr. Ele confere o que falta e cria o workspace "Decisoes ERP". A primeira vez faz só a DEC-01. As seguintes continuam de onde parou. `iniciar.cmd --tudo` inclui as tarefas.
 

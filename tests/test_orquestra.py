@@ -31,13 +31,14 @@ class Orquestra(unittest.TestCase):
         shutil.rmtree(T, ignore_errors=True)
 
     def test_1_geral_publica_sem_votar(self):
+        antes = o.carregar(T / "site")[2]
         o.Condutor().conduzir(["DEC-01"])
         p = next(x for x in json.loads(remoto("pareceres.json")) if x["id"] == "DEC-01")
         self.assertEqual(p["analise"]["sugestao"], "aprovar")
         self.assertNotIn("evidencias", p["analise"])
         md = remoto("DECISOES.md")
         self.assertIn("Análise dos orquestradores (não é voto)", md)
-        self.assertEqual(o.carregar(T / "site")[2], [])
+        self.assertEqual(o.carregar(T / "site")[2], antes)
 
     def test_2_ordem_e_retomada(self):
         a = o.Condutor().alvos(None, "tudo")
@@ -59,9 +60,42 @@ class Orquestra(unittest.TestCase):
         o.publicar([d], o.config())
         self.assertNotIn("Fulana", remoto("pareceres.json"))
 
+    def test_4b_voto_so_de_quem_autorizou(self):
+        subprocess.run(["git", "-C", T / "site", "pull", "-q"], check=True, capture_output=True)
+        chamadas, conta = [], ["ichirofsk"]
+
+        def gh(*a, entrada=None):
+            chamadas.append((a[:2], entrada))
+            return {"api": conta[0], "issue": "url" if a[1] == "create" else "CLOSED"}[a[0]]
+        real, o.gh = o.gh, gh
+        self.addCleanup(setattr, o, "gh", real)
+        cfg = dict(o.config(), votar_por="ichirofsk")
+        ids = ["TASK-161", "TASK-163", "TASK-172", "TASK-24", "TASK-25", "TASK-30"]
+        ds = [dict(o.simulado("final", [i]), versao=1, rodadas=1, sugestao="nao aprovar", confianca="alta", depende_de_resposta=False, parecer_do_voto=dict(porque="Porque sim. " + "x" * 580, o_que_se_perde="nada", quando_rever="mudar", proximo_passo="FIM")) for i in ids]
+        o.publicar(ds, cfg)
+        ds[1]["depende_de_resposta"] = True
+        ds[2]["confianca"] = "baixa"
+        ds[3]["parecer_do_voto"]["porque"] = "A Fulana pediu"
+        ds[4]["sugestao"] = "falta informacao"
+        del ds[5]["depende_de_resposta"]
+        self.assertEqual(o.votar(ds, o.config()), [])  # sem autorização, nada sai
+        self.assertEqual(chamadas, [])
+        self.assertEqual(o.votar(ds, cfg), ["TASK-161"])
+        corpo = next(e for a, e in chamadas if a == ("issue", "create"))
+        self.assertTrue(corpo.startswith("reprovado TASK-161 v1 :: Porque sim. "))
+        processar(T / "site", [dict(number=9002, title="[decisao] 1", body=corpo, author=dict(login="ichirofsk"))])
+        self.assertTrue(o.carregar(T / "site")[2][-1]["motivo"].endswith("O que se perde: nada. Rever se: mudar. Próximo passo: FIM."))  # sem corte
+        self.assertEqual(o.votar(ds, cfg), [])  # não troca nem repete um voto
+        subprocess.run(["git", "-C", T / "site", "checkout", "-q", "."], check=True)
+        conta[0] = "outra"
+        with self.assertRaises(o.Falha):
+            o.votar(ds, cfg)
+        with self.assertRaises(o.Falha):
+            o.votar(ds, dict(cfg, votar_por="estranho"))
+
     def test_5_nova_versao_apaga_analise(self):
         subprocess.run(["git", "-C", T / "site", "pull", "-q"], check=True, capture_output=True)
-        processar(T / "site", [dict(number=1, title="[novo] x", body="titulo: T\nproposta: Decidir\nsubstitui: DEC-01\ndefesa: d\nagente: a", author=dict(login="ichirofsk"))])
+        processar(T / "site", [dict(number=9001, title="[novo] x", body="titulo: T\nproposta: Decidir\nsubstitui: DEC-01\ndefesa: d\nagente: a", author=dict(login="ichirofsk"))])
         p = next(x for x in json.loads((T / "site/pareceres.json").read_text("utf-8")) if x["id"] == "DEC-01")
         self.assertNotIn("analise", p)
         subprocess.run(["git", "-C", T / "site", "checkout", "-q", "."], check=True)
