@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 1
-- Em revisão: 201
+- A decidir: 0
+- Em revisão: 202
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -88,6 +88,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **O que se perde:** Nada para quem usa o sistema. É uma correção de texto.
 - **Rever se:** aparecer programa já feito com o padrão antigo, ou se outro sistema passar a se conectar a este
 - **Ichiro aprovou. Por quê:** Decido corrigir a lista de tarefas para seguir o mesmo padrão dos outros documentos. São 24 correções de texto. O caminho contrário exigiria mudar cerca de 1.680 trechos dos testes. O que se perde: nada para quem usa o sistema. Rever se: aparecer programa já feito com o padrão antigo. Próximo passo: confirmar com o desenvolvedor que nada foi programado com o padrão antigo. (#4)
+- **Wagner:** ainda não revisou.
+
+#### DEC-07: Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas
+
+- **Recomendação:** Decidir (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O requisito do produto pede o banco em rede privada, e a arquitetura escolheu um serviço sem ela, para evitar custo fixo. Mantenho a arquitetura. O requisito continua escrito, com a exceção registrada ao lado, em vez de fingir que foi cumprido. Em troca, as tabelas passam a usar uma chave de proteção própria do sistema antes de ele entrar no ar. A lista de tarefas e um dos testes já pedem essa chave; falta alinhar os documentos de arquitetura.
+- **O que se perde:** O banco continua sem isolamento de rede. A proteção depende das permissões de acesso e da chave. O custo e as horas da chave ainda não foram medidos.
+- **Rever se:** o banco mudar, entrar a emissão de notas, ou a rede privada se mostrar barata
+- **Ichiro aprovou. Por quê:** Decido manter o banco sem rede privada e registrar isso no requisito do produto como exceção. A rede privada traria custo fixo para um sistema de uma usuária e cerca de 110 notas por mês. Mas só escrever a exceção não protege nada. Por isso, antes de o sistema entrar no ar, as tabelas passam a usar uma chave de proteção própria, com uso liberado só para quem precisa dos dados. O que se perde: O banco fica sem isolamento de rede, e a chave traz uma peça a mais para cuidar. Rever se: o banco mudar, se entrar a emissão de notas, ou se a rede privada se mostrar barata. Próximo passo: Pedir o aceite de quem responde pelos dados e pela arquitetura, e medir o custo da chave. (#36)
 - **Wagner:** ainda não revisou.
 
 #### DEC-08: Não refazer agora o documento com a lista de tarefas
@@ -2596,5 +2606,7 @@ Horários em UTC.
 | 425 | 2026-12-23 15:12 | TASK-151 | v2 | Ichiro | aprovado | Decido manter o teste de troca de emergência dos segredos, com as mesmas horas. O corte se apoiava numa troca automática que o plano não tem e numa mudança de chaves que nenhum documento mostra. A decisão geral mantém o nível de segurança atual e não corta este teste. Ele prova que o sistema aguenta uma troca de segredo às pressas, que é o que importa num vazamento. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: a forma de trocar segredos mudar de fato no plano, ou se outra tarefa ativa passar a fazer este teste no sistema real. Próximo passo: Definir quem executa os dois testes de segredo que os documentos atribuem a tarefas diferentes. | #35 |
 | 426 | 2026-12-23 15:12 | TASK-221 | v2 | Ichiro | nova versão | Testar no sistema real só os alarmes da aplicação que continuam no plano | #35 |
 | 427 | 2026-12-23 15:12 | TASK-221 | v2 | Ichiro | aprovado | Decido encolher o teste dos alarmes da aplicação, em vez de cortá-lo. A decisão geral de segurança tira só os alarmes repetidos. Os outros continuam no sistema e precisam de um teste real antes de ir ao ar. Outras tarefas contam com esse teste para se dar por prontas. Estimo 5 horas, em proporção ao número de alarmes que ficam. O que se perde: O teste dos alarmes que saem. A economia de cerca de 3 horas já estava na conta da decisão geral. Rever se: Quando a lista final de alarmes fechar, ou se um alarme falhar sem ser percebido. Próximo passo: Confirmar a lista final de alarmes e ajustar a tarefa junto com a TASK-48. | #35 |
+| 428 | 2026-12-23 16:30 | DEC-07 | v2 | Ichiro | nova versão | Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas | #36 |
+| 429 | 2026-12-23 16:30 | DEC-07 | v2 | Ichiro | aprovado | Decido manter o banco sem rede privada e registrar isso no requisito do produto como exceção. A rede privada traria custo fixo para um sistema de uma usuária e cerca de 110 notas por mês. Mas só escrever a exceção não protege nada. Por isso, antes de o sistema entrar no ar, as tabelas passam a usar uma chave de proteção própria, com uso liberado só para quem precisa dos dados. O que se perde: O banco fica sem isolamento de rede, e a chave traz uma peça a mais para cuidar. Rever se: o banco mudar, se entrar a emissão de notas, ou se a rede privada se mostrar barata. Próximo passo: Pedir o aceite de quem responde pelos dados e pela arquitetura, e medir o custo da chave. | #36 |
 
 <!-- registro:fim -->
