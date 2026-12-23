@@ -329,12 +329,12 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
 
-- **Recomendação:** Cortar (versão 2)
+- **Recomendação:** Cortar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. Uma única pessoa envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
+- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. Assumimos que o computador da usuária tem antivírus ativo, o que ainda será confirmado. Ela é a única pessoa que envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
 - **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus. Se a regra de liberação não mudar junto, os downloads param.
-- **Rever se:** outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
-- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Só uma pessoa envia os PDFs, com acesso em duas etapas, e a condição que eu tinha posto para essa mudança foi confirmada. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: outra pessoa passar a enviar arquivos, ou se os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. (#11)
+- **Rever se:** o computador da usuária não tiver antivírus ativo, outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
+- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Assumimos que o computador da usuária tem antivírus ativo, e vou confirmar isso antes de qualquer mudança. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: a confirmação do antivírus não vier, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: confirmar o antivírus no computador da usuária e ter o aceite de quem responde pelos dados. (#12)
 - **Wagner:** ainda não revisou.
 
 #### TASK-41: Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema
@@ -559,5 +559,7 @@ Horários em UTC.
 | 92 | 2026-12-23 06:02 | TASK-38 | v2 | Ichiro | aprovado | Decido tirar a verificação de vírus do sistema. Só uma pessoa envia os PDFs, com acesso em duas etapas, e a condição que eu tinha posto para essa mudança foi confirmada. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: outra pessoa passar a enviar arquivos, ou se os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. | #11 |
 | 93 | 2026-12-23 06:02 | TASK-49 | v2 | Ichiro | nova versão | Manter o aviso de senha exposta no registro do sistema e tirar só o de vírus | #11 |
 | 94 | 2026-12-23 06:02 | TASK-49 | v2 | Ichiro | aprovado | Decido manter o aviso que toca quando uma senha ou chave aparece por engano no registro do sistema. É raro, mas grave, e nenhuma outra tarefa avisa disso. O aviso de arquivo infectado sai, porque a verificação de vírus também sai. O que se perde: a economia cai de 4 para cerca de 2 horas. Rever se: a verificação de vírus voltar ao plano. Próximo passo: ajustar a tarefa e os testes para um aviso só. | #11 |
+| 95 | 2026-12-23 06:03 | TASK-38 | v3 | Ichiro | nova versão | Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | #12 |
+| 96 | 2026-12-23 06:03 | TASK-38 | v3 | Ichiro | aprovado | Decido tirar a verificação de vírus do sistema. Assumimos que o computador da usuária tem antivírus ativo, e vou confirmar isso antes de qualquer mudança. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: a confirmação do antivírus não vier, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: confirmar o antivírus no computador da usuária e ter o aceite de quem responde pelos dados. | #12 |
 
 <!-- registro:fim -->
