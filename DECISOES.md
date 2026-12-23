@@ -18,7 +18,7 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 - Aguardando voto: 202
 - Em divergência: 0
 - Reprovados pelos dois: 0
-- Analisados, mas precisam da resposta de uma pessoa: 1 (DEC-05)
+- Analisados, mas precisam da resposta de uma pessoa: 3 (DEC-05, DEC-09, DEC-10)
 
 ## Decisões e seus porquês
 
@@ -109,6 +109,48 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Risco de tirar:** Nada na prática. A lista atual ainda pode mudar conforme estas decisões.
 - **Rever se:** surgir um prazo que obrigue a começar a programar antes de fechar as decisões
 - **Ichiro aprovou. Por quê:** Decido não refazer esse documento agora. Ele já foi atualizado em 22/12/2026, e cada nova versão custa tempo. É melhor fechar primeiro estas decisões e atualizar tudo de uma vez. O que se perde: nada na prática. Rever se: surgir um prazo que obrigue a começar a programar antes. Próximo passo: quando as decisões fecharem, conferir o que muda na lista e atualizar uma única vez. (#4)
+- **Wagner:** ainda não votou.
+
+#### DEC-09: Pausar a geração de documentos até fechar as decisões
+
+- **Recomendação:** Decidir (versão 1)
+- **Estado:** aguardando Ichiro e Wagner
+- **Por que esta recomendação:** Aprovar significa parar o workflow de reescrever etapas enquanto os pareceres estão abertos. A troca de arquitetura levou o backlog de 160 para 192 tarefas. Cada rodada nova escreve sobre decisões que ainda podem mudar.
+- **O que se perde:** O workflow fica parado por alguns dias.
+- **Rever se:** as decisões gerais estiverem fechadas
+- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança media. Defendo pausar a geração e a reescrita de etapas, mas com o texto corrigido antes do voto. Os documentos mostram muitas regerações e um backlog escrito sobre versões que mudaram no mesmo dia. Nenhuma tarefa de implementação foi concluída. O texto atual tem duas regras de retomada diferentes, não fala da implementação, não tem prazo e não define correção pontual. Por isso proponho uma versão que corrige esses quatro pontos.
+  - A favor: Ataca a causa visível do retrabalho: documentos regerados sobre decisões ainda abertas.
+  - A favor: A condição de retomada fica verificável em DECISOES.md.
+  - A favor: O prazo com regra de saída impede uma pausa sem fim.
+  - A favor: Algumas tarefas de preparação seguem, então o desenvolvedor não fica totalmente parado.
+  - Contra: Não se sabe o conteúdo das decisões abertas, então o tamanho real do risco é desconhecido.
+  - Contra: O custo de cada rodada de reescrita não está medido.
+  - Contra: O baixo impacto para a usuária é dedução, não confirmação.
+  - Contra: Pode não haver trabalho estável suficiente para toda a pausa.
+  - Contra: As notas de 63 a 80 dadas às alternativas só servem para comparar as opções, não medem o risco.
+  - Objeção mais forte: A pausa trava o projeto esperando DEC-01 a DEC-05 sem que ninguém saiba o que essas decisões mudam. Se outro parecer também mexer na arquitetura, o retrabalho volta. Se algum dos cinco não afetar os documentos, a espera é inútil. Resposta: Procede. Por isso a condição de retomada deixa de ser uma lista fixa. Antes do voto, os votantes conferem em DECISOES.md quais pareceres abertos mudam escopo ou arquitetura. A retomada acontece quando todos eles tiverem resultado. Os dois campos do parecer passam a citar a mesma lista.
+  - Texto alternativo sugerido: Pausar a geração de documentos até fechar as decisões que mudam escopo ou arquitetura (Decidir). Aprovar significa parar a reabertura e a geração de etapas enquanto estiverem abertos os pareceres que mudam escopo ou arquitetura. Os documentos mostram muitas regerações desde a última troca de arquitetura. O backlog foi escrito sobre versões que mudaram no mesmo dia, e nenhuma tarefa de implementação foi concluída. Na implementação, só seguem tarefas de preparação que não dependem das decisões. Há prazo com regra de saída para a pausa não ficar sem fim.
+- **Ichiro:** ainda não votou.
+- **Wagner:** ainda não votou.
+
+#### DEC-10: Aplicar as decisões no ERP num único merge request
+
+- **Recomendação:** Decidir (versão 1)
+- **Estado:** aguardando Ichiro e Wagner
+- **Por que esta recomendação:** Aprovar significa juntar as decisões fechadas e levá-las ao GitLab de uma vez. Um merge request por parecer geraria quase 200 revisões. Um só, organizado por fase, mostra o backlog novo inteiro e cita o número de cada decisão.
+- **O que se perde:** O merge request fica grande. A lista de decisões ajuda a revisar.
+- **Rever se:** for preciso começar uma fase antes das outras: aí vale um por fase
+- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança media. Defendo juntar num único pacote só as mudanças nos documentos de planejamento, com o número de cada decisão em cada mudança. O sistema ainda não está em uso e as notas seguem na planilha, então esse pacote não ameaça o trabalho do dia a dia. Revisar quase 200 decisões uma a uma custaria caro para uma equipe tão pequena. As mudanças no programa ficam fora deste pacote e seguem o caminho por etapas que já existe, com conferência antes de cada etapa seguinte. Se a primeira etapa precisar começar antes, ela ganha um pacote próprio.
+  - A favor: Uma conferência só, em vez de quase 200.
+  - A favor: O planejamento inteiro fica coerente de uma vez, antes de começar a programar.
+  - A favor: Cada mudança continua ligada ao número da sua decisão.
+  - A favor: Nenhum risco para as notas, porque o pacote só mexe em documentos.
+  - Contra: Um pacote grande cansa e pode esconder erros na conferência.
+  - Contra: As primeiras decisões esperam todas as outras fecharem.
+  - Contra: Ainda não se sabe o tamanho do pacote nem quando a última decisão fecha.
+  - Objeção mais forte: Dividir por etapa pode fazer a primeira etapa começar sobre um planejamento que ainda vai mudar. Uma decisão tardia pode obrigar a refazer trabalho, e refazer custa mais que revisar um pacote grande de documentos. Resposta: A objeção procede. Por isso abandonei a divisão por etapa como regra. Os documentos fecham todos juntos e coerentes antes de qualquer programação. A divisão só vale como exceção, se houver um motivo real para começar antes.
+  - Texto alternativo sugerido: Levar todas as decisões fechadas aos documentos de planejamento num só pacote; programa segue o fluxo por etapas (Decidir). As decisões fechadas mudam os documentos de planejamento: especificações, lista de tarefas e dependências. Essas mudanças vão juntas, num único pacote, organizado por fase e com o número de cada decisão em cada mudança. Hoje não há sistema em uso e as notas seguem na planilha, então o pacote não põe as notas em risco. Mudanças no programa não entram neste pacote. Elas seguem o fluxo por etapas, com conferência antes de cada etapa seguinte. Isso evita quase 200 conferências e mantém o planejamento coerente antes de programar.
+- **Ichiro:** ainda não votou.
 - **Wagner:** ainda não votou.
 
 ## Registro
