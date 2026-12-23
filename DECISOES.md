@@ -217,6 +217,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** É uma chamada opcional que falha aberta. Testar junto com o login. Verificar premissas antes de construir evita retrabalho, mas só vale para as que podem derrubar o desenho. As outras aparecem de graça nos primeiros testes.
 - **O que se perde:** Uma premissa errada pode aparecer mais tarde, já com código escrito.
 - **Rever se:** a mesma premissa falhar em um teste, ou o desenho voltar a depender dela
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o corte desta verificação separada. A checagem de senhas vazadas é uma consulta simples, que já faz parte da tarefa de entrada no sistema e tem lista de reserva interna. Se algo der errado, o ajuste fica nessa tarefa e não muda o desenho do sistema. Manter uma etapa separada só atrasaria o desenvolvedor. A dúvida sobre o padrão de segurança é de leitura de norma e não depende desta verificação.
+  - A favor: Tira uma etapa separada do caminho do desenvolvedor.
+  - A favor: O teste acontece onde a checagem é usada.
+  - A favor: Baixo risco de retrabalho, porque a consulta é simples.
+  - Contra: Parte do tempo só muda de tarefa.
+  - Contra: Ainda falta confirmar no padrão de segurança a regra usada quando o serviço cai.
+  - Objeção mais forte: Ninguém confirmou no próprio padrão de segurança que a checagem pode seguir sem o serviço externo. Descobrir isso só na montagem da entrada no sistema gera retrabalho. Resposta: É verdade. Mas a verificação cortada não lia o padrão: ela testava o acesso ao serviço. A leitura do padrão segue como pergunta aberta. Se ela mudar a regra, este corte deve ser revisto.
 - **Ichiro aprovou. Por quê:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas. O que se perde: A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar. Rever se: o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema. Próximo passo: Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema. (#7)
 - **Wagner:** ainda não revisou.
 
