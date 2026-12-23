@@ -18,6 +18,7 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 - Aguardando voto: 202
 - Em divergência: 0
 - Reprovados pelos dois: 0
+- Analisados, mas precisam da resposta de uma pessoa: 1 (DEC-05)
 
 ## Decisões e seus porquês
 
@@ -113,6 +114,51 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
   - Objeção mais forte: Manter o mecanismo geral de repetição em todas as rotas de escrita só por causa de duas operações é trabalho demais para um único desenvolvedor. Nas outras rotas a chave é opcional, não há efeito externo, e a trava de duplicidade e a conferência de status já recusam a repetição. Além disso, a tela gera uma chave nova a cada clique, então a chave não barra clique duplo. Resposta: A objeção tem razão em parte, e por isso a ideia vira um parecer próprio. Mas o ganho é menor do que parece. A tabela e o controle de processamento continuam necessários para a importação e o lote. Sem a chave nas outras rotas, uma repetição automática passa a receber erro em vez da resposta original, e ainda não se sabe como a tela trataria isso. Também falta medir o efeito no identificador das transações, que hoje vem da chave.
   - Texto alternativo sugerido: Manter a chave de repetição e as duas rotas de consulta por enquanto (Manter). A chave de repetição e sua tabela ficam, porque na importação e na baixa em lote elas controlam o processamento em andamento e a retomada, e não há substituto desenhado. As duas rotas de consulta também ficam por enquanto. A proteção de dados já existe com elas, e ficar com uma só não apaga a lógica da consulta e obriga a refazer testes prontos. Usar a chave só nas duas operações que precisam dela será avaliado num parecer separado.
 - **Ichiro não aprovou. Por quê:** Decido não aprovar porque o parecer junta duas mudanças com riscos diferentes. Na importação e na baixa em lote, a chave de repetição controla o que está em andamento e permite retomar o que parou. A trava de duplicidade não faz esse papel, e não há desenho para substituí-la. O que se perde: continuam duas rotas para a mesma consulta, com contrato e testes a mais. Rever se: surgir um desenho mais simples para a importação e o lote, ou quando houver código para medir o esforço. Próximo passo: avaliar em separado usar a chave só nessas duas operações e ficar com uma única rota de consulta. (#2)
+- **Wagner:** ainda não votou.
+
+#### DEC-05: Testar só no navegador que a usuária usa
+
+- **Recomendação:** Decidir (versão 1)
+- **Estado:** aguardando Ichiro e Wagner
+- **Por que esta recomendação:** Aprovar significa trocar, no requisito 7.7, quatro navegadores por um principal. Há uma única usuária, num computador conhecido. Rodar cada teste quatro vezes não encontra problemas que ela vá ter.
+- **O que se perde:** Se ela trocar de navegador, pode aparecer um defeito visual não testado.
+- **Rever se:** a usuária trocar de navegador ou entrarem outras pessoas
+- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança media. Defendo não aprovar o parecer como está, mas aceitar a ideia dele com ajustes e condições. O parecer não diz qual é o navegador da usuária e trata o risco como só visual, quando falhas de sessão e segurança entre navegadores podem impedir login, envio de arquivos e gravações. Se a usuária usa Windows e é possível instalar o mesmo navegador numa máquina reserva, vale testar só esse navegador, com uma regra de homologação e uma conferência do ciclo completo de uma nota em outro motor quando houver gatilho. Se ela usa Mac com Safari, ou se não der para instalar o navegador escolhido, vale manter a suíte completa no navegador principal e uma conferência curta nos outros motores a cada mudança. A diferença entre essas duas saídas é pequena e vem de julgamento, não de medição.
+  - A favor: Reduz o custo contínuo de testes para um único desenvolvedor.
+  - A favor: Segue o uso real: uma usuária, num computador conhecido.
+  - A favor: Mantém cobertura sobre os riscos que podem parar o trabalho, através de gatilhos claros.
+  - A favor: Trata Chrome e Edge como um só motor, o que evita teste repetido.
+  - A favor: Pode eliminar o teste manual num Mac, se ninguém usa Mac.
+  - A favor: É fácil voltar atrás: basta reativar navegadores na configuração de testes.
+  - Contra: Depende de uma informação que falta: o sistema e o navegador da usuária.
+  - Contra: Os gatilhos dependem de alguém lembrar, porque não há bloqueio automático na entrega.
+  - Contra: Atualizações automáticas do navegador podem mudar comportamento sem mudança no código.
+  - Contra: Diferenças não previstas em outros navegadores ficam sem cobertura contínua.
+  - Contra: Exige atualizar vários documentos: requisito, caso de teste, tarefa, passo manual e risco aceito.
+  - Contra: O ganho de tempo ainda não foi medido.
+  - Objeção mais forte: Se existe uma regra para instalar sempre o mesmo navegador, não faz sentido testar outros motores a cada mudança. Isso obriga o único desenvolvedor a configurar e manter dois perfis de teste, e a vantagem dessa opção sobre testar um navegador só veio de opinião, não de medição. Resposta: A objeção procede, e por isso a recomendação principal passou a ser um navegador só, com conferência em outro motor apenas sob gatilho. Ela vale só se a usuária usa Windows e se é possível instalar o navegador escolhido numa máquina reserva. Sem essas duas condições, a regra de homologação não se sustenta. Nesse caso, a conferência curta a cada mudança volta a ser a opção mais segura.
+  - Texto alternativo sugerido: Testar no navegador homologado da usuária, com conferência sob gatilho (Decidir). Há uma única usuária num computador conhecido, e rodar a suíte inteira em quatro navegadores pesa para um só desenvolvedor. Mas as diferenças entre navegadores neste projeto são de sessão e segurança, e podem impedir login, upload ou gravações, não só a aparência. Por isso, se a usuária usa Windows e é possível instalar o mesmo navegador numa máquina reserva: homologar o navegador que ela já usa, testar só nele e registrar a regra de instalar esse navegador em troca de máquina, férias ou substituto. Chrome e Edge contam como um só motor. WebKit e a conferência manual no Safari saem juntos. Em outro motor disponível no Windows, conferir o ciclo completo de uma nota (login, upload, gravação e download) só quando houver gatilho e uma vez antes do aceite final. Se a usuária usa Mac com Safari, ou se a instalação não for possível, adotar outra regra: suíte completa no navegador principal e conferência curta do ciclo da nota nos outros motores a cada mudança. Com Safari, manter o WebKit e a conferência manual num Mac real.
+- **Ichiro:** ainda não votou.
+- **Wagner:** ainda não votou.
+
+#### DEC-06: Padronizar o caminho da API em /api/v1
+
+- **Recomendação:** Decidir (versão 1)
+- **Estado:** aguardando Ichiro e Wagner
+- **Por que esta recomendação:** Aprovar significa corrigir o backlog para usar /api/v1. A especificação da API e os testes usam /api/v1/notas. O backlog usa /api/notas em 24 lugares. Quem implementar pelo backlog faz a tela e os testes falharem.
+- **O que se perde:** Nenhuma perda. É correção de texto.
+- **Rever se:** a versão da API mudar
+- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança alta. Defendo manter as rotas de negócio em /api/v1 e as de autenticação em /api/auth/ sem versão. Para isso, basta corrigir só o backlog da etapa 09. Ele é o único documento que diverge: especificação, testes e matriz de rastreabilidade já concordam entre si. Corrigir 24 trechos de texto custa muito menos do que mudar cerca de 1.680 trechos nos testes e na especificação. O parecer original precisa de ajustes: contagem certa, arquivos gerados, verificação ampla e fechamento da regra de autenticação.
+  - A favor: Alinha o único documento divergente com os que já concordam entre si.
+  - A favor: Esforço pequeno: um arquivo de texto e a geração automática dos derivados.
+  - A favor: Não há código conhecido para mudar.
+  - A favor: Fecha de uma vez a pendência sobre as rotas de autenticação sem versão.
+  - Contra: Mantém uma exceção no padrão: autenticação sem /v1.
+  - Contra: A nova geração dos arquivos derivados pode exigir reabrir etapas já concluídas. Isso ainda não foi verificado.
+  - Contra: Não se sabe se existe código da implementação em outro lugar usando o caminho antigo.
+  - Objeção mais forte: A verificação original tinha pontos cegos. Ela buscava só /api/notas, só na pasta de documentos. E não se sabia se havia código ou outras rotas com o caminho antigo. Resposta: Aceita. Uma busca ampla no repositório não achou outras rotas de negócio sem versão. A condição de pronto passa a usar essa busca ampla. A existência de código em outro lugar continua desconhecida. Por isso, quem vota confirma antes de executar.
+  - Texto alternativo sugerido: Padronizar rotas de negócio em /api/v1 e fechar a regra de /api/auth/* sem versão (Decidir). Só o backlog da etapa 09 diverge. Especificação, testes e matriz de rastreabilidade já usam /api/v1 nas rotas de negócio e /api/auth/* sem versão. O backlog tem 24 trechos antigos: 20 de /api/notas e 4 de /api/regras-vencimento. Corrigir esse lado custa muito menos que mudar cerca de 1.680 trechos nos testes. Aprovar também fecha a questão aberta da etapa 07 sobre /api/auth/* sem /v1.
+- **Ichiro:** ainda não votou.
 - **Wagner:** ainda não votou.
 
 #### DEC-08: Gerar de novo o consolidado da etapa 09 só depois das decisões
