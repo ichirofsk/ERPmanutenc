@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 6
-- Em revisão: 196
+- A decidir: 1
+- Em revisão: 201
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1871,6 +1871,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter como está, com 8 horas, a tarefa que confere se os testes de segurança rodam sempre. A regra geral já decidida mantém o nível de segurança atual e só corta o que é repetido. Esta tarefa não está entre os cortes. Ela confere cerca de 33 testes, e só 6 deles são feitos por outra tarefa. Ninguém listou o que sairia. Reduzir às cegas pode apagar provas de login, da proteção das páginas e de uma proteção criada em outra tarefa. O que se perde: Perde-se uma economia estimada de até 5 horas. Esse número é o teto de uma faixa, não uma medição. Rever se: o nível de segurança for rebaixado ou se alguém mostrar, teste por teste, o que outra tarefa já cobre. Próximo passo: Registrar a decisão no plano de implementação, sem mudar a tarefa. (#33)
 - **Wagner:** ainda não revisou.
 
+#### TASK-145: Manter o roteiro de testes no sistema real, com autorização, limpeza e volta atrás
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O roteiro define autorização, horário, limpeza e volta atrás de cada teste feito no sistema real. É o único a cobrir esse requisito, e sete tarefas ativas dependem dele. Mantê-lo custa até 4 horas e evita deixar dados de teste para trás ou quebrar o sistema.
+- **Risco de tirar:** Custa até 4 horas e mais um documento para manter atualizado.
+- **Rever se:** o nível de segurança do projeto baixar, ou outro documento ativo passar a cobrir janela, limpeza e volta atrás dos testes
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro de testes no sistema real, com as mesmas horas. O corte dependia de uma decisão geral que não o sustenta: ela mantém o nível de segurança atual e deixa este roteiro no plano. Ele é o único que cobre autorização, horário, limpeza e volta atrás de cada teste no sistema real. Sete tarefas ativas dependem dele. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: o nível de segurança do projeto baixar, ou se outro documento passar a cobrir limpeza e volta atrás dos testes. Próximo passo: Seguir com a tarefa como está no plano. (#35)
+- **Wagner:** ainda não revisou.
+
 #### TASK-146: Manter a preparação da varredura do sistema no computador local, com 4 horas
 
 - **Recomendação:** Manter (versão 2)
@@ -1891,6 +1901,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa do teste de ataque simulado, com as mesmas 4 horas, mas com outro texto. O texto antigo manda rodar o teste uma vez só. O plano do projeto pede duas rodadas: uma na fase de testes de segurança e outra na versão que vai ao ar. O texto antigo também fala de um risco que não existe mais, porque o nível de segurança foi mantido. E manda tirar uma tarefa anterior que não foi cortada. O que se perde: Não se perde proteção. O custo é revisar o texto e confirmar ou criar a tarefa da segunda rodada do teste. Rever se: a segunda rodada já estiver coberta em outra etapa, ou se a correção de falhas graves passar do tempo previsto. Próximo passo: Confirmar onde fica a segunda rodada do teste e o estado das tarefas anteriores no arquivo de decisões. (#32)
 - **Wagner:** ainda não revisou.
 
+#### TASK-148: Manter a bateria de testes de acessos para todos os perfis que existirem no sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Cada perfil de acesso do sistema precisa de uma conferência repetível do que pode e do que não pode fazer. Com um só desenvolvedor, conferir à mão falha fácil, e um erro de permissão é grave. A ferramenta desta bateria também serve a outra tarefa ativa.
+- **Risco de tirar:** Custa até 4 horas e exige manter a ferramenta em dia quando um perfil mudar.
+- **Rever se:** perfis de acesso saírem de fato do plano, entrar mais gente no projeto, ou o nível de segurança mudar
+- **Ichiro aprovou. Por quê:** Decido manter a bateria de testes de acessos, com as mesmas horas. O corte supunha que os perfis testados tinham saído, mas eles seguem no plano. A decisão geral mantém o nível de segurança atual e não corta esta tarefa. A ferramenta que esta bateria entrega também é usada por outra tarefa ativa. Com uma pessoa só no desenvolvimento, conferir acessos à mão falha fácil. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: perfis de acesso saírem de fato do plano, ou se o nível de segurança baixar. Aí a bateria encolhe junto. Próximo passo: Seguir com a tarefa como está no plano. (#35)
+- **Wagner:** ainda não revisou.
+
+#### TASK-149: Manter a ferramenta que testa o disparo real de cada alarme do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Um alarme só protege se dispara numa falha real e volta ao normal depois. A ferramenta prova isso para cada alarme da lista, e duas tarefas de teste dependem dela. Com dezenas de alarmes no plano, testar à mão custaria mais e falharia mais.
+- **Risco de tirar:** Custa até 4 horas e exige atualizar a lista quando alarmes entrarem ou saírem.
+- **Rever se:** o total de alarmes cair a ponto de o teste à mão ficar mais barato, ou um alarme falhar sem ser percebido
+- **Ichiro aprovou. Por quê:** Decido manter a ferramenta que testa os alarmes, com as mesmas horas. O corte falava em 5 alarmes, número que não achei em nenhum documento: o plano ainda tem dezenas. Duas tarefas ativas de teste usam essa ferramenta. O teste manual previsto só confere se o aviso chega, não se o alarme dispara numa falha real. A decisão geral mantém o nível de segurança atual e não corta esta tarefa. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: o total de alarmes cair a ponto de o teste à mão sair mais barato que manter a ferramenta. Próximo passo: Seguir com a tarefa como está no plano. (#35)
+- **Wagner:** ainda não revisou.
+
 #### TASK-150: Manter completo o teste da porta de entrada do sistema no ar, com 4 horas
 
 - **Recomendação:** Manter (versão 2)
@@ -1899,6 +1929,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Gasto de 2 horas que poderia ser menor se o nível de segurança baixar no futuro.
 - **Rever se:** o nível de segurança baixar por decisão registrada, ou uma conferência mostrar caso de teste repetido nesta tarefa
 - **Ichiro aprovou. Por quê:** Decido manter o teste da entrada do sistema como está, com 4 horas. A proposta supunha baixar o nível de segurança, mas a decisão geral manteve o nível atual. Os seis testes cobrem coisas diferentes e não se repetem em outra tarefa. Um deles, o limite de tentativas na entrada, é exigido no nível atual. As tarefas de que este teste depende, como o roteiro de teste e a trava de autorização para testar com o sistema no ar, continuam no plano. O que se perde: Deixo de economizar 2 horas de trabalho, uma única vez, antes de o sistema ir ao ar. Rever se: o nível de segurança baixar por decisão registrada, ou se uma conferência achar teste repetido nesta tarefa. Próximo passo: Seguir com a tarefa como está no plano. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-151: Manter o teste de troca de emergência dos segredos no sistema real
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Num vazamento, o segredo precisa ser trocado às pressas sem derrubar o sistema. Este teste prova que a troca funciona e que só a parte certa do sistema lê o segredo. Sem ele, a falha só apareceria no pior momento.
+- **Risco de tirar:** Custa até 4 horas e mexe no sistema real, por isso segue o roteiro de testes com limpeza e volta atrás.
+- **Rever se:** a forma de trocar segredos mudar de fato no plano, uma auditoria pedir outra separação de chaves, ou um segredo vazar
+- **Ichiro aprovou. Por quê:** Decido manter o teste de troca de emergência dos segredos, com as mesmas horas. O corte se apoiava numa troca automática que o plano não tem e numa mudança de chaves que nenhum documento mostra. A decisão geral mantém o nível de segurança atual e não corta este teste. Ele prova que o sistema aguenta uma troca de segredo às pressas, que é o que importa num vazamento. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: a forma de trocar segredos mudar de fato no plano, ou se outra tarefa ativa passar a fazer este teste no sistema real. Próximo passo: Definir quem executa os dois testes de segredo que os documentos atribuem a tarefas diferentes. (#35)
 - **Wagner:** ainda não revisou.
 
 #### TASK-152: Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança
@@ -1939,6 +1979,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **O que se perde:** Se o outro teste deixar de rodar, as conferências tiradas daqui ficam sem cobertura.
 - **Rever se:** a medição mostrar que a tarefa cabe em até 2 horas, ou o nível de segurança mudar por decisão registrada
 - **Ichiro aprovou. Por quê:** Decido manter o teste de entrada e de prazos de guarda dos dados, tirando só as conferências repetidas. A proposta tinha um erro: dizia testar a recuperação de dados, mas isso é feito em outra tarefa. E deixava de fora dois testes sem repetição, um deles o do atendimento a quem pede seus dados, exigido no nível atual. Mantenho 4 horas porque não sei quanto tempo os passos repetidos levam. O que se perde: Deixo de economizar até 2 horas, uma única vez, até que alguém meça o tempo real dos passos. Rever se: a medição mostrar que a tarefa cabe em até 2 horas, ou se o nível de segurança mudar por decisão registrada. Próximo passo: Marcar os passos repetidos como já cobertos no outro teste, no plano de implementação. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-221: Testar no sistema real só os alarmes da aplicação que continuam no plano
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Cada alarme que continua no sistema precisa de um teste real antes de ir ao ar. Os alarmes repetidos, que a decisão geral de segurança tira do plano, saem também do teste. Assim o esforço cai junto com o número de alarmes, sem deixar nenhum sem conferência.
+- **O que se perde:** A estimativa de 5 horas é proporcional e pode mudar quando a lista final de alarmes fechar.
+- **Rever se:** a lista de alarmes mudar, ou um alarme falhar sem ser percebido
+- **Ichiro aprovou. Por quê:** Decido encolher o teste dos alarmes da aplicação, em vez de cortá-lo. A decisão geral de segurança tira só os alarmes repetidos. Os outros continuam no sistema e precisam de um teste real antes de ir ao ar. Outras tarefas contam com esse teste para se dar por prontas. Estimo 5 horas, em proporção ao número de alarmes que ficam. O que se perde: O teste dos alarmes que saem. A economia de cerca de 3 horas já estava na conta da decisão geral. Rever se: Quando a lista final de alarmes fechar, ou se um alarme falhar sem ser percebido. Próximo passo: Confirmar a lista final de alarmes e ajustar a tarefa junto com a TASK-48. (#35)
 - **Wagner:** ainda não revisou.
 
 #### TASK-222: Manter o teste dos alarmes de auditoria, com 8 horas, enquanto esses alarmes estiverem no plano
@@ -2536,5 +2586,15 @@ Horários em UTC.
 | 415 | 2026-12-23 15:10 | TASK-231 | v2 | Ichiro | aprovado | Decido não aprovar o encurtamento e manter a tarefa como está. Ela é condição para liberar o sistema para uso real e para carregar o histórico de notas. O texto curto só registrava o aval do encarregado de dados e tirava a base legal do envio de dados ao exterior, que a checagem de liberação exige. Também tirava o lembrete de auditoria periódica. A economia era de no máximo 1 hora. O que se perde: Deixo de poupar no máximo 1 hora estimada de escrita. Rever se: a base legal do envio de dados ao exterior passar a ficar registrada em outro documento aceito pela checagem de liberação. Próximo passo: Manter a tarefa como está e acompanhar a confirmação da base legal pelo encarregado de dados. | #34 |
 | 416 | 2026-12-23 15:10 | TASK-246 | v2 | Ichiro | nova versão | Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa | #34 |
 | 417 | 2026-12-23 15:10 | TASK-246 | v2 | Ichiro | aprovado | Decido manter o inventário de dados pessoais, com 4 horas. Ele mostra quais dados o sistema guarda, por quanto tempo e quem mais os recebe, e isso ajuda a responder rápido a um vazamento. O texto anterior mandava soltar a tarefa que limita para onde o sistema se conecta. A conferência automática do inventário precisa dela, e ela continua no plano. Então essa ligação fica. O que se perde: Até 4 horas de trabalho. Rever se: mudarem os dados guardados ou os fornecedores. Próximo passo: Confirmar se a empresa já tem um inventário geral onde este sistema possa entrar como anexo curto. | #34 |
+| 418 | 2026-12-23 15:12 | TASK-145 | v2 | Ichiro | nova versão | Manter o roteiro de testes no sistema real, com autorização, limpeza e volta atrás | #35 |
+| 419 | 2026-12-23 15:12 | TASK-145 | v2 | Ichiro | aprovado | Decido manter o roteiro de testes no sistema real, com as mesmas horas. O corte dependia de uma decisão geral que não o sustenta: ela mantém o nível de segurança atual e deixa este roteiro no plano. Ele é o único que cobre autorização, horário, limpeza e volta atrás de cada teste no sistema real. Sete tarefas ativas dependem dele. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: o nível de segurança do projeto baixar, ou se outro documento passar a cobrir limpeza e volta atrás dos testes. Próximo passo: Seguir com a tarefa como está no plano. | #35 |
+| 420 | 2026-12-23 15:12 | TASK-148 | v2 | Ichiro | nova versão | Manter a bateria de testes de acessos para todos os perfis que existirem no sistema | #35 |
+| 421 | 2026-12-23 15:12 | TASK-148 | v2 | Ichiro | aprovado | Decido manter a bateria de testes de acessos, com as mesmas horas. O corte supunha que os perfis testados tinham saído, mas eles seguem no plano. A decisão geral mantém o nível de segurança atual e não corta esta tarefa. A ferramenta que esta bateria entrega também é usada por outra tarefa ativa. Com uma pessoa só no desenvolvimento, conferir acessos à mão falha fácil. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: perfis de acesso saírem de fato do plano, ou se o nível de segurança baixar. Aí a bateria encolhe junto. Próximo passo: Seguir com a tarefa como está no plano. | #35 |
+| 422 | 2026-12-23 15:12 | TASK-149 | v2 | Ichiro | nova versão | Manter a ferramenta que testa o disparo real de cada alarme do sistema | #35 |
+| 423 | 2026-12-23 15:12 | TASK-149 | v2 | Ichiro | aprovado | Decido manter a ferramenta que testa os alarmes, com as mesmas horas. O corte falava em 5 alarmes, número que não achei em nenhum documento: o plano ainda tem dezenas. Duas tarefas ativas de teste usam essa ferramenta. O teste manual previsto só confere se o aviso chega, não se o alarme dispara numa falha real. A decisão geral mantém o nível de segurança atual e não corta esta tarefa. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: o total de alarmes cair a ponto de o teste à mão sair mais barato que manter a ferramenta. Próximo passo: Seguir com a tarefa como está no plano. | #35 |
+| 424 | 2026-12-23 15:12 | TASK-151 | v2 | Ichiro | nova versão | Manter o teste de troca de emergência dos segredos no sistema real | #35 |
+| 425 | 2026-12-23 15:12 | TASK-151 | v2 | Ichiro | aprovado | Decido manter o teste de troca de emergência dos segredos, com as mesmas horas. O corte se apoiava numa troca automática que o plano não tem e numa mudança de chaves que nenhum documento mostra. A decisão geral mantém o nível de segurança atual e não corta este teste. Ele prova que o sistema aguenta uma troca de segredo às pressas, que é o que importa num vazamento. O que se perde: Não economizo as até 4 horas que o corte prometia. Rever se: a forma de trocar segredos mudar de fato no plano, ou se outra tarefa ativa passar a fazer este teste no sistema real. Próximo passo: Definir quem executa os dois testes de segredo que os documentos atribuem a tarefas diferentes. | #35 |
+| 426 | 2026-12-23 15:12 | TASK-221 | v2 | Ichiro | nova versão | Testar no sistema real só os alarmes da aplicação que continuam no plano | #35 |
+| 427 | 2026-12-23 15:12 | TASK-221 | v2 | Ichiro | aprovado | Decido encolher o teste dos alarmes da aplicação, em vez de cortá-lo. A decisão geral de segurança tira só os alarmes repetidos. Os outros continuam no sistema e precisam de um teste real antes de ir ao ar. Outras tarefas contam com esse teste para se dar por prontas. Estimo 5 horas, em proporção ao número de alarmes que ficam. O que se perde: O teste dos alarmes que saem. A economia de cerca de 3 horas já estava na conta da decisão geral. Rever se: Quando a lista final de alarmes fechar, ou se um alarme falhar sem ser percebido. Próximo passo: Confirmar a lista final de alarmes e ajustar a tarefa junto com a TASK-48. | #35 |
 
 <!-- registro:fim -->
