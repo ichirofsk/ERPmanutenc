@@ -1944,24 +1944,24 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a conferência de que os registros do sistema não guardam dado pessoal, com as mesmas 2 horas e todas as travas de segurança. O texto antigo manda tirar tarefas que protegem o ambiente real. Uma delas é exigida pelo próprio critério de pronto. Nenhuma foi cortada pela decisão geral. O texto também fala de um risco que não existe mais, porque o nível de segurança foi mantido. O que se perde: Não se perde proteção. O custo é só acertar o texto da tarefa. Rever se: o arquivo de decisões mostrar que alguma tarefa anterior saiu, ou se o texto oficial da tarefa for diferente do que li. Próximo passo: Conferir o estado das tarefas anteriores no arquivo de decisões antes de executar. (#32)
 - **Wagner:** ainda não revisou.
 
-#### TASK-153: Manter a revisão de privacidade: conferir a lista de dados pessoais e os serviços externos contra o programa
+#### TASK-153: Cortar a revisão de privacidade separada e juntá-la à aprovação do encarregado de dados
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Cortar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a revisão de privacidade com 2 horas. Ela confere se a lista de dados pessoais guardados e a lista de serviços externos que o sistema acessa batem com o que o programa faz de verdade. Uma parte roda na verificação automática, e uma pessoa revisa o resultado e arquiva o relatório. Pedidos de titulares e prazos de guarda ficam em outra tarefa. A tarefa continua presa às etapas de que depende no plano.
-- **Risco de tirar:** Sem ela, o sistema pode guardar um dado pessoal fora da lista ou falar com um serviço externo não previsto, sem ninguém notar antes de entrar no ar.
-- **Rever se:** mudarem os dados pessoais guardados ou os serviços externos usados, ou a verificação automática passar a cobrir também a revisão humana
-- **Ichiro aprovou. Por quê:** Decido manter a revisão de privacidade com 2 horas, com um texto novo. Ela confere se a lista de dados pessoais guardados e a lista de serviços externos batem com o que o programa faz. O texto antigo justificava a tarefa com pedidos de titulares e vazamentos, que ficam em outra tarefa. Ele também mandava soltar ligações de que a tarefa precisa para ser aceita. O que se perde: Nenhuma proteção se perde. Só sai a ideia de soltar ligações de que a tarefa precisa. Rever se: Quando mudarem os dados pessoais guardados ou os serviços externos que o sistema usa. Próximo passo: Conferir se a ficha oficial da tarefa é igual à usada aqui. (#32)
+- **Por que esta recomendação:** Os dois testes desta tarefa já rodam sozinhos a cada mudança no programa. Eles conferem se a lista de dados pessoais e os serviços externos batem com o que o sistema faz. A parte que só uma pessoa pode fazer, revisar o resultado, passa para a tarefa em que o encarregado de dados já registra a aprovação. Sem essa aprovação, o sistema não é liberado.
+- **O que se perde:** A revisão humana passa a depender de uma tarefa só. Se ela for feita com pressa, um erro na lista pode passar.
+- **Rever se:** mudarem os dados pessoais guardados ou os serviços externos, ou a aprovação do encarregado sair do plano
+- **Ichiro aprovou. Por quê:** Decido cortar a tarefa separada, não a revisão. Os dois testes dela já rodam a cada mudança no programa, em outra tarefa. A leitura por uma pessoa fica junto da aprovação do encarregado de dados, que já é obrigatória para liberar o sistema. O que se perde: Uma segunda parada para conferir a mesma lista. Rever se: Mudarem os dados pessoais guardados ou os serviços externos, ou a aprovação do encarregado sair do plano. Próximo passo: Incluir a revisão na tarefa da aprovação antes de remover esta. (#38)
 - **Wagner:** ainda não revisou.
 
-#### TASK-218: Manter completo o teste de permissões e chaves com o sistema no ar, com 8 horas
+#### TASK-218: Manter completo o teste de permissões e chaves e incluir a leitura final das permissões
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Manter (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O teste de permissões e chaves fica com os sete casos atuais e 8 horas. Ele prova que contas automáticas são barradas quando tentam o que não podem. As conferências que se repetem com o teste de prazos de guarda ficam aqui e saem de lá. Sai só a parte que confere a verificação de vírus, se ela sair do plano pela TASK-38.
-- **Risco de tirar:** Gasto de horas maior do que o proposto, se algum caso se mostrar desnecessário no futuro.
+- **Por que esta recomendação:** Este teste prova que as contas automáticas são barradas quando tentam o que não podem. Ele fica com os sete casos atuais e recebe mais um, que lê as mesmas permissões e chaves e hoje também aparece na conferência final. Como a leitura é quase a mesma, cabe nas 8 horas.
+- **Risco de tirar:** Se a leitura nova pedir mais do que o previsto, a tarefa pode passar das 8 horas.
 - **Rever se:** o nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar
-- **Ichiro aprovou. Por quê:** Decido manter completo o teste de permissões e chaves com o sistema no ar, com 8 horas. O corte proposto tiraria a prova de que contas automáticas não conseguem fazer o que não devem. Essa prova é exigida até no nível de segurança mais baixo. O nível atual foi mantido, e as tarefas ligadas a este teste seguem no plano. As poucas conferências repetidas com outra tarefa saem de lá, não daqui. O que se perde: Deixo de economizar 5 horas de trabalho, uma única vez, antes de o sistema ir ao ar. Rever se: o nível de segurança mudar por decisão registrada, ou se a decisão sobre a verificação de vírus mudar. Próximo passo: Definir qual tarefa roda o teste de troca de senhas internas, porque a lista se contradiz. (#33)
+- **Ichiro aprovou. Por quê:** Mantenho o teste inteiro, porque ele prova que nenhuma conta passa do que pode fazer. Trago para cá uma leitura que estava na conferência final e olhava as mesmas permissões. Assim ela é feita uma vez só. O que se perde: Nada. Um teste muda de tarefa. Rever se: O nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar. Próximo passo: Incluir o teste que vem da conferência final. (#38)
 - **Wagner:** ainda não revisou.
 
 #### TASK-219: Teste de entrada e prazos de guarda: tirar só as conferências repetidas e manter o resto, com 4 horas
@@ -2024,24 +2024,24 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, com 2 horas e texto novo. O plano de lançamento exige sistema vazio antes do primeiro dado real. A limpeza tem de vir depois de todos os testes que deixam dados para trás. O texto antigo falava de entrega de versões, outro assunto, e mandava soltar ligações, até uma que outra decisão já manteve. Isso podia deixar sobra de teste entre as notas reais. O que se perde: Nenhuma proteção se perde. A limpeza segue esperando muitas etapas e travas, o que custa um pouco de tempo. Rever se: Quando mudar o plano de lançamento, entrar ou sair um teste que deixa dados, ou mudar a data da carga das notas antigas. Próximo passo: Definir quem autoriza a limpeza e registrar esta decisão no arquivo de decisões. (#34)
 - **Wagner:** ainda não revisou.
 
-#### TASK-226: Manter a conferência final de proteções antes de ir ao ar, tirando só o que testa a verificação de vírus
+#### TASK-226: Fazer a conferência final sem repetir leituras que outras duas tarefas já fazem
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Antes de o sistema ir ao ar, roda-se uma conferência automática das proteções que continuam no plano. Cada teste confere uma proteção diferente, por isso nenhum sai sem uma decisão que retire a proteção correspondente. Saem só os testes da verificação de vírus, que decidi tirar na TASK-38. Continua o teste que recusa arquivo que não é PDF e entrega o arquivo só como download.
-- **Risco de tirar:** A fase de entrada no ar quase não encurta.
+- **Por que esta recomendação:** Três dos testes desta tarefa já aparecem como parte de outras duas, na mesma fase: a leitura das permissões e chaves e a leitura da proteção de entrada. As próprias fichas do plano apontam para lugares diferentes. Deixo cada teste com um dono só. Os testes que só existem aqui continuam, e o sistema só vai ao ar com todos aprovados.
+- **O que se perde:** A redução é estimativa. Se as outras duas tarefas não rodarem, essas conferências ficam sem fazer.
 - **Rever se:** a decisão da TASK-38 mudar, ou uma proteção conferida aqui for retirada
-- **Ichiro aprovou. Por quê:** Decido manter a conferência final antes de ir ao ar. O texto anterior a tratava como camadas repetidas, mas cada teste confere uma proteção diferente, e ele não dizia quais sairiam. A regra geral só permite cortar o que é repetido. Saem só os testes da verificação de vírus, porque decidi tirar essa verificação em outra tarefa. O teste que recusa arquivo de outro tipo continua. O que se perde: Uma economia de até 5 horas, que ninguém comprovou. Rever se: a decisão sobre a verificação de vírus mudar, ou se alguma proteção conferida aqui sair do sistema. Próximo passo: Confirmar qual tarefa faz o ensaio de voltar atrás no primeiro lançamento. (#34)
+- **Ichiro aprovou. Por quê:** Decido tirar daqui três testes que outras duas tarefas já fazem. O plano dizia duas coisas ao mesmo tempo: uma ficha mandava rodá-los aqui e outra mandava rodá-los lá. Escolho um dono só. A liberação continua exigindo que todos passem. O que se perde: A repetição das mesmas leituras no fim. Rever se: A decisão da TASK-38 mudar, ou uma proteção conferida aqui for retirada. Próximo passo: Ajustar as três tarefas juntas. (#38)
 - **Wagner:** ainda não revisou.
 
-#### TASK-160: Manter a conferência final no sistema já no ar, com 4 horas, antes de liberar o uso
+#### TASK-160: Conferir no sistema no ar só o que nenhuma outra tarefa prova, com 2 horas
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa confere, no sistema já no ar e antes de liberar o uso, o que não dá para provar no computador local. Um exemplo é a eliminação automática de dados vencidos, que pode levar até dois dias. As verificações feitas no começo do projeto mandam essa prova final para ela, e nenhuma outra tarefa faz isso. Saem só as conferências da verificação de vírus, se ela sair do plano.
-- **Risco de tirar:** Custa até 4 horas, e uma parte pequena se repete em outras duas tarefas.
-- **Rever se:** as conferências passarem para outras tarefas ativas, ou já estiverem todas comprovadas
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com 4 horas. Ela não é uma checagem de antes de programar. É a conferência final no sistema já no ar, antes de liberar o uso. As tarefas citadas como substitutas fazem o contrário: mandam essa conferência para ela. Sem ela, proteções como apagar dados no prazo certo ficariam sem prova real. Saem só as conferências da verificação de vírus, que decidi tirar em outra tarefa. O que se perde: Deixo de economizar até 4 horas, e uma pequena parte do trabalho se repete em outras tarefas. Rever se: outra tarefa passar a fazer estas conferências, ou se elas já estiverem todas comprovadas. Próximo passo: Ajustar a lista de conferências junto com a TASK-38. (#33)
+- **Por que esta recomendação:** Comparei cada conferência desta tarefa com os testes feitos no sistema no ar. Só duas não aparecem em outro lugar: a remoção automática de dados vencidos, que leva até dois dias, e o tempo do cálculo da senha no servidor real. As outras já são provadas em testes que continuam no plano. Aqui fica a lista de onde cada uma é provada, para nenhuma se perder.
+- **O que se perde:** A redução é estimativa. Se um dos outros testes sair do plano, a prova que dependia dele fica sem dono.
+- **Rever se:** um dos testes que assumem uma prova sair do plano, ou uma delas falhar
+- **Ichiro aprovou. Por quê:** Decido reduzir esta tarefa ao que só ela faz. Antes escrevi que nenhuma outra tarefa fazia essas provas. Comparando uma a uma, vi que isso só vale para duas. As outras já são provadas em testes que continuam no plano. Nenhuma prova some: cada uma fica com o lugar anotado. O que se perde: A segunda conferência das mesmas coisas no sistema no ar. Rever se: Um dos testes que assumem uma prova sair do plano, ou uma delas falhar. Próximo passo: Montar a lista de onde cada prova acontece. (#38)
 - **Wagner:** ainda não revisou.
 
 #### TASK-246: Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa
@@ -2054,24 +2054,24 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o inventário de dados pessoais, com 4 horas. Ele mostra quais dados o sistema guarda, por quanto tempo e quem mais os recebe, e isso ajuda a responder rápido a um vazamento. O texto anterior mandava soltar a tarefa que limita para onde o sistema se conecta. A conferência automática do inventário precisa dela, e ela continua no plano. Então essa ligação fica. O que se perde: Até 4 horas de trabalho. Rever se: mudarem os dados guardados ou os fornecedores. Próximo passo: Confirmar se a empresa já tem um inventário geral onde este sistema possa entrar como anexo curto. (#34)
 - **Wagner:** ainda não revisou.
 
-#### TASK-154: Manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo
+#### TASK-154: Cortar a tarefa separada do mapa de contas técnicas, que já está na especificação e no roteiro
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Cortar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo. O plano tem várias contas técnicas, com poderes diferentes. As regras de segurança do projeto pedem esse mapa. A tarefa de preparar o ambiente local não cobre esse conteúdo. O custo é de 2 horas.
-- **Risco de tirar:** Gastar 2 horas num documento que pode ficar desatualizado se as contas técnicas mudarem.
-- **Rever se:** Se o número de contas técnicas cair muito, ou se a tarefa de preparação local passar a incluir este mapa com critério próprio.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. O motivo do corte fala em dois papéis. Mas o plano usa várias contas técnicas, cada uma com poderes diferentes. A tarefa que receberia o conteúdo não pede esse mapa. O corte só apaga a tarefa, sem levar nada para outro lugar. Assim, o mapa de quem faz cada passo sumiria, e as regras de segurança do projeto pedem esse mapa. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: Quando a tarefa de preparar o ambiente local passar a incluir este mapa, com critério próprio de conferência. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. (#32)
+- **Por que esta recomendação:** O mapa de qual conta executa cada passo já está escrito na especificação de infraestrutura. O roteiro de preparação do computador já mostra a conta de cada passo, e outras duas tarefas já montam os perfis de acesso. Além disso, o roteiro é gerado por programa, então um trecho escrito à mão seria apagado na próxima geração.
+- **O que se perde:** Quem quiser ver o mapa inteiro precisa abrir a especificação, e não o roteiro local.
+- **Rever se:** o roteiro local deixar de mostrar a conta de cada passo, ou o mapa sair da especificação
+- **Ichiro aprovou. Por quê:** Decido cortar esta tarefa. Antes eu a mantive porque achei que ninguém mais cobria o mapa. Comparando, vi que ele já está na especificação e que o roteiro já mostra a conta de cada passo. Um trecho escrito à mão no roteiro seria apagado, porque ele é gerado por programa. O que se perde: A cópia do mapa dentro do roteiro local. O mapa original continua. Rever se: O roteiro local deixar de mostrar a conta de cada passo, ou o mapa sair da especificação. Próximo passo: Conferir o roteiro novo da TASK-14 e remover a tarefa. (#38)
 - **Wagner:** ainda não revisou.
 
-#### TASK-155: Manter, em cada passo dos roteiros de operação, a indicação de qual conta técnica o executa
+#### TASK-155: Cortar a tarefa de indicar a conta técnica em cada passo, porque o gerador de roteiros já faz isso
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Cortar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter, em cada passo dos roteiros de operação, a indicação de qual conta técnica o executa. A regra de pronto dos roteiros pede essa informação. Outra tarefa depende dela para definir as permissões de uma conta só de leitura. O plano tem várias contas técnicas, com poderes diferentes. O custo é de 2 horas.
-- **Risco de tirar:** Gastar 2 horas numa informação que pode ficar desatualizada se as contas mudarem.
-- **Rever se:** Se a regra de pronto dos roteiros mudar ou se as permissões da conta de leitura passarem a vir de outra fonte.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. O motivo do corte diz que há só dois papéis, mas o plano tem várias contas técnicas. A regra que define quando um roteiro está pronto pede que cada passo diga qual conta o executa, e essa regra cita esta tarefa. Outra tarefa usa essa informação para definir as permissões da conta só de leitura. Cortar travaria essa tarefa e iria contra a regra. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: a regra de pronto dos roteiros mudar ou se as permissões da conta de leitura passarem a vir de outra fonte. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. (#32)
+- **Por que esta recomendação:** O gerador de roteiros do projeto já exige a conta técnica de cada passo, recusa conta fora da lista e escreve essa informação no roteiro. Por isso, o critério desta tarefa já é cumprido por todo roteiro gerado. Os roteiros continuam mostrando quem executa cada passo.
+- **O que se perde:** Um roteiro escrito à mão, sem o gerador, pode sair sem essa informação.
+- **Rever se:** um roteiro sair sem a conta técnica de cada passo, ou o projeto deixar de usar o gerador
+- **Ichiro aprovou. Por quê:** Decido cortar esta tarefa. Antes eu a mantive porque os roteiros precisam dizer qual conta executa cada passo. Comparei com o gerador de roteiros do projeto e vi que ele já faz isso sozinho e ainda recusa conta errada. A informação continua nos roteiros; só sai o trabalho repetido. O que se perde: Nada do conteúdo. Sai o tempo reservado para escrever o que já sai pronto. Rever se: Um roteiro sair sem a conta técnica de cada passo, ou o projeto deixar de usar o gerador. Próximo passo: Gerar um roteiro e confirmar a informação antes de remover a tarefa. (#38)
 - **Wagner:** ainda não revisou.
 
 #### TASK-156: Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados
@@ -2134,14 +2134,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o guia de restauração com 2 horas, sem absorver o roteiro automático que confere o banco depois de restaurar. Esse roteiro invalida senhas e sessões antigas, refaz apagamentos de dados pessoais e confere contagens. Feito à mão, sob pressão, um passo esquecido pode reativar acesso antigo ou trazer de volta dado já apagado. Nenhuma decisão corta esse roteiro. Então o guia só o chama, e o ensaio de restauração segue possível. O que se perde: Nada do plano atual. Só fica descartada a ideia de trocar o roteiro automático por passos manuais. Rever se: o banco ou o volume mudarem, ou se alguma decisão cortar o roteiro automático de conferência. Próximo passo: Fazer o guia junto com o roteiro automático de conferência. (#34)
 - **Wagner:** ainda não revisou.
 
-#### TASK-231: Manter completa a tarefa da base legal do fornecedor de rede no exterior, condição para liberar o sistema
+#### TASK-231: Manter a base legal do fornecedor de rede e juntar aqui a revisão da lista de dados pessoais
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Manter (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa que registra a base legal do envio de dados a um fornecedor de rede no exterior. Ela registra o contrato de tratamento de dados, as cláusulas aplicáveis, por quanto tempo o fornecedor guarda registros e a aprovação do encarregado de dados, com nome e data. Traz também os passos do lembrete de auditoria periódica desse fornecedor. Sem esse registro, a checagem automática impede liberar o sistema e carregar o histórico de notas.
-- **Risco de tirar:** Custa até 2 horas estimadas e depende da confirmação do encarregado de dados.
-- **Rever se:** a base legal passar a ficar registrada em outro documento aceito pela checagem de liberação, ou mudar o fornecedor
-- **Ichiro aprovou. Por quê:** Decido não aprovar o encurtamento e manter a tarefa como está. Ela é condição para liberar o sistema para uso real e para carregar o histórico de notas. O texto curto só registrava o aval do encarregado de dados e tirava a base legal do envio de dados ao exterior, que a checagem de liberação exige. Também tirava o lembrete de auditoria periódica. A economia era de no máximo 1 hora. O que se perde: Deixo de poupar no máximo 1 hora estimada de escrita. Rever se: a base legal do envio de dados ao exterior passar a ficar registrada em outro documento aceito pela checagem de liberação. Próximo passo: Manter a tarefa como está e acompanhar a confirmação da base legal pelo encarregado de dados. (#34)
+- **Por que esta recomendação:** A tarefa registra a base legal do envio de dados a um fornecedor de rede no exterior e a aprovação do encarregado de dados. Sem isso, o sistema não é liberado. Ela passa a incluir também a revisão da lista de dados pessoais e de serviços externos, que antes era uma tarefa separada. Faz sentido juntar, porque a mesma pessoa aprova as duas coisas.
+- **Risco de tirar:** Custa até 2 horas e depende da confirmação do encarregado de dados. A revisão extra pode apertar esse tempo.
+- **Rever se:** a base legal passar para outro documento aceito pela checagem de liberação, ou mudar o fornecedor
+- **Ichiro aprovou. Por quê:** Mantenho a tarefa, porque sem a base legal e a aprovação registradas o sistema não pode ser liberado. Acrescento a revisão da lista de dados pessoais. O encarregado já precisa aprovar aqui, então ele vê as duas coisas de uma vez. O que se perde: Nada. A revisão muda de lugar. Rever se: A base legal passar para outro documento aceito pela checagem de liberação, ou mudar o fornecedor. Próximo passo: Combinar com o encarregado de dados a data da aprovação. (#38)
 - **Wagner:** ainda não revisou.
 
 #### TASK-159: Manter um roteiro curto para investigar falhas no ambiente local
@@ -2605,5 +2605,19 @@ Horários em UTC.
 | 441 | 2026-12-23 16:39 | TASK-212 | v3 | Ichiro | aprovado | Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda. O que se perde: A segunda conferência das mesmas mudanças de situação. Rever se: As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano. Próximo passo: Atualizar a lista de cobertura junto com a retirada dos casos. | #37 |
 | 442 | 2026-12-23 16:39 | TASK-217 | v3 | Ichiro | nova versão | Manter o teste de tela de conta desativada dentro do teste de login, com 2 horas | #37 |
 | 443 | 2026-12-23 16:39 | TASK-217 | v3 | Ichiro | aprovado | Decido manter o teste e reduzir só as horas. Ele é o único que confere a tela de quem teve a conta desativada. Como é um caso só, dentro de um teste que já está previsto, 4 horas é demais. Reservo 2. O que se perde: Metade da folga de tempo desta tarefa. O teste continua igual. Rever se: Aparecer outro teste de tela que já confira esse caso, ou o tempo real passar de 2 horas. Próximo passo: Escrever o caso junto com os testes de login. | #37 |
+| 444 | 2026-12-23 17:14 | TASK-155 | v3 | Ichiro | nova versão | Cortar a tarefa de indicar a conta técnica em cada passo, porque o gerador de roteiros já faz isso | #38 |
+| 445 | 2026-12-23 17:14 | TASK-155 | v3 | Ichiro | aprovado | Decido cortar esta tarefa. Antes eu a mantive porque os roteiros precisam dizer qual conta executa cada passo. Comparei com o gerador de roteiros do projeto e vi que ele já faz isso sozinho e ainda recusa conta errada. A informação continua nos roteiros; só sai o trabalho repetido. O que se perde: Nada do conteúdo. Sai o tempo reservado para escrever o que já sai pronto. Rever se: Um roteiro sair sem a conta técnica de cada passo, ou o projeto deixar de usar o gerador. Próximo passo: Gerar um roteiro e confirmar a informação antes de remover a tarefa. | #38 |
+| 446 | 2026-12-23 17:14 | TASK-154 | v3 | Ichiro | nova versão | Cortar a tarefa separada do mapa de contas técnicas, que já está na especificação e no roteiro | #38 |
+| 447 | 2026-12-23 17:14 | TASK-154 | v3 | Ichiro | aprovado | Decido cortar esta tarefa. Antes eu a mantive porque achei que ninguém mais cobria o mapa. Comparando, vi que ele já está na especificação e que o roteiro já mostra a conta de cada passo. Um trecho escrito à mão no roteiro seria apagado, porque ele é gerado por programa. O que se perde: A cópia do mapa dentro do roteiro local. O mapa original continua. Rever se: O roteiro local deixar de mostrar a conta de cada passo, ou o mapa sair da especificação. Próximo passo: Conferir o roteiro novo da TASK-14 e remover a tarefa. | #38 |
+| 448 | 2026-12-23 17:14 | TASK-153 | v3 | Ichiro | nova versão | Cortar a revisão de privacidade separada e juntá-la à aprovação do encarregado de dados | #38 |
+| 449 | 2026-12-23 17:14 | TASK-153 | v3 | Ichiro | aprovado | Decido cortar a tarefa separada, não a revisão. Os dois testes dela já rodam a cada mudança no programa, em outra tarefa. A leitura por uma pessoa fica junto da aprovação do encarregado de dados, que já é obrigatória para liberar o sistema. O que se perde: Uma segunda parada para conferir a mesma lista. Rever se: Mudarem os dados pessoais guardados ou os serviços externos, ou a aprovação do encarregado sair do plano. Próximo passo: Incluir a revisão na tarefa da aprovação antes de remover esta. | #38 |
+| 450 | 2026-12-23 17:14 | TASK-231 | v3 | Ichiro | nova versão | Manter a base legal do fornecedor de rede e juntar aqui a revisão da lista de dados pessoais | #38 |
+| 451 | 2026-12-23 17:14 | TASK-231 | v3 | Ichiro | aprovado | Mantenho a tarefa, porque sem a base legal e a aprovação registradas o sistema não pode ser liberado. Acrescento a revisão da lista de dados pessoais. O encarregado já precisa aprovar aqui, então ele vê as duas coisas de uma vez. O que se perde: Nada. A revisão muda de lugar. Rever se: A base legal passar para outro documento aceito pela checagem de liberação, ou mudar o fornecedor. Próximo passo: Combinar com o encarregado de dados a data da aprovação. | #38 |
+| 452 | 2026-12-23 17:14 | TASK-160 | v3 | Ichiro | nova versão | Conferir no sistema no ar só o que nenhuma outra tarefa prova, com 2 horas | #38 |
+| 453 | 2026-12-23 17:14 | TASK-160 | v3 | Ichiro | aprovado | Decido reduzir esta tarefa ao que só ela faz. Antes escrevi que nenhuma outra tarefa fazia essas provas. Comparando uma a uma, vi que isso só vale para duas. As outras já são provadas em testes que continuam no plano. Nenhuma prova some: cada uma fica com o lugar anotado. O que se perde: A segunda conferência das mesmas coisas no sistema no ar. Rever se: Um dos testes que assumem uma prova sair do plano, ou uma delas falhar. Próximo passo: Montar a lista de onde cada prova acontece. | #38 |
+| 454 | 2026-12-23 17:14 | TASK-226 | v3 | Ichiro | nova versão | Fazer a conferência final sem repetir leituras que outras duas tarefas já fazem | #38 |
+| 455 | 2026-12-23 17:14 | TASK-226 | v3 | Ichiro | aprovado | Decido tirar daqui três testes que outras duas tarefas já fazem. O plano dizia duas coisas ao mesmo tempo: uma ficha mandava rodá-los aqui e outra mandava rodá-los lá. Escolho um dono só. A liberação continua exigindo que todos passem. O que se perde: A repetição das mesmas leituras no fim. Rever se: A decisão da TASK-38 mudar, ou uma proteção conferida aqui for retirada. Próximo passo: Ajustar as três tarefas juntas. | #38 |
+| 456 | 2026-12-23 17:14 | TASK-218 | v3 | Ichiro | nova versão | Manter completo o teste de permissões e chaves e incluir a leitura final das permissões | #38 |
+| 457 | 2026-12-23 17:14 | TASK-218 | v3 | Ichiro | aprovado | Mantenho o teste inteiro, porque ele prova que nenhuma conta passa do que pode fazer. Trago para cá uma leitura que estava na conferência final e olhava as mesmas permissões. Assim ela é feita uma vez só. O que se perde: Nada. Um teste muda de tarefa. Rever se: O nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar. Próximo passo: Incluir o teste que vem da conferência final. | #38 |
 
 <!-- registro:fim -->
