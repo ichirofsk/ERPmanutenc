@@ -764,6 +764,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Base do código. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a base do código como está. É a peça de que todo o resto do servidor depende. Custa até 4 horas e tem um teste de pronto claro. O texto do parecer é genérico, mas a tarefa é necessária e não conflita com nenhuma decisão geral.
+  - A favor: Evita que cada parte seguinte seja montada de um jeito diferente.
+  - A favor: Esforço pequeno, até 4 horas.
+  - A favor: Teste de pronto objetivo e fácil de conferir.
+  - Contra: O parecer não explica o que está sendo aprovado, só repete um texto genérico.
+  - Contra: Não está provado que a divisão em várias partes seja necessária para uma só usuária.
+  - Objeção mais forte: A base prevê várias partes e pacotes separados sem provar que isso faz sentido para uma usuária e um desenvolvedor. Resposta: Não há prova de que seja exigido, mas também não há prova de excesso. O custo total é de até 4 horas, e separar agora sai mais barato que separar depois. Se cortes de outras decisões deixarem partes sem uso, a decisão é revista.
 - **Ichiro aprovou. Por quê:** Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. (#13)
 - **Wagner:** ainda não revisou.
 
@@ -784,6 +791,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** A aplicação não pode subir mal configurada. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar esta tarefa como está. Ela impede o sistema de ligar mal configurado e evita que senhas internas vazem em mensagens de erro. O custo é baixo, até 4 horas. Faz parte da proteção mínima que a decisão geral de segurança manteve.
+  - A favor: Evita que o sistema funcione de forma errada sem ninguém perceber.
+  - A favor: Protege senhas internas de aparecerem em mensagens.
+  - A favor: Custo baixo e teste de pronto claro.
+  - Contra: O parecer repete um texto genérico e não diz o que a tarefa faz.
+  - Contra: Pode precisar de ajuste se a barreira exigida para o banco trouxer novas configurações.
+  - Objeção mais forte: Algumas travas desta tarefa podem ser excesso para um sistema de uma só usuária. Resposta: Nenhum documento as marca como repetidas, e elas fazem parte da proteção mínima mantida. O custo é pequeno, e o erro que evitam é grave mesmo com uma usuária só.
 - **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. (#13)
 - **Wagner:** ainda não revisou.
 
@@ -794,6 +808,13 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Por que esta recomendação:** Proteção básica da aplicação web. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
 - **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
 - **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar esta tarefa como está. É o ponto único por onde passam todos os pedidos, com erros padronizados e proteção básica para quem usa o navegador. Ela cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, já espera o contrato, então não nasce sobre regras velhas.
+  - A favor: Um só lugar para erros e proteção, mais fácil de manter.
+  - A favor: Cumpre proteções exigidas pelo nível de segurança mantido.
+  - A favor: Custo de até 4 horas.
+  - Contra: O parecer repete um texto genérico.
+  - Contra: Pode repetir algo que a camada de proteção na frente do sistema já faz.
+  - Objeção mais forte: A camada de proteção que já fica na frente do sistema pode fazer parte deste trabalho. Repetir isso na aplicação pode duplicar regras ou bloquear pedidos legítimos do navegador da usuária. Resposta: O risco é real, mas se resolve conferindo, antes de começar, o que a camada da frente já faz. Isso ajusta detalhes da execução, sem tirar a tarefa do plano.
 - **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. (#13)
 - **Wagner:** ainda não revisou.
 
