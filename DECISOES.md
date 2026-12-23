@@ -1364,23 +1364,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter os dados de teste como estão, com 8 horas. O parecer pede poucas contas e notas, mas o plano já tem só 3 contas e 8 notas. Cada conta mostra uma situação diferente que os testes precisam. A tarefa também inclui proteções e conferências desses dados, e o parecer não diz como tudo caberia em 3 horas. Cortar mais pode obrigar as outras tarefas a criar seus próprios dados. O que se perde: Deixo de economizar 5 horas que, pelo que conferi, não têm de onde sair sem perder algo. Rever se: alguém mostrar um item dos dados de teste que nenhuma tarefa usa. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
 - **Wagner:** ainda não revisou.
 
-#### TASK-112: Testes das regras de negócio
+#### TASK-112: Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas
 
-- **Recomendação:** Manter (versão 1)
+- **Recomendação:** Cortar (versão 2)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Vencimento e valores precisam estar certos. Teste bom é o que falha quando o sistema quebra. Cobrir uma vez cada fluxo e cada regra importante dá confiança, e repetir o mesmo caso em três lugares só atrasa.
-- **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
-- **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter estes testes com até 4 horas. Eles conferem as regras de que tudo depende: prazo de vencimento, número da nota, validações e guarda de senhas e códigos de acesso. Erro nessas regras vira vencimento ou valor errado. O texto só retira a ligação com outra tarefa se ela sair, e os casos dela não estão nesta lista. Há casos repetidos com outras tarefas, mas isso se resolve dando um dono a cada caso, não cortando estes testes.
-  - A favor: Protege as regras que afetam valores e prazos.
-  - A favor: Testa os pontos de limite, onde os erros costumam aparecer.
-  - A favor: A instrução sobre a outra tarefa é condicional e não quebra o aceite.
-  - Contra: Alguns casos se repetem em outras tarefas.
-  - Contra: O texto do parecer é genérico e o título não cita a parte de senhas e códigos.
-  - Contra: A lista de feriados vai só até 2027 e precisará ser atualizada.
-  - Contra: As 4 horas são um teto de faixa, não uma medição.
-  - Objeção mais forte: O parecer diz que repetir testes atrasa, mas aprova uma tarefa com casos repetidos em até três lugares, e os próprios módulos já têm testes. O único desenvolvedor pagaria duas vezes pelo mesmo teste. Resposta: A repetição existe e deve ser limpa, dando um único dono a cada caso. Mas essas regras são as que mais afetam dinheiro e prazo. Sem medição do custo, cortar a tarefa inteira tira proteção para economizar um tempo que ninguém mediu.
-- **Ichiro aprovou. Por quê:** Decido manter os testes das regras de base, com até 4 horas. Eles conferem o prazo de vencimento, o número da nota, as validações e a guarda de senhas e códigos de acesso, sempre nos limites de cada regra. Erro nessas regras vira vencimento ou valor errado. A ligação com a tarefa de guarda de dados só sai se ela sair, e os casos dela não estão na lista desta. O que se perde: Gasto até 4 horas, e alguns casos ficam repetidos em outras tarefas até alguém escolher um único dono para cada um. Rever se: Quando a lista de tarefas der um único dono a cada caso de teste, ou se um defeito escapar para a usuária. Próximo passo: Escolher um único dono para os casos repetidos com as tarefas de login e de lote. (#24)
+- **Por que esta recomendação:** Comparei esta tarefa com as outras, caso a caso. Os cinco testes que ela pede já são exigidos em outras tarefas: dois no teste de login e três no teste de falhas e envios repetidos. A conferência dos feriados já faz parte da tarefa que calcula o vencimento, e a cobertura mínima de testes vale para toda tarefa com código. Nenhum teste deixa de existir.
+- **O que se perde:** Se a correção da TASK-211 não for aprovada, três desses testes ficam sem dono.
+- **Rever se:** um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária
+- **Ichiro aprovou. Por quê:** Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes. O que se perde: Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos. Rever se: Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária. Próximo passo: Conferir os donos dos cinco casos e só então remover a tarefa. (#37)
 - **Wagner:** ainda não revisou.
 
 #### TASK-113: Manter os testes de entrada no sistema e de sessão, com até 8 horas
@@ -1393,42 +1384,34 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas, porque é a área mais sensível e os dados são financeiros. Corrigi o texto porque o anterior manda retirar a ligação com a tarefa que registra sessões desconhecidas e, ao mesmo tempo, exige um caso de teste que depende dela. Mantenho a ligação enquanto essa tarefa estiver no plano. Se ela sair, o caso sai junto. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes do próprio login até alguém escolher um dono. Rever se: o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano. Próximo passo: Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter. (#25)
 - **Wagner:** ainda não revisou.
 
-#### TASK-114: Manter os testes de registro, edição e pagamento de notas, com até 8 horas, alinhados à nova baixa em lote
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido manter os testes do fluxo principal de notas, com até 8 horas: registro, edição, pagamento, desfazer pagamento e cancelamento. Erro aqui vira valor ou vencimento errado. A tarefa continua ligada à proteção contra registro em dobro, que outra decisão geral manteve, e à tarefa de guarda de dados enquanto ela estiver no plano. Ela só começa depois que a lista de tarefas trouxer a nova baixa em lote e os endereços corrigidos.
-- **Risco de tirar:** Se a nova baixa em lote mudar o pagamento ou o desfazer de uma nota sozinha, alguns casos daqui precisarão ser refeitos.
-- **Rever se:** Se um defeito escapar para a usuária, ou se a decisão sobre a proteção contra registro em dobro mudar.
-- **Ichiro aprovou. Por quê:** Decido manter os testes do fluxo principal de notas, com até 8 horas, porque erro aqui vira valor ou vencimento errado. Corrigi o texto porque o anterior parte da ideia de que a proteção contra registro em dobro vai sair, mas outra decisão geral a manteve. A versão que aprovo mantém essa ligação e só começa depois que a lista de tarefas trouxer a nova baixa em lote e os endereços corrigidos. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes dos próprios módulos até alguém escolher um dono. Rever se: um defeito escapar para a usuária, ou se a decisão sobre a proteção contra registro em dobro mudar. Próximo passo: Alinhar a lista de tarefas à nova baixa em lote e conferir se algum caso de desfazer pagamento deixou de existir. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-115: Manter os testes de importação e de PDF, tirando só os da verificação de vírus
+#### TASK-114: Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir
 
 - **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os testes conferem a importação da planilha, o envio e o download do PDF. Saem só os da verificação de vírus, porque decidi tirar essa verificação na TASK-38. Ficam os que provam que o sistema recusa arquivo que não é PDF e só entrega o arquivo como download. Se a TASK-38 não for adiante, a tarefa fica como está hoje.
-- **O que se perde:** Os testes da verificação de vírus deixam de existir junto com ela.
-- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
-- **Ichiro aprovou. Por quê:** Decido tirar destes testes só a parte da verificação de vírus, porque já decidi tirar essa verificação na TASK-38. Os testes de importação, de envio e de download continuam. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Até lá, a tarefa fica como está. O que se perde: Os testes da verificação de vírus. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar os testes junto com a TASK-38. (#28)
+- **Por que esta recomendação:** Os 67 testes desta tarefa já são exigidos para dar por prontas as tarefas que criam o cálculo do vencimento, o registro, a edição, o pagamento e o cancelamento. Defendo escrever cada teste junto com o código que ele confere. Esta tarefa fica para rodar tudo junto e fechar lacunas. Os 67 testes continuam no plano.
+- **O que se perde:** A redução de 6 horas é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte dessas horas volta para elas.
+- **Rever se:** um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes
+- **Ichiro aprovou. Por quê:** Decido escrever estes testes junto com o código, em vez de deixá-los para uma fase depois. Comparei caso a caso: os 67 testes já são exigidos nas cinco tarefas que criam essas funções. Sem os testes, elas nem poderiam ser dadas por prontas. Aqui fica a conferência final, com todos rodando juntos. O que se perde: A folga de 6 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes. Próximo passo: Colocar a base de testes antes dessas tarefas na ordem do plano. (#37)
 - **Wagner:** ainda não revisou.
 
-#### TASK-116: Testes de consulta e histórico
+#### TASK-115: Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir
 
-- **Recomendação:** Manter (versão 1)
+- **Recomendação:** Simplificar (versão 4)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Fluxo principal. Teste bom é o que falha quando o sistema quebra. Cobrir uma vez cada fluxo e cada regra importante dá confiança, e repetir o mesmo caso em três lugares só atrasa.
-- **Risco de tirar:** Combinações raras de erro ficam sem teste automático.
-- **Rever se:** um defeito escapar para a usuária: aí se cria o teste daquele caso
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter estes testes com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. Os casos repetidos com outra tarefa devem ganhar um único dono.
-  - A favor: Texto sem contradição com as decisões gerais.
-  - A favor: Cobre a parte do sistema que mostra as notas e o histórico.
-  - A favor: Custo pequeno: até 4 horas.
-  - Contra: Consulta tem risco menor que pagamento e recebe o mesmo tipo de argumento.
-  - Contra: Alguns casos se repetem com outra tarefa de consulta.
-  - Contra: Ainda falta uma decisão sobre a varredura dos documentos.
-  - Objeção mais forte: Consulta é só leitura, com risco bem menor de perda financeira. Para uma usuária e cerca de 110 notas por mês, não há prova de que dezenas de casos automáticos compensem o custo de manter. Resposta: O risco é menor, mas também não há medição de que o custo seja alto. As 4 horas são um teto. Sem dado para cortar, mantenho, e reviso se a manutenção pesar mais que os erros encontrados.
-- **Ichiro aprovou. Por quê:** Decido manter os testes de consulta e histórico de notas, com até 4 horas. Eles conferem a busca, o histórico e a geração do documento da nota. O texto não retira nenhuma ligação, e as duas formas de consulta foram mantidas por outra decisão geral. Consulta tem risco menor que pagar, mas não há medição de custo nem de falhas que justifique cortar. O que se perde: Gasto até 4 horas, e alguns casos seguem repetidos com outra tarefa de consulta até alguém escolher um dono. Rever se: Quando sair a decisão sobre a varredura dos documentos, ou se manter esses testes custar mais do que os erros que eles pegam. Próximo passo: Escolher um único dono para os casos repetidos com a outra tarefa de consulta. (#24)
+- **Por que esta recomendação:** Os 29 testes desta tarefa já são exigidos para dar por prontas as tarefas de importação da planilha e de envio do PDF. Defendo escrever cada teste junto com o código e deixar aqui a conferência final. Os testes da verificação de vírus só saem se ela sair do plano pela TASK-38.
+- **O que se perde:** A redução é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte das horas volta para elas.
+- **Rever se:** a TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária
+- **Ichiro aprovou. Por quê:** Decido escrever estes testes junto com o código. Comparei caso a caso: os 29 já são exigidos nas tarefas de importação e de envio do PDF. Aqui fica a conferência final. A parte da verificação de vírus continua ligada à TASK-38: só sai se ela sair, com o aceite de quem responde pelos dados e pela arquitetura. O que se perde: A folga de horas desta tarefa, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: A TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária. Próximo passo: Colocar a base de testes antes das tarefas de importação e de PDF. (#37)
+- **Wagner:** ainda não revisou.
+
+#### TASK-116: Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Dos 28 testes desta tarefa, 23 já são exigidos para dar por prontas as tarefas de consulta e de detalhe da nota. Defendo escrever esses 23 junto com o código. Os outros cinco, da busca por cliente e serviço, continuam sendo escritos aqui. Nenhum teste sai do plano.
+- **O que se perde:** A redução de 2 horas é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte dela some.
+- **Rever se:** um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes
+- **Ichiro aprovou. Por quê:** Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta. O que se perde: A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes. Próximo passo: Colocar a base de testes antes das tarefas de consulta. (#37)
 - **Wagner:** ainda não revisou.
 
 #### TASK-117: Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro
@@ -1481,24 +1464,24 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter todos os testes dos roteiros de dados pessoais, com 8 horas. O plano mantém os roteiros manuais de limpeza de dados antigos. Eles guardam, apagam, escondem e entregam dados de pessoas. Sete tarefas só ficam prontas quando esses testes passam. Cortar deixaria cinco roteiros sem teste, e uma falha neles pode apagar dado errado sem ninguém notar. O que se perde: Deixo de economizar 5 horas do desenvolvedor. Rever se: Quando uma decisão votada tirar algum roteiro do plano, ou quando mudar a regra de guarda de dados. Próximo passo: Manter a tarefa e suas ligações como estão. (#26)
 - **Wagner:** ainda não revisou.
 
-#### TASK-211: Testar a baixa em envios de até 49 notas (ou 48), com proteção contra envio repetido
+#### TASK-211: Testar a baixa em envios de até 49 notas (ou 48) e manter todos os testes de falhas e envios repetidos
+
+- **Recomendação:** Manter (versão 4)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Corrijo a versão anterior, que falava só da baixa em lote. A tarefa original também confere envio repetido, edições ao mesmo tempo, queda do banco e dos serviços, limites de acesso e dados pessoais fora dos registros técnicos. São 36 testes, e 30 deles não existem em nenhuma outra tarefa. Eles voltam. A baixa continua testada no novo limite, de até 49 notas por envio.
+- **Risco de tirar:** As 8 horas são um teto do plano original, não uma medição.
+- **Rever se:** o limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
+- **Ichiro aprovou. Por quê:** Decido corrigir a minha versão anterior. Ela reescrevia a tarefa só para a baixa em lote e deixava de fora 36 testes que não são de lote. Trinta deles não estão em nenhuma outra tarefa, e seis fazem parte dos testes mínimos do nível de segurança que mantivemos. Eles voltam, junto com a baixa no novo limite. Por isso a tarefa volta para até 8 horas. O que se perde: As 4 horas que a versão anterior dizia economizar. Rever se: O limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite é 49 ou 48 e reescrever só a parte da baixa. (#37)
+- **Wagner:** ainda não revisou.
+
+#### TASK-212: Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui
 
 - **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Testo a baixa com o limite decidido: até 49 notas por envio, ou 48 se a conferência de conta ativa entrar na mesma gravação. Confiro que cada envio é tudo ou nada, que um envio acima do limite é recusado e que cada nota deixa registro de quem fez. Testo também uma seleção de 200 notas em 5 envios: o tempo total e o que acontece quando um envio falha no meio. Mantenho o teste de envio repetido e de duas baixas ao mesmo tempo. Saem os testes da reversão, que deixa de existir.
-- **O que se perde:** Se o limite real for diferente do testado, a baixa pode falhar no uso; e 4 horas é estimativa, sem conta detalhada.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou mudar o limite ou a forma de gravar
-- **Ichiro aprovou. Por quê:** Decido enxugar os testes da baixa para o limite já decidido: até 49 notas por envio, ou 48 se a conferência de conta ativa entrar. Como a usuária confirma até 200 notas de uma vez e a tela divide, incluo a seleção de 200 notas e a falha no meio. Mantenho o teste de envio repetido e o de duas baixas ao mesmo tempo. Saem os testes da reversão, que deixa de existir. O que se perde: Economizo 4 horas em vez de 6, porque ficam o teste de envio repetido e o da seleção grande. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se o limite mudar. Próximo passo: Confirmar o limite exato e só depois reescrever a tarefa. (#29)
-- **Wagner:** ainda não revisou.
-
-#### TASK-212: Manter completos os testes de mudança de situação das notas, com 8 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho todos os testes de mudança de situação das notas, com 8 horas. Eles conferem se cada nota só muda do jeito permitido e cobrem login, consulta e entradas do sistema que nenhuma outra tarefa testa. Um corte só entra se uma comparação caso a caso mostrar repetição real.
-- **Risco de tirar:** O desenvolvedor gasta 4 horas a mais, e alguma repetição pode continuar no plano.
-- **Rever se:** Quando uma comparação caso a caso mostrar repetição real com a TASK-114, ou quando mudarem as situações possíveis de uma nota.
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa inteira, com 8 horas. Ela confere se cada nota só muda de situação do jeito permitido, e também testa entradas do sistema, login e consulta que nenhuma outra tarefa cobre. O parecer dizia que havia repetição com outra tarefa, mas os casos das duas não se cruzam. Sem prova de repetição, cortar apagaria testes únicos. O que se perde: Deixo de economizar 4 horas do desenvolvedor agora. Rever se: Quando uma comparação caso a caso mostrar repetição real com a outra tarefa. Próximo passo: Manter a tarefa como está no backlog. (#26)
+- **Por que esta recomendação:** A versão anterior só aceitava um corte com comparação caso a caso. Fiz a comparação. Dos 48 testes, 28 conferem o que outros testes do plano já conferem. Simulei a retirada na lista de cobertura do projeto, e nenhum item ficou sem teste. Os outros 20 ficam, inclusive o que confere todas as mudanças de situação permitidas e proibidas.
+- **O que se perde:** Se um dos testes que cobrem os repetidos sair do plano depois, a mudança de situação dele fica sem conferência.
+- **Rever se:** as situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano
+- **Ichiro aprovou. Por quê:** Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda. O que se perde: A segunda conferência das mesmas mudanças de situação. Rever se: As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano. Próximo passo: Atualizar a lista de cobertura junto com a retirada dos casos. (#37)
 - **Wagner:** ainda não revisou.
 
 #### TASK-121: Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações
@@ -1831,14 +1814,14 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter inteiro o teste de conta e primeiro acesso. O corte tiraria da tela a entrada com código de recuperação, a sessão que expira, o aviso de falha ao dar baixa em várias notas e a busca por cliente. Não há prova de que outro teste de tela cubra isso. Com uma só usuária, um erro na recuperação de conta trava todo o trabalho. A tarefa não atrasa o fim da fase, então o ganho de prazo seria pequeno. O que se perde: As cerca de 4 horas de esforço que o corte prometia economizar. Rever se: Quando houver prova de que outro teste de tela já cobre algum desses casos. Aí só esse caso sai. Próximo passo: Conferir quais desses casos já passam pela tela em outra tarefa e tirar só os repetidos, como a saída do sistema. (#33)
 - **Wagner:** ainda não revisou.
 
-#### TASK-217: Manter o teste de tela de conta desativada, escrito dentro do teste de login já previsto
+#### TASK-217: Manter o teste de tela de conta desativada dentro do teste de login, com 2 horas
 
-- **Recomendação:** Manter (versão 2)
+- **Recomendação:** Simplificar (versão 3)
 - **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O teste de tela de conta desativada é o único que confere o que a usuária vê nesse caso: a mesma mensagem da senha errada, sem revelar a situação da conta, e nenhuma sessão aberta no navegador. O teste do servidor não confere a tela, então não há repetição. A regra aprovada só permite cortar o que está repetido. Para gastar menos, o caso é escrito dentro do teste de login que já está previsto.
-- **Risco de tirar:** O esforço real pode passar do esperado se o teste de login previsto não estiver pronto. As 4 horas são um teto, não uma medição.
-- **Rever se:** aparecer outro teste de tela que já confira esse caso
-- **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter o teste de tela de conta desativada. Ele não repete outro teste: o teste da parte interna só confere a resposta do servidor. Este é o único que confere o que a usuária vê: a mesma mensagem da senha errada, sem revelar que a conta foi desativada, e nenhum resto de sessão no navegador. A regra já aprovada só permite cortar o que está repetido. Para gastar menos, o caso entra no teste de login que já existe. O que se perde: Não se ganham as até 4 horas do corte. O gasto real deve ser menor, porque o caso entra num teste que já está previsto. Rever se: a lista oficial de tarefas mostrar outro teste de tela que já confira esse caso. Próximo passo: Conferir o texto da tarefa na lista oficial e escrever o caso dentro do teste de login já previsto. (#33)
+- **Por que esta recomendação:** Este teste continua, porque é o único que confere o que a usuária vê: a mesma mensagem da senha errada e nenhuma sessão aberta. Só ajusto as horas. É um único caso, escrito dentro do teste de login já previsto. Outra tarefa parecida reserva 8 horas para 15 casos.
+- **O que se perde:** As 2 horas são estimativa. O gasto pode passar disso se o teste de login ainda não estiver pronto.
+- **Rever se:** aparecer outro teste de tela que já confira esse caso, ou o tempo real passar de 2 horas
+- **Ichiro aprovou. Por quê:** Decido manter o teste e reduzir só as horas. Ele é o único que confere a tela de quem teve a conta desativada. Como é um caso só, dentro de um teste que já está previsto, 4 horas é demais. Reservo 2. O que se perde: Metade da folga de tempo desta tarefa. O teste continua igual. Rever se: Aparecer outro teste de tela que já confira esse caso, ou o tempo real passar de 2 horas. Próximo passo: Escrever o caso junto com os testes de login. (#37)
 - **Wagner:** ainda não revisou.
 
 #### TASK-142: Manter completa a verificação de segurança e privacidade das telas
@@ -2608,5 +2591,19 @@ Horários em UTC.
 | 427 | 2026-12-23 15:12 | TASK-221 | v2 | Ichiro | aprovado | Decido encolher o teste dos alarmes da aplicação, em vez de cortá-lo. A decisão geral de segurança tira só os alarmes repetidos. Os outros continuam no sistema e precisam de um teste real antes de ir ao ar. Outras tarefas contam com esse teste para se dar por prontas. Estimo 5 horas, em proporção ao número de alarmes que ficam. O que se perde: O teste dos alarmes que saem. A economia de cerca de 3 horas já estava na conta da decisão geral. Rever se: Quando a lista final de alarmes fechar, ou se um alarme falhar sem ser percebido. Próximo passo: Confirmar a lista final de alarmes e ajustar a tarefa junto com a TASK-48. | #35 |
 | 428 | 2026-12-23 16:30 | DEC-07 | v2 | Ichiro | nova versão | Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas | #36 |
 | 429 | 2026-12-23 16:30 | DEC-07 | v2 | Ichiro | aprovado | Decido manter o banco sem rede privada e registrar isso no requisito do produto como exceção. A rede privada traria custo fixo para um sistema de uma usuária e cerca de 110 notas por mês. Mas só escrever a exceção não protege nada. Por isso, antes de o sistema entrar no ar, as tabelas passam a usar uma chave de proteção própria, com uso liberado só para quem precisa dos dados. O que se perde: O banco fica sem isolamento de rede, e a chave traz uma peça a mais para cuidar. Rever se: o banco mudar, se entrar a emissão de notas, ou se a rede privada se mostrar barata. Próximo passo: Pedir o aceite de quem responde pelos dados e pela arquitetura, e medir o custo da chave. | #36 |
+| 430 | 2026-12-23 16:39 | TASK-112 | v2 | Ichiro | nova versão | Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas | #37 |
+| 431 | 2026-12-23 16:39 | TASK-112 | v2 | Ichiro | aprovado | Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes. O que se perde: Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos. Rever se: Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária. Próximo passo: Conferir os donos dos cinco casos e só então remover a tarefa. | #37 |
+| 432 | 2026-12-23 16:39 | TASK-114 | v3 | Ichiro | nova versão | Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir | #37 |
+| 433 | 2026-12-23 16:39 | TASK-114 | v3 | Ichiro | aprovado | Decido escrever estes testes junto com o código, em vez de deixá-los para uma fase depois. Comparei caso a caso: os 67 testes já são exigidos nas cinco tarefas que criam essas funções. Sem os testes, elas nem poderiam ser dadas por prontas. Aqui fica a conferência final, com todos rodando juntos. O que se perde: A folga de 6 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes. Próximo passo: Colocar a base de testes antes dessas tarefas na ordem do plano. | #37 |
+| 434 | 2026-12-23 16:39 | TASK-115 | v4 | Ichiro | nova versão | Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir | #37 |
+| 435 | 2026-12-23 16:39 | TASK-115 | v4 | Ichiro | aprovado | Decido escrever estes testes junto com o código. Comparei caso a caso: os 29 já são exigidos nas tarefas de importação e de envio do PDF. Aqui fica a conferência final. A parte da verificação de vírus continua ligada à TASK-38: só sai se ela sair, com o aceite de quem responde pelos dados e pela arquitetura. O que se perde: A folga de horas desta tarefa, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: A TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária. Próximo passo: Colocar a base de testes antes das tarefas de importação e de PDF. | #37 |
+| 436 | 2026-12-23 16:39 | TASK-116 | v2 | Ichiro | nova versão | Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos | #37 |
+| 437 | 2026-12-23 16:39 | TASK-116 | v2 | Ichiro | aprovado | Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta. O que se perde: A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes. Próximo passo: Colocar a base de testes antes das tarefas de consulta. | #37 |
+| 438 | 2026-12-23 16:39 | TASK-211 | v4 | Ichiro | nova versão | Testar a baixa em envios de até 49 notas (ou 48) e manter todos os testes de falhas e envios repetidos | #37 |
+| 439 | 2026-12-23 16:39 | TASK-211 | v4 | Ichiro | aprovado | Decido corrigir a minha versão anterior. Ela reescrevia a tarefa só para a baixa em lote e deixava de fora 36 testes que não são de lote. Trinta deles não estão em nenhuma outra tarefa, e seis fazem parte dos testes mínimos do nível de segurança que mantivemos. Eles voltam, junto com a baixa no novo limite. Por isso a tarefa volta para até 8 horas. O que se perde: As 4 horas que a versão anterior dizia economizar. Rever se: O limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite é 49 ou 48 e reescrever só a parte da baixa. | #37 |
+| 440 | 2026-12-23 16:39 | TASK-212 | v3 | Ichiro | nova versão | Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui | #37 |
+| 441 | 2026-12-23 16:39 | TASK-212 | v3 | Ichiro | aprovado | Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda. O que se perde: A segunda conferência das mesmas mudanças de situação. Rever se: As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano. Próximo passo: Atualizar a lista de cobertura junto com a retirada dos casos. | #37 |
+| 442 | 2026-12-23 16:39 | TASK-217 | v3 | Ichiro | nova versão | Manter o teste de tela de conta desativada dentro do teste de login, com 2 horas | #37 |
+| 443 | 2026-12-23 16:39 | TASK-217 | v3 | Ichiro | aprovado | Decido manter o teste e reduzir só as horas. Ele é o único que confere a tela de quem teve a conta desativada. Como é um caso só, dentro de um teste que já está previsto, 4 horas é demais. Reservo 2. O que se perde: Metade da folga de tempo desta tarefa. O teste continua igual. Rever se: Aparecer outro teste de tela que já confira esse caso, ou o tempo real passar de 2 horas. Próximo passo: Escrever o caso junto com os testes de login. | #37 |
 
 <!-- registro:fim -->
