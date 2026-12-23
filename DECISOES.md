@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 16
-- Em revisão: 186
+- A decidir: 6
+- Em revisão: 196
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1923,6 +1923,46 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o teste dos alarmes, com as mesmas 8 horas. O corte dizia que os alarmes foram removidos, mas estes alarmes continuam no plano. A decisão geral que mantém o nível de segurança cortou outros alarmes, que são testados em outra tarefa. Esse nível exige provar cada alarme com um evento real no sistema já no ar, e só esta tarefa faz isso. Sem ela, um alarme construído pode nunca tocar. O que se perde: Deixo de economizar 8 horas de trabalho do único desenvolvedor. Rever se: alguns desses alarmes saírem do plano, ou se outra tarefa passar a fazer estes mesmos testes. Próximo passo: Conferir na lista oficial de tarefas que o conteúdo é o mesmo dos rascunhos. (#33)
 - **Wagner:** ainda não revisou.
 
+#### TASK-223: Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Antes de o sistema ir ao ar, cada alarme que continuar ligado é disparado de forma automática, e confere-se que o aviso chega e que o alarme volta ao normal. Também se confere que os canais de aviso estão protegidos e sem pendências. A lista de alarmes testados é exatamente a lista dos que ficaram ligados depois do corte geral de redundâncias. Assim nenhum alarme ativo fica sem prova, e o teste acompanha qualquer corte futuro. Como o disparo é automático, o custo extra por alarme é de poucos minutos.
+- **Risco de tirar:** O teste prova que o aviso chega, mas não que o limite do alarme está certo. Os limites são revistos após o primeiro mês de uso.
+- **Rever se:** Quando a lista de alarmes ligados mudar, quando um problema passar sem aviso, ou após o primeiro mês de uso.
+- **Ichiro aprovou. Por quê:** Decido manter o teste de todos os alarmes que continuam ligados, e não só de 5. Hoje o plano testa cerca de 27 alarmes e também confere se os avisos chegam de forma protegida. O parecer não diz quais seriam os 5. A regra geral de segurança só permite cortar o que é repetido. O teste é automático e leva poucos minutos a mais para cada alarme extra, então a economia de 3 horas não está provada. O que se perde: Perde-se uma economia de até 3 horas, que o parecer não comprovou. Rever se: Quando a lista de alarmes ligados mudar, ou após o primeiro mês de uso, na revisão dos limites com o uso real. Próximo passo: Confirmar quantos alarmes sobraram após o corte geral e ajustar a tarefa junto com as outras mudanças do planejamento. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-224: Manter o teste real de recuperação da cópia de segurança antes de o sistema entrar no ar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho o teste com 4 horas. Uma cópia de segurança só vale se já foi recuperada pelo menos uma vez. O teste recupera uma tabela numa cópia temporária, com acesso de emergência protegido, roda a conferência de depois da recuperação e apaga a cópia no fim. Tudo acontece antes de o sistema entrar no ar, para descobrir cedo se a recuperação ou o acesso de emergência falham.
+- **Risco de tirar:** Sem o teste, só saberíamos numa perda real de dados se a recuperação funciona e se cabe no prazo de 24 horas.
+- **Rever se:** mudarem o banco de dados, a forma de cópia de segurança ou o acesso de emergência
+- **Ichiro aprovou. Por quê:** Decido manter o teste real de recuperação da cópia de segurança, com 4 horas e texto novo. Uma cópia só vale se já foi recuperada uma vez, e é melhor descobrir uma falha antes de haver dados reais. O texto antigo justificava o teste com notas duplicadas e mudanças sem autor, que não são o assunto da tarefa. Ele também mandava soltar a conferência que o próprio teste precisa rodar. O que se perde: Nenhuma proteção se perde. O teste usa uma tabela pequena e não prova o comportamento com o volume real. Rever se: Quando mudarem o banco de dados, a forma de cópia de segurança ou o acesso de emergência. Próximo passo: Conferir se a conferência pós-recuperação ainda cobre alarmes já cortados e registrar esta decisão no arquivo de decisões. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-225: Manter a limpeza dos dados de teste antes de carregar as notas reais, como última etapa dos testes
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a limpeza com 2 horas. Antes de carregar as notas antigas, o sistema precisa estar sem nenhum dado de teste: banco vazio, arquivos de teste apagados e conta de verificação removida, como manda o plano de lançamento. Por isso ela é a última tarefa da fase de testes em produção e espera todos os testes que deixam dados para trás. Como apaga tudo, ela exige acesso de emergência protegido, a checagem automática de produção e a autorização do responsável técnico.
+- **Risco de tirar:** Sem a limpeza, ou com ela fora de ordem, dados de teste se misturam às notas reais; com travas fracas, uma limpeza poderia apagar dados reais.
+- **Rever se:** mudar o plano de lançamento, entrar ou sair um teste que deixa dados na produção, ou mudar a data da carga das notas antigas
+- **Ichiro aprovou. Por quê:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, com 2 horas e texto novo. O plano de lançamento exige sistema vazio antes do primeiro dado real. A limpeza tem de vir depois de todos os testes que deixam dados para trás. O texto antigo falava de entrega de versões, outro assunto, e mandava soltar ligações, até uma que outra decisão já manteve. Isso podia deixar sobra de teste entre as notas reais. O que se perde: Nenhuma proteção se perde. A limpeza segue esperando muitas etapas e travas, o que custa um pouco de tempo. Rever se: Quando mudar o plano de lançamento, entrar ou sair um teste que deixa dados, ou mudar a data da carga das notas antigas. Próximo passo: Definir quem autoriza a limpeza e registrar esta decisão no arquivo de decisões. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-226: Manter a conferência final de proteções antes de ir ao ar, tirando só o que testa a verificação de vírus
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Antes de o sistema ir ao ar, roda-se uma conferência automática das proteções que continuam no plano. Cada teste confere uma proteção diferente, por isso nenhum sai sem uma decisão que retire a proteção correspondente. Saem só os testes da verificação de vírus, que decidi tirar na TASK-38. Continua o teste que recusa arquivo que não é PDF e entrega o arquivo só como download.
+- **Risco de tirar:** A fase de entrada no ar quase não encurta.
+- **Rever se:** a decisão da TASK-38 mudar, ou uma proteção conferida aqui for retirada
+- **Ichiro aprovou. Por quê:** Decido manter a conferência final antes de ir ao ar. O texto anterior a tratava como camadas repetidas, mas cada teste confere uma proteção diferente, e ele não dizia quais sairiam. A regra geral só permite cortar o que é repetido. Saem só os testes da verificação de vírus, porque decidi tirar essa verificação em outra tarefa. O teste que recusa arquivo de outro tipo continua. O que se perde: Uma economia de até 5 horas, que ninguém comprovou. Rever se: a decisão sobre a verificação de vírus mudar, ou se alguma proteção conferida aqui sair do sistema. Próximo passo: Confirmar qual tarefa faz o ensaio de voltar atrás no primeiro lançamento. (#34)
+- **Wagner:** ainda não revisou.
+
 #### TASK-160: Manter a conferência final no sistema já no ar, com 4 horas, antes de liberar o uso
 
 - **Recomendação:** Manter (versão 2)
@@ -1931,6 +1971,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa até 4 horas, e uma parte pequena se repete em outras duas tarefas.
 - **Rever se:** as conferências passarem para outras tarefas ativas, ou já estiverem todas comprovadas
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com 4 horas. Ela não é uma checagem de antes de programar. É a conferência final no sistema já no ar, antes de liberar o uso. As tarefas citadas como substitutas fazem o contrário: mandam essa conferência para ela. Sem ela, proteções como apagar dados no prazo certo ficariam sem prova real. Saem só as conferências da verificação de vírus, que decidi tirar em outra tarefa. O que se perde: Deixo de economizar até 4 horas, e uma pequena parte do trabalho se repete em outras tarefas. Rever se: outra tarefa passar a fazer estas conferências, ou se elas já estiverem todas comprovadas. Próximo passo: Ajustar a lista de conferências junto com a TASK-38. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-246: Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo fazer o inventário de dados pessoais do sistema. O sistema guarda nome e documento de clientes e usa poucos fornecedores externos. O inventário registra cada dado, para que serve, por quanto tempo fica e quem mais o recebe. Ele é conferido de forma automática contra o programa, então não envelhece sem ninguém ver.
+- **Risco de tirar:** Custa até 4 horas e precisa acompanhar as mudanças do sistema.
+- **Rever se:** mudarem os dados guardados ou os fornecedores
+- **Ichiro aprovou. Por quê:** Decido manter o inventário de dados pessoais, com 4 horas. Ele mostra quais dados o sistema guarda, por quanto tempo e quem mais os recebe, e isso ajuda a responder rápido a um vazamento. O texto anterior mandava soltar a tarefa que limita para onde o sistema se conecta. A conferência automática do inventário precisa dela, e ela continua no plano. Então essa ligação fica. O que se perde: Até 4 horas de trabalho. Rever se: mudarem os dados guardados ou os fornecedores. Próximo passo: Confirmar se a empresa já tem um inventário geral onde este sistema possa entrar como anexo curto. (#34)
 - **Wagner:** ainda não revisou.
 
 #### TASK-154: Manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo
@@ -1971,6 +2021,56 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Com o passo a mais, o guia pode ocupar toda a faixa de 4 horas.
 - **Rever se:** mudarem os dados guardados ou os fornecedores, ou a empresa adotar um plano geral de incidentes
 - **Ichiro aprovou. Por quê:** Decido manter o guia de resposta a vazamento de dados, porque o prazo para avisar é curto. O texto anterior soltava a tarefa separada que explicava como bloquear acessos já emitidos, sem dizer onde esse passo ficaria. Agora ele fica escrito e testado neste guia. As horas continuam em 4, porque a descrição da tarefa já citava esse passo. O que se perde: Nada do plano atual. O guia só fica um pouco maior. Rever se: a empresa tiver um plano geral de incidentes, ou se mudarem os dados guardados ou os fornecedores. Próximo passo: Escrever o passo de bloqueio neste guia antes de retirar a tarefa separada. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-227: Manter completo o guia das rotinas do administrador, com limpeza anual e rotina de emergência
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho o guia das rotinas do administrador com todas as rotinas: criar e desativar contas, entregar cópia de dados, tornar dados anônimos, limpar registros vencidos uma vez por ano, registrar pedidos não atendidos e trocar uma chave de proteção em emergência. Antes de cada rotina que apaga ou altera dados, o guia exige cópia de segurança, confirmação da quantidade e uma data de referência válida. A limpeza anual é compromisso aceito pelo encarregado de dados. Assim outra pessoa consegue operar o sistema sem depender do desenvolvedor.
+- **Risco de tirar:** Custa até 4 horas estimadas, e parte do guia repete o roteiro de atendimento a clientes.
+- **Rever se:** a limpeza anual ou a rotina de emergência saírem do plano, ou outra pessoa assumir a operação
+- **Ichiro aprovou. Por quê:** Decido não aprovar o encurtamento e manter completo o guia das rotinas do administrador. O texto curto tirava a limpeza anual de dados antigos, que a decisão geral manda manter. Também tirava a única rotina de emergência e as travas que exigem cópia de segurança e confirmação antes de apagar dados. Com um só desenvolvedor, este guia é o que deixa outra pessoa assumir. O que se perde: Deixo de poupar até 2 horas estimadas de escrita. Rever se: a limpeza anual de dados ou a rotina de emergência saírem do plano com aval do encarregado de dados. Próximo passo: Conferir o texto oficial da tarefa e manter nele todas as rotinas, a cópia de segurança prévia e as confirmações. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-228: Juntar ao roteiro de incidente o passo de cortar acessos de conta comprometida, com teste simulado
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo levar para o roteiro de incidente o passo de cortar os acessos de uma conta técnica comprometida e retirar a tarefa separada. A decisão geral sobre segurança lista esta tarefa como repetida. O roteiro de incidente já prevê essa contenção. O passo e um teste simulado precisam constar lá antes de a tarefa sair. Assim se economiza uma tarefa sem perder um passo de emergência.
+- **O que se perde:** O roteiro de incidente fica maior e pode pedir mais tempo do que o previsto.
+- **Rever se:** Se o teste simulado do roteiro de incidente falhar ou mostrar que o passo precisa de roteiro próprio.
+- **Ichiro aprovou. Por quê:** Decido cortar esta tarefa separada. Mas o corte só acontece depois que o passo de cortar os acessos de uma conta técnica comprometida estiver escrito e testado no roteiro de incidente. A decisão geral sobre segurança já trata esta tarefa como repetida. O roteiro de incidente já prevê essa contenção. Sem essa conferência, um passo de emergência poderia se perder. O que se perde: Perco um roteiro separado para esse passo. Ele passa a existir só dentro do roteiro de incidente. Rever se: o teste simulado falhar ou se outra pessoa assumir a operação. Próximo passo: Incluir o passo e o teste simulado no roteiro de incidente e, só depois, retirar esta tarefa. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-229: Manter o roteiro de renovação e troca do certificado que protege a entrada do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter o roteiro que explica como renovar e trocar o certificado que protege a entrada do sistema. O plano exige esse certificado antes de o sistema ir ao ar. Ele vence de tempos em tempos e, sem ele válido, o sistema recusa as conexões. O aviso de vencimento manda seguir este roteiro. A troca de emergência, se o certificado vazar, também depende dele.
+- **Risco de tirar:** Gastar 2 horas num roteiro usado poucas vezes.
+- **Rever se:** Se uma decisão aprovada retirar esse certificado da entrada do sistema.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. O motivo do corte diz que não haverá certificado a renovar. Mas o plano mantém esse certificado na entrada do sistema, como exigência antes de ir ao ar. A decisão geral sobre segurança manteve o nível atual e não cortou esta tarefa. O certificado vence, e o aviso de vencimento manda seguir este roteiro. Sem ele, a renovação e a troca de emergência ficariam no improviso. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: uma decisão aprovada retirar esse certificado da entrada do sistema. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-230: Fazer um guia curto de restauração do banco que usa o roteiro automático de conferência
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo um guia curto de restauração, de até 2 horas, que chama o roteiro automático de conferência em vez de copiar os passos dele. A ordem é fixa: restaurar numa cópia à parte, rodar a conferência e só então pôr a cópia no lugar. A conferência invalida senhas e sessões antigas, refaz apagamentos de dados pessoais e confere se nada ficou duplicado. Fazer isso à mão, numa emergência, com uma só pessoa, aumenta muito a chance de erro. O guia é testado num ensaio real de restauração antes de o sistema entrar em uso.
+- **Risco de tirar:** Sem guia, a restauração depende da memória de uma pessoa e pode trazer de volta acessos antigos ou dados já apagados.
+- **Rever se:** O banco ou o volume mudarem, ou alguma decisão cortar TASK-206.
+- **Ichiro aprovou. Por quê:** Decido manter o guia de restauração com 2 horas, sem absorver o roteiro automático que confere o banco depois de restaurar. Esse roteiro invalida senhas e sessões antigas, refaz apagamentos de dados pessoais e confere contagens. Feito à mão, sob pressão, um passo esquecido pode reativar acesso antigo ou trazer de volta dado já apagado. Nenhuma decisão corta esse roteiro. Então o guia só o chama, e o ensaio de restauração segue possível. O que se perde: Nada do plano atual. Só fica descartada a ideia de trocar o roteiro automático por passos manuais. Rever se: o banco ou o volume mudarem, ou se alguma decisão cortar o roteiro automático de conferência. Próximo passo: Fazer o guia junto com o roteiro automático de conferência. (#34)
+- **Wagner:** ainda não revisou.
+
+#### TASK-231: Manter completa a tarefa da base legal do fornecedor de rede no exterior, condição para liberar o sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa que registra a base legal do envio de dados a um fornecedor de rede no exterior. Ela registra o contrato de tratamento de dados, as cláusulas aplicáveis, por quanto tempo o fornecedor guarda registros e a aprovação do encarregado de dados, com nome e data. Traz também os passos do lembrete de auditoria periódica desse fornecedor. Sem esse registro, a checagem automática impede liberar o sistema e carregar o histórico de notas.
+- **Risco de tirar:** Custa até 2 horas estimadas e depende da confirmação do encarregado de dados.
+- **Rever se:** a base legal passar a ficar registrada em outro documento aceito pela checagem de liberação, ou mudar o fornecedor
+- **Ichiro aprovou. Por quê:** Decido não aprovar o encurtamento e manter a tarefa como está. Ela é condição para liberar o sistema para uso real e para carregar o histórico de notas. O texto curto só registrava o aval do encarregado de dados e tirava a base legal do envio de dados ao exterior, que a checagem de liberação exige. Também tirava o lembrete de auditoria periódica. A economia era de no máximo 1 hora. O que se perde: Deixo de poupar no máximo 1 hora estimada de escrita. Rever se: a base legal do envio de dados ao exterior passar a ficar registrada em outro documento aceito pela checagem de liberação. Próximo passo: Manter a tarefa como está e acompanhar a confirmação da base legal pelo encarregado de dados. (#34)
 - **Wagner:** ainda não revisou.
 
 #### TASK-159: Manter um roteiro curto para investigar falhas no ambiente local
@@ -2388,5 +2488,25 @@ Horários em UTC.
 | 395 | 2026-12-23 15:09 | TASK-220 | v2 | Ichiro | aprovado | Decido manter como está, com 8 horas, a tarefa que confere se os testes de segurança rodam sempre. A regra geral já decidida mantém o nível de segurança atual e só corta o que é repetido. Esta tarefa não está entre os cortes. Ela confere cerca de 33 testes, e só 6 deles são feitos por outra tarefa. Ninguém listou o que sairia. Reduzir às cegas pode apagar provas de login, da proteção das páginas e de uma proteção criada em outra tarefa. O que se perde: Perde-se uma economia estimada de até 5 horas. Esse número é o teto de uma faixa, não uma medição. Rever se: o nível de segurança for rebaixado ou se alguém mostrar, teste por teste, o que outra tarefa já cobre. Próximo passo: Registrar a decisão no plano de implementação, sem mudar a tarefa. | #33 |
 | 396 | 2026-12-23 15:09 | TASK-222 | v2 | Ichiro | nova versão | Manter o teste dos alarmes de auditoria, com 8 horas, enquanto esses alarmes estiverem no plano | #33 |
 | 397 | 2026-12-23 15:09 | TASK-222 | v2 | Ichiro | aprovado | Decido manter o teste dos alarmes, com as mesmas 8 horas. O corte dizia que os alarmes foram removidos, mas estes alarmes continuam no plano. A decisão geral que mantém o nível de segurança cortou outros alarmes, que são testados em outra tarefa. Esse nível exige provar cada alarme com um evento real no sistema já no ar, e só esta tarefa faz isso. Sem ela, um alarme construído pode nunca tocar. O que se perde: Deixo de economizar 8 horas de trabalho do único desenvolvedor. Rever se: alguns desses alarmes saírem do plano, ou se outra tarefa passar a fazer estes mesmos testes. Próximo passo: Conferir na lista oficial de tarefas que o conteúdo é o mesmo dos rascunhos. | #33 |
+| 398 | 2026-12-23 15:10 | TASK-223 | v2 | Ichiro | nova versão | Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar | #34 |
+| 399 | 2026-12-23 15:10 | TASK-223 | v2 | Ichiro | aprovado | Decido manter o teste de todos os alarmes que continuam ligados, e não só de 5. Hoje o plano testa cerca de 27 alarmes e também confere se os avisos chegam de forma protegida. O parecer não diz quais seriam os 5. A regra geral de segurança só permite cortar o que é repetido. O teste é automático e leva poucos minutos a mais para cada alarme extra, então a economia de 3 horas não está provada. O que se perde: Perde-se uma economia de até 3 horas, que o parecer não comprovou. Rever se: Quando a lista de alarmes ligados mudar, ou após o primeiro mês de uso, na revisão dos limites com o uso real. Próximo passo: Confirmar quantos alarmes sobraram após o corte geral e ajustar a tarefa junto com as outras mudanças do planejamento. | #34 |
+| 400 | 2026-12-23 15:10 | TASK-224 | v2 | Ichiro | nova versão | Manter o teste real de recuperação da cópia de segurança antes de o sistema entrar no ar | #34 |
+| 401 | 2026-12-23 15:10 | TASK-224 | v2 | Ichiro | aprovado | Decido manter o teste real de recuperação da cópia de segurança, com 4 horas e texto novo. Uma cópia só vale se já foi recuperada uma vez, e é melhor descobrir uma falha antes de haver dados reais. O texto antigo justificava o teste com notas duplicadas e mudanças sem autor, que não são o assunto da tarefa. Ele também mandava soltar a conferência que o próprio teste precisa rodar. O que se perde: Nenhuma proteção se perde. O teste usa uma tabela pequena e não prova o comportamento com o volume real. Rever se: Quando mudarem o banco de dados, a forma de cópia de segurança ou o acesso de emergência. Próximo passo: Conferir se a conferência pós-recuperação ainda cobre alarmes já cortados e registrar esta decisão no arquivo de decisões. | #34 |
+| 402 | 2026-12-23 15:10 | TASK-225 | v2 | Ichiro | nova versão | Manter a limpeza dos dados de teste antes de carregar as notas reais, como última etapa dos testes | #34 |
+| 403 | 2026-12-23 15:10 | TASK-225 | v2 | Ichiro | aprovado | Decido manter a limpeza dos dados de teste antes de carregar as notas reais, com 2 horas e texto novo. O plano de lançamento exige sistema vazio antes do primeiro dado real. A limpeza tem de vir depois de todos os testes que deixam dados para trás. O texto antigo falava de entrega de versões, outro assunto, e mandava soltar ligações, até uma que outra decisão já manteve. Isso podia deixar sobra de teste entre as notas reais. O que se perde: Nenhuma proteção se perde. A limpeza segue esperando muitas etapas e travas, o que custa um pouco de tempo. Rever se: Quando mudar o plano de lançamento, entrar ou sair um teste que deixa dados, ou mudar a data da carga das notas antigas. Próximo passo: Definir quem autoriza a limpeza e registrar esta decisão no arquivo de decisões. | #34 |
+| 404 | 2026-12-23 15:10 | TASK-226 | v2 | Ichiro | nova versão | Manter a conferência final de proteções antes de ir ao ar, tirando só o que testa a verificação de vírus | #34 |
+| 405 | 2026-12-23 15:10 | TASK-226 | v2 | Ichiro | aprovado | Decido manter a conferência final antes de ir ao ar. O texto anterior a tratava como camadas repetidas, mas cada teste confere uma proteção diferente, e ele não dizia quais sairiam. A regra geral só permite cortar o que é repetido. Saem só os testes da verificação de vírus, porque decidi tirar essa verificação em outra tarefa. O teste que recusa arquivo de outro tipo continua. O que se perde: Uma economia de até 5 horas, que ninguém comprovou. Rever se: a decisão sobre a verificação de vírus mudar, ou se alguma proteção conferida aqui sair do sistema. Próximo passo: Confirmar qual tarefa faz o ensaio de voltar atrás no primeiro lançamento. | #34 |
+| 406 | 2026-12-23 15:10 | TASK-227 | v2 | Ichiro | nova versão | Manter completo o guia das rotinas do administrador, com limpeza anual e rotina de emergência | #34 |
+| 407 | 2026-12-23 15:10 | TASK-227 | v2 | Ichiro | aprovado | Decido não aprovar o encurtamento e manter completo o guia das rotinas do administrador. O texto curto tirava a limpeza anual de dados antigos, que a decisão geral manda manter. Também tirava a única rotina de emergência e as travas que exigem cópia de segurança e confirmação antes de apagar dados. Com um só desenvolvedor, este guia é o que deixa outra pessoa assumir. O que se perde: Deixo de poupar até 2 horas estimadas de escrita. Rever se: a limpeza anual de dados ou a rotina de emergência saírem do plano com aval do encarregado de dados. Próximo passo: Conferir o texto oficial da tarefa e manter nele todas as rotinas, a cópia de segurança prévia e as confirmações. | #34 |
+| 408 | 2026-12-23 15:10 | TASK-228 | v2 | Ichiro | nova versão | Juntar ao roteiro de incidente o passo de cortar acessos de conta comprometida, com teste simulado | #34 |
+| 409 | 2026-12-23 15:10 | TASK-228 | v2 | Ichiro | aprovado | Decido cortar esta tarefa separada. Mas o corte só acontece depois que o passo de cortar os acessos de uma conta técnica comprometida estiver escrito e testado no roteiro de incidente. A decisão geral sobre segurança já trata esta tarefa como repetida. O roteiro de incidente já prevê essa contenção. Sem essa conferência, um passo de emergência poderia se perder. O que se perde: Perco um roteiro separado para esse passo. Ele passa a existir só dentro do roteiro de incidente. Rever se: o teste simulado falhar ou se outra pessoa assumir a operação. Próximo passo: Incluir o passo e o teste simulado no roteiro de incidente e, só depois, retirar esta tarefa. | #34 |
+| 410 | 2026-12-23 15:10 | TASK-229 | v2 | Ichiro | nova versão | Manter o roteiro de renovação e troca do certificado que protege a entrada do sistema | #34 |
+| 411 | 2026-12-23 15:10 | TASK-229 | v2 | Ichiro | aprovado | Decido manter a tarefa. O motivo do corte diz que não haverá certificado a renovar. Mas o plano mantém esse certificado na entrada do sistema, como exigência antes de ir ao ar. A decisão geral sobre segurança manteve o nível atual e não cortou esta tarefa. O certificado vence, e o aviso de vencimento manda seguir este roteiro. Sem ele, a renovação e a troca de emergência ficariam no improviso. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: uma decisão aprovada retirar esse certificado da entrada do sistema. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. | #34 |
+| 412 | 2026-12-23 15:10 | TASK-230 | v2 | Ichiro | nova versão | Fazer um guia curto de restauração do banco que usa o roteiro automático de conferência | #34 |
+| 413 | 2026-12-23 15:10 | TASK-230 | v2 | Ichiro | aprovado | Decido manter o guia de restauração com 2 horas, sem absorver o roteiro automático que confere o banco depois de restaurar. Esse roteiro invalida senhas e sessões antigas, refaz apagamentos de dados pessoais e confere contagens. Feito à mão, sob pressão, um passo esquecido pode reativar acesso antigo ou trazer de volta dado já apagado. Nenhuma decisão corta esse roteiro. Então o guia só o chama, e o ensaio de restauração segue possível. O que se perde: Nada do plano atual. Só fica descartada a ideia de trocar o roteiro automático por passos manuais. Rever se: o banco ou o volume mudarem, ou se alguma decisão cortar o roteiro automático de conferência. Próximo passo: Fazer o guia junto com o roteiro automático de conferência. | #34 |
+| 414 | 2026-12-23 15:10 | TASK-231 | v2 | Ichiro | nova versão | Manter completa a tarefa da base legal do fornecedor de rede no exterior, condição para liberar o sistema | #34 |
+| 415 | 2026-12-23 15:10 | TASK-231 | v2 | Ichiro | aprovado | Decido não aprovar o encurtamento e manter a tarefa como está. Ela é condição para liberar o sistema para uso real e para carregar o histórico de notas. O texto curto só registrava o aval do encarregado de dados e tirava a base legal do envio de dados ao exterior, que a checagem de liberação exige. Também tirava o lembrete de auditoria periódica. A economia era de no máximo 1 hora. O que se perde: Deixo de poupar no máximo 1 hora estimada de escrita. Rever se: a base legal do envio de dados ao exterior passar a ficar registrada em outro documento aceito pela checagem de liberação. Próximo passo: Manter a tarefa como está e acompanhar a confirmação da base legal pelo encarregado de dados. | #34 |
+| 416 | 2026-12-23 15:10 | TASK-246 | v2 | Ichiro | nova versão | Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa | #34 |
+| 417 | 2026-12-23 15:10 | TASK-246 | v2 | Ichiro | aprovado | Decido manter o inventário de dados pessoais, com 4 horas. Ele mostra quais dados o sistema guarda, por quanto tempo e quem mais os recebe, e isso ajuda a responder rápido a um vazamento. O texto anterior mandava soltar a tarefa que limita para onde o sistema se conecta. A conferência automática do inventário precisa dela, e ela continua no plano. Então essa ligação fica. O que se perde: Até 4 horas de trabalho. Rever se: mudarem os dados guardados ou os fornecedores. Próximo passo: Confirmar se a empresa já tem um inventário geral onde este sistema possa entrar como anexo curto. | #34 |
 
 <!-- registro:fim -->
