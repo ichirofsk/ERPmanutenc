@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 26
-- Em revisão: 176
+- A decidir: 16
+- Em revisão: 186
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1643,6 +1643,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
 - **Wagner:** ainda não revisou.
 
+#### TASK-214: Manter a tela para a usuária trocar a senha e gerar códigos de reserva sem depender do desenvolvedor
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A entrada no sistema já pede senha e uma segunda verificação, feitas em outra tarefa. Esta tarefa cria as telas em que a própria usuária troca a senha e gera novos códigos de reserva, sempre confirmando quem é antes. Assim ela reage sozinha se suspeitar de vazamento, sem esperar o único desenvolvedor. O esforço é de até 4 horas.
+- **Risco de tirar:** Sem esta tela, trocar a senha ou os códigos dependeria do desenvolvedor e atrasaria a reação a um vazamento. Com ela, há duas telas a mais para manter e testar.
+- **Rever se:** o grupo adotar um login único para todos os sistemas
+- **Ichiro aprovou. Por quê:** Decido manter a tela da conta, mas com outra justificativa. A entrada no sistema já pede senha e uma segunda verificação, e isso é feito em outra tarefa. Esta tela serve para a usuária trocar a própria senha e gerar novos códigos de reserva sem depender do desenvolvedor. Isso pesa porque a equipe é uma pessoa só. A tarefa também passa a citar a troca de senha, que estava fora da referência. O que se perde: Até 4 horas de trabalho e a manutenção de duas telas, que talvez pudessem ser trocadas por um procedimento feito pelo desenvolvedor. Rever se: o grupo adotar um login único para todos os sistemas. Próximo passo: Conferir se os testes previstos cobrem a troca de senha. (#33)
+- **Wagner:** ainda não revisou.
+
 #### TASK-129: Tela de regra de vencimento
 
 - **Recomendação:** Manter (versão 1)
@@ -1773,6 +1783,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o teste automático da consulta, dos filtros e do detalhe da nota, mas alinhado às decisões gerais. O texto original mandava testar em quatro navegadores e tinha um critério de pronto com nomes de arquivo errados. Também não conferia se o teste usa os endereços internos e as formas de consulta já decididas. A consulta é como a usuária acha suas notas todo dia, então o teste vale, mas não com regras velhas. O que se perde: Saem os quatro navegadores e se gasta um pouco de tempo para acertar a tarefa antes de começar. Rever se: um erro de consulta escapar, ou se o teste quebrar com frequência por mudanças pequenas de tela. Próximo passo: Conferir as decisões fechadas e quais formas de consulta cada caso usa, e acertar a tarefa na lista. (#31)
 - **Wagner:** ainda não revisou.
 
+#### TASK-216: Manter o teste de tela de conta e primeiro acesso completo
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O teste de tela de conta e primeiro acesso continua completo. Ele cobre entrada com código de recuperação, sessão que expira, troca de senha, aviso de falha na baixa de várias notas, com a regra nova de envio em partes, e busca por cliente. Esses casos podem travar o trabalho da única usuária. Um caso só sai quando outro teste de tela comprovadamente já o cobre.
+- **Risco de tirar:** Algum caso pode ficar testado duas vezes na tela até a cobertura ser conferida.
+- **Rever se:** houver prova de que outro teste de tela cobre algum desses casos, ou o prazo do desenvolvedor apertar de forma comprovada
+- **Ichiro aprovou. Por quê:** Decido manter inteiro o teste de conta e primeiro acesso. O corte tiraria da tela a entrada com código de recuperação, a sessão que expira, o aviso de falha ao dar baixa em várias notas e a busca por cliente. Não há prova de que outro teste de tela cubra isso. Com uma só usuária, um erro na recuperação de conta trava todo o trabalho. A tarefa não atrasa o fim da fase, então o ganho de prazo seria pequeno. O que se perde: As cerca de 4 horas de esforço que o corte prometia economizar. Rever se: Quando houver prova de que outro teste de tela já cobre algum desses casos. Aí só esse caso sai. Próximo passo: Conferir quais desses casos já passam pela tela em outra tarefa e tirar só os repetidos, como a saída do sistema. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-217: Manter o teste de tela de conta desativada, escrito dentro do teste de login já previsto
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O teste de tela de conta desativada é o único que confere o que a usuária vê nesse caso: a mesma mensagem da senha errada, sem revelar a situação da conta, e nenhuma sessão aberta no navegador. O teste do servidor não confere a tela, então não há repetição. A regra aprovada só permite cortar o que está repetido. Para gastar menos, o caso é escrito dentro do teste de login que já está previsto.
+- **Risco de tirar:** O esforço real pode passar do esperado se o teste de login previsto não estiver pronto. As 4 horas são um teto, não uma medição.
+- **Rever se:** aparecer outro teste de tela que já confira esse caso
+- **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter o teste de tela de conta desativada. Ele não repete outro teste: o teste da parte interna só confere a resposta do servidor. Este é o único que confere o que a usuária vê: a mesma mensagem da senha errada, sem revelar que a conta foi desativada, e nenhum resto de sessão no navegador. A regra já aprovada só permite cortar o que está repetido. Para gastar menos, o caso entra no teste de login que já existe. O que se perde: Não se ganham as até 4 horas do corte. O gasto real deve ser menor, porque o caso entra num teste que já está previsto. Rever se: a lista oficial de tarefas mostrar outro teste de tela que já confira esse caso. Próximo passo: Conferir o texto da tarefa na lista oficial e escrever o caso dentro do teste de login já previsto. (#33)
+- **Wagner:** ainda não revisou.
+
 #### TASK-142: Manter completa a verificação de segurança e privacidade das telas
 
 - **Recomendação:** Manter (versão 2)
@@ -1801,6 +1831,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Se o roteiro escrito for mesmo dispensável, a tarefa segue custando até 4 horas que poderiam ser poupadas.
 - **Rever se:** Quando estiver registrado o que as duas tarefas dependentes usam desta e quais passos o roteiro tem além dos testes automáticos.
 - **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter a tarefa por enquanto. O parecer diz que ela só repete testes automáticos, mas ela também completa e roda os testes rápidos de tela e confirma o teste de conta desativada. Duas outras tarefas dependem dela, e o parecer só cita uma. Pode haver motivo para dispensar o roteiro escrito, porque o nível de testes do projeto não o exige, mas isso precisa de conferência e de um parecer próprio. O que se perde: Não se ganham agora as até 4 horas do corte, e a fase de testes de tela segue com essa tarefa no fim. Rever se: Quando se souber o que as duas tarefas dependentes usam dela e quais passos o roteiro tem além dos testes automáticos. Próximo passo: Conferir a lista oficial de tarefas e registrar o que cada tarefa dependente precisa desta, antes de qualquer novo pedido de corte. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-220: Manter a conferência completa dos testes de segurança, com 8 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa continua com o escopo, a estimativa e o critério de aceite atuais. Ela garante que cada teste de segurança previsto roda sempre que o sistema muda. O nível de segurança atual foi mantido, e só sai o que é repetido. Esta tarefa não foi apontada como repetida. Uma possível sobreposição com outra tarefa só pode sair num pedido próprio, com a lista dos testes e as horas medidas.
+- **Risco de tirar:** O desenvolvedor pode gastar algumas horas conferindo testes que outra tarefa já garante.
+- **Rever se:** Se o nível de segurança for rebaixado, ou se houver um levantamento teste por teste do que outra tarefa já cobre.
+- **Ichiro aprovou. Por quê:** Decido manter como está, com 8 horas, a tarefa que confere se os testes de segurança rodam sempre. A regra geral já decidida mantém o nível de segurança atual e só corta o que é repetido. Esta tarefa não está entre os cortes. Ela confere cerca de 33 testes, e só 6 deles são feitos por outra tarefa. Ninguém listou o que sairia. Reduzir às cegas pode apagar provas de login, da proteção das páginas e de uma proteção criada em outra tarefa. O que se perde: Perde-se uma economia estimada de até 5 horas. Esse número é o teto de uma faixa, não uma medição. Rever se: o nível de segurança for rebaixado ou se alguém mostrar, teste por teste, o que outra tarefa já cobre. Próximo passo: Registrar a decisão no plano de implementação, sem mudar a tarefa. (#33)
 - **Wagner:** ainda não revisou.
 
 #### TASK-146: Manter a preparação da varredura do sistema no computador local, com 4 horas
@@ -1853,6 +1893,46 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a revisão de privacidade com 2 horas, com um texto novo. Ela confere se a lista de dados pessoais guardados e a lista de serviços externos batem com o que o programa faz. O texto antigo justificava a tarefa com pedidos de titulares e vazamentos, que ficam em outra tarefa. Ele também mandava soltar ligações de que a tarefa precisa para ser aceita. O que se perde: Nenhuma proteção se perde. Só sai a ideia de soltar ligações de que a tarefa precisa. Rever se: Quando mudarem os dados pessoais guardados ou os serviços externos que o sistema usa. Próximo passo: Conferir se a ficha oficial da tarefa é igual à usada aqui. (#32)
 - **Wagner:** ainda não revisou.
 
+#### TASK-218: Manter completo o teste de permissões e chaves com o sistema no ar, com 8 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O teste de permissões e chaves fica com os sete casos atuais e 8 horas. Ele prova que contas automáticas são barradas quando tentam o que não podem. As conferências que se repetem com o teste de prazos de guarda ficam aqui e saem de lá. Sai só a parte que confere a verificação de vírus, se ela sair do plano pela TASK-38.
+- **Risco de tirar:** Gasto de horas maior do que o proposto, se algum caso se mostrar desnecessário no futuro.
+- **Rever se:** o nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar
+- **Ichiro aprovou. Por quê:** Decido manter completo o teste de permissões e chaves com o sistema no ar, com 8 horas. O corte proposto tiraria a prova de que contas automáticas não conseguem fazer o que não devem. Essa prova é exigida até no nível de segurança mais baixo. O nível atual foi mantido, e as tarefas ligadas a este teste seguem no plano. As poucas conferências repetidas com outra tarefa saem de lá, não daqui. O que se perde: Deixo de economizar 5 horas de trabalho, uma única vez, antes de o sistema ir ao ar. Rever se: o nível de segurança mudar por decisão registrada, ou se a decisão sobre a verificação de vírus mudar. Próximo passo: Definir qual tarefa roda o teste de troca de senhas internas, porque a lista se contradiz. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-219: Teste de entrada e prazos de guarda: tirar só as conferências repetidas e manter o resto, com 4 horas
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O teste de entrada e de prazos de guarda dos dados mantém seus quatro casos e 4 horas. Saem apenas as conferências que outro teste já faz: a criptografia do depósito de arquivos, a regra de limpeza diária desse depósito e o prazo de guarda da trilha de auditoria. Saem também os passos que se repetem entre dois casos desta mesma tarefa. Ficam a conferência da proteção na entrada e o teste do atendimento a quem pede seus dados. A recuperação de dados continua na tarefa própria dela.
+- **O que se perde:** Se o outro teste deixar de rodar, as conferências tiradas daqui ficam sem cobertura.
+- **Rever se:** a medição mostrar que a tarefa cabe em até 2 horas, ou o nível de segurança mudar por decisão registrada
+- **Ichiro aprovou. Por quê:** Decido manter o teste de entrada e de prazos de guarda dos dados, tirando só as conferências repetidas. A proposta tinha um erro: dizia testar a recuperação de dados, mas isso é feito em outra tarefa. E deixava de fora dois testes sem repetição, um deles o do atendimento a quem pede seus dados, exigido no nível atual. Mantenho 4 horas porque não sei quanto tempo os passos repetidos levam. O que se perde: Deixo de economizar até 2 horas, uma única vez, até que alguém meça o tempo real dos passos. Rever se: a medição mostrar que a tarefa cabe em até 2 horas, ou se o nível de segurança mudar por decisão registrada. Próximo passo: Marcar os passos repetidos como já cobertos no outro teste, no plano de implementação. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-222: Manter o teste dos alarmes de auditoria, com 8 horas, enquanto esses alarmes estiverem no plano
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O teste prova, no sistema já no ar, que cada alarme de auditoria e de acesso dispara e avisa. Esses alarmes continuam no plano. O nível de segurança mantido exige um teste real para cada alarme ligado, e só esta tarefa faz isso. Sai apenas o teste do alarme que vigiava a rotina de desfazer baixas, porque essa rotina foi cortada. Reduzir outros alarmes pede uma decisão própria.
+- **Risco de tirar:** Custa 8 horas e pode testar alarmes pouco úteis para o tamanho do sistema.
+- **Rever se:** Se alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou se outra tarefa assumir estes testes.
+- **Ichiro aprovou. Por quê:** Decido manter o teste dos alarmes, com as mesmas 8 horas. O corte dizia que os alarmes foram removidos, mas estes alarmes continuam no plano. A decisão geral que mantém o nível de segurança cortou outros alarmes, que são testados em outra tarefa. Esse nível exige provar cada alarme com um evento real no sistema já no ar, e só esta tarefa faz isso. Sem ela, um alarme construído pode nunca tocar. O que se perde: Deixo de economizar 8 horas de trabalho do único desenvolvedor. Rever se: alguns desses alarmes saírem do plano, ou se outra tarefa passar a fazer estes mesmos testes. Próximo passo: Conferir na lista oficial de tarefas que o conteúdo é o mesmo dos rascunhos. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-160: Manter a conferência final no sistema já no ar, com 4 horas, antes de liberar o uso
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Esta tarefa confere, no sistema já no ar e antes de liberar o uso, o que não dá para provar no computador local. Um exemplo é a eliminação automática de dados vencidos, que pode levar até dois dias. As verificações feitas no começo do projeto mandam essa prova final para ela, e nenhuma outra tarefa faz isso. Saem só as conferências da verificação de vírus, se ela sair do plano.
+- **Risco de tirar:** Custa até 4 horas, e uma parte pequena se repete em outras duas tarefas.
+- **Rever se:** as conferências passarem para outras tarefas ativas, ou já estiverem todas comprovadas
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com 4 horas. Ela não é uma checagem de antes de programar. É a conferência final no sistema já no ar, antes de liberar o uso. As tarefas citadas como substitutas fazem o contrário: mandam essa conferência para ela. Sem ela, proteções como apagar dados no prazo certo ficariam sem prova real. Saem só as conferências da verificação de vírus, que decidi tirar em outra tarefa. O que se perde: Deixo de economizar até 4 horas, e uma pequena parte do trabalho se repete em outras tarefas. Rever se: outra tarefa passar a fazer estas conferências, ou se elas já estiverem todas comprovadas. Próximo passo: Ajustar a lista de conferências junto com a TASK-38. (#33)
+- **Wagner:** ainda não revisou.
+
 #### TASK-154: Manter no roteiro de preparação local o mapa de qual conta técnica executa cada passo
 
 - **Recomendação:** Manter (versão 2)
@@ -1881,6 +1961,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa até 4 horas estimadas, e o roteiro repete partes do guia das rotinas do administrador.
 - **Rever se:** mudar a regra interna de atendimento a clientes, ou anonimizar e registrar pedidos saírem do plano
 - **Ichiro aprovou. Por quê:** Decido não aprovar o encurtamento e manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados. A regra interna manda responder em 15 dias, entregar uma cópia dos dados, tornar os dados anônimos quando o prazo de guarda vence e registrar todo pedido, mesmo o não atendido. O texto curto ficava só com a consulta. A decisão geral sobre limpeza de dados mantém essas rotinas. Vazamento é tratado em outro roteiro. O que se perde: Deixo de poupar até 2 horas estimadas de escrita, num projeto com um só desenvolvedor. Rever se: a regra interna mudar o atendimento a clientes, ou se anonimizar e registrar pedidos saírem do plano com aval do encarregado. Próximo passo: Conferir o texto oficial da tarefa e manter nele o prazo de 15 dias, a cópia dos dados, a anonimização e o registro. (#32)
+- **Wagner:** ainda não revisou.
+
+#### TASK-157: Fazer o guia de resposta a vazamento de dados, com o bloqueio de acessos já emitidos escrito nele
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo fazer um guia curto de resposta a vazamento de dados. O requisito do produto prevê até 3 dias úteis para avisar a autoridade e as pessoas afetadas, e o registro do caso por 5 anos. O guia diz como conter o problema, avaliar o dano e comunicar. Ele inclui o bloqueio de acessos já emitidos, que tinha uma tarefa separada. O guia é testado num ensaio antes de o sistema entrar em uso.
+- **Risco de tirar:** Com o passo a mais, o guia pode ocupar toda a faixa de 4 horas.
+- **Rever se:** mudarem os dados guardados ou os fornecedores, ou a empresa adotar um plano geral de incidentes
+- **Ichiro aprovou. Por quê:** Decido manter o guia de resposta a vazamento de dados, porque o prazo para avisar é curto. O texto anterior soltava a tarefa separada que explicava como bloquear acessos já emitidos, sem dizer onde esse passo ficaria. Agora ele fica escrito e testado neste guia. As horas continuam em 4, porque a descrição da tarefa já citava esse passo. O que se perde: Nada do plano atual. O guia só fica um pouco maior. Rever se: a empresa tiver um plano geral de incidentes, ou se mudarem os dados guardados ou os fornecedores. Próximo passo: Escrever o passo de bloqueio neste guia antes de retirar a tarefa separada. (#33)
+- **Wagner:** ainda não revisou.
+
+#### TASK-159: Manter um roteiro curto para investigar falhas no ambiente local
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter um roteiro curto que ensina a investigar falhas no ambiente local. O registro de eventos existe, mas não diz onde olhar nem qual consulta usar. Duas outras tarefas dependem deste roteiro, e ele fecha a sequência obrigatória da primeira fase. É o único roteiro de investigação previsto no plano. O custo é de 4 horas.
+- **Risco de tirar:** Gastar 4 horas num roteiro que pode ser pouco usado se o sistema der poucos problemas.
+- **Rever se:** Se surgir outro guia testado para investigar falhas e as tarefas que dependem deste passarem a usar esse guia.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. O motivo do corte diz que o registro de eventos do sistema já basta. Mas não achei nenhum guia que mostre onde abrir o painel e qual consulta usar numa falha. Duas outras tarefas dependem desta, e ela fecha a sequência obrigatória da primeira fase. Cortar travaria essas tarefas e deixaria o plano sem nenhum roteiro de investigação de falhas. O que se perde: Deixo de economizar 4 horas no planejamento. Rever se: surgir outro guia testado para investigar falhas e as tarefas que dependem desta passarem a usar esse guia. Próximo passo: Manter a tarefa como está, com as 4 horas previstas, e escrever um roteiro curto. (#33)
 - **Wagner:** ainda não revisou.
 
 ## Registro
@@ -2268,5 +2368,25 @@ Horários em UTC.
 | 375 | 2026-12-23 15:09 | TASK-155 | v2 | Ichiro | aprovado | Decido manter a tarefa. O motivo do corte diz que há só dois papéis, mas o plano tem várias contas técnicas. A regra que define quando um roteiro está pronto pede que cada passo diga qual conta o executa, e essa regra cita esta tarefa. Outra tarefa usa essa informação para definir as permissões da conta só de leitura. Cortar travaria essa tarefa e iria contra a regra. O que se perde: Deixo de economizar 2 horas no planejamento. Rever se: a regra de pronto dos roteiros mudar ou se as permissões da conta de leitura passarem a vir de outra fonte. Próximo passo: Manter a tarefa no plano, com o escopo e as 2 horas atuais. | #32 |
 | 376 | 2026-12-23 15:09 | TASK-156 | v2 | Ichiro | nova versão | Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados | #32 |
 | 377 | 2026-12-23 15:09 | TASK-156 | v2 | Ichiro | aprovado | Decido não aprovar o encurtamento e manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados. A regra interna manda responder em 15 dias, entregar uma cópia dos dados, tornar os dados anônimos quando o prazo de guarda vence e registrar todo pedido, mesmo o não atendido. O texto curto ficava só com a consulta. A decisão geral sobre limpeza de dados mantém essas rotinas. Vazamento é tratado em outro roteiro. O que se perde: Deixo de poupar até 2 horas estimadas de escrita, num projeto com um só desenvolvedor. Rever se: a regra interna mudar o atendimento a clientes, ou se anonimizar e registrar pedidos saírem do plano com aval do encarregado. Próximo passo: Conferir o texto oficial da tarefa e manter nele o prazo de 15 dias, a cópia dos dados, a anonimização e o registro. | #32 |
+| 378 | 2026-12-23 15:09 | TASK-157 | v2 | Ichiro | nova versão | Fazer o guia de resposta a vazamento de dados, com o bloqueio de acessos já emitidos escrito nele | #33 |
+| 379 | 2026-12-23 15:09 | TASK-157 | v2 | Ichiro | aprovado | Decido manter o guia de resposta a vazamento de dados, porque o prazo para avisar é curto. O texto anterior soltava a tarefa separada que explicava como bloquear acessos já emitidos, sem dizer onde esse passo ficaria. Agora ele fica escrito e testado neste guia. As horas continuam em 4, porque a descrição da tarefa já citava esse passo. O que se perde: Nada do plano atual. O guia só fica um pouco maior. Rever se: a empresa tiver um plano geral de incidentes, ou se mudarem os dados guardados ou os fornecedores. Próximo passo: Escrever o passo de bloqueio neste guia antes de retirar a tarefa separada. | #33 |
+| 380 | 2026-12-23 15:09 | TASK-159 | v2 | Ichiro | nova versão | Manter um roteiro curto para investigar falhas no ambiente local | #33 |
+| 381 | 2026-12-23 15:09 | TASK-159 | v2 | Ichiro | aprovado | Decido manter a tarefa. O motivo do corte diz que o registro de eventos do sistema já basta. Mas não achei nenhum guia que mostre onde abrir o painel e qual consulta usar numa falha. Duas outras tarefas dependem desta, e ela fecha a sequência obrigatória da primeira fase. Cortar travaria essas tarefas e deixaria o plano sem nenhum roteiro de investigação de falhas. O que se perde: Deixo de economizar 4 horas no planejamento. Rever se: surgir outro guia testado para investigar falhas e as tarefas que dependem desta passarem a usar esse guia. Próximo passo: Manter a tarefa como está, com as 4 horas previstas, e escrever um roteiro curto. | #33 |
+| 382 | 2026-12-23 15:09 | TASK-160 | v2 | Ichiro | nova versão | Manter a conferência final no sistema já no ar, com 4 horas, antes de liberar o uso | #33 |
+| 383 | 2026-12-23 15:09 | TASK-160 | v2 | Ichiro | aprovado | Decido manter esta tarefa, com 4 horas. Ela não é uma checagem de antes de programar. É a conferência final no sistema já no ar, antes de liberar o uso. As tarefas citadas como substitutas fazem o contrário: mandam essa conferência para ela. Sem ela, proteções como apagar dados no prazo certo ficariam sem prova real. Saem só as conferências da verificação de vírus, que decidi tirar em outra tarefa. O que se perde: Deixo de economizar até 4 horas, e uma pequena parte do trabalho se repete em outras tarefas. Rever se: outra tarefa passar a fazer estas conferências, ou se elas já estiverem todas comprovadas. Próximo passo: Ajustar a lista de conferências junto com a TASK-38. | #33 |
+| 384 | 2026-12-23 15:09 | TASK-214 | v2 | Ichiro | nova versão | Manter a tela para a usuária trocar a senha e gerar códigos de reserva sem depender do desenvolvedor | #33 |
+| 385 | 2026-12-23 15:09 | TASK-214 | v2 | Ichiro | aprovado | Decido manter a tela da conta, mas com outra justificativa. A entrada no sistema já pede senha e uma segunda verificação, e isso é feito em outra tarefa. Esta tela serve para a usuária trocar a própria senha e gerar novos códigos de reserva sem depender do desenvolvedor. Isso pesa porque a equipe é uma pessoa só. A tarefa também passa a citar a troca de senha, que estava fora da referência. O que se perde: Até 4 horas de trabalho e a manutenção de duas telas, que talvez pudessem ser trocadas por um procedimento feito pelo desenvolvedor. Rever se: o grupo adotar um login único para todos os sistemas. Próximo passo: Conferir se os testes previstos cobrem a troca de senha. | #33 |
+| 386 | 2026-12-23 15:09 | TASK-216 | v2 | Ichiro | nova versão | Manter o teste de tela de conta e primeiro acesso completo | #33 |
+| 387 | 2026-12-23 15:09 | TASK-216 | v2 | Ichiro | aprovado | Decido manter inteiro o teste de conta e primeiro acesso. O corte tiraria da tela a entrada com código de recuperação, a sessão que expira, o aviso de falha ao dar baixa em várias notas e a busca por cliente. Não há prova de que outro teste de tela cubra isso. Com uma só usuária, um erro na recuperação de conta trava todo o trabalho. A tarefa não atrasa o fim da fase, então o ganho de prazo seria pequeno. O que se perde: As cerca de 4 horas de esforço que o corte prometia economizar. Rever se: Quando houver prova de que outro teste de tela já cobre algum desses casos. Aí só esse caso sai. Próximo passo: Conferir quais desses casos já passam pela tela em outra tarefa e tirar só os repetidos, como a saída do sistema. | #33 |
+| 388 | 2026-12-23 15:09 | TASK-217 | v2 | Ichiro | nova versão | Manter o teste de tela de conta desativada, escrito dentro do teste de login já previsto | #33 |
+| 389 | 2026-12-23 15:09 | TASK-217 | v2 | Ichiro | aprovado | Decido não aprovar o corte e manter o teste de tela de conta desativada. Ele não repete outro teste: o teste da parte interna só confere a resposta do servidor. Este é o único que confere o que a usuária vê: a mesma mensagem da senha errada, sem revelar que a conta foi desativada, e nenhum resto de sessão no navegador. A regra já aprovada só permite cortar o que está repetido. Para gastar menos, o caso entra no teste de login que já existe. O que se perde: Não se ganham as até 4 horas do corte. O gasto real deve ser menor, porque o caso entra num teste que já está previsto. Rever se: a lista oficial de tarefas mostrar outro teste de tela que já confira esse caso. Próximo passo: Conferir o texto da tarefa na lista oficial e escrever o caso dentro do teste de login já previsto. | #33 |
+| 390 | 2026-12-23 15:09 | TASK-218 | v2 | Ichiro | nova versão | Manter completo o teste de permissões e chaves com o sistema no ar, com 8 horas | #33 |
+| 391 | 2026-12-23 15:09 | TASK-218 | v2 | Ichiro | aprovado | Decido manter completo o teste de permissões e chaves com o sistema no ar, com 8 horas. O corte proposto tiraria a prova de que contas automáticas não conseguem fazer o que não devem. Essa prova é exigida até no nível de segurança mais baixo. O nível atual foi mantido, e as tarefas ligadas a este teste seguem no plano. As poucas conferências repetidas com outra tarefa saem de lá, não daqui. O que se perde: Deixo de economizar 5 horas de trabalho, uma única vez, antes de o sistema ir ao ar. Rever se: o nível de segurança mudar por decisão registrada, ou se a decisão sobre a verificação de vírus mudar. Próximo passo: Definir qual tarefa roda o teste de troca de senhas internas, porque a lista se contradiz. | #33 |
+| 392 | 2026-12-23 15:09 | TASK-219 | v2 | Ichiro | nova versão | Teste de entrada e prazos de guarda: tirar só as conferências repetidas e manter o resto, com 4 horas | #33 |
+| 393 | 2026-12-23 15:09 | TASK-219 | v2 | Ichiro | aprovado | Decido manter o teste de entrada e de prazos de guarda dos dados, tirando só as conferências repetidas. A proposta tinha um erro: dizia testar a recuperação de dados, mas isso é feito em outra tarefa. E deixava de fora dois testes sem repetição, um deles o do atendimento a quem pede seus dados, exigido no nível atual. Mantenho 4 horas porque não sei quanto tempo os passos repetidos levam. O que se perde: Deixo de economizar até 2 horas, uma única vez, até que alguém meça o tempo real dos passos. Rever se: a medição mostrar que a tarefa cabe em até 2 horas, ou se o nível de segurança mudar por decisão registrada. Próximo passo: Marcar os passos repetidos como já cobertos no outro teste, no plano de implementação. | #33 |
+| 394 | 2026-12-23 15:09 | TASK-220 | v2 | Ichiro | nova versão | Manter a conferência completa dos testes de segurança, com 8 horas | #33 |
+| 395 | 2026-12-23 15:09 | TASK-220 | v2 | Ichiro | aprovado | Decido manter como está, com 8 horas, a tarefa que confere se os testes de segurança rodam sempre. A regra geral já decidida mantém o nível de segurança atual e só corta o que é repetido. Esta tarefa não está entre os cortes. Ela confere cerca de 33 testes, e só 6 deles são feitos por outra tarefa. Ninguém listou o que sairia. Reduzir às cegas pode apagar provas de login, da proteção das páginas e de uma proteção criada em outra tarefa. O que se perde: Perde-se uma economia estimada de até 5 horas. Esse número é o teto de uma faixa, não uma medição. Rever se: o nível de segurança for rebaixado ou se alguém mostrar, teste por teste, o que outra tarefa já cobre. Próximo passo: Registrar a decisão no plano de implementação, sem mudar a tarefa. | #33 |
+| 396 | 2026-12-23 15:09 | TASK-222 | v2 | Ichiro | nova versão | Manter o teste dos alarmes de auditoria, com 8 horas, enquanto esses alarmes estiverem no plano | #33 |
+| 397 | 2026-12-23 15:09 | TASK-222 | v2 | Ichiro | aprovado | Decido manter o teste dos alarmes, com as mesmas 8 horas. O corte dizia que os alarmes foram removidos, mas estes alarmes continuam no plano. A decisão geral que mantém o nível de segurança cortou outros alarmes, que são testados em outra tarefa. Esse nível exige provar cada alarme com um evento real no sistema já no ar, e só esta tarefa faz isso. Sem ela, um alarme construído pode nunca tocar. O que se perde: Deixo de economizar 8 horas de trabalho do único desenvolvedor. Rever se: alguns desses alarmes saírem do plano, ou se outra tarefa passar a fazer estes mesmos testes. Próximo passo: Conferir na lista oficial de tarefas que o conteúdo é o mesmo dos rascunhos. | #33 |
 
 <!-- registro:fim -->
