@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 182
-- Em revisão: 20
+- A decidir: 172
+- Em revisão: 30
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -230,6 +230,106 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter o roteiro de checagens com todas as verificações. A esteira de publicação usa esse mesmo roteiro, e as verificações de segurança que sairiam são exigidas pelo nível de segurança que decidimos manter. Cortar quebraria a esteira ou tiraria proteção sem autorização. O próprio parecer da tarefa de varreduras quer manter uma checagem que este corte retiraria. O que se perde: Deixo de poupar até quatro horas nesta tarefa. Rever se: o nível de segurança do projeto mudar, ou a esteira de publicação deixar de usar este roteiro. Próximo passo: Manter a tarefa como está no plano e fazê-la como segundo passo da fase inicial. (#8)
 - **Wagner:** ainda não revisou.
 
+#### TASK-172: Manter o registro, fora do sistema, de quem grava nos dados de auditoria, notas e clientes
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O registro guarda quem escreve nas tabelas de dados sensíveis, inclusive por fora do sistema. Ele é uma das proteções do plano e é base de um aviso de escrita indevida. Não é repetição de outra tarefa, por isso fica no plano.
+- **Risco de tirar:** Custa 4 horas e uma aplicação manual única. Se for mal aplicado, o aviso que depende dele não funciona.
+- **Rever se:** Se quem responde pela arquitetura aprovar outra proteção equivalente.
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela não é uma trilha extra de alarmes, como dizia o pedido de corte. Ela guarda, fora do sistema, o registro de quem grava nos dados de auditoria, notas e clientes. Esse registro é uma das proteções combinadas do plano. A regra geral de manter o nível atual e cortar só o que está repetido não inclui esta tarefa. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem responde pela arquitetura aprovar outra proteção equivalente. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências e testes. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-21: Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter os perfis de acesso como estão no plano. O nível de segurança foi mantido, e esta tarefa ficou fora dos cortes. Cada perfil tem só a permissão de que precisa, e o rastro de quem fez cada ação continua.
+- **Risco de tirar:** Mais perfis dão um pouco mais de trabalho para conferir.
+- **Rever se:** se uma nova decisão geral mudar o nível de segurança, ou entrar mais gente no projeto
+- **Ichiro aprovou. Por quê:** Decido manter os perfis de acesso como estão no plano, um para cada tipo de passo. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Juntar tudo em dois perfis daria poder demais a um só acesso. O roteiro que deixa rastro de quem fez o quê também fica. Esta tarefa segue alinhada com a de criação dos acessos. O que se perde: Deixo de poupar duas horas nesta tarefa. Rever se: o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto. Próximo passo: Manter a tarefa como está no plano, junto com a tarefa de criação dos acessos. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-22: Manter todos os acessos automáticos e seus limites, com todas as verificações prévias
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a criação de todos os acessos automáticos e dos seus limites. O nível de segurança foi mantido, e esta tarefa ficou fora dos cortes. Nove tarefas usam esses acessos, e as verificações prévias seguem ativas.
+- **Risco de tirar:** Mais acessos e limites dão um pouco mais de trabalho para conferir.
+- **Rever se:** se uma nova decisão geral mudar o nível de segurança, ou entrar mais gente no projeto
+- **Ichiro aprovou. Por quê:** Decido manter a criação de todos os acessos automáticos e dos limites que eles têm. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Nove tarefas usam esses acessos. As três verificações que o parecer mandava desligar seguem ativas e bloqueantes no plano. Esta tarefa fica alinhada com a dos perfis de acesso. O que se perde: Deixo de poupar quatro horas nesta tarefa. Rever se: o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto. Próximo passo: Manter a tarefa e todas as suas ligações como estão no plano, junto com a tarefa dos perfis. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-176: Cortar a rotina de desfazer baixas e limitar cada baixa a 49 notas, gravadas de uma vez
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido cortar a rotina que desfaz baixas interrompidas. Cada baixa passa a aceitar até 49 notas e é gravada de uma só vez: ou entram todas, ou nenhuma. Assim, não sobra baixa pela metade e some a janela em que notas aparecem como pagas sem estar. O corte só vale depois de um teste real confirmar quantas notas cabem numa gravação. Se a conferência de conta ativa entrar na gravação, o limite é 48.
+- **O que se perde:** A usuária pode precisar de duas ou três baixas por mês. Se o teste mostrar que cabem menos notas, o limite cai. Ajustar a regra da baixa, alarmes, permissões e testes custa horas em outras tarefas.
+- **Rever se:** o volume passar de umas 300 notas por mês, a usuária achar o limite incômodo ou o teste da gravação única falhar
+- **Ichiro aprovou. Por quê:** Decido cortar a rotina que desfaz baixas interrompidas, mas com limite de 49 notas por baixa, não 50. Cada baixa grava também um item contra envio repetido, e 50 notas não cabem numa gravação só. O corte também obriga a mudar a regra da baixa, que hoje aceita 200 notas, e a ajustar alarmes, permissões e testes de outras quatro tarefas. Por isso o corte só vale depois de um teste real do limite. O que se perde: A usuária perde a baixa de muitas notas de uma vez e pode precisar de duas ou três baixas por mês. Rever se: o volume passar de umas 300 notas por mês, se a usuária achar o limite incômodo ou se o teste do limite falhar. Próximo passo: Testar na prática quantas notas cabem numa gravação única e confirmar se a conferência de conta ativa entra nela. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-177: Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter a tarefa que guarda uma cópia do banco antes de qualquer correção manual de dados e antes das rotinas que apagam ou escondem dados pessoais. Essas rotinas não têm volta. A recuperação automática de 14 dias é outra proteção e não substitui essa cópia. Oito tarefas dependem dela, e a arquitetura do projeto exige essa cópia.
+- **Risco de tirar:** Custa 4 horas de um desenvolvedor. Sem a cópia, um erro numa correção manual poderia apagar dados sem um ponto exato para voltar.
+- **Rever se:** as regras do nível de segurança confirmarem que a recuperação automática basta e um teste real mostrar restauração em até 24 horas
+- **Ichiro aprovou. Por quê:** Decido manter a cópia de segurança feita antes de correções manuais de dados. O pedido de corte dizia que a recuperação automática de 14 dias cobre essa cópia, mas o plano trata as duas como proteções separadas. A cópia é exigida antes das rotinas que apagam ou escondem dados pessoais, que não têm volta. Oito tarefas dependem dela, não três. E a justificativa do pedido falava de outro assunto. O que se perde: Ficam no plano as 4 horas de trabalho que o corte pouparia. Rever se: as regras de segurança confirmarem que a recuperação automática basta e um teste real provar a restauração em até 24 horas. Próximo passo: Deixar a tarefa pronta antes da primeira correção manual de dados ou rotina de anonimização em produção. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa cria os avisos automáticos do banco de dados. Ficam os que avisam de leitura fora do normal nos dados mais importantes, como notas e clientes. Saem só os que repetem outro aviso ou cobrem dados de apoio, como a DEC-01 decidiu.
+- **O que se perde:** Um comportamento estranho em dados de apoio pode ser percebido mais tarde.
+- **Rever se:** depois de 30 dias de uso real, ou se entrarem mais usuários
+- **Ichiro aprovou. Por quê:** Decido manter quase todos os avisos do banco. Eles mostram quando alguém lê dados em quantidade fora do normal, o que pode ser sinal de vazamento. Com pouco uso no dia a dia, uma leitura assim chama ainda mais atenção. Tiro só os repetidos, como já decidi na DEC-01. O que se perde: a economia cai de 4 para cerca de 1 hora. Rever se: os avisos tocarem muito por engano nos primeiros 30 dias de uso. Próximo passo: ajustar os limites dos avisos depois de 30 dias de uso real. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-181: Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho os quatro alertas desta tarefa. Eles vigiam partes protegidas do sistema que continuam no plano. Avisam só de eventos raros e graves, então não geram ruído na rotina. O projeto manteve o nível de segurança atual, e estes alertas fazem parte dele.
+- **Risco de tirar:** Um alerta pode tocar por engano. Como vigiam eventos raros, esse risco é baixo.
+- **Rever se:** Se alguma parte vigiada sair do plano por decisão aprovada, ou se o nível de segurança mudar por decisão formal.
+- **Ichiro aprovou. Por quê:** Decido manter os quatro alertas desta tarefa. O motivo do corte era que eles vigiam partes que sairiam do sistema. Conferi o plano: essas partes continuam lá. Os alertas avisam de eventos raros e graves, ligados ao nível de segurança que o projeto manteve. A decisão geral citada como condição manteve esse nível e não pôs esta tarefa entre os cortes. O que se perde: Deixo de economizar até 4 horas de trabalho. Esse número é o teto da estimativa, não uma medida. Rever se: alguma das partes vigiadas sair mesmo do plano, ou se o nível de segurança mudar por decisão formal. Próximo passo: manter a tarefa como está no plano. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-182: Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho os seis alarmes desta tarefa. Eles avisam quando a entrega automática ou os acessos do sistema saem do padrão esperado, ou quando alguém mexe nos próprios alarmes. Parte deles é exigida pelo nível de segurança atual. Outra parte dá avisos que não existem em nenhum outro lugar. Um deles repete outro alarme, e o plano mantém os dois porque vêm de exigências diferentes.
+- **Risco de tirar:** Pode haver um aviso repetido de vez em quando. O custo de funcionamento é de poucos centavos por mês.
+- **Rever se:** Se o nível de segurança mudar por decisão formal.
+- **Ichiro aprovou. Por quê:** Decido manter os seis alarmes desta tarefa. O motivo dado era 'o mesmo de outra tarefa', mas essa outra tarefa continua no plano e não foi cortada. Parte dos alarmes é exigida pelo nível de segurança que o projeto manteve. Outra parte dá avisos que não existem em nenhum outro lugar. Só um alarme repete outro, e o próprio plano decidiu manter os dois. O que se perde: Deixo de economizar até 4 horas, que é o teto da estimativa, e um custo mensal de poucos centavos. Rever se: o nível de segurança mudar por decisão formal. Próximo passo: manter a tarefa como está no plano. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-183: Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa com 4 horas. Ela cuida de duas proteções. A primeira limita onde a carga das regras iniciais pode gravar e exige uma cópia de segurança antes. A segunda impede que dados pessoais reais entrem nos dados de teste. Duas outras tarefas dependem dela, e não há outra tarefa que faça esse papel.
+- **Risco de tirar:** Gasta 4 horas que poderiam ir para outra tarefa.
+- **Rever se:** houver outra tarefa ativa que faça a checagem dos dados de teste e o controle da carga, com o aceite das tarefas dependentes já ajustado
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com as 4 horas previstas. Ela não serve só para carregar as 3 regras iniciais. Ela também impede que dados pessoais reais entrem nos dados de teste e exige uma cópia de segurança antes de mexer nos dados. Duas outras tarefas usam o que ela cria. Cortar a zero deixaria essas proteções sem dono, e o esforço só mudaria de lugar. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: Quando outra tarefa assumir a checagem dos dados de teste e o controle da carga, ou quando mais de uma pessoa publicar o sistema. Próximo passo: Manter a tarefa no plano, sem mudar o que ela faz nem as tarefas que dependem dela. (#9)
+- **Wagner:** ainda não revisou.
+
+#### TASK-178: Manter a tarefa que limita a leitura de diagnóstico do assistente automático no banco de dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Defendo manter esta tarefa com 4 horas e prioridade alta. O papel de leitura de diagnóstico do banco segue ativo no plano. Esta tarefa limita esse papel a poucas informações, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada sobre o banco, e quatro tarefas e um teste que precisa passar antes de ir ao ar dependem dela.
+- **Risco de tirar:** Gasta 4 horas e exige rever a regra de acesso quando a estrutura do banco mudar.
+- **Rever se:** uma decisão própria retirar esse papel do plano, ou reduzir o nível de segurança
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O parecer diz que o papel foi removido, mas o que saiu foi uma versão antiga. O papel atual continua no plano. Esta tarefa é a que limita esse papel a poucas informações de diagnóstico, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada, e quatro tarefas dependem dela. Cortá-la deixaria um acesso ativo sem a restrição prevista. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria retirar de fato esse papel do plano, ou reduzir o nível de segurança. Próximo passo: Manter a tarefa como está, com prioridade alta e as quatro tarefas que dependem dela. (#9)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -288,5 +388,25 @@ Horários em UTC.
 | 48 | 2026-12-23 05:02 | TASK-17 | v2 | Ichiro | aprovado | Decido manter o roteiro de checagens com todas as verificações. A esteira de publicação usa esse mesmo roteiro, e as verificações de segurança que sairiam são exigidas pelo nível de segurança que decidimos manter. Cortar quebraria a esteira ou tiraria proteção sem autorização. O próprio parecer da tarefa de varreduras quer manter uma checagem que este corte retiraria. O que se perde: Deixo de poupar até quatro horas nesta tarefa. Rever se: o nível de segurança do projeto mudar, ou a esteira de publicação deixar de usar este roteiro. Próximo passo: Manter a tarefa como está no plano e fazê-la como segundo passo da fase inicial. | #8 |
 | 49 | 2026-12-23 05:02 | TASK-170 | v2 | Ichiro | nova versão | Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor | #8 |
 | 50 | 2026-12-23 05:02 | TASK-170 | v2 | Ichiro | aprovado | Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas. O que se perde: Deixo de poupar cerca de uma hora nesta tarefa. Rever se: Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes. Próximo passo: Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa. | #8 |
+| 51 | 2026-12-23 05:03 | TASK-172 | v2 | Ichiro | nova versão | Manter o registro, fora do sistema, de quem grava nos dados de auditoria, notas e clientes | #9 |
+| 52 | 2026-12-23 05:03 | TASK-172 | v2 | Ichiro | aprovado | Decido manter esta tarefa. Ela não é uma trilha extra de alarmes, como dizia o pedido de corte. Ela guarda, fora do sistema, o registro de quem grava nos dados de auditoria, notas e clientes. Esse registro é uma das proteções combinadas do plano. A regra geral de manter o nível atual e cortar só o que está repetido não inclui esta tarefa. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem responde pela arquitetura aprovar outra proteção equivalente. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências e testes. | #9 |
+| 53 | 2026-12-23 05:03 | TASK-176 | v2 | Ichiro | nova versão | Cortar a rotina de desfazer baixas e limitar cada baixa a 49 notas, gravadas de uma vez | #9 |
+| 54 | 2026-12-23 05:03 | TASK-176 | v2 | Ichiro | aprovado | Decido cortar a rotina que desfaz baixas interrompidas, mas com limite de 49 notas por baixa, não 50. Cada baixa grava também um item contra envio repetido, e 50 notas não cabem numa gravação só. O corte também obriga a mudar a regra da baixa, que hoje aceita 200 notas, e a ajustar alarmes, permissões e testes de outras quatro tarefas. Por isso o corte só vale depois de um teste real do limite. O que se perde: A usuária perde a baixa de muitas notas de uma vez e pode precisar de duas ou três baixas por mês. Rever se: o volume passar de umas 300 notas por mês, se a usuária achar o limite incômodo ou se o teste do limite falhar. Próximo passo: Testar na prática quantas notas cabem numa gravação única e confirmar se a conferência de conta ativa entra nela. | #9 |
+| 55 | 2026-12-23 05:03 | TASK-177 | v2 | Ichiro | nova versão | Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção | #9 |
+| 56 | 2026-12-23 05:03 | TASK-177 | v2 | Ichiro | aprovado | Decido manter a cópia de segurança feita antes de correções manuais de dados. O pedido de corte dizia que a recuperação automática de 14 dias cobre essa cópia, mas o plano trata as duas como proteções separadas. A cópia é exigida antes das rotinas que apagam ou escondem dados pessoais, que não têm volta. Oito tarefas dependem dela, não três. E a justificativa do pedido falava de outro assunto. O que se perde: Ficam no plano as 4 horas de trabalho que o corte pouparia. Rever se: as regras de segurança confirmarem que a recuperação automática basta e um teste real provar a restauração em até 24 horas. Próximo passo: Deixar a tarefa pronta antes da primeira correção manual de dados ou rotina de anonimização em produção. | #9 |
+| 57 | 2026-12-23 05:03 | TASK-178 | v2 | Ichiro | nova versão | Manter a tarefa que limita a leitura de diagnóstico do assistente automático no banco de dados | #9 |
+| 58 | 2026-12-23 05:03 | TASK-178 | v2 | Ichiro | aprovado | Decido manter esta tarefa. O parecer diz que o papel foi removido, mas o que saiu foi uma versão antiga. O papel atual continua no plano. Esta tarefa é a que limita esse papel a poucas informações de diagnóstico, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada, e quatro tarefas dependem dela. Cortá-la deixaria um acesso ativo sem a restrição prevista. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria retirar de fato esse papel do plano, ou reduzir o nível de segurança. Próximo passo: Manter a tarefa como está, com prioridade alta e as quatro tarefas que dependem dela. | #9 |
+| 59 | 2026-12-23 05:03 | TASK-180 | v2 | Ichiro | nova versão | Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos | #9 |
+| 60 | 2026-12-23 05:03 | TASK-180 | v2 | Ichiro | aprovado | Decido manter quase todos os avisos do banco. Eles mostram quando alguém lê dados em quantidade fora do normal, o que pode ser sinal de vazamento. Com pouco uso no dia a dia, uma leitura assim chama ainda mais atenção. Tiro só os repetidos, como já decidi na DEC-01. O que se perde: a economia cai de 4 para cerca de 1 hora. Rever se: os avisos tocarem muito por engano nos primeiros 30 dias de uso. Próximo passo: ajustar os limites dos avisos depois de 30 dias de uso real. | #9 |
+| 61 | 2026-12-23 05:03 | TASK-181 | v2 | Ichiro | nova versão | Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema | #9 |
+| 62 | 2026-12-23 05:03 | TASK-181 | v2 | Ichiro | aprovado | Decido manter os quatro alertas desta tarefa. O motivo do corte era que eles vigiam partes que sairiam do sistema. Conferi o plano: essas partes continuam lá. Os alertas avisam de eventos raros e graves, ligados ao nível de segurança que o projeto manteve. A decisão geral citada como condição manteve esse nível e não pôs esta tarefa entre os cortes. O que se perde: Deixo de economizar até 4 horas de trabalho. Esse número é o teto da estimativa, não uma medida. Rever se: alguma das partes vigiadas sair mesmo do plano, ou se o nível de segurança mudar por decisão formal. Próximo passo: manter a tarefa como está no plano. | #9 |
+| 63 | 2026-12-23 05:03 | TASK-182 | v2 | Ichiro | nova versão | Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual | #9 |
+| 64 | 2026-12-23 05:03 | TASK-182 | v2 | Ichiro | aprovado | Decido manter os seis alarmes desta tarefa. O motivo dado era 'o mesmo de outra tarefa', mas essa outra tarefa continua no plano e não foi cortada. Parte dos alarmes é exigida pelo nível de segurança que o projeto manteve. Outra parte dá avisos que não existem em nenhum outro lugar. Só um alarme repete outro, e o próprio plano decidiu manter os dois. O que se perde: Deixo de economizar até 4 horas, que é o teto da estimativa, e um custo mensal de poucos centavos. Rever se: o nível de segurança mudar por decisão formal. Próximo passo: manter a tarefa como está no plano. | #9 |
+| 65 | 2026-12-23 05:03 | TASK-183 | v2 | Ichiro | nova versão | Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes | #9 |
+| 66 | 2026-12-23 05:03 | TASK-183 | v2 | Ichiro | aprovado | Decido manter esta tarefa, com as 4 horas previstas. Ela não serve só para carregar as 3 regras iniciais. Ela também impede que dados pessoais reais entrem nos dados de teste e exige uma cópia de segurança antes de mexer nos dados. Duas outras tarefas usam o que ela cria. Cortar a zero deixaria essas proteções sem dono, e o esforço só mudaria de lugar. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: Quando outra tarefa assumir a checagem dos dados de teste e o controle da carga, ou quando mais de uma pessoa publicar o sistema. Próximo passo: Manter a tarefa no plano, sem mudar o que ela faz nem as tarefas que dependem dela. | #9 |
+| 67 | 2026-12-23 05:03 | TASK-21 | v2 | Ichiro | nova versão | Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação | #9 |
+| 68 | 2026-12-23 05:03 | TASK-21 | v2 | Ichiro | aprovado | Decido manter os perfis de acesso como estão no plano, um para cada tipo de passo. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Juntar tudo em dois perfis daria poder demais a um só acesso. O roteiro que deixa rastro de quem fez o quê também fica. Esta tarefa segue alinhada com a de criação dos acessos. O que se perde: Deixo de poupar duas horas nesta tarefa. Rever se: o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto. Próximo passo: Manter a tarefa como está no plano, junto com a tarefa de criação dos acessos. | #9 |
+| 69 | 2026-12-23 05:03 | TASK-22 | v2 | Ichiro | nova versão | Manter todos os acessos automáticos e seus limites, com todas as verificações prévias | #9 |
+| 70 | 2026-12-23 05:03 | TASK-22 | v2 | Ichiro | aprovado | Decido manter a criação de todos os acessos automáticos e dos limites que eles têm. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Nove tarefas usam esses acessos. As três verificações que o parecer mandava desligar seguem ativas e bloqueantes no plano. Esta tarefa fica alinhada com a dos perfis de acesso. O que se perde: Deixo de poupar quatro horas nesta tarefa. Rever se: o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto. Próximo passo: Manter a tarefa e todas as suas ligações como estão no plano, junto com a tarefa dos perfis. | #9 |
 
 <!-- registro:fim -->
