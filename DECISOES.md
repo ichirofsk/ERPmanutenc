@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 50
-- Em revisão: 152
+- A decidir: 46
+- Em revisão: 156
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1643,6 +1643,46 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
 - **Wagner:** ainda não revisou.
 
+#### TASK-129: Tela de regra de vencimento
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Ichiro aprovou. Por quê:** Decido aprovar a tela de regras de vencimento. O requisito do produto pede essa tela como obrigatória. O registro e a importação de notas usam essas regras para calcular o vencimento sozinhos. Com a tela, a usuária ajusta uma regra sem pedir ao desenvolvedor. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas e a manutenção de uma tela que pode ser pouco usada, se as regras quase nunca mudarem. Rever se: a usuária mostrar que as regras das três empresas quase nunca mudam, ou que trabalha de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho estiverem fechadas. (#30)
+- **Wagner:** ainda não revisou.
+
+#### TASK-130: Formulário de nota
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Ichiro aprovou. Por quê:** Decido aprovar o formulário de nota. É por ele que a usuária lança cada nota no sistema, e isso é o centro da troca da planilha. O formulário também protege contra textos maliciosos digitados nos campos. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária mostrar no uso real que não lança notas uma a uma. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
+- **Wagner:** ainda não revisou.
+
+#### TASK-131: Tela de importação
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Ichiro aprovou. Por quê:** Decido aprovar a tela de importação. O requisito do produto pede essa tela como obrigatória: a usuária envia todo mês a planilha que ela já gera hoje, sem digitar nota por nota. A mesma tela serve para trazer as notas antigas antes de o sistema entrar em uso. O esforço é de até 4 horas. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária parar de gerar a planilha, ou se o formato dela mudar. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
+- **Wagner:** ainda não revisou.
+
+#### TASK-132: Tela de consulta
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Ichiro aprovou. Por quê:** Decido aprovar a tela de consulta. Nela a usuária procura notas, filtra e vê quanto está em aberto, que é o que ela hoje faz na planilha. A busca por nome de cliente não aparece no endereço da página, o que protege os dados. As duas formas de consulta seguem o que já foi decidido. O esforço é de até 4 horas. O que se perde: Até 4 horas, mais duas tarefas de testes ligadas a esta tela. Rever se: a usuária mostrar no uso real que consulta as notas de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -1984,5 +2024,9 @@ Horários em UTC.
 | 331 | 2026-12-23 13:14 | TASK-188 | v3 | Ichiro | aprovado | Decido cortar a rotina que desfaz lotes parados. Gravar cada envio de uma vez só acaba com ela e com o tempo em que notas aparecem pagas sem estar. Cabem 49 notas por envio, ou 48, e não 50. A usuária não perde a operação única: seleciona até 200 notas, confirma uma vez, e a tela divide. O texto também cobre os alarmes e a regra de voltar a versão anterior, que dependiam da rotina. O que se perde: Se uma parte falhar, as anteriores não são desfeitas: a usuária repete só o que faltou. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se os ajustes custarem mais que a economia. Próximo passo: Somar as horas de ajuste nas outras tarefas. | #29 |
 | 332 | 2026-12-23 13:14 | TASK-211 | v3 | Ichiro | nova versão | Testar a baixa em envios de até 49 notas (ou 48), com proteção contra envio repetido | #29 |
 | 333 | 2026-12-23 13:14 | TASK-211 | v3 | Ichiro | aprovado | Decido enxugar os testes da baixa para o limite já decidido: até 49 notas por envio, ou 48 se a conferência de conta ativa entrar. Como a usuária confirma até 200 notas de uma vez e a tela divide, incluo a seleção de 200 notas e a falha no meio. Mantenho o teste de envio repetido e o de duas baixas ao mesmo tempo. Saem os testes da reversão, que deixa de existir. O que se perde: Economizo 4 horas em vez de 6, porque ficam o teste de envio repetido e o da seleção grande. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se o limite mudar. Próximo passo: Confirmar o limite exato e só depois reescrever a tarefa. | #29 |
+| 334 | 2026-12-23 15:08 | TASK-129 | v1 | Ichiro | aprovado | Decido aprovar a tela de regras de vencimento. O requisito do produto pede essa tela como obrigatória. O registro e a importação de notas usam essas regras para calcular o vencimento sozinhos. Com a tela, a usuária ajusta uma regra sem pedir ao desenvolvedor. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas e a manutenção de uma tela que pode ser pouco usada, se as regras quase nunca mudarem. Rever se: a usuária mostrar que as regras das três empresas quase nunca mudam, ou que trabalha de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho estiverem fechadas. | #30 |
+| 335 | 2026-12-23 15:08 | TASK-130 | v1 | Ichiro | aprovado | Decido aprovar o formulário de nota. É por ele que a usuária lança cada nota no sistema, e isso é o centro da troca da planilha. O formulário também protege contra textos maliciosos digitados nos campos. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária mostrar no uso real que não lança notas uma a uma. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. | #30 |
+| 336 | 2026-12-23 15:08 | TASK-131 | v1 | Ichiro | aprovado | Decido aprovar a tela de importação. O requisito do produto pede essa tela como obrigatória: a usuária envia todo mês a planilha que ela já gera hoje, sem digitar nota por nota. A mesma tela serve para trazer as notas antigas antes de o sistema entrar em uso. O esforço é de até 4 horas. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária parar de gerar a planilha, ou se o formato dela mudar. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. | #30 |
+| 337 | 2026-12-23 15:08 | TASK-132 | v1 | Ichiro | aprovado | Decido aprovar a tela de consulta. Nela a usuária procura notas, filtra e vê quanto está em aberto, que é o que ela hoje faz na planilha. A busca por nome de cliente não aparece no endereço da página, o que protege os dados. As duas formas de consulta seguem o que já foi decidido. O esforço é de até 4 horas. O que se perde: Até 4 horas, mais duas tarefas de testes ligadas a esta tela. Rever se: a usuária mostrar no uso real que consulta as notas de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. | #30 |
 
 <!-- registro:fim -->
