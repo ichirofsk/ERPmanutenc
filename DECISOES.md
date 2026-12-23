@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 160
-- Em revisão: 42
+- A decidir: 157
+- Em revisão: 45
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -457,6 +457,36 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O parecer diz que o papel foi removido, mas o que saiu foi uma versão antiga. O papel atual continua no plano. Esta tarefa é a que limita esse papel a poucas informações de diagnóstico, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada, e quatro tarefas dependem dela. Cortá-la deixaria um acesso ativo sem a restrição prevista. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria retirar de fato esse papel do plano, ou reduzir o nível de segurança. Próximo passo: Manter a tarefa como está, com prioridade alta e as quatro tarefas que dependem dela. (#9)
 - **Wagner:** ainda não revisou.
 
+#### TASK-60: Estrutura do backend
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Base do código. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Ichiro aprovou. Por quê:** Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. (#13)
+- **Wagner:** ainda não revisou.
+
+#### TASK-62: Configuração e segredos
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A aplicação não pode subir mal configurada. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. (#13)
+- **Wagner:** ainda não revisou.
+
+#### TASK-64: Rotas, erros e cabeçalhos de segurança
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Proteção básica da aplicação web. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. (#13)
+- **Wagner:** ainda não revisou.
+
 ## Registro
 
 Horários em UTC.
@@ -561,5 +591,8 @@ Horários em UTC.
 | 94 | 2026-12-23 06:02 | TASK-49 | v2 | Ichiro | aprovado | Decido manter o aviso que toca quando uma senha ou chave aparece por engano no registro do sistema. É raro, mas grave, e nenhuma outra tarefa avisa disso. O aviso de arquivo infectado sai, porque a verificação de vírus também sai. O que se perde: a economia cai de 4 para cerca de 2 horas. Rever se: a verificação de vírus voltar ao plano. Próximo passo: ajustar a tarefa e os testes para um aviso só. | #11 |
 | 95 | 2026-12-23 06:03 | TASK-38 | v3 | Ichiro | nova versão | Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | #12 |
 | 96 | 2026-12-23 06:03 | TASK-38 | v3 | Ichiro | aprovado | Decido tirar a verificação de vírus do sistema. Assumimos que o computador da usuária tem antivírus ativo, e vou confirmar isso antes de qualquer mudança. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: a confirmação do antivírus não vier, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: confirmar o antivírus no computador da usuária e ter o aceite de quem responde pelos dados. | #12 |
+| 97 | 2026-12-23 06:14 | TASK-60 | v1 | Ichiro | aprovado | Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. | #13 |
+| 98 | 2026-12-23 06:14 | TASK-62 | v1 | Ichiro | aprovado | Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. | #13 |
+| 99 | 2026-12-23 06:14 | TASK-64 | v1 | Ichiro | aprovado | Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. | #13 |
 
 <!-- registro:fim -->
