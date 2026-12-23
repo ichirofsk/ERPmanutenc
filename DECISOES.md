@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 109
-- Em revisão: 93
+- A decidir: 99
+- Em revisão: 103
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -908,6 +908,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria o único aviso que conheço para quando o registro de segurança para de gravar. O parecer diz que os registros continuam guardados para investigar, mas é exatamente esse registro que falha. O aviso só toca quando há falha, então o volume pequeno de notas não gera ruído. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando existir outro aviso automático, independente do próprio registro, que pegue a mesma falha. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#19)
 - **Wagner:** ainda não revisou.
 
+#### TASK-191: Manter o aviso de consulta anormal de notas, que pega uso de sessão roubada
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa. Ela alimenta um aviso crítico que percebe quando alguém puxa notas em volume anormal, como numa sessão roubada. Ter uma única usuária não elimina esse risco. Com o volume atual ele não gera ruído, e pode ser feito junto com as outras duas métricas de segurança da mesma fase.
+- **Risco de tirar:** Custa até 2 horas. Se o limite ficar mal ajustado, o aviso pode tocar sem motivo ou deixar passar abuso.
+- **Rever se:** Quando surgir outro aviso que cubra consulta em massa por sessão roubada.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela alimenta o aviso que percebe quando alguém puxa um volume anormal de notas com uma sessão roubada. Ter uma só usuária não impede esse roubo. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso que pegue consulta em massa por sessão roubada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-192: Manter o aviso imediato para acesso aberto por fora do caminho normal de entrada
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa. Ela alimenta um aviso crítico que toca na primeira vez que aparece um acesso aberto por fora do caminho normal de entrada. Esse é um sinal de invasão, e esperar alguém ler os registros atrasa a reação. Outra tarefa e testes já prontos dependem dela. O aviso não toca por volume de notas e pode ser feito junto com as outras duas métricas de segurança da mesma fase.
+- **Risco de tirar:** Custa até 2 horas. Se for mal configurado, pode tocar sem motivo e precisar de ajuste.
+- **Rever se:** Quando surgir outro aviso imediato que cubra acessos abertos fora do caminho normal de entrada.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela alimenta o aviso que toca na primeira vez que aparece um acesso aberto por fora do caminho normal de entrada, um sinal de invasão. Deixar isso só guardado nos registros depende de alguém lê-los, e isso não acontece todo dia. Outra tarefa e um teste já pronto dependem dela. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso imediato para acessos abertos por fora do caminho normal de entrada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. (#20)
+- **Wagner:** ainda não revisou.
+
 #### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
 
 - **Recomendação:** Manter (versão 2)
@@ -978,6 +998,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. (#18)
 - **Wagner:** ainda não revisou.
 
+#### TASK-193: Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho esta forma de consulta de notas como está no plano. Ela leva os filtros com dados pessoais fora do endereço da página. A outra forma de consulta continua, e já recusa dados pessoais no endereço. Juntar as duas pede uma proposta própria.
+- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, e o sistema mantém duas formas de consulta.
+- **Rever se:** surgir uma proposta própria e clara sobre juntar as duas formas de consulta
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa como está, com 4 horas. Ela é justamente a forma de consulta que guarda os dados pessoais fora do endereço da página, e a proposta de ficar só com ela não a reduz. Outra decisão geral mantém as duas formas de consulta. A outra forma já recusa dados pessoais no endereço. O texto da proposta ainda mistura um assunto diferente, sobre envio repetido. O que se perde: Nada se perde além da economia estimada de 3 horas, que vinha de um texto apontado para a tarefa errada. Rever se: Quando surgir uma proposta própria, clara e alinhada às decisões gerais, sobre juntar as duas formas de consulta. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. (#20)
+- **Wagner:** ainda não revisou.
+
 #### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
 
 - **Recomendação:** Manter (versão 2)
@@ -986,6 +1016,76 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Se a regra do download não mudar junto com a TASK-38, a usuária não consegue baixar os PDFs.
 - **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
 - **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. Essa decisão ainda depende de confirmar que o computador da usuária tem antivírus ativo. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#19)
+- **Wagner:** ainda não revisou.
+
+#### TASK-195: Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa que entrega o site à usuária. Ela entrega as telas, liga as proteções de segurança do navegador, controla o que fica guardado no navegador e abre a página do link de primeiro acesso. Três outras tarefas dependem dela. Sem ela, a usuária não consegue usar o sistema. O esforço máximo é de 4 horas.
+- **Risco de tirar:** Sem esta tarefa, a usuária não tem telas e o site fica sem as proteções básicas do navegador.
+- **Rever se:** a forma de hospedar o site mudar ou o limite de tamanho dos arquivos deixar de servir
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa que entrega o site à usuária, mas com um texto novo. O texto antigo dizia que todas as outras tarefas dependem dela. Isso não é verdade: só três dependem. A tarefa entrega as telas, liga proteções de segurança do navegador e abre a página do link de primeiro acesso. A usuária precisa disso para usar o sistema. As 4 horas são um limite máximo, não uma medida. O que se perde: Nada no sistema. Só sai o texto antigo, que exagerava a importância da tarefa. Rever se: a forma de entregar o site mudar, ou se o limite de tamanho dos arquivos deixar de servir. Próximo passo: Conferir no registro de decisões se a pausa da implementação acabou e então executar a tarefa. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-196: Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho o roteiro que o desenvolvedor usa para criar a conta da usuária e gerar o link de primeiro acesso. O link vale 24 horas e serve para criar a senha e cadastrar o autenticador. O roteiro deixa registro de tudo e tem um modo de ensaio que não grava nada. Ele não faz o login nem controla as sessões; isso fica em outra parte do plano. O esforço máximo é de 4 horas.
+- **Risco de tirar:** Sem este roteiro, a usuária não tem como entrar no sistema pela primeira vez.
+- **Rever se:** o grupo adotar um login único para todos ou houver mais de uma usuária
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso. O texto antigo dizia que esta tarefa faz o login com segundo fator e controla as sessões. Ela não faz isso. Ela só cria a conta e o link, que vale 24 horas e serve para a usuária criar a senha e cadastrar o autenticador. A proteção do login fica em outra parte do plano. Sem este roteiro, a usuária não entra pela primeira vez. O que se perde: Nada no sistema. Sai a ideia errada de que esta tarefa sozinha protege o login. Rever se: o grupo adotar um login único para todos, ou se houver mais de uma usuária. Próximo passo: Executar este roteiro depois das tarefas de login e de link de acesso, quando o plano liberar. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-197: Manter o roteiro de desativar conta com todas as travas de segurança atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Decido manter o roteiro como está. Ele desativa a conta e encerra as sessões numa só operação, com registro de quem fez, proteção contra repetição, ensaio sem gravar e acesso com confirmação extra. Essas travas fazem parte do nível de segurança que o projeto mantém, e nenhuma delas foi apontada como repetida.
+- **Risco de tirar:** O roteiro pode levar até 4 horas para uma ação rara, e uma conta desativada por engano ainda não tem caminho previsto de volta.
+- **Rever se:** alguém mostrar por escrito que uma das travas é repetida, ou o grupo adotar um login único
+- **Ichiro aprovou. Por quê:** Decido não aprovar a redução e manter a tarefa como está. Ela já faz só o que o parecer pede: desativa a conta e encerra as sessões de uma vez. O resto são travas: registro de quem fez, proteção contra repetir a ação, ensaio sem gravar e acesso com confirmação extra. O parecer não diz qual trava sairia. Cortar sem saber o quê enfraquece a proteção que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e nunca foi medida. Rever se: Quando alguém apontar por escrito uma trava repetida nesta tarefa, ou quando o login passar a ser único para todo o grupo. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-198: Manter antes do lançamento o roteiro manual de anonimização de cliente
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O roteiro manual de anonimização de cliente fica no plano de lançamento. Ele é a versão simples aprovada pelo encarregado de dados. O guia de atendimento a pedidos de titulares depende dele. Cliente que fica sem notas é anonimizado na rotina anual seguinte, e o histórico pode trazer notas já fora do prazo. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
+- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-199: Manter no plano de lançamento o roteiro manual de anonimização da conta da usuária
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O roteiro manual de anonimização da conta da usuária fica no plano de lançamento. Ele cuida do cadastro 5 anos após a desativação da conta. Já é um procedimento simples, com a mesma estrutura dos outros roteiros. Mantê-lo evita editar testes e guias duas vezes. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento, num caso que talvez só ocorra daqui a anos.
+- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro de anonimização da conta da usuária no plano de lançamento. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O roteiro já é manual e simples. O pedido de adiar usa um gatilho de revisão que não serve para este caso e não tem data de retorno. Admito que o risco de prazo aqui é baixo, mas o ganho de adiar é incerto, porque obriga a mexer em outros documentos duas vezes. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num caso que talvez só ocorra daqui a anos. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real dos roteiros, que têm estrutura quase igual. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-200: Manter no plano de lançamento o roteiro manual que elimina registros vencidos do histórico de operações
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O roteiro manual que elimina registros vencidos do histórico de operações fica no plano de lançamento. Ele roda na rotina anual de limpeza. Já é um procedimento simples, com a mesma estrutura dos outros roteiros. Mantê-lo evita depender de uma premissa de prazo ainda não confirmada para dados antigos. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento, talvez num caso que só ocorra daqui a anos.
+- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro que elimina registros vencidos do histórico de operações no plano de lançamento. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O roteiro já é manual. O pedido de adiar afirma que nada vence antes de 5 anos, mas não confirmei como esse prazo conta para dados antigos importados. Ele também usa um gatilho de revisão que não serve aqui e não tem data de retorno. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, talvez num caso que só ocorra daqui a anos. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma como conta o vencimento desses registros e mede o esforço real. (#20)
+- **Wagner:** ainda não revisou.
+
+#### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O roteiro manual que registra pedidos de titulares não atendidos fica no plano de lançamento. Um pedido pode chegar no primeiro dia, quando as notas ainda estão no prazo de guarda. Nesse caso, o pedido precisa ficar registrado no sistema, com canal e data, em até 15 dias. O guia de atendimento a pedidos depende deste roteiro. Isso segue a decisão geral de manter as rotinas no plano e o aval já dado pelo encarregado de dados.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
+- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro que registra pedidos de titulares que não podem ser atendidos. Um pedido pode chegar no primeiro dia. Se as notas ainda estiverem no prazo de guarda, o pedido precisa ficar registrado no sistema com canal e data. O guia de atendimento a pedidos depende deste roteiro. O registro manual paralelo que o pedido de adiar sugere não tem aval do encarregado de dados. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num roteiro mais simples que os outros. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma que este roteiro cobre o pedido recusado por nota no prazo e mede o esforço. (#20)
 - **Wagner:** ainda não revisou.
 
 ## Registro
@@ -1190,5 +1290,25 @@ Horários em UTC.
 | 192 | 2026-12-23 07:26 | TASK-189 | v2 | Ichiro | aprovado | Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai. O que se perde: Dois avisos sobre casos raros, que continuam gravados nos registros. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados. Próximo passo: Ajustar a tarefa para dois sinais, depois do aceite do pacote interno. | #19 |
 | 193 | 2026-12-23 07:26 | TASK-190 | v2 | Ichiro | nova versão | Manter o aviso automático para quando o registro de segurança parar de gravar | #19 |
 | 194 | 2026-12-23 07:26 | TASK-190 | v2 | Ichiro | aprovado | Decido manter a tarefa. Ela cria o único aviso que conheço para quando o registro de segurança para de gravar. O parecer diz que os registros continuam guardados para investigar, mas é exatamente esse registro que falha. O aviso só toca quando há falha, então o volume pequeno de notas não gera ruído. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando existir outro aviso automático, independente do próprio registro, que pegue a mesma falha. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. | #19 |
+| 195 | 2026-12-23 07:26 | TASK-191 | v2 | Ichiro | nova versão | Manter o aviso de consulta anormal de notas, que pega uso de sessão roubada | #20 |
+| 196 | 2026-12-23 07:26 | TASK-191 | v2 | Ichiro | aprovado | Decido manter a tarefa. Ela alimenta o aviso que percebe quando alguém puxa um volume anormal de notas com uma sessão roubada. Ter uma só usuária não impede esse roubo. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso que pegue consulta em massa por sessão roubada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. | #20 |
+| 197 | 2026-12-23 07:26 | TASK-192 | v2 | Ichiro | nova versão | Manter o aviso imediato para acesso aberto por fora do caminho normal de entrada | #20 |
+| 198 | 2026-12-23 07:26 | TASK-192 | v2 | Ichiro | aprovado | Decido manter a tarefa. Ela alimenta o aviso que toca na primeira vez que aparece um acesso aberto por fora do caminho normal de entrada, um sinal de invasão. Deixar isso só guardado nos registros depende de alguém lê-los, e isso não acontece todo dia. Outra tarefa e um teste já pronto dependem dela. A decisão geral que o parecer cita mantém o nível de segurança e não inclui esta tarefa entre os cortes. O que se perde: Gasto até 2 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando surgir outro aviso imediato para acessos abertos por fora do caminho normal de entrada. Próximo passo: Manter a tarefa no plano e, se der, fazê-la junto com as outras duas métricas de segurança da mesma fase. | #20 |
+| 199 | 2026-12-23 07:26 | TASK-193 | v2 | Ichiro | nova versão | Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas | #20 |
+| 200 | 2026-12-23 07:26 | TASK-193 | v2 | Ichiro | aprovado | Decido manter esta tarefa como está, com 4 horas. Ela é justamente a forma de consulta que guarda os dados pessoais fora do endereço da página, e a proposta de ficar só com ela não a reduz. Outra decisão geral mantém as duas formas de consulta. A outra forma já recusa dados pessoais no endereço. O texto da proposta ainda mistura um assunto diferente, sobre envio repetido. O que se perde: Nada se perde além da economia estimada de 3 horas, que vinha de um texto apontado para a tarefa errada. Rever se: Quando surgir uma proposta própria, clara e alinhada às decisões gerais, sobre juntar as duas formas de consulta. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. | #20 |
+| 201 | 2026-12-23 07:26 | TASK-195 | v2 | Ichiro | nova versão | Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso | #20 |
+| 202 | 2026-12-23 07:26 | TASK-195 | v2 | Ichiro | aprovado | Decido manter a tarefa que entrega o site à usuária, mas com um texto novo. O texto antigo dizia que todas as outras tarefas dependem dela. Isso não é verdade: só três dependem. A tarefa entrega as telas, liga proteções de segurança do navegador e abre a página do link de primeiro acesso. A usuária precisa disso para usar o sistema. As 4 horas são um limite máximo, não uma medida. O que se perde: Nada no sistema. Só sai o texto antigo, que exagerava a importância da tarefa. Rever se: a forma de entregar o site mudar, ou se o limite de tamanho dos arquivos deixar de servir. Próximo passo: Conferir no registro de decisões se a pausa da implementação acabou e então executar a tarefa. | #20 |
+| 203 | 2026-12-23 07:26 | TASK-196 | v2 | Ichiro | nova versão | Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso | #20 |
+| 204 | 2026-12-23 07:26 | TASK-196 | v2 | Ichiro | aprovado | Decido manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso. O texto antigo dizia que esta tarefa faz o login com segundo fator e controla as sessões. Ela não faz isso. Ela só cria a conta e o link, que vale 24 horas e serve para a usuária criar a senha e cadastrar o autenticador. A proteção do login fica em outra parte do plano. Sem este roteiro, a usuária não entra pela primeira vez. O que se perde: Nada no sistema. Sai a ideia errada de que esta tarefa sozinha protege o login. Rever se: o grupo adotar um login único para todos, ou se houver mais de uma usuária. Próximo passo: Executar este roteiro depois das tarefas de login e de link de acesso, quando o plano liberar. | #20 |
+| 205 | 2026-12-23 07:26 | TASK-197 | v2 | Ichiro | nova versão | Manter o roteiro de desativar conta com todas as travas de segurança atuais | #20 |
+| 206 | 2026-12-23 07:26 | TASK-197 | v2 | Ichiro | aprovado | Decido não aprovar a redução e manter a tarefa como está. Ela já faz só o que o parecer pede: desativa a conta e encerra as sessões de uma vez. O resto são travas: registro de quem fez, proteção contra repetir a ação, ensaio sem gravar e acesso com confirmação extra. O parecer não diz qual trava sairia. Cortar sem saber o quê enfraquece a proteção que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e nunca foi medida. Rever se: Quando alguém apontar por escrito uma trava repetida nesta tarefa, ou quando o login passar a ser único para todo o grupo. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais. | #20 |
+| 207 | 2026-12-23 07:26 | TASK-198 | v2 | Ichiro | nova versão | Manter antes do lançamento o roteiro manual de anonimização de cliente | #20 |
+| 208 | 2026-12-23 07:26 | TASK-198 | v2 | Ichiro | aprovado | Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico. | #20 |
+| 209 | 2026-12-23 07:26 | TASK-199 | v2 | Ichiro | nova versão | Manter no plano de lançamento o roteiro manual de anonimização da conta da usuária | #20 |
+| 210 | 2026-12-23 07:26 | TASK-199 | v2 | Ichiro | aprovado | Decido manter o roteiro de anonimização da conta da usuária no plano de lançamento. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O roteiro já é manual e simples. O pedido de adiar usa um gatilho de revisão que não serve para este caso e não tem data de retorno. Admito que o risco de prazo aqui é baixo, mas o ganho de adiar é incerto, porque obriga a mexer em outros documentos duas vezes. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num caso que talvez só ocorra daqui a anos. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real dos roteiros, que têm estrutura quase igual. | #20 |
+| 211 | 2026-12-23 07:26 | TASK-200 | v2 | Ichiro | nova versão | Manter no plano de lançamento o roteiro manual que elimina registros vencidos do histórico de operações | #20 |
+| 212 | 2026-12-23 07:26 | TASK-200 | v2 | Ichiro | aprovado | Decido manter o roteiro que elimina registros vencidos do histórico de operações no plano de lançamento. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O roteiro já é manual. O pedido de adiar afirma que nada vence antes de 5 anos, mas não confirmei como esse prazo conta para dados antigos importados. Ele também usa um gatilho de revisão que não serve aqui e não tem data de retorno. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, talvez num caso que só ocorra daqui a anos. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma como conta o vencimento desses registros e mede o esforço real. | #20 |
+| 213 | 2026-12-23 07:26 | TASK-201 | v2 | Ichiro | nova versão | Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos | #20 |
+| 214 | 2026-12-23 07:26 | TASK-201 | v2 | Ichiro | aprovado | Decido manter o roteiro que registra pedidos de titulares que não podem ser atendidos. Um pedido pode chegar no primeiro dia. Se as notas ainda estiverem no prazo de guarda, o pedido precisa ficar registrado no sistema com canal e data. O guia de atendimento a pedidos depende deste roteiro. O registro manual paralelo que o pedido de adiar sugere não tem aval do encarregado de dados. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num roteiro mais simples que os outros. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma que este roteiro cobre o pedido recusado por nota no prazo e mede o esforço. | #20 |
 
 <!-- registro:fim -->
