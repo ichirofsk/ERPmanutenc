@@ -45,7 +45,7 @@ Comece com uma linha de resumo (quantas mudanças, quantas esperam Ichiro). Sem 
 
 - Para votar, mande Ichiro ao site `https://ichirofsk.github.io/ERPmanutenc/`. **Nunca vote por Ichiro** nem abra issue de decisão em nome dele.
 - Para uma divergência, mostre os dois argumentos lado a lado, sem escolher um lado, e as três saídas: mudar o voto, responder com um argumento ou propor um meio-termo em nova versão.
-- Para uma divergência ou um parecer reprovado, ofereça escrever a nova proposta: título, proposta, defesa, o que se perde, quando rever e o texto para agentes. Ichiro envia pelo botão "Escrever nova versão" do site. Não coloque dados internos da empresa no texto, porque o site é público.
+- Para uma divergência ou um parecer reprovado, ofereça escrever a nova proposta: título, proposta, defesa, o que se perde, quando rever e o texto para agentes. Ichiro envia pelo botão "Mudar a decisão", em `https://ichirofsk.github.io/ERPmanutenc/?para=ichiro`. Não coloque dados internos da empresa no texto, porque o site é público.
 - Para cada parecer que fechou, pergunte: **"Abro um merge request no ERP com esta decisão ou deixamos só documentado?"** Só mexa no GitLab com um sim, e siga o `para_agente` do parecer.
 - Guarde o maior número entregue no lugar de onde leu, ou no arquivo do item 1.
 

@@ -55,6 +55,9 @@ def processar(raiz, issues, agora=None):
         if org in feitas:
             respostas.append((i["number"], "Já estava registrado em DECISOES.md."))
             continue
+        if tit.startswith("[novo]") and quem != cfg["decisores"][0]["nome"]:
+            respostas.append((i["number"], f"Não registrado: só {cfg['decisores'][0]['nome']} muda ou cria uma decisão. Quem revisa aprova ou não aprova; se não aprovar, vocês conversam."))
+            continue
         ok, erros, repetidos = 0, [], 0
         corpo = (i.get("body") or "").replace("\r", "")
         # uma issue pode trazer vários textos, separados por uma linha ===

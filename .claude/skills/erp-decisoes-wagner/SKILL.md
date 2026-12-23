@@ -35,7 +35,7 @@ Agrupe as linhas do mesmo parecer e mostre, nesta ordem: as divergências, o que
 - **ID e título**, com a proposta;
 - **o que mudou**: quem decidiu, o quê e o motivo, se houver;
 - **estado agora**: fechado, a decidir (falta Ichiro), em revisão (falta Wagner), em divergência ou reprovado pelos dois;
-- **o que isso pede de Wagner**: votar, escrever uma nova proposta ou nada.
+- **o que isso pede de Wagner**: revisar ou nada.
 
 Regras do estado: fechado = Ichiro e Wagner aprovaram a versão atual; divergência = um aprovou e o outro não; reprovado = os dois não aprovaram; vale o último voto de cada um; uma versão nova zera os votos; se o parecer tem `condicao`, ele só vale quando a condição também fechar.
 
@@ -45,7 +45,7 @@ Comece com uma linha de resumo (quantas mudanças, quantas esperam Wagner). Sem 
 
 - Para votar, mande Wagner à tela dele: `https://ichirofsk.github.io/ERPmanutenc/?para=wagner`. Ela mostra a decisão do Ichiro e a explicação. Wagner só aprova ou não aprova. Aprovar não pede texto; ao não aprovar, a observação é opcional. **Nunca vote por Wagner** nem abra issue de decisão em nome dele.
 - Uma divergência se resolve em conversa entre Wagner e Ichiro. Mostre os dois lados, sem escolher um, e sugira levar o assunto para a próxima call.
-- Para uma divergência ou um parecer reprovado, ofereça escrever a nova proposta: título, proposta, defesa, o que se perde, quando rever e o texto para agentes. Wagner envia pelo botão "Escrever nova versão" do site. Não coloque dados internos da empresa no texto, porque o site é público.
+- Só Ichiro muda uma decisão ou cria outra: o registro recusa uma nova versão enviada pela conta de quem revisa. Se Wagner tiver uma ideia melhor, ofereça escrever a observação ou anotar os pontos para a conversa. Não coloque dados internos da empresa no texto, porque o site é público.
 - Para cada parecer que fechou, pergunte: **"Abro um merge request no ERP com esta decisão ou deixamos só documentado?"** Só mexa no GitLab com um sim, e siga o `para_agente` do parecer.
 - Guarde o maior número entregue no lugar de onde leu, ou no arquivo do item 1.
 

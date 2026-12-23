@@ -53,7 +53,7 @@ class Fluxo(unittest.TestCase):
         processar(self.d, [iss(21, "reprovado DEC-02 v1 :: ok, também não", "w")])
         self.assertEqual(self.est("DEC-02"), "reprovado")
         self.assertIn("prefiro 100 / notas", (self.d / "DECISOES.md").read_text("utf-8"))
-        processar(self.d, [iss(3, "titulo: Limite de 60\nproposta: Decidir\nsubstitui: DEC-02\ndefesa: d\nagente: a", "w", "[novo] x")])
+        processar(self.d, [iss(3, "titulo: Limite de 60\nproposta: Decidir\nsubstitui: DEC-02\ndefesa: d\nagente: a", tit="[novo] x")])
         self.assertEqual(self.est("DEC-02"), "aberto")
         r = processar(self.d, [iss(4, "aprovado DEC-02 v1")])
         self.assertIn("versão 2", r[0][1])
@@ -121,6 +121,16 @@ class Fluxo(unittest.TestCase):
     def test_novo_parecer(self):
         processar(self.d, [iss(1, "titulo: T\nproposta: Decidir\ndefesa: d\nagente: a", tit="[novo] T")])
         self.assertEqual(self.est("DEC-11"), "aberto")
+
+    def test_so_quem_decide_muda_a_decisao(self):
+        processar(self.d, [iss(1, "aprovado DEC-02 v1")])
+        novo = "titulo: T\nproposta: Decidir\n{}defesa: d\nagente: a\nparecer: p"
+        r = processar(self.d, [iss(2, novo.format("substitui: DEC-02\n"), "w", "[novo] x"), iss(3, novo.format(""), "w", "[novo] y")])
+        self.assertTrue(all("só Ichiro" in t for _, t in r))
+        c, par, reg = carregar(self.d)
+        self.assertEqual((len(par), len(reg)), (40, 1))
+        processar(self.d, [iss(4, "reprovado DEC-02 v1", "w")])
+        self.assertEqual(self.est("DEC-02"), "divergencia")
 
     def test_marcador_no_motivo_nao_quebra(self):
         processar(self.d, [iss(1, "reprovado DEC-01 v1 :: <!-- registro:fim -->"), iss(2, "aprovado DEC-03 v1")])

@@ -8,11 +8,11 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 
 ## Como uma decisão anda
 
-1. Ichiro decide e explica por quê, e a decisão fica **Em revisão**. Wagner abre a [tela dele](https://ichirofsk.github.io/ERPmanutenc/?para=wagner), que mostra só isso, e marca **Aprovar** ou **Não aprovar**. Aprovar não pede texto. Ao não aprovar o que o outro já aprovou, a observação é opcional; nos outros casos, o motivo é obrigatório.
+1. Ichiro abre o site por [este endereço](https://ichirofsk.github.io/ERPmanutenc/?para=ichiro), que libera os botões de decidir. Ele decide e explica por quê, e a decisão fica **Em revisão**. Wagner abre a [tela dele](https://ichirofsk.github.io/ERPmanutenc/?para=wagner), que mostra só isso, e marca **Aprovar** ou **Não aprovar**. Aprovar não pede texto. Ao não aprovar o que o outro já aprovou, a observação é opcional; nos outros casos, o motivo é obrigatório.
 2. **Enviar pelo GitHub** abre uma issue já preenchida. Você só confirma. A conta que abre a issue prova quem decidiu.
 3. A automação confere a conta, grava em `DECISOES.md`, responde na issue e a fecha.
 4. Se a revisão aprova, a decisão vai para **Aprovadas** e passa a valer. Se não aprova, vai para **Divergências**, e os dois alinham em conversa. O que ninguém decidiu fica em **A decidir**. Com os dois contra, vai para **A refazer** e espera uma nova versão.
-5. Uma nova versão, ou uma decisão nova, entra pelo próprio site e zera os votos daquele parecer.
+5. Só Ichiro muda uma decisão ou cria outra, pelo próprio site. Uma nova versão zera os votos daquele parecer. O registro recusa uma nova versão enviada por outra conta, e o site sem os botões serve só para ler.
 6. A skill de cada um mostra o que mudou e, a cada parecer aprovado pelos dois, pergunta se vira merge request no ERP ou se fica só documentado.
 
 ## Como se sabe quem aprovou
