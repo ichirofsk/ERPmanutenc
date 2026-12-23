@@ -18,7 +18,7 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 - Aguardando voto: 202
 - Em divergência: 0
 - Reprovados pelos dois: 0
-- Analisados, mas precisam da resposta de uma pessoa: 3 (DEC-05, DEC-09, DEC-10)
+- Analisados, mas precisam da resposta de uma pessoa: 2 (DEC-09, DEC-10)
 
 ## Decisões e seus porquês
 
@@ -66,29 +66,14 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter essa proteção. Ela evita que uma nota seja importada ou baixada duas vezes quando a conexão falha no meio do caminho. Não existe hoje outro mecanismo no plano que faça esse papel nessas duas operações. O que se perde: uma simplificação possível, já que continuam duas formas de fazer a mesma consulta. Rever se: surgir um jeito mais simples de dar a mesma proteção. Próximo passo: avaliar, em separado, usar essa proteção só na importação e na baixa. (#4)
 - **Wagner:** ainda não votou.
 
-#### DEC-05: Testar só no navegador que a usuária usa
+#### DEC-05: Testar no tipo de navegador que a usuária usa, e não em quatro diferentes
 
-- **Recomendação:** Decidir (versão 1)
-- **Estado:** aguardando Ichiro e Wagner
-- **Por que esta recomendação:** Aprovar significa trocar, no requisito 7.7, quatro navegadores por um principal. Há uma única usuária, num computador conhecido. Rodar cada teste quatro vezes não encontra problemas que ela vá ter.
-- **O que se perde:** Se ela trocar de navegador, pode aparecer um defeito visual não testado.
-- **Rever se:** a usuária trocar de navegador ou entrarem outras pessoas
-- **Análise dos orquestradores (não é voto):** sugere nao aprovar, confiança media. Defendo não aprovar o parecer como está, mas aceitar a ideia dele com ajustes e condições. O parecer não diz qual é o navegador da usuária e trata o risco como só visual, quando falhas de sessão e segurança entre navegadores podem impedir login, envio de arquivos e gravações. Se a usuária usa Windows e é possível instalar o mesmo navegador numa máquina reserva, vale testar só esse navegador, com uma regra de homologação e uma conferência do ciclo completo de uma nota em outro motor quando houver gatilho. Se ela usa Mac com Safari, ou se não der para instalar o navegador escolhido, vale manter a suíte completa no navegador principal e uma conferência curta nos outros motores a cada mudança. A diferença entre essas duas saídas é pequena e vem de julgamento, não de medição.
-  - A favor: Reduz o custo contínuo de testes para um único desenvolvedor.
-  - A favor: Segue o uso real: uma usuária, num computador conhecido.
-  - A favor: Mantém cobertura sobre os riscos que podem parar o trabalho, através de gatilhos claros.
-  - A favor: Trata Chrome e Edge como um só motor, o que evita teste repetido.
-  - A favor: Pode eliminar o teste manual num Mac, se ninguém usa Mac.
-  - A favor: É fácil voltar atrás: basta reativar navegadores na configuração de testes.
-  - Contra: Depende de uma informação que falta: o sistema e o navegador da usuária.
-  - Contra: Os gatilhos dependem de alguém lembrar, porque não há bloqueio automático na entrega.
-  - Contra: Atualizações automáticas do navegador podem mudar comportamento sem mudança no código.
-  - Contra: Diferenças não previstas em outros navegadores ficam sem cobertura contínua.
-  - Contra: Exige atualizar vários documentos: requisito, caso de teste, tarefa, passo manual e risco aceito.
-  - Contra: O ganho de tempo ainda não foi medido.
-  - Objeção mais forte: Se existe uma regra para instalar sempre o mesmo navegador, não faz sentido testar outros motores a cada mudança. Isso obriga o único desenvolvedor a configurar e manter dois perfis de teste, e a vantagem dessa opção sobre testar um navegador só veio de opinião, não de medição. Resposta: A objeção procede, e por isso a recomendação principal passou a ser um navegador só, com conferência em outro motor apenas sob gatilho. Ela vale só se a usuária usa Windows e se é possível instalar o navegador escolhido numa máquina reserva. Sem essas duas condições, a regra de homologação não se sustenta. Nesse caso, a conferência curta a cada mudança volta a ser a opção mais segura.
-  - Texto alternativo sugerido: Testar no navegador homologado da usuária, com conferência sob gatilho (Decidir). Há uma única usuária num computador conhecido, e rodar a suíte inteira em quatro navegadores pesa para um só desenvolvedor. Mas as diferenças entre navegadores neste projeto são de sessão e segurança, e podem impedir login, upload ou gravações, não só a aparência. Por isso, se a usuária usa Windows e é possível instalar o mesmo navegador numa máquina reserva: homologar o navegador que ela já usa, testar só nele e registrar a regra de instalar esse navegador em troca de máquina, férias ou substituto. Chrome e Edge contam como um só motor. WebKit e a conferência manual no Safari saem juntos. Em outro motor disponível no Windows, conferir o ciclo completo de uma nota (login, upload, gravação e download) só quando houver gatilho e uma vez antes do aceite final. Se a usuária usa Mac com Safari, ou se a instalação não for possível, adotar outra regra: suíte completa no navegador principal e conferência curta do ciclo da nota nos outros motores a cada mudança. Com Safari, manter o WebKit e a conferência manual num Mac real.
-- **Ichiro:** ainda não votou.
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** aguardando Wagner
+- **Por que esta recomendação:** O plano manda repetir todos os testes em quatro navegadores. A única usuária usa o Brave, no Windows, que funciona com a mesma base do Chrome. Os testes automáticos passam a rodar só nessa base. Antes de liberar o sistema, uma pessoa confere no próprio Brave o caminho completo de uma nota.
+- **O que se perde:** Se ela trocar para um navegador de outra base, como Firefox ou Safari, pode aparecer um problema que ninguém testou.
+- **Rever se:** a usuária trocar de navegador ou de computador, entrarem outras pessoas, ou uma regra da empresa exigir testes em vários navegadores
+- **Ichiro aprovou. Por quê:** Decido testar só no tipo de navegador que a usuária usa. Ela é a única pessoa no sistema e usa o Brave, no Windows, que tem a mesma base do Chrome. Repetir cada teste em quatro navegadores daria trabalho sem proteger ninguém. Como o Brave bloqueia alguns recursos por conta própria, o acesso e o envio de arquivos serão conferidos nele antes de liberar o sistema. O que se perde: a garantia de que o sistema funciona igual no Firefox e no Safari. Rever se: ela trocar de navegador ou de computador, ou se entrarem outras pessoas. Próximo passo: incluir a conferência no Brave na lista do que é feito antes de liberar o sistema. (#5)
 - **Wagner:** ainda não votou.
 
 #### DEC-06: Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas
@@ -184,5 +169,7 @@ Horários em UTC.
 | 21 | 2026-12-23 01:30 | DEC-06 | v2 | Ichiro | aprovado | Decido corrigir a lista de tarefas para seguir o mesmo padrão dos outros documentos. São 24 correções de texto. O caminho contrário exigiria mudar cerca de 1.680 trechos dos testes. O que se perde: nada para quem usa o sistema. Rever se: aparecer programa já feito com o padrão antigo. Próximo passo: confirmar com o desenvolvedor que nada foi programado com o padrão antigo. | #4 |
 | 22 | 2026-12-23 01:30 | DEC-08 | v2 | Ichiro | nova versão | Não refazer agora o documento com a lista de tarefas | #4 |
 | 23 | 2026-12-23 01:30 | DEC-08 | v2 | Ichiro | aprovado | Decido não refazer esse documento agora. Ele já foi atualizado em 22/12/2026, e cada nova versão custa tempo. É melhor fechar primeiro estas decisões e atualizar tudo de uma vez. O que se perde: nada na prática. Rever se: surgir um prazo que obrigue a começar a programar antes. Próximo passo: quando as decisões fecharem, conferir o que muda na lista e atualizar uma única vez. | #4 |
+| 24 | 2026-12-23 01:59 | DEC-05 | v2 | Ichiro | nova versão | Testar no tipo de navegador que a usuária usa, e não em quatro diferentes | #5 |
+| 25 | 2026-12-23 01:59 | DEC-05 | v2 | Ichiro | aprovado | Decido testar só no tipo de navegador que a usuária usa. Ela é a única pessoa no sistema e usa o Brave, no Windows, que tem a mesma base do Chrome. Repetir cada teste em quatro navegadores daria trabalho sem proteger ninguém. Como o Brave bloqueia alguns recursos por conta própria, o acesso e o envio de arquivos serão conferidos nele antes de liberar o sistema. O que se perde: a garantia de que o sistema funciona igual no Firefox e no Safari. Rever se: ela trocar de navegador ou de computador, ou se entrarem outras pessoas. Próximo passo: incluir a conferência no Brave na lista do que é feito antes de liberar o sistema. | #5 |
 
 <!-- registro:fim -->
