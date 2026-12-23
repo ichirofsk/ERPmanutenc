@@ -16,8 +16,8 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 ## Situação
 
 - Aprovados pelos dois: 0
-- A decidir: 147
-- Em revisão: 55
+- A decidir: 137
+- Em revisão: 65
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -297,6 +297,26 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela não é uma trilha extra de alarmes, como dizia o pedido de corte. Ela guarda, fora do sistema, o registro de quem grava nos dados de auditoria, notas e clientes. Esse registro é uma das proteções combinadas do plano. A regra geral de manter o nível atual e cortar só o que está repetido não inclui esta tarefa. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem responde pela arquitetura aprovar outra proteção equivalente. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências e testes. (#9)
 - **Wagner:** ainda não revisou.
 
+#### TASK-19: Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Antes de qualquer trabalho na nuvem, é preciso saber se os acessos que já existem funcionam como previsto. A tarefa confere o acesso de emergência com verificação em duas etapas, os acessos do assistente e a conta usada hoje. Ela também anota quando cada chave vence. A tarefa não cria nem muda acessos. Ela só começa quando o registro de decisões liberar a implementação.
+- **Risco de tirar:** Se a estrutura de acessos na nuvem ainda não tiver sido criada, a tarefa para e o trabalho de criação fica para uma decisão separada.
+- **Rever se:** Quando entrar mais gente no projeto ou a conta na nuvem exigir mais separação de acessos.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com o texto refeito. Ela confere se os acessos humanos e do assistente funcionam antes de qualquer trabalho na nuvem. O texto antigo a justificava como se ela cortasse permissões, mas ela só confere. A regra de pronto também deixava de fora parte do que deve ser conferido. A nova versão passa a cobrir tudo, inclusive o prazo da chave do assistente. O que se perde: Nada de proteção. Perde-se só o texto antigo, que descrevia outra tarefa. Rever se: Quando entrar mais gente no projeto ou a conta na nuvem exigir mais separação de acessos. Próximo passo: Confirmar se a estrutura de acessos na nuvem já foi criada, antes de começar a conferência. (#15)
+- **Wagner:** ainda não revisou.
+
+#### TASK-20: Cortar a conferência separada da chave do assistente, já coberta por outras tarefas
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A conferência da chave de acesso do assistente já é feita em duas outras tarefas do plano, e esta não libera nenhum outro trabalho. Por isso ela sai do plano. A conferência do prazo de validade da chave fica na tarefa geral de conferência de acessos. A proteção continua a mesma, com menos trabalho repetido.
+- **O que se perde:** Se uma regra externa exigir essa conferência como tarefa separada, ela terá de voltar ao plano.
+- **Rever se:** Se uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada.
+- **Ichiro aprovou. Por quê:** Decido cortar a tarefa. Ela confere a chave de acesso do assistente, mas duas outras tarefas já conferem o mesmo. Ela não libera nenhum outro trabalho. A regra de pronto dela nem prova o que promete. A única conferência que faltava, o prazo de validade da chave, passa para a tarefa geral de conferência de acessos. Assim cumpro a regra de cortar só o que está repetido, sem perder proteção. O que se perde: Some uma conferência separada da chave do assistente. O conteúdo dela continua coberto por duas outras tarefas. Rever se: uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada. Próximo passo: Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos. (#15)
+- **Wagner:** ainda não revisou.
+
 #### TASK-21: Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação
 
 - **Recomendação:** Manter (versão 2)
@@ -317,6 +337,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a criação de todos os acessos automáticos e dos limites que eles têm. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Nove tarefas usam esses acessos. As três verificações que o parecer mandava desligar seguem ativas e bloqueantes no plano. Esta tarefa fica alinhada com a dos perfis de acesso. O que se perde: Deixo de poupar quatro horas nesta tarefa. Rever se: o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto. Próximo passo: Manter a tarefa e todas as suas ligações como estão no plano, junto com a tarefa dos perfis. (#9)
 - **Wagner:** ainda não revisou.
 
+#### TASK-23: Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com o conteúdo do plano. Ela guarda o registro de como a infraestrutura foi montada, com histórico e sem acesso de fora. Ela continua ligada às tarefas que vêm antes, inclusive a que impede desligar a auditoria. A execução espera o plano fechar, como pedem as decisões gerais de pausa.
+- **Risco de tirar:** Se o registro se perder ou mudar sem controle, fica difícil recriar a infraestrutura. Esperar o plano atrasa o início, mas o sistema ainda não está em uso.
+- **Rever se:** O time crescer, o projeto ganhar mais ambientes, ou DECISOES.md registrar corte aprovado de TASK-24.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas não com o texto atual. Ela guarda o registro de como a infraestrutura foi montada, e o resto depende disso. O texto atual manda soltar a ligação com a tarefa que impede desligar a auditoria, e eu decidi manter essa tarefa. Ele também manda executar logo, quando as decisões gerais mantêm a execução parada até o plano fechar. A nova versão mantém o trabalho, as ligações e a espera. O que se perde: Nada no conteúdo da tarefa. Só se perde a pressa: ela espera o plano fechar e as tarefas que vêm antes. Rever se: o time crescer, se surgirem mais ambientes ou se for aprovado o corte da tarefa das travas de auditoria. Próximo passo: Esperar o plano de implementação e fazer esta tarefa depois da que protege a auditoria. (#15)
+- **Wagner:** ainda não revisou.
+
 #### TASK-24: Manter o teto de permissões das automações do projeto
 
 - **Recomendação:** Manter (versão 2)
@@ -335,6 +365,46 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa 8 horas e pode manter papéis que um projeto pequeno não usa.
 - **Rever se:** Quando houver proposta própria que revise juntas a criação e as permissões dos papéis, com base no que as tarefas dependentes realmente exigem.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O pedido de corte dizia que um papel só de leitura bastava, mas a tarefa citada é a que cria todos os papéis, não um papel de leitura. Esta tarefa dá a esses papéis as permissões de que precisam. Sem ela, os passos que pedem permissão nova ficam parados, e seis tarefas dependem dela. Enxugar os papéis pode fazer sentido, mas numa proposta própria que revise junto a criação deles. O que se perde: Ficam no plano 8 horas de trabalho que o corte economizaria. Rever se: uma proposta própria reduzir os papéis já na criação, mostrando que as tarefas dependentes funcionam com menos. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências. (#10)
+- **Wagner:** ainda não revisou.
+
+#### TASK-26: Manter as travas de acesso do processo automático de publicação como estão no plano
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os papéis de acesso do processo automático de publicação ficam com todas as travas já previstas. Elas limitam de onde e por quanto tempo o acesso pode ser usado. A ligação com a tarefa que impede desligar o registro de auditoria continua.
+- **Risco de tirar:** A tarefa custa 8 horas, e há mais regras de acesso para conferir.
+- **Rever se:** entrar mais gente no projeto, ou surgir proposta que diga qual trava sai e o que a substitui
+- **Ichiro aprovou. Por quê:** Decido manter as travas de acesso do processo automático de publicação como estão no plano. A proposta corta 'condições extras' sem dizer quais. Elas limitam de onde e por quanto tempo o acesso pode ser usado. A proposta também solta a ligação com a tarefa que impede desligar o registro de auditoria, e essa tarefa segue ativa. Com uma pessoa só, uma senha vazada continua sendo um risco real. O que se perde: Deixo de economizar até 4 horas de trabalho nesta tarefa. Rever se: Quando entrar mais gente no projeto, ou surgir proposta que diga exatamente qual trava sai e o que entra no lugar. Próximo passo: Executar a tarefa como está no plano, mantendo a ligação com a tarefa que protege o registro de auditoria. (#15)
+- **Wagner:** ainda não revisou.
+
+#### TASK-27: Manter a trilha de auditoria própria do sistema, como está no plano
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** O sistema mantém sua própria trilha de auditoria, guardada por um ano e protegida contra edição. Ela não depende de trilhas de fora do projeto. A verificação técnica que confere se a trilha registra quem gravou cada dado continua antes desta tarefa.
+- **Risco de tirar:** A tarefa custa 4 horas e há um recurso a mais para manter.
+- **Rever se:** surgir outra trilha que cumpra formalmente todas as exigências, ou o volume crescer muito
+- **Ichiro aprovou. Por quê:** Decido manter a trilha de auditoria própria do sistema, como está no plano. A proposta depende da decisão geral de manter o nível de segurança, mas essa decisão não lista esta tarefa entre os cortes. A ideia de reaproveitar outra trilha já foi analisada e descartada no projeto. A regra pede um registro que nem quem administra consegue editar. Dez tarefas dependem desta. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outra trilha que cumpra formalmente todas as exigências, ou se o volume crescer muito. Próximo passo: Executar a tarefa como está no plano, mantendo antes dela a verificação técnica já prevista. (#15)
+- **Wagner:** ainda não revisou.
+
+#### TASK-28: Manter o canal de alertas de segurança, a chave da auditoria e o alerta de orçamento
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** A tarefa cria três coisas: o canal que recebe alertas graves de segurança, a chave que protege os registros de auditoria e o alerta de orçamento mensal. Os alertas graves são poucos e só tocam em caso sério. A tarefa fica na fase em que já está, antes das tarefas que dependem dela.
+- **Risco de tirar:** A tarefa custa 4 horas e há um canal de alertas a mais para cuidar.
+- **Rever se:** os alertas de segurança gerarem ruído frequente, ou surgir proposta de canal único criado nesta mesma fase
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira: o canal de alertas de segurança, a chave que protege a auditoria e o alerta de orçamento. Ao manter só o orçamento, a proposta apaga sem avisar a chave da auditoria e deixa sem destino alertas graves, que só tocam em caso sério. Ela também faz esta tarefa esperar outra que vem duas fases depois, o que trava o plano. Cinco tarefas dependem desta. O que se perde: Deixo de economizar até 3 horas nesta tarefa. Rever se: os alertas de segurança gerarem ruído frequente, ou se surgir proposta de canal único criado nesta mesma fase. Próximo passo: Executar a tarefa como está no plano, com canal de segurança, chave da auditoria e alerta de orçamento. (#15)
+- **Wagner:** ainda não revisou.
+
+#### TASK-29: Manter os registros de segurança com cópia protegida contra apagamento por um ano
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os registros de segurança ficam guardados por um ano, com uma cópia que não pode ser apagada antes do prazo. Isso cumpre a regra de registros que não podem ser alterados. As outras tarefas continuam usando o local de guarda criado aqui.
+- **Risco de tirar:** A tarefa custa 4 horas e há mais peças para montar e manter.
+- **Rever se:** houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros
+- **Ichiro aprovou. Por quê:** Decido manter a cópia dos registros de segurança que ninguém consegue apagar antes do prazo. As regras do projeto pedem registro que não pode ser alterado, guardado por um ano. A proposta depende da decisão geral de manter o nível de segurança, que não liberou este corte. O argumento dela fala de alarmes e não trata do risco de alguém com acesso indevido apagar as provas. Cinco tarefas usam o local de guarda criado aqui. O que se perde: Deixo de economizar 3 horas nesta tarefa. Rever se: houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros. Próximo passo: Executar a tarefa como está no plano, com a cópia protegida contra apagamento. (#15)
 - **Wagner:** ainda não revisou.
 
 #### TASK-30: Manter os dois avisos de segurança da conta no próprio projeto
@@ -377,6 +447,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a proteção atual da porta de entrada do sistema na internet. A proposta troca essa proteção por outra 'mais simples', mas o desenho dela não foi apresentado. Opções simples já foram analisadas e descartadas no projeto. A decisão geral de manter o nível de segurança não liberou esta mudança. A troca ainda exigiria mexer na outra ponta da ligação e em seis tarefas que dependem desta. O que se perde: Deixo de economizar 4 horas nesta tarefa. Rever se: houver tentativa de acesso fora do normal, mais usuários, ou proposta com desenho completo de uma proteção equivalente. Próximo passo: Executar a tarefa como está no plano, junto com a outra ponta da ligação já prevista. (#14)
 - **Wagner:** ainda não revisou.
 
+#### TASK-34: Manter as chaves próprias de proteção previstas no plano
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** As chaves próprias ficam como estão no plano, com troca anual. O nível de segurança mantido pede chave própria para registros e auditoria, e o arquiteto confirmou essas chaves. Outras tarefas dependem delas.
+- **Risco de tirar:** Mais chaves para cuidar e um pouco mais de trabalho na montagem.
+- **Rever se:** Uma exceção às regras de segurança ser aprovada e registrada, ou uma auditoria pedir outra organização das chaves.
+- **Ichiro aprovou. Por quê:** Decido manter as chaves próprias de proteção como estão no plano. A decisão geral sobre segurança manteve o nível atual e deixou esta tarefa fora dos cortes. As regras desse nível pedem chave própria para os registros e para a auditoria, e o arquiteto confirmou essas chaves. O parecer cita uma chave que não existe na tarefa. E a economia de horas não foi conferida. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma exceção às regras de segurança for aprovada e registrada, ou se uma auditoria pedir outra forma de organizar as chaves. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#15)
+- **Wagner:** ainda não revisou.
+
 #### TASK-175: Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes
 
 - **Recomendação:** Manter (versão 2)
@@ -385,6 +465,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Mais estrutura para montar e cuidar no início.
 - **Rever se:** O banco ou o volume de notas mudarem, ou um novo desenho aprovado mostrar outro lugar seguro para esses dados.
 - **Ichiro aprovou. Por quê:** Decido manter as oito tabelas do banco. Três das que o parecer corta guardam coisas centrais: a proteção contra lançar a mesma nota duas vezes, a trava usada na manutenção e o cadastro de clientes. Nenhum documento diz para onde isso iria. O próprio texto do parecer defende manter essa proteção. E a decisão que ele cita como condição trata de outro assunto. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: o banco ou o volume de notas mudarem, ou se um novo desenho mostrar outro lugar seguro para esses dados. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#14)
+- **Wagner:** ainda não revisou.
+
+#### TASK-37: Manter os seis espaços de guarda de arquivos, todos privados e protegidos
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Os seis espaços de guarda de arquivos ficam como estão no plano, todos privados e protegidos. Eles guardam os documentos das notas, os pacotes do programa, a base da estrutura, o histórico de auditoria e os registros de segurança.
+- **Risco de tirar:** Mais espaços para configurar no início.
+- **Rever se:** Uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário.
+- **Ichiro aprovou. Por quê:** Decido manter os seis espaços de guarda de arquivos previstos no plano. O parecer deixaria só dois. Os outros quatro guardam o histórico de auditoria, os registros de segurança e a base da própria estrutura. Nenhum documento diz para onde iriam. A decisão geral de segurança não liberou este corte. E o texto do parecer foi copiado de outra tarefa, sem falar do risco real. O que se perde: Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#15)
 - **Wagner:** ainda não revisou.
 
 #### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
@@ -567,6 +657,16 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa é essencial: impede notas repetidas e grava cada mudança inteira de uma vez, sem meio-termo. Mas o parecer escreve 'garante duplicidade', o contrário do que quer dizer. E manda seguir a ficha atual, que ainda não traz o limite de 49 notas por envio já decidido. Executar assim daria retrabalho certo. O que se perde: Nenhuma proteção. Perde-se só a chance de começar já, antes de corrigir a ficha da tarefa. Rever se: o tipo de banco mudar, se o volume de notas crescer muito ou se o limite de notas por envio for revisto. Próximo passo: Atualizar a ficha com o limite de 49 notas e a proteção contra envio repetido, no plano de implementação. (#14)
 - **Wagner:** ainda não revisou.
 
+#### TASK-194: Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** em revisão (Wagner)
+- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas. Ela registra quem fez cada mudança, na mesma gravação da mudança, e guarda o histórico. Também mantém a operação interna que disfarça dados pessoais. O cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo dependem dessa operação. Sem trilha confiável, ninguém consegue provar o que aconteceu com uma nota.
+- **Risco de tirar:** Sem a trilha, mudanças ficariam sem registro de autor. Sem a operação interna, três rotinas parariam ou exigiriam abrir acesso ao segredo.
+- **Rever se:** surgir um substituto aprovado para a operação interna nas três rotinas que dependem dela, ou o tipo de banco mudar
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A trilha que registra quem mudou o quê é central e fica. Mas o parecer manda cortar a operação interna que disfarça dados pessoais. Três rotinas dependem dela: o cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo. Não achei aval do responsável pelos dados para esse corte. E o texto se contradiz. O que se perde: Perde-se a economia, ainda sem tamanho conhecido, que viria de cortar a operação interna de disfarce de dados. Rever se: surgir uma forma aprovada de substituir essa operação nas três rotinas que dependem dela, ou se o tipo de banco mudar. Próximo passo: Corrigir a ficha no plano de implementação, mantendo a operação interna, e executar depois. (#15)
+- **Wagner:** ainda não revisou.
+
 #### TASK-186: Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto
 
 - **Recomendação:** Manter (versão 2)
@@ -714,5 +814,25 @@ Horários em UTC.
 | 117 | 2026-12-23 06:14 | TASK-186 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria. O que se perde: Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas. Rever se: a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado. Próximo passo: Incluir na ficha do login o teste da consulta de senhas vazadas. | #14 |
 | 118 | 2026-12-23 06:14 | TASK-187 | v2 | Ichiro | nova versão | Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio | #14 |
 | 119 | 2026-12-23 06:14 | TASK-187 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. | #14 |
+| 120 | 2026-12-23 06:14 | TASK-19 | v2 | Ichiro | nova versão | Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem | #15 |
+| 121 | 2026-12-23 06:14 | TASK-19 | v2 | Ichiro | aprovado | Decido manter a tarefa, mas com o texto refeito. Ela confere se os acessos humanos e do assistente funcionam antes de qualquer trabalho na nuvem. O texto antigo a justificava como se ela cortasse permissões, mas ela só confere. A regra de pronto também deixava de fora parte do que deve ser conferido. A nova versão passa a cobrir tudo, inclusive o prazo da chave do assistente. O que se perde: Nada de proteção. Perde-se só o texto antigo, que descrevia outra tarefa. Rever se: Quando entrar mais gente no projeto ou a conta na nuvem exigir mais separação de acessos. Próximo passo: Confirmar se a estrutura de acessos na nuvem já foi criada, antes de começar a conferência. | #15 |
+| 122 | 2026-12-23 06:14 | TASK-194 | v2 | Ichiro | nova versão | Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados | #15 |
+| 123 | 2026-12-23 06:14 | TASK-194 | v2 | Ichiro | aprovado | Decido manter a tarefa, com o texto corrigido. A trilha que registra quem mudou o quê é central e fica. Mas o parecer manda cortar a operação interna que disfarça dados pessoais. Três rotinas dependem dela: o cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo. Não achei aval do responsável pelos dados para esse corte. E o texto se contradiz. O que se perde: Perde-se a economia, ainda sem tamanho conhecido, que viria de cortar a operação interna de disfarce de dados. Rever se: surgir uma forma aprovada de substituir essa operação nas três rotinas que dependem dela, ou se o tipo de banco mudar. Próximo passo: Corrigir a ficha no plano de implementação, mantendo a operação interna, e executar depois. | #15 |
+| 124 | 2026-12-23 06:14 | TASK-20 | v2 | Ichiro | nova versão | Cortar a conferência separada da chave do assistente, já coberta por outras tarefas | #15 |
+| 125 | 2026-12-23 06:14 | TASK-20 | v2 | Ichiro | aprovado | Decido cortar a tarefa. Ela confere a chave de acesso do assistente, mas duas outras tarefas já conferem o mesmo. Ela não libera nenhum outro trabalho. A regra de pronto dela nem prova o que promete. A única conferência que faltava, o prazo de validade da chave, passa para a tarefa geral de conferência de acessos. Assim cumpro a regra de cortar só o que está repetido, sem perder proteção. O que se perde: Some uma conferência separada da chave do assistente. O conteúdo dela continua coberto por duas outras tarefas. Rever se: uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada. Próximo passo: Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos. | #15 |
+| 126 | 2026-12-23 06:14 | TASK-23 | v2 | Ichiro | nova versão | Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado | #15 |
+| 127 | 2026-12-23 06:14 | TASK-23 | v2 | Ichiro | aprovado | Decido manter a tarefa, mas não com o texto atual. Ela guarda o registro de como a infraestrutura foi montada, e o resto depende disso. O texto atual manda soltar a ligação com a tarefa que impede desligar a auditoria, e eu decidi manter essa tarefa. Ele também manda executar logo, quando as decisões gerais mantêm a execução parada até o plano fechar. A nova versão mantém o trabalho, as ligações e a espera. O que se perde: Nada no conteúdo da tarefa. Só se perde a pressa: ela espera o plano fechar e as tarefas que vêm antes. Rever se: o time crescer, se surgirem mais ambientes ou se for aprovado o corte da tarefa das travas de auditoria. Próximo passo: Esperar o plano de implementação e fazer esta tarefa depois da que protege a auditoria. | #15 |
+| 128 | 2026-12-23 06:14 | TASK-26 | v2 | Ichiro | nova versão | Manter as travas de acesso do processo automático de publicação como estão no plano | #15 |
+| 129 | 2026-12-23 06:14 | TASK-26 | v2 | Ichiro | aprovado | Decido manter as travas de acesso do processo automático de publicação como estão no plano. A proposta corta 'condições extras' sem dizer quais. Elas limitam de onde e por quanto tempo o acesso pode ser usado. A proposta também solta a ligação com a tarefa que impede desligar o registro de auditoria, e essa tarefa segue ativa. Com uma pessoa só, uma senha vazada continua sendo um risco real. O que se perde: Deixo de economizar até 4 horas de trabalho nesta tarefa. Rever se: Quando entrar mais gente no projeto, ou surgir proposta que diga exatamente qual trava sai e o que entra no lugar. Próximo passo: Executar a tarefa como está no plano, mantendo a ligação com a tarefa que protege o registro de auditoria. | #15 |
+| 130 | 2026-12-23 06:14 | TASK-27 | v2 | Ichiro | nova versão | Manter a trilha de auditoria própria do sistema, como está no plano | #15 |
+| 131 | 2026-12-23 06:14 | TASK-27 | v2 | Ichiro | aprovado | Decido manter a trilha de auditoria própria do sistema, como está no plano. A proposta depende da decisão geral de manter o nível de segurança, mas essa decisão não lista esta tarefa entre os cortes. A ideia de reaproveitar outra trilha já foi analisada e descartada no projeto. A regra pede um registro que nem quem administra consegue editar. Dez tarefas dependem desta. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outra trilha que cumpra formalmente todas as exigências, ou se o volume crescer muito. Próximo passo: Executar a tarefa como está no plano, mantendo antes dela a verificação técnica já prevista. | #15 |
+| 132 | 2026-12-23 06:14 | TASK-28 | v2 | Ichiro | nova versão | Manter o canal de alertas de segurança, a chave da auditoria e o alerta de orçamento | #15 |
+| 133 | 2026-12-23 06:14 | TASK-28 | v2 | Ichiro | aprovado | Decido manter a tarefa inteira: o canal de alertas de segurança, a chave que protege a auditoria e o alerta de orçamento. Ao manter só o orçamento, a proposta apaga sem avisar a chave da auditoria e deixa sem destino alertas graves, que só tocam em caso sério. Ela também faz esta tarefa esperar outra que vem duas fases depois, o que trava o plano. Cinco tarefas dependem desta. O que se perde: Deixo de economizar até 3 horas nesta tarefa. Rever se: os alertas de segurança gerarem ruído frequente, ou se surgir proposta de canal único criado nesta mesma fase. Próximo passo: Executar a tarefa como está no plano, com canal de segurança, chave da auditoria e alerta de orçamento. | #15 |
+| 134 | 2026-12-23 06:14 | TASK-29 | v2 | Ichiro | nova versão | Manter os registros de segurança com cópia protegida contra apagamento por um ano | #15 |
+| 135 | 2026-12-23 06:14 | TASK-29 | v2 | Ichiro | aprovado | Decido manter a cópia dos registros de segurança que ninguém consegue apagar antes do prazo. As regras do projeto pedem registro que não pode ser alterado, guardado por um ano. A proposta depende da decisão geral de manter o nível de segurança, que não liberou este corte. O argumento dela fala de alarmes e não trata do risco de alguém com acesso indevido apagar as provas. Cinco tarefas usam o local de guarda criado aqui. O que se perde: Deixo de economizar 3 horas nesta tarefa. Rever se: houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros. Próximo passo: Executar a tarefa como está no plano, com a cópia protegida contra apagamento. | #15 |
+| 136 | 2026-12-23 06:14 | TASK-34 | v2 | Ichiro | nova versão | Manter as chaves próprias de proteção previstas no plano | #15 |
+| 137 | 2026-12-23 06:14 | TASK-34 | v2 | Ichiro | aprovado | Decido manter as chaves próprias de proteção como estão no plano. A decisão geral sobre segurança manteve o nível atual e deixou esta tarefa fora dos cortes. As regras desse nível pedem chave própria para os registros e para a auditoria, e o arquiteto confirmou essas chaves. O parecer cita uma chave que não existe na tarefa. E a economia de horas não foi conferida. O que se perde: Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma exceção às regras de segurança for aprovada e registrada, ou se uma auditoria pedir outra forma de organizar as chaves. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #15 |
+| 138 | 2026-12-23 06:14 | TASK-37 | v2 | Ichiro | nova versão | Manter os seis espaços de guarda de arquivos, todos privados e protegidos | #15 |
+| 139 | 2026-12-23 06:14 | TASK-37 | v2 | Ichiro | aprovado | Decido manter os seis espaços de guarda de arquivos previstos no plano. O parecer deixaria só dois. Os outros quatro guardam o histórico de auditoria, os registros de segurança e a base da própria estrutura. Nenhum documento diz para onde iriam. A decisão geral de segurança não liberou este corte. E o texto do parecer foi copiado de outra tarefa, sem falar do risco real. O que se perde: Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. | #15 |
 
 <!-- registro:fim -->
