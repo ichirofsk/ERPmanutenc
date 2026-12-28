@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 3
+- Aprovados pelos dois: 10
 - A decidir: 0
-- Em revisão: 199
+- Em revisão: 192
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -58,79 +58,79 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter as rotinas de limpeza e adiar só duas. Antes eu mantive todas porque não sabia a idade das notas antigas. Conferindo as regras, vi que essas duas não dependem da data da nota. Elas contam 5 anos a partir de datas do próprio sistema, então não teriam nada para fazer até lá. Mantenho as de cliente, porque alguém pode pedir seus dados desde o primeiro dia. O que se perde: Ter as duas rotinas prontas desde o início. Ninguém deixa de ser atendido. Rever se: O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber contas ou registros com data anterior ao lançamento. Próximo passo: Pedir o aceite do encarregado de dados por escrito. (#41)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#44)
 
-### Em revisão
-
-Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
 #### DEC-04: Manter a proteção contra registro em dobro e as duas formas de consulta
 
 - **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Quando a internet cai no meio de uma importação ou de uma baixa, o sistema precisa saber se deve continuar ou recomeçar, sem gravar nada em dobro. A proteção que faz isso continua no plano, e as duas formas de consultar notas também.
 - **Risco de tirar:** Um pouco mais de trabalho para manter duas formas de fazer a mesma consulta.
 - **Rever se:** surgir um jeito mais simples de dar a mesma proteção
 - **Ichiro aprovou. Por quê:** Decido manter essa proteção. Ela evita que uma nota seja importada ou baixada duas vezes quando a conexão falha no meio do caminho. Não existe hoje outro mecanismo no plano que faça esse papel nessas duas operações. O que se perde: uma simplificação possível, já que continuam duas formas de fazer a mesma consulta. Rever se: surgir um jeito mais simples de dar a mesma proteção. Próximo passo: avaliar, em separado, usar essa proteção só na importação e na baixa. (#4)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
 #### DEC-05: Testar no tipo de navegador que a usuária usa, e não em quatro diferentes
 
 - **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** O plano manda repetir todos os testes em quatro navegadores. A única usuária usa o Brave, no Windows, que funciona com a mesma base do Chrome. Os testes automáticos passam a rodar só nessa base. Antes de liberar o sistema, uma pessoa confere no próprio Brave o caminho completo de uma nota.
 - **O que se perde:** Se ela trocar para um navegador de outra base, como Firefox ou Safari, pode aparecer um problema que ninguém testou.
 - **Rever se:** a usuária trocar de navegador ou de computador, entrarem outras pessoas, ou uma regra da empresa exigir testes em vários navegadores
 - **Ichiro aprovou. Por quê:** Decido testar só no tipo de navegador que a usuária usa. Ela é a única pessoa no sistema e usa o Brave, no Windows, que tem a mesma base do Chrome. Repetir cada teste em quatro navegadores daria trabalho sem proteger ninguém. Como o Brave bloqueia alguns recursos por conta própria, o acesso e o envio de arquivos serão conferidos nele antes de liberar o sistema. O que se perde: a garantia de que o sistema funciona igual no Firefox e no Safari. Rever se: ela trocar de navegador ou de computador, ou se entrarem outras pessoas. Próximo passo: incluir a conferência no Brave na lista do que é feito antes de liberar o sistema. (#5)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
 #### DEC-06: Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas
 
 - **Recomendação:** Decidir (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Os documentos técnicos usam um padrão para os endereços internos do sistema, mas a lista de tarefas ainda traz o padrão antigo em 24 lugares. Corrigir a lista evita que a tela e os testes falhem depois.
 - **O que se perde:** Nada para quem usa o sistema. É uma correção de texto.
 - **Rever se:** aparecer programa já feito com o padrão antigo, ou se outro sistema passar a se conectar a este
 - **Ichiro aprovou. Por quê:** Decido corrigir a lista de tarefas para seguir o mesmo padrão dos outros documentos. São 24 correções de texto. O caminho contrário exigiria mudar cerca de 1.680 trechos dos testes. O que se perde: nada para quem usa o sistema. Rever se: aparecer programa já feito com o padrão antigo. Próximo passo: confirmar com o desenvolvedor que nada foi programado com o padrão antigo. (#4)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
 #### DEC-07: Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas
 
 - **Recomendação:** Decidir (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** O requisito do produto pede o banco em rede privada, e a arquitetura escolheu um serviço sem ela, para evitar custo fixo. Mantenho a arquitetura. O requisito continua escrito, com a exceção registrada ao lado, em vez de fingir que foi cumprido. Em troca, as tabelas passam a usar uma chave de proteção própria do sistema antes de ele entrar no ar. A lista de tarefas e um dos testes já pedem essa chave; falta alinhar os documentos de arquitetura.
 - **O que se perde:** O banco continua sem isolamento de rede. A proteção depende das permissões de acesso e da chave. O custo e as horas da chave ainda não foram medidos.
 - **Rever se:** o banco mudar, entrar a emissão de notas, ou a rede privada se mostrar barata
 - **Ichiro aprovou. Por quê:** Decido manter o banco sem rede privada e registrar isso no requisito do produto como exceção. A rede privada traria custo fixo para um sistema de uma usuária e cerca de 110 notas por mês. Mas só escrever a exceção não protege nada. Por isso, antes de o sistema entrar no ar, as tabelas passam a usar uma chave de proteção própria, com uso liberado só para quem precisa dos dados. O que se perde: O banco fica sem isolamento de rede, e a chave traz uma peça a mais para cuidar. Rever se: o banco mudar, se entrar a emissão de notas, ou se a rede privada se mostrar barata. Próximo passo: Pedir o aceite de quem responde pelos dados e pela arquitetura, e medir o custo da chave. (#36)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
 #### DEC-08: Não refazer agora o documento com a lista de tarefas
 
 - **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** A lista de tarefas já foi atualizada em 22/12/2026. Refazer agora seria repetir trabalho. Quando estas decisões fecharem, ela é conferida e, se algo mudar, é refeita uma única vez.
 - **Risco de tirar:** Nada na prática. A lista atual ainda pode mudar conforme estas decisões.
 - **Rever se:** surgir um prazo que obrigue a começar a programar antes de fechar as decisões
 - **Ichiro aprovou. Por quê:** Decido não refazer esse documento agora. Ele já foi atualizado em 22/12/2026, e cada nova versão custa tempo. É melhor fechar primeiro estas decisões e atualizar tudo de uma vez. O que se perde: nada na prática. Rever se: surgir um prazo que obrigue a começar a programar antes. Próximo passo: quando as decisões fecharem, conferir o que muda na lista e atualizar uma única vez. (#4)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
 #### DEC-09: Não refazer os documentos do planejamento até as decisões fecharem e o plano estar pronto
 
 - **Recomendação:** Decidir (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Os documentos do planejamento são os requisitos, a arquitetura, os casos de teste e a lista de tarefas. Refazer esses textos agora seria escrever em cima de decisões que ainda podem mudar. Eles ficam como estão até as decisões fecharem e o plano de implementação ficar pronto. Correções pequenas continuam liberadas.
 - **O que se perde:** Por um tempo, os documentos do planejamento não mostram o que já foi decidido. Até lá, vale o que está em DECISOES.md.
 - **Rever se:** surgir um prazo que obrigue a atualizar algum documento antes
 - **Ichiro aprovou. Por quê:** Decido não refazer os documentos do planejamento por enquanto. A última grande mudança levou a lista de 160 para 192 tarefas, e refazer tudo antes de fechar as decisões repetiria esse trabalho. A espera termina quando as decisões estiverem fechadas e o plano de implementação estiver pronto. O que se perde: por um tempo, os documentos ficam desatualizados em relação às decisões. Rever se: surgir um prazo que obrigue a atualizar algum documento antes. Próximo passo: fechar as decisões que ainda estão abertas. (#6)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
 #### DEC-10: Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema
 
 - **Recomendação:** Decidir (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Todas as decisões ficam num único arquivo, atualizado a cada voto. Quando elas fecharem, Ichiro monta a partir dele o plano de implementação: a ordem dos passos, o que depende do quê, as horas e como conferir cada passo. Só depois o sistema começa a mudar. Isso substitui a ideia de levar tudo de uma vez, num pacote só.
 - **O que se perde:** A implementação começa um pouco depois, porque o plano vem antes.
 - **Rever se:** for preciso começar alguma parte antes de todas as decisões fecharem
 - **Ichiro aprovou. Por quê:** Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões. O que se perde: um começo mais rápido, porque o plano vem antes da implementação. Rever se: for preciso começar alguma parte antes de todas as decisões fecharem. Próximo passo: fechar as decisões e, em seguida, montar o plano. (#6)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
+
+### Em revisão
+
+Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-161: Verificar antes só as regras do lugar onde os PDFs ficam guardados
 
@@ -2662,5 +2662,12 @@ Horários em UTC.
 | 496 | 2026-12-23 20:21 | DEC-01 | v2 | Wagner | aprovado | - | #42 |
 | 497 | 2026-12-28 19:57 | DEC-02 | v3 | Wagner | aprovado | - | #43 |
 | 498 | 2026-12-28 20:00 | DEC-03 | v3 | Wagner | aprovado | - | #44 |
+| 499 | 2026-12-28 20:06 | DEC-04 | v2 | Wagner | aprovado | - | #45 |
+| 500 | 2026-12-28 20:06 | DEC-05 | v2 | Wagner | aprovado | - | #45 |
+| 501 | 2026-12-28 20:06 | DEC-06 | v2 | Wagner | aprovado | - | #45 |
+| 502 | 2026-12-28 20:06 | DEC-07 | v2 | Wagner | aprovado | - | #45 |
+| 503 | 2026-12-28 20:06 | DEC-08 | v2 | Wagner | aprovado | - | #45 |
+| 504 | 2026-12-28 20:06 | DEC-09 | v2 | Wagner | aprovado | - | #45 |
+| 505 | 2026-12-28 20:06 | DEC-10 | v2 | Wagner | aprovado | - | #45 |
 
 <!-- registro:fim -->

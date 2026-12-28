@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 498 (2026-12-28 20:00 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 505 (2026-12-28 20:06 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 3 de 202 decisões já valem. 199 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 10 de 202 decisões já valem. 192 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 199 decisões ainda não valem.
+- **Revisão:** 192 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (3)
+## Parte 1: Decisões que valem (10)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -46,6 +46,13 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | DEC-01 | **Manter.** Manter o nível de segurança atual e cortar só o que está repetido | - | - |
 | DEC-02 | **Simplificar.** Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada | - | - |
 | DEC-03 | **Adiar.** Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos | - | - |
+| DEC-04 | **Manter.** Manter a proteção contra registro em dobro e as duas formas de consulta | - | - |
+| DEC-05 | **Simplificar.** Testar no tipo de navegador que a usuária usa, e não em quatro diferentes | - | - |
+| DEC-06 | **Nova regra.** Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas | - | - |
+| DEC-07 | **Nova regra.** Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas | - | DEC-01 |
+| DEC-08 | **Manter.** Não refazer agora o documento com a lista de tarefas | - | - |
+| DEC-09 | **Nova regra.** Não refazer os documentos do planejamento até as decisões fecharem e o plano estar pronto | - | - |
+| DEC-10 | **Nova regra.** Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema | - | - |
 
 ### Decisões gerais
 
@@ -84,8 +91,87 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Exige aceite por escrito** (regra 7).
 - **Aprovação:** Ichiro aprovou (#41); Wagner aprovou (#44).
 
+#### DEC-04: Manter a proteção contra registro em dobro e as duas formas de consulta
 
-## Parte 2: Decisões que ainda não valem (199)
+**Manter**, versão 2.
+
+- **Justificativa:** Decido manter essa proteção. Ela evita que uma nota seja importada ou baixada duas vezes quando a conexão falha no meio do caminho. Não existe hoje outro mecanismo no plano que faça esse papel nessas duas operações.
+- **O que se perde:** uma simplificação possível, já que continuam duas formas de fazer a mesma consulta.
+- **Rever se:** surgir um jeito mais simples de dar a mesma proteção.
+- **Próximo passo:** avaliar, em separado, usar essa proteção só na importação e na baixa.
+- **Instruções:** Se fechada: não remova Idempotency-Key nem a tabela de idempotência, e mantenha as duas rotas de consulta de notas. Não altere contrato, coleção de testes nem cliente da tela por causa desta decisão. Restringir a chave à importação e à baixa em lote exige um parecer próprio.
+- **Aprovação:** Ichiro aprovou (#4); Wagner aprovou (#45).
+
+#### DEC-05: Testar no tipo de navegador que a usuária usa, e não em quatro diferentes
+
+**Simplificar**, versão 2.
+
+- **Justificativa:** Decido testar só no tipo de navegador que a usuária usa. Ela é a única pessoa no sistema e usa o Brave, no Windows, que tem a mesma base do Chrome. Repetir cada teste em quatro navegadores daria trabalho sem proteger ninguém. Como o Brave bloqueia alguns recursos por conta própria, o acesso e o envio de arquivos serão conferidos nele antes de liberar o sistema.
+- **O que se perde:** a garantia de que o sistema funciona igual no Firefox e no Safari.
+- **Rever se:** ela trocar de navegador ou de computador, ou se entrarem outras pessoas.
+- **Próximo passo:** incluir a conferência no Brave na lista do que é feito antes de liberar o sistema.
+- **Instruções:** Se fechada: ajuste o requisito 7.7 do PRD para o Brave no Windows, em desktop a partir de 1280 px. Na TASK-137, configure o Playwright só com Chromium; o Brave não é um navegador oficial do Playwright. Retire msedge, firefox e webkit do TC-636 e a conferência manual no Safari (T39), e atualize o risco residual ligado a ela. Crie uma conferência manual no Brave real, com os escudos no padrão, antes da liberação do uso e quando mudar sessão, cookies, política de conteúdo, envio ou download: login, envio de PDF, gravação e download. Antes de editar, confira se algum padrão do projeto exige vários navegadores; se exigir, pare e avise os decisores.
+- **Aprovação:** Ichiro aprovou (#5); Wagner aprovou (#45).
+
+#### DEC-06: Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas
+
+**Nova regra**, versão 2.
+
+- **Justificativa:** Decido corrigir a lista de tarefas para seguir o mesmo padrão dos outros documentos. São 24 correções de texto. O caminho contrário exigiria mudar cerca de 1.680 trechos dos testes.
+- **O que se perde:** nada para quem usa o sistema.
+- **Rever se:** aparecer programa já feito com o padrão antigo.
+- **Próximo passo:** confirmar com o desenvolvedor que nada foi programado com o padrão antigo.
+- **Instruções:** Se fechada: (1) Confirme com quem decidiu se há código da etapa 10 em outro repositório ou branch. Se houver e ele usar o caminho antigo, inclua no escopo. (2) Em docs/specs/09-task-breakdown/draft_task_backlog.md, troque /api/notas por /api/v1/notas (20 trechos) e /api/regras-vencimento por /api/v1/regras-vencimento (4 trechos, TASK-97). Não mexa em /api/auth/*. (3) Em docs/specs/07-api-specs/draft_api_contracts.md, tire 'decisão proposta' da linha 'Nomenclatura dos recursos' e marque como resolvida a questão do §8 sobre /api/auth/*. (4) Não edite à mão output_*.md nem rastreabilidade.*. Gere de novo com o script de consolidação das etapas 09 e 07, rodando antes em modo de simulação, e depois com o script de rastreabilidade. Confira que o diff só muda rotas e a questão fechada. Se for preciso reabrir etapas com custo alto, pare e use o plano B: só a edição dos rascunhos e um aviso à implementação de que valem as etapas 07 e 08. (5) Pronto quando uma busca no repositório inteiro por /api/ que não comece com /api/v1/ nem /api/auth/ só retornar as exceções conhecidas: /api/v4, /api/v2/, /api/rota-inexistente e /api/health. A divergência de health fica para um parecer separado.
+- **Aprovação:** Ichiro aprovou (#4); Wagner aprovou (#45).
+
+#### DEC-07: Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas
+
+**Nova regra**, versão 2.
+
+- **Justificativa:** Decido manter o banco sem rede privada e registrar isso no requisito do produto como exceção. A rede privada traria custo fixo para um sistema de uma usuária e cerca de 110 notas por mês. Mas só escrever a exceção não protege nada. Por isso, antes de o sistema entrar no ar, as tabelas passam a usar uma chave de proteção própria, com uso liberado só para quem precisa dos dados.
+- **O que se perde:** O banco fica sem isolamento de rede, e a chave traz uma peça a mais para cuidar.
+- **Rever se:** o banco mudar, se entrar a emissão de notas, ou se a rede privada se mostrar barata.
+- **Próximo passo:** Pedir o aceite de quem responde pelos dados e pela arquitetura, e medir o custo da chave.
+- **Instruções:** Só execute se DEC-07 estiver fechada e se quem responde pelos dados e pela arquitetura tiver aceitado a exceção no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Siga o plano de implementação da DEC-10. No PRD, seção 7.2.2, mantenha a linha "Rede" e registre logo abaixo a exceção: banco sem rede privada, com acesso só por identidade, permissão mínima, criptografia em trânsito e chave própria nas tabelas. Gere de novo output e handoff da etapa 01. A TASK-175 e o TC-621 já pedem chave própria: alinhe a eles os documentos das etapas 04, 05 e 06 que dizem outra coisa. A regra da chave só libera o uso às funções e aos papéis que precisam dos dados. Confira também TASK-34, TASK-218 e TASK-224, porque a cópia de segurança e a restauração dependem da chave. Meça custo e horas antes de executar e avise os decisores se passar de 4 horas. A saída para a internet não entra aqui: segue a TASK-245. Pronto quando PRD, arquitetura, tarefas e testes dizem o mesmo, e o TC-621 passa antes da liberação do uso.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#36); Wagner aprovou (#45).
+
+#### DEC-08: Não refazer agora o documento com a lista de tarefas
+
+**Manter**, versão 2.
+
+- **Justificativa:** Decido não refazer esse documento agora. Ele já foi atualizado em 22/12/2026, e cada nova versão custa tempo. É melhor fechar primeiro estas decisões e atualizar tudo de uma vez.
+- **O que se perde:** nada na prática.
+- **Rever se:** surgir um prazo que obrigue a começar a programar antes.
+- **Próximo passo:** quando as decisões fecharem, conferir o que muda na lista e atualizar uma única vez.
+- **Instruções:** Se fechada: não gere de novo o consolidado da etapa 09 enquanto houver parecer aberto, e não crie handoff para ela, porque a etapa não tem esse entregável. Quando todos os pareceres fecharem, confira o que cada um muda no backlog. Se algo mudar, edite os rascunhos, valide e rode a consolidação uma vez.
+- **Aprovação:** Ichiro aprovou (#4); Wagner aprovou (#45).
+
+#### DEC-09: Não refazer os documentos do planejamento até as decisões fecharem e o plano estar pronto
+
+**Nova regra**, versão 2.
+
+- **Justificativa:** Decido não refazer os documentos do planejamento por enquanto. A última grande mudança levou a lista de 160 para 192 tarefas, e refazer tudo antes de fechar as decisões repetiria esse trabalho. A espera termina quando as decisões estiverem fechadas e o plano de implementação estiver pronto.
+- **O que se perde:** por um tempo, os documentos ficam desatualizados em relação às decisões.
+- **Rever se:** surgir um prazo que obrigue a atualizar algum documento antes.
+- **Próximo passo:** fechar as decisões que ainda estão abertas.
+- **Instruções:** Se fechada: não rode reabertura nem geração das etapas 01 a 09 enquanto houver parecer aberto ou o plano de implementação não estiver pronto. Correção pequena é um ajuste de texto que não reabre etapa, não muda decisão e não regera documento; ela continua permitida. Se um documento divergir de um parecer fechado, vale o parecer. Quando o plano estiver pronto, atualize os documentos só na ordem que ele definir.
+- **Aprovação:** Ichiro aprovou (#6); Wagner aprovou (#45).
+
+#### DEC-10: Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema
+
+**Nova regra**, versão 2.
+
+- **Justificativa:** Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões.
+- **O que se perde:** um começo mais rápido, porque o plano vem antes da implementação.
+- **Rever se:** for preciso começar alguma parte antes de todas as decisões fecharem.
+- **Próximo passo:** fechar as decisões e, em seguida, montar o plano.
+- **Instruções:** Se fechada: não aplique pareceres direto no ERP. Quando não houver parecer aberto, use DECISOES.md como fonte para elaborar com Ichiro o plano de implementação: passos em ordem, dependências, horas, arquivos afetados, conferência de cada passo e o ID do parecer que o justifica. O plano não vai para este repositório público. Só implemente depois de um sim explícito, a partir da branch dev, seguindo o plano e citando o ID em cada commit.
+- **Aprovação:** Ichiro aprovou (#6); Wagner aprovou (#45).
+
+
+## Parte 2: Decisões que ainda não valem (192)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -93,13 +179,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| DEC-04 | **Manter.** Manter a proteção contra registro em dobro e as duas formas de consulta | - | - |
-| DEC-05 | **Simplificar.** Testar no tipo de navegador que a usuária usa, e não em quatro diferentes | - | - |
-| DEC-06 | **Nova regra.** Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas | - | - |
-| DEC-07 | **Nova regra.** Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas | - | DEC-01 |
-| DEC-08 | **Manter.** Não refazer agora o documento com a lista de tarefas | - | - |
-| DEC-09 | **Nova regra.** Não refazer os documentos do planejamento até as decisões fecharem e o plano estar pronto | - | - |
-| DEC-10 | **Nova regra.** Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema | - | - |
 | TASK-161 | **Simplificar.** Verificar antes só as regras do lugar onde os PDFs ficam guardados | 8 → 2 | TASK-38 |
 | TASK-162 | **Manter.** Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-163 | **Manter.** Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura | 8 → 4 | - |
@@ -292,87 +371,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-230 | **Manter.** Fazer um guia curto de restauração do banco que usa o roteiro automático de conferência | 2 | - |
 | TASK-231 | **Manter.** Manter a base legal do fornecedor de rede e juntar aqui a revisão da lista de dados pessoais | 2 | - |
 | TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
-
-### Decisões gerais
-
-#### DEC-04: Manter a proteção contra registro em dobro e as duas formas de consulta
-
-**Manter**, versão 2.
-
-- **Justificativa:** Decido manter essa proteção. Ela evita que uma nota seja importada ou baixada duas vezes quando a conexão falha no meio do caminho. Não existe hoje outro mecanismo no plano que faça esse papel nessas duas operações.
-- **O que se perde:** uma simplificação possível, já que continuam duas formas de fazer a mesma consulta.
-- **Rever se:** surgir um jeito mais simples de dar a mesma proteção.
-- **Próximo passo:** avaliar, em separado, usar essa proteção só na importação e na baixa.
-- **Instruções:** Se fechada: não remova Idempotency-Key nem a tabela de idempotência, e mantenha as duas rotas de consulta de notas. Não altere contrato, coleção de testes nem cliente da tela por causa desta decisão. Restringir a chave à importação e à baixa em lote exige um parecer próprio.
-- **Aprovação:** Ichiro aprovou (#4); Wagner ainda não votou.
-
-#### DEC-05: Testar no tipo de navegador que a usuária usa, e não em quatro diferentes
-
-**Simplificar**, versão 2.
-
-- **Justificativa:** Decido testar só no tipo de navegador que a usuária usa. Ela é a única pessoa no sistema e usa o Brave, no Windows, que tem a mesma base do Chrome. Repetir cada teste em quatro navegadores daria trabalho sem proteger ninguém. Como o Brave bloqueia alguns recursos por conta própria, o acesso e o envio de arquivos serão conferidos nele antes de liberar o sistema.
-- **O que se perde:** a garantia de que o sistema funciona igual no Firefox e no Safari.
-- **Rever se:** ela trocar de navegador ou de computador, ou se entrarem outras pessoas.
-- **Próximo passo:** incluir a conferência no Brave na lista do que é feito antes de liberar o sistema.
-- **Instruções:** Se fechada: ajuste o requisito 7.7 do PRD para o Brave no Windows, em desktop a partir de 1280 px. Na TASK-137, configure o Playwright só com Chromium; o Brave não é um navegador oficial do Playwright. Retire msedge, firefox e webkit do TC-636 e a conferência manual no Safari (T39), e atualize o risco residual ligado a ela. Crie uma conferência manual no Brave real, com os escudos no padrão, antes da liberação do uso e quando mudar sessão, cookies, política de conteúdo, envio ou download: login, envio de PDF, gravação e download. Antes de editar, confira se algum padrão do projeto exige vários navegadores; se exigir, pare e avise os decisores.
-- **Aprovação:** Ichiro aprovou (#5); Wagner ainda não votou.
-
-#### DEC-06: Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas
-
-**Nova regra**, versão 2.
-
-- **Justificativa:** Decido corrigir a lista de tarefas para seguir o mesmo padrão dos outros documentos. São 24 correções de texto. O caminho contrário exigiria mudar cerca de 1.680 trechos dos testes.
-- **O que se perde:** nada para quem usa o sistema.
-- **Rever se:** aparecer programa já feito com o padrão antigo.
-- **Próximo passo:** confirmar com o desenvolvedor que nada foi programado com o padrão antigo.
-- **Instruções:** Se fechada: (1) Confirme com quem decidiu se há código da etapa 10 em outro repositório ou branch. Se houver e ele usar o caminho antigo, inclua no escopo. (2) Em docs/specs/09-task-breakdown/draft_task_backlog.md, troque /api/notas por /api/v1/notas (20 trechos) e /api/regras-vencimento por /api/v1/regras-vencimento (4 trechos, TASK-97). Não mexa em /api/auth/*. (3) Em docs/specs/07-api-specs/draft_api_contracts.md, tire 'decisão proposta' da linha 'Nomenclatura dos recursos' e marque como resolvida a questão do §8 sobre /api/auth/*. (4) Não edite à mão output_*.md nem rastreabilidade.*. Gere de novo com o script de consolidação das etapas 09 e 07, rodando antes em modo de simulação, e depois com o script de rastreabilidade. Confira que o diff só muda rotas e a questão fechada. Se for preciso reabrir etapas com custo alto, pare e use o plano B: só a edição dos rascunhos e um aviso à implementação de que valem as etapas 07 e 08. (5) Pronto quando uma busca no repositório inteiro por /api/ que não comece com /api/v1/ nem /api/auth/ só retornar as exceções conhecidas: /api/v4, /api/v2/, /api/rota-inexistente e /api/health. A divergência de health fica para um parecer separado.
-- **Aprovação:** Ichiro aprovou (#4); Wagner ainda não votou.
-
-#### DEC-07: Manter o banco sem rede privada, registrar a exceção no PRD e usar chave própria nas tabelas
-
-**Nova regra**, versão 2.
-
-- **Justificativa:** Decido manter o banco sem rede privada e registrar isso no requisito do produto como exceção. A rede privada traria custo fixo para um sistema de uma usuária e cerca de 110 notas por mês. Mas só escrever a exceção não protege nada. Por isso, antes de o sistema entrar no ar, as tabelas passam a usar uma chave de proteção própria, com uso liberado só para quem precisa dos dados.
-- **O que se perde:** O banco fica sem isolamento de rede, e a chave traz uma peça a mais para cuidar.
-- **Rever se:** o banco mudar, se entrar a emissão de notas, ou se a rede privada se mostrar barata.
-- **Próximo passo:** Pedir o aceite de quem responde pelos dados e pela arquitetura, e medir o custo da chave.
-- **Instruções:** Só execute se DEC-07 estiver fechada e se quem responde pelos dados e pela arquitetura tiver aceitado a exceção no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Siga o plano de implementação da DEC-10. No PRD, seção 7.2.2, mantenha a linha "Rede" e registre logo abaixo a exceção: banco sem rede privada, com acesso só por identidade, permissão mínima, criptografia em trânsito e chave própria nas tabelas. Gere de novo output e handoff da etapa 01. A TASK-175 e o TC-621 já pedem chave própria: alinhe a eles os documentos das etapas 04, 05 e 06 que dizem outra coisa. A regra da chave só libera o uso às funções e aos papéis que precisam dos dados. Confira também TASK-34, TASK-218 e TASK-224, porque a cópia de segurança e a restauração dependem da chave. Meça custo e horas antes de executar e avise os decisores se passar de 4 horas. A saída para a internet não entra aqui: segue a TASK-245. Pronto quando PRD, arquitetura, tarefas e testes dizem o mesmo, e o TC-621 passa antes da liberação do uso.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#36); Wagner ainda não votou.
-
-#### DEC-08: Não refazer agora o documento com a lista de tarefas
-
-**Manter**, versão 2.
-
-- **Justificativa:** Decido não refazer esse documento agora. Ele já foi atualizado em 22/12/2026, e cada nova versão custa tempo. É melhor fechar primeiro estas decisões e atualizar tudo de uma vez.
-- **O que se perde:** nada na prática.
-- **Rever se:** surgir um prazo que obrigue a começar a programar antes.
-- **Próximo passo:** quando as decisões fecharem, conferir o que muda na lista e atualizar uma única vez.
-- **Instruções:** Se fechada: não gere de novo o consolidado da etapa 09 enquanto houver parecer aberto, e não crie handoff para ela, porque a etapa não tem esse entregável. Quando todos os pareceres fecharem, confira o que cada um muda no backlog. Se algo mudar, edite os rascunhos, valide e rode a consolidação uma vez.
-- **Aprovação:** Ichiro aprovou (#4); Wagner ainda não votou.
-
-#### DEC-09: Não refazer os documentos do planejamento até as decisões fecharem e o plano estar pronto
-
-**Nova regra**, versão 2.
-
-- **Justificativa:** Decido não refazer os documentos do planejamento por enquanto. A última grande mudança levou a lista de 160 para 192 tarefas, e refazer tudo antes de fechar as decisões repetiria esse trabalho. A espera termina quando as decisões estiverem fechadas e o plano de implementação estiver pronto.
-- **O que se perde:** por um tempo, os documentos ficam desatualizados em relação às decisões.
-- **Rever se:** surgir um prazo que obrigue a atualizar algum documento antes.
-- **Próximo passo:** fechar as decisões que ainda estão abertas.
-- **Instruções:** Se fechada: não rode reabertura nem geração das etapas 01 a 09 enquanto houver parecer aberto ou o plano de implementação não estiver pronto. Correção pequena é um ajuste de texto que não reabre etapa, não muda decisão e não regera documento; ela continua permitida. Se um documento divergir de um parecer fechado, vale o parecer. Quando o plano estiver pronto, atualize os documentos só na ordem que ele definir.
-- **Aprovação:** Ichiro aprovou (#6); Wagner ainda não votou.
-
-#### DEC-10: Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema
-
-**Nova regra**, versão 2.
-
-- **Justificativa:** Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões.
-- **O que se perde:** um começo mais rápido, porque o plano vem antes da implementação.
-- **Rever se:** for preciso começar alguma parte antes de todas as decisões fecharem.
-- **Próximo passo:** fechar as decisões e, em seguida, montar o plano.
-- **Instruções:** Se fechada: não aplique pareceres direto no ERP. Quando não houver parecer aberto, use DECISOES.md como fonte para elaborar com Ichiro o plano de implementação: passos em ordem, dependências, horas, arquivos afetados, conferência de cada passo e o ID do parecer que o justifica. O plano não vai para este repositório público. Só implemente depois de um sim explícito, a partir da branch dev, seguindo o plano e citando o ID em cada commit.
-- **Aprovação:** Ichiro aprovou (#6); Wagner ainda não votou.
 
 ### Infra
 
