@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 496 (2026-12-23 20:21 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 497 (2026-12-28 19:57 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 1 de 202 decisões já vale. 201 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 2 de 202 decisões já valem. 200 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 201 decisões ainda não valem.
+- **Revisão:** 200 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (1)
+## Parte 1: Decisões que valem (2)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -44,6 +44,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
 | DEC-01 | **Manter.** Manter o nível de segurança atual e cortar só o que está repetido | - | - |
+| DEC-02 | **Simplificar.** Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada | - | - |
 
 ### Decisões gerais
 
@@ -59,8 +60,19 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Exige aceite por escrito** (regra 7).
 - **Aprovação:** Ichiro aprovou (#4); Wagner aprovou (#42).
 
+#### DEC-02: Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada
 
-## Parte 2: Decisões que ainda não valem (201)
+**Simplificar**, versão 3.
+
+- **Justificativa:** Decido manter a baixa de até 200 notas numa única confirmação, como pede o requisito do produto, e deixar a tela dividir em partes de até 49. É o máximo que o sistema grava de uma só vez com segurança. Minha versão anterior limitava a usuária a 49 notas por vez e contrariava esse requisito. Com a divisão feita pela tela, ela não perde a operação única, e a rotina de desfazer continua fora.
+- **O que se perde:** a garantia de que as 200 notas entram todas ou nenhuma; ela passa a valer para cada parte de até 49.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela.
+- **Próximo passo:** medir o tempo da baixa de 200 notas e alinhar a regra de negócio da baixa.
+- **Instruções:** Se fechada: mantenha no RF-96 a seleção de até 200 notas, com uma data e uma confirmação. Defina o limite por envio como (100 − itens fixos) ÷ 2, que dá 49, ou 48 se a checagem de conta ativa entrar na gravação. O servidor grava cada envio numa única transação e recusa acima desse limite. A tela divide a seleção, envia uma parte por vez, cada uma com a própria chave contra envio repetido, mostra o andamento e para na primeira falha, com a lista do que entrou e do que faltou. Falha sem resposta: repita a mesma parte com a mesma chave. Mude a BR-32: tudo ou nada por envio, e não na seleção inteira. Retire o controle de lote, a reversão, a rotina por minuto e seus testes. Meça 200 notas em 5 envios contra a meta de 1 segundo do RF-96; se não couber, pare e leve aos decisores, sem mudar a meta por conta própria.
+- **Aprovação:** Ichiro aprovou (#29); Wagner aprovou (#43).
+
+
+## Parte 2: Decisões que ainda não valem (200)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -68,7 +80,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| DEC-02 | **Simplificar.** Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada | - | - |
 | DEC-03 | **Adiar.** Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos | - | - |
 | DEC-04 | **Manter.** Manter a proteção contra registro em dobro e as duas formas de consulta | - | - |
 | DEC-05 | **Simplificar.** Testar no tipo de navegador que a usuária usa, e não em quatro diferentes | - | - |
@@ -271,17 +282,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
 
 ### Decisões gerais
-
-#### DEC-02: Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada
-
-**Simplificar**, versão 3.
-
-- **Justificativa:** Decido manter a baixa de até 200 notas numa única confirmação, como pede o requisito do produto, e deixar a tela dividir em partes de até 49. É o máximo que o sistema grava de uma só vez com segurança. Minha versão anterior limitava a usuária a 49 notas por vez e contrariava esse requisito. Com a divisão feita pela tela, ela não perde a operação única, e a rotina de desfazer continua fora.
-- **O que se perde:** a garantia de que as 200 notas entram todas ou nenhuma; ela passa a valer para cada parte de até 49.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela.
-- **Próximo passo:** medir o tempo da baixa de 200 notas e alinhar a regra de negócio da baixa.
-- **Instruções:** Se fechada: mantenha no RF-96 a seleção de até 200 notas, com uma data e uma confirmação. Defina o limite por envio como (100 − itens fixos) ÷ 2, que dá 49, ou 48 se a checagem de conta ativa entrar na gravação. O servidor grava cada envio numa única transação e recusa acima desse limite. A tela divide a seleção, envia uma parte por vez, cada uma com a própria chave contra envio repetido, mostra o andamento e para na primeira falha, com a lista do que entrou e do que faltou. Falha sem resposta: repita a mesma parte com a mesma chave. Mude a BR-32: tudo ou nada por envio, e não na seleção inteira. Retire o controle de lote, a reversão, a rotina por minuto e seus testes. Meça 200 notas em 5 envios contra a meta de 1 segundo do RF-96; se não couber, pare e leve aos decisores, sem mudar a meta por conta própria.
-- **Aprovação:** Ichiro aprovou (#29); Wagner ainda não votou.
 
 #### DEC-03: Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos
 

@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 1
+- Aprovados pelos dois: 2
 - A decidir: 0
-- Em revisão: 201
+- Em revisão: 200
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -38,19 +38,19 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter o nível de segurança atual. Mudar agora obrigaria a refazer documentos que já foram revisados. Além disso, a maior parte desse trabalho protege de verdade os dados dos clientes. O que dá para tirar são avisos automáticos repetidos, e isso economiza cerca de 23 horas. O que se perde: a economia maior que viria de baixar o nível, de até 207 horas. Rever se: o esforço inviabilizar o prazo, ou se entrarem mais usuários ou dados mais sensíveis. Próximo passo: fechar a lista do que sai com quem responde pela arquitetura e pelos dados. (#4)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#42)
 
-### Em revisão
-
-Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
 #### DEC-02: Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada
 
 - **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** O requisito do produto pede a baixa do mês inteiro numa única operação, com até 200 notas. O sistema só consegue gravar com segurança 49 por vez. Então a usuária seleciona até 200 notas, confirma uma vez, e a tela envia em partes de até 49. Cada parte entra inteira ou não entra. Se uma falhar, a tela para, mostra quais notas entraram e quais faltaram, e deixa repetir só as que faltaram. Assim o mês continua cabendo numa operação e a rotina que desfaz baixas não é mais necessária.
 - **O que se perde:** O tudo ou nada passa a valer para cada parte, e não para a seleção inteira: se uma parte falhar, as anteriores continuam pagas. A meta de 200 notas em até 1 segundo ainda precisa ser medida.
 - **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
 - **Ichiro aprovou. Por quê:** Decido manter a baixa de até 200 notas numa única confirmação, como pede o requisito do produto, e deixar a tela dividir em partes de até 49. É o máximo que o sistema grava de uma só vez com segurança. Minha versão anterior limitava a usuária a 49 notas por vez e contrariava esse requisito. Com a divisão feita pela tela, ela não perde a operação única, e a rotina de desfazer continua fora. O que se perde: a garantia de que as 200 notas entram todas ou nenhuma; ela passa a valer para cada parte de até 49. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: medir o tempo da baixa de 200 notas e alinhar a regra de negócio da baixa. (#29)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#43)
+
+### Em revisão
+
+Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### DEC-03: Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos
 
@@ -2660,5 +2660,6 @@ Horários em UTC.
 | 494 | 2026-12-23 17:21 | TASK-227 | v3 | Ichiro | nova versão | Manter o guia das rotinas do administrador e anotar nele o prazo dos dois roteiros adiados | #41 |
 | 495 | 2026-12-23 17:21 | TASK-227 | v3 | Ichiro | aprovado | Mantenho o guia completo para tudo o que existe no lançamento. Os dois roteiros adiados ficam anotados com data limite, e a limpeza anual lembra de conferir. Assim o adiamento não depende da memória de ninguém. O que se perde: Nada. O guia recebe os dois roteiros quando eles forem feitos. Rever se: O adiamento dos dois roteiros não for aceito, a limpeza anual sair do plano, ou outra pessoa assumir a operação. Próximo passo: Escrever o passo que confere a data limite na rotina anual. | #41 |
 | 496 | 2026-12-23 20:21 | DEC-01 | v2 | Wagner | aprovado | - | #42 |
+| 497 | 2026-12-28 19:57 | DEC-02 | v3 | Wagner | aprovado | - | #43 |
 
 <!-- registro:fim -->
