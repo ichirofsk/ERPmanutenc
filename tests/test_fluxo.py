@@ -132,6 +132,17 @@ class Fluxo(unittest.TestCase):
         processar(self.d, [iss(4, "reprovado DEC-02 v1", "w")])
         self.assertEqual(self.est("DEC-02"), "divergencia")
 
+    def test_consolidado_separa_o_que_vale(self):
+        partes = lambda: (self.d / "CONSOLIDADO.md").read_text("utf-8").split("\n## Parte ")
+        processar(self.d, [iss(1, "aprovado DEC-04 v1 :: Porque sim. O que se perde: nada. Rever se: mudar.")])
+        self.assertNotIn("#### DEC-04", partes()[1])
+        self.assertIn("#### DEC-04", partes()[2])
+        processar(self.d, [iss(2, "aprovado DEC-04 v1", "w")])
+        self.assertIn("#### DEC-04", partes()[1])
+        self.assertIn("- **Justificativa:** Porque sim.\n- **O que se perde:** nada.\n- **Rever se:** mudar.", partes()[1])
+        self.assertNotIn("#### DEC-04", partes()[2])
+        self.assertEqual("".join(partes()).count("\n#### "), len(carregar(self.d)[1]))
+
     def test_marcador_no_motivo_nao_quebra(self):
         processar(self.d, [iss(1, "reprovado DEC-01 v1 :: <!-- registro:fim -->"), iss(2, "aprovado DEC-03 v1")])
         self.assertEqual(len(carregar(self.d)[2]), 2)

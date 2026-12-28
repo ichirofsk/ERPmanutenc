@@ -27,6 +27,7 @@ Site e registro das decisões sobre o plano do ERP. Cada parecer traz a proposta
 | Arquivo | Para que serve |
 |---|---|
 | `DECISOES.md` | Cada decisão com a defesa e o porquê de cada pessoa, e o registro numerado, só com acréscimos. É a fonte oficial. |
+| `CONSOLIDADO.md` | A entrada do workflow interno: decisões, justificativas, instruções, regras e pendências. Separa o que já vale do que ainda espera revisão. Refeito a cada voto por `scripts/consolidar.py`. |
 | `pareceres.json` | Texto de cada parecer, com `para_agente`. |
 | `config.json` | Quem pode decidir. |
 | `scripts/estado.py` | Mostra o estado e o que mudou desde um número. |

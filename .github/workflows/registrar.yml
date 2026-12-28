@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add DECISOES.md pareceres.json
+          git add DECISOES.md CONSOLIDADO.md pareceres.json
           git diff --cached --quiet && exit 0
           git commit -m "docs(decisoes): registra decisões enviadas pelo site"
           git pull --rebase origin main

@@ -22,6 +22,7 @@ DADOS = pathlib.Path(os.environ.get("ORQ_DADOS") or AQUI / "dados")
 LOCAL = DADOS / "config.json"
 sys.path.insert(0, str(AQUI.parent / "scripts"))
 from estado import carregar, estado  # noqa: E402
+from consolidar import escrever  # noqa: E402
 from registrar import limpo, montar  # noqa: E402
 
 PAPEIS = {"maestro": "gemini", "rebatedor": "gemini", "claude": "claude"}
@@ -316,10 +317,11 @@ def publicar(fins, cfg):
                 foi.append(d["id"])
         gravar(RAIZ / "pareceres.json", "[\n" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in par) + "\n]\n")
         gravar(RAIZ / "DECISOES.md", montar(c, par, reg))
-        git("add", "pareceres.json", "DECISOES.md")
+        escrever(RAIZ, c, par, reg)
+        git("add", "pareceres.json", "DECISOES.md", "CONSOLIDADO.md")
         if not git("diff", "--cached", "--quiet", ok=True).returncode:
             return foi
-        git("commit", "-m", f"docs(decisoes): análise de {', '.join(foi)}", "--", "pareceres.json", "DECISOES.md")
+        git("commit", "-m", f"docs(decisoes): análise de {', '.join(foi)}", "--", "pareceres.json", "DECISOES.md", "CONSOLIDADO.md")
         if not git("push", "origin", "HEAD:main", ok=True).returncode:
             print(f"    no site: {', '.join(foi)}")
             return foi

@@ -7,6 +7,7 @@ O registro só cresce; cada issue entra no máximo uma vez.
 """
 import datetime, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from consolidar import escrever
 from estado import INICIO, FIM, estado, ler_registro, rotulo
 
 PROPOSTAS = {"Manter", "Simplificar", "Cortar", "Adiar", "Decidir"}
@@ -125,6 +126,7 @@ def processar(raiz, issues, agora=None):
 
     (raiz / "pareceres.json").write_text("[\n" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in par) + "\n]\n", "utf-8")
     (raiz / "DECISOES.md").write_text(montar(cfg, par, reg), "utf-8")
+    escrever(raiz, cfg, par, reg)
     return respostas
 
 

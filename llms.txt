@@ -4,4 +4,5 @@
 
 - [Como agir](AGENTS.md)
 - [Registro oficial](DECISOES.md)
+- [Consolidado para implementar](CONSOLIDADO.md)
 - [Pareceres completos](pareceres.json)
