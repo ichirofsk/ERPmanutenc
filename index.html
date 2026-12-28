@@ -80,7 +80,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:15px;mi
 #form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:14px;margin-block:14px}#form label{display:grid;gap:5px;font-weight:600;font-size:15px}#form h2{font-size:24px}#form div{display:flex;gap:8px;flex-wrap:wrap}
 
 /* tela de quem só revisa */
-body.simples :is(.topo,#como,#nav,#fil,main){display:none}#so{padding-block:clamp(28px,5vw,60px)}#so h1{font-size:clamp(32px,4.4vw,48px);max-width:22ch}#so>p{font-size:18px;margin-top:14px}#so>.st{font-size:15px}#so h2{font-size:26px;margin:48px 0 0}#so h2+p{color:var(--mut);margin-top:6px}
+body.simples :is(.topo,#como,#nav,#fil,main){display:none}#so{padding-block:clamp(28px,5vw,60px)}#so h1{font-size:clamp(32px,4.4vw,48px);max-width:22ch}#so>p{font-size:18px;margin-top:14px}#so>.st{font-size:15px}#so h2{font-size:26px;margin:48px 0 0}#so h2 small{font-weight:400;font-size:.8em;color:var(--mut);margin-left:6px}#so h2+p{color:var(--mut);margin-top:6px}
 .an2{height:10px;border-radius:5px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);max-width:820px;margin-top:22px;overflow:hidden}.an2 i{display:block;height:100%;min-width:4px;background:var(--sim)}
 #so article{max-width:820px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px clamp(18px,3vw,32px);margin-top:18px}#so .id{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;color:var(--mut)}#so .id .p{font-size:16px;padding:4px 12px}#so h3{font-size:clamp(21px,2.6vw,26px);font-stretch:108%;line-height:1.2;margin:14px 0 12px;text-wrap:balance}#so article p{font-size:17px}#so dl{font-size:16px}#so .r{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}#so .r button{min-width:170px;min-height:50px;font-size:16px}#so label{display:block;margin:16px 0 6px;font-weight:600}#so label span{font-weight:400;color:var(--mut)}@media(max-width:480px){#so .r button{flex:1;min-width:0}}
 
@@ -206,11 +206,14 @@ function simples(p,div){
 ${div&&meu?.m&&meu.m!='-'?`<p><b>Sua observação:</b> ${esc(meu.m)}</p>`:''}<div class="r">${botao(p,x,1)}${div?'':botao(p,x,0)}</div>
 ${x?.d===0?`<label for="m-${p.id}">Observação <span>(se quiser; o texto fica público)</span></label><textarea id="m-${p.id}" data-m="${p.id}" rows="2" maxlength="500">${esc(x.m)}</textarea>`:''}</article>`;
 }
+// ordem da revisão: primeiro o que trava ou muda o plano
+const grupo=p=>p.antes==null?0:p.proposta!='Manter'||(p.depois??p.antes)!=p.antes?1:2;
+const grupos=[['Decisões gerais','Comece por estas. Elas valem para o plano inteiro.',0],['Mudam o plano','Saem, ficam menores ou vão para depois do lançamento.',1],['Ficam como estavam','Continuam no plano, com as mesmas horas.',2]];
 function telaSimples(){
   const q=P.filter(espera),dv=P.filter(p=>E[p.id].e=='divergencia'),ok=P.filter(p=>E[p.id].e=='fechado').length,n=outro();
   $('so').innerHTML=`<h1>${esc(eu)}, ${q.length?`${q.length} ${q.length==1?'decisão':'decisões'} para revisar`:'nada para revisar agora'}</h1>
 <p>${esc(n)} já decidiu e explicou cada uma. Se você concorda, aprove, e a decisão passa a valer. Se não concorda, marque “Não aprovar”, e vocês conversam depois.</p><div class="an2" role="img" aria-label="${ok} de ${P.length} aprovadas"><i style="width:${ok/P.length*100}%"></i></div><p class="st">${ok} de ${P.length} ${ok==1?'aprovada':'aprovadas'}. <a href="./">Ver o site completo</a></p>
-${q.map(p=>simples(p)).join('')}${dv.length?`<h2>Para conversar</h2><p>Você não aprovou estas. Se mudar de ideia depois da conversa, aprove aqui.</p>${dv.map(p=>simples(p,1)).join('')}`:''}`;
+${grupos.map(([t,d,f])=>{const l=q.filter(p=>f==grupo(p));return l.length?`<h2>${t} <small>${l.length}</small></h2><p>${d}</p>${l.map(p=>simples(p)).join('')}`:''}).join('')}${dv.length?`<h2>Para conversar</h2><p>Você não aprovou estas. Se mudar de ideia depois da conversa, aprove aqui.</p>${dv.map(p=>simples(p,1)).join('')}`:''}`;
   barra();
 }
 function tudo(){
