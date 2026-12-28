@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 2
+- Aprovados pelos dois: 3
 - A decidir: 0
-- Em revisão: 200
+- Em revisão: 199
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -48,19 +48,19 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter a baixa de até 200 notas numa única confirmação, como pede o requisito do produto, e deixar a tela dividir em partes de até 49. É o máximo que o sistema grava de uma só vez com segurança. Minha versão anterior limitava a usuária a 49 notas por vez e contrariava esse requisito. Com a divisão feita pela tela, ela não perde a operação única, e a rotina de desfazer continua fora. O que se perde: a garantia de que as 200 notas entram todas ou nenhuma; ela passa a valer para cada parte de até 49. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: medir o tempo da baixa de 200 notas e alinhar a regra de negócio da baixa. (#29)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#43)
 
-### Em revisão
-
-Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
 #### DEC-03: Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos
 
 - **Recomendação:** Adiar (versão 3)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** As rotinas de limpeza de dados antigos continuam no plano. Só duas ficam para depois do primeiro lançamento: esconder os dados da conta da usuária e apagar registros antigos do histórico de operações. As duas só agem sobre o que tem mais de 5 anos, contados de datas gravadas pelo próprio sistema. Como ele é novo, não haverá nada para limpar antes disso. Carregar notas antigas não muda essa conta. As rotinas ligadas a clientes ficam no lançamento, porque podem ser usadas já no primeiro ano.
 - **O que se perde:** As duas rotinas podem ser esquecidas. Por isso há um prazo fixo, e a rotina anual confere se ele está chegando.
 - **Rever se:** o encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber contas ou registros com data anterior ao lançamento
 - **Ichiro aprovou. Por quê:** Decido manter as rotinas de limpeza e adiar só duas. Antes eu mantive todas porque não sabia a idade das notas antigas. Conferindo as regras, vi que essas duas não dependem da data da nota. Elas contam 5 anos a partir de datas do próprio sistema, então não teriam nada para fazer até lá. Mantenho as de cliente, porque alguém pode pedir seus dados desde o primeiro dia. O que se perde: Ter as duas rotinas prontas desde o início. Ninguém deixa de ser atendido. Rever se: O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber contas ou registros com data anterior ao lançamento. Próximo passo: Pedir o aceite do encarregado de dados por escrito. (#41)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#44)
+
+### Em revisão
+
+Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### DEC-04: Manter a proteção contra registro em dobro e as duas formas de consulta
 
@@ -2661,5 +2661,6 @@ Horários em UTC.
 | 495 | 2026-12-23 17:21 | TASK-227 | v3 | Ichiro | aprovado | Mantenho o guia completo para tudo o que existe no lançamento. Os dois roteiros adiados ficam anotados com data limite, e a limpeza anual lembra de conferir. Assim o adiamento não depende da memória de ninguém. O que se perde: Nada. O guia recebe os dois roteiros quando eles forem feitos. Rever se: O adiamento dos dois roteiros não for aceito, a limpeza anual sair do plano, ou outra pessoa assumir a operação. Próximo passo: Escrever o passo que confere a data limite na rotina anual. | #41 |
 | 496 | 2026-12-23 20:21 | DEC-01 | v2 | Wagner | aprovado | - | #42 |
 | 497 | 2026-12-28 19:57 | DEC-02 | v3 | Wagner | aprovado | - | #43 |
+| 498 | 2026-12-28 20:00 | DEC-03 | v3 | Wagner | aprovado | - | #44 |
 
 <!-- registro:fim -->

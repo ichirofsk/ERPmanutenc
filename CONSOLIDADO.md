@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 497 (2026-12-28 19:57 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 498 (2026-12-28 20:00 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 2 de 202 decisões já valem. 200 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 3 de 202 decisões já valem. 199 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 200 decisões ainda não valem.
+- **Revisão:** 199 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (2)
+## Parte 1: Decisões que valem (3)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -45,6 +45,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 |---|---|---|---|
 | DEC-01 | **Manter.** Manter o nível de segurança atual e cortar só o que está repetido | - | - |
 | DEC-02 | **Simplificar.** Selecionar até 200 notas e confirmar uma vez; a tela envia em partes de até 49, cada uma tudo ou nada | - | - |
+| DEC-03 | **Adiar.** Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos | - | - |
 
 ### Decisões gerais
 
@@ -71,8 +72,20 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Se fechada: mantenha no RF-96 a seleção de até 200 notas, com uma data e uma confirmação. Defina o limite por envio como (100 − itens fixos) ÷ 2, que dá 49, ou 48 se a checagem de conta ativa entrar na gravação. O servidor grava cada envio numa única transação e recusa acima desse limite. A tela divide a seleção, envia uma parte por vez, cada uma com a própria chave contra envio repetido, mostra o andamento e para na primeira falha, com a lista do que entrou e do que faltou. Falha sem resposta: repita a mesma parte com a mesma chave. Mude a BR-32: tudo ou nada por envio, e não na seleção inteira. Retire o controle de lote, a reversão, a rotina por minuto e seus testes. Meça 200 notas em 5 envios contra a meta de 1 segundo do RF-96; se não couber, pare e leve aos decisores, sem mudar a meta por conta própria.
 - **Aprovação:** Ichiro aprovou (#29); Wagner aprovou (#43).
 
+#### DEC-03: Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos
 
-## Parte 2: Decisões que ainda não valem (200)
+**Adiar**, versão 3.
+
+- **Justificativa:** Decido manter as rotinas de limpeza e adiar só duas. Antes eu mantive todas porque não sabia a idade das notas antigas. Conferindo as regras, vi que essas duas não dependem da data da nota. Elas contam 5 anos a partir de datas do próprio sistema, então não teriam nada para fazer até lá. Mantenho as de cliente, porque alguém pode pedir seus dados desde o primeiro dia.
+- **O que se perde:** Ter as duas rotinas prontas desde o início. Ninguém deixa de ser atendido.
+- **Rever se:** O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber contas ou registros com data anterior ao lançamento.
+- **Próximo passo:** Pedir o aceite do encarregado de dados por escrito.
+- **Instruções:** Se fechada, e só com o aceite do encarregado de dados por escrito: adie TASK-199 e TASK-200 para depois do primeiro deploy, com prazo final de 4 anos após a data dele. Sem o aceite, mantenha as duas no lançamento, como no plano original, e avise os decisores. Mantenha no lançamento TASK-99, TASK-156, TASK-198, TASK-201, TASK-202 e TASK-203, sem mudança. Não mude os prazos de guarda nem os requisitos do PRD: a seção 7.2.2 continua valendo, e o adiamento fica registrado ao lado dela. Não troque os roteiros manuais por rotina automática. Pronto quando o aceite e a data limite estão registrados, e TASK-210 e TASK-227 seguem as versões novas.
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#41); Wagner aprovou (#44).
+
+
+## Parte 2: Decisões que ainda não valem (199)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -80,7 +93,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| DEC-03 | **Adiar.** Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos | - | - |
 | DEC-04 | **Manter.** Manter a proteção contra registro em dobro e as duas formas de consulta | - | - |
 | DEC-05 | **Simplificar.** Testar no tipo de navegador que a usuária usa, e não em quatro diferentes | - | - |
 | DEC-06 | **Nova regra.** Usar um único padrão de endereços internos no sistema e corrigir a lista de tarefas | - | - |
@@ -282,18 +294,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
 
 ### Decisões gerais
-
-#### DEC-03: Manter as rotinas de limpeza de dados e adiar só as duas que não têm uso nos primeiros 5 anos
-
-**Adiar**, versão 3.
-
-- **Justificativa:** Decido manter as rotinas de limpeza e adiar só duas. Antes eu mantive todas porque não sabia a idade das notas antigas. Conferindo as regras, vi que essas duas não dependem da data da nota. Elas contam 5 anos a partir de datas do próprio sistema, então não teriam nada para fazer até lá. Mantenho as de cliente, porque alguém pode pedir seus dados desde o primeiro dia.
-- **O que se perde:** Ter as duas rotinas prontas desde o início. Ninguém deixa de ser atendido.
-- **Rever se:** O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber contas ou registros com data anterior ao lançamento.
-- **Próximo passo:** Pedir o aceite do encarregado de dados por escrito.
-- **Instruções:** Se fechada, e só com o aceite do encarregado de dados por escrito: adie TASK-199 e TASK-200 para depois do primeiro deploy, com prazo final de 4 anos após a data dele. Sem o aceite, mantenha as duas no lançamento, como no plano original, e avise os decisores. Mantenha no lançamento TASK-99, TASK-156, TASK-198, TASK-201, TASK-202 e TASK-203, sem mudança. Não mude os prazos de guarda nem os requisitos do PRD: a seção 7.2.2 continua valendo, e o adiamento fica registrado ao lado dela. Não troque os roteiros manuais por rotina automática. Pronto quando o aceite e a data limite estão registrados, e TASK-210 e TASK-227 seguem as versões novas.
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#41); Wagner ainda não votou.
 
 #### DEC-04: Manter a proteção contra registro em dobro e as duas formas de consulta
 
