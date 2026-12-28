@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 505 (2026-12-28 20:06 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 511 (2026-12-28 20:17 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 10 de 202 decisões já valem. 192 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 16 de 202 decisões já valem. 186 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 192 decisões ainda não valem.
+- **Revisão:** 186 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (10)
+## Parte 1: Decisões que valem (16)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -53,6 +53,12 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | DEC-08 | **Manter.** Não refazer agora o documento com a lista de tarefas | - | - |
 | DEC-09 | **Nova regra.** Não refazer os documentos do planejamento até as decisões fecharem e o plano estar pronto | - | - |
 | DEC-10 | **Nova regra.** Registrar as decisões num único arquivo e montar o plano passo a passo antes de mexer no sistema | - | - |
+| TASK-161 | **Simplificar.** Verificar antes só as regras do lugar onde os PDFs ficam guardados | 8 → 2 | TASK-38 |
+| TASK-162 | **Manter.** Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto | 8 → 4 | - |
+| TASK-163 | **Manter.** Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura | 8 → 4 | - |
+| TASK-164 | **Manter.** Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto | 8 → 4 | - |
+| TASK-165 | **Manter.** Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto | 8 → 4 | - |
+| TASK-170 | **Manter.** Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor | 8 → 4 | - |
 
 ### Decisões gerais
 
@@ -170,8 +176,77 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Se fechada: não aplique pareceres direto no ERP. Quando não houver parecer aberto, use DECISOES.md como fonte para elaborar com Ichiro o plano de implementação: passos em ordem, dependências, horas, arquivos afetados, conferência de cada passo e o ID do parecer que o justifica. O plano não vai para este repositório público. Só implemente depois de um sim explícito, a partir da branch dev, seguindo o plano e citando o ID em cada commit.
 - **Aprovação:** Ichiro aprovou (#6); Wagner aprovou (#45).
 
+### Infra
 
-## Parte 2: Decisões que ainda não valem (192)
+#### TASK-161: Verificar antes só as regras do lugar onde os PDFs ficam guardados
+
+**Simplificar**, versão 2, 8 → 2 h.
+
+- **Justificativa:** Decido manter uma verificação menor. Ela confere regras de guarda dos PDFs que continuam no plano, como apagar versões antigas e aceitar só o formato certo. Descobrir uma falha nelas mais tarde obrigaria a refazer duas tarefas. A parte da busca de vírus sai, porque decidi tirar essa verificação do sistema.
+- **O que se perde:** cerca de 2 horas continuam no plano.
+- **Rever se:** essas regras já forem conferidas em outra tarefa.
+- **Próximo passo:** reduzir a tarefa às quatro regras que continuam valendo.
+- **Instruções:** Só execute se TASK-161 e TASK-38 estiverem fechadas. Reduza a TASK-161 às premissas PP-10, PP-11, PP-13 e PP-43. Na PP-11 e na PP-13, confira só o que não depende da varredura. Retire PP-06, PP-12 e PP-46 e a espera pela Q-09-11. Mantenha a dependência em TASK-37 e TASK-101; em TASK-22, 175 e 235, só se o texto delas usar essas premissas. Horas: 2, dentro do timebox de 4 h. Pronto quando a tarefa cita só as quatro premissas e nenhuma tarefa espera por ela por causa da varredura.
+- **Depende de:** TASK-38
+- **Aprovação:** Ichiro aprovou (#11); Wagner aprovou (#46).
+
+#### TASK-162: Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto
+
+**Manter**, versão 2, 8 → 4 h.
+
+- **Justificativa:** Decido não aprovar o corte e manter todas as verificações do banco de dados dentro do limite de 4 horas que a tarefa já tem. O corte tirava testes do formato dos dados e da organização das buscas, que podem obrigar a refazer o banco se falharem tarde. Também tirava a checagem da expiração automática de sessões, que ainda está em uso. Frente ao limite já escrito, a economia real seria de 1 hora, e não de 5.
+- **O que se perde:** Abro mão de cerca de 1 hora que o corte pouparia, se tudo coubesse em 3 horas.
+- **Rever se:** o teste passar de 4 horas com itens menores sobrando, ou se uma premissa falhar.
+- **Próximo passo:** Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado.
+- **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-162: mantenham-se PP-21, 22, 23, 39, PP-65 a 73, PI-01, 02, 03 e 05 e o critério de aceite atual. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Na execução, teste primeiro PP-21, PP-22 e PP-65 a 73; se o timebox acabar com itens sobrando, registre o pendente e traga para decisão. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
+
+#### TASK-163: Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura
+
+**Manter**, versão 3, 8 → 4 h.
+
+- **Justificativa:** Decido manter esta verificação. Ela não serve só a alarmes que saíram. Ela confere o registro de quem mexe nos dados de notas, de clientes e da auditoria, algo que o responsável técnico decidiu manter. A decisão geral de segurança não cortou esta tarefa, então não pode servir de motivo para o corte. Corrijo só a estimativa: o limite já fixado para a tarefa é de quatro horas, não oito.
+- **O que se perde:** Não há economia de horas. A estimativa só cai de oito para quatro, que já era o limite da tarefa.
+- **Rever se:** uma decisão formal tirar do plano o registro de quem mexe nos dados, ou se esses pontos forem conferidos em outra tarefa.
+- **Próximo passo:** Tirar da tarefa a condição ligada à decisão geral e corrigir a lista das onze tarefas que dependem dela.
+- **Instruções:** Mantenha TASK-163 no backlog, sem condição ligada a DEC-01. Escopo: PP-24, PP-41, PP-51, Q-NS-37, PP-48, PP-49, PP-50 e PP-61. Se alguma premissa servir só a tarefas cortadas em DEC-01 (TASK-89 a 93 e 228), retire essa premissa e registre o motivo na tarefa. Mantenha as dependências de TASK-22, 27, 30, 31, 41, 160, 172, 175, 181 e 182, conforme draft_task_dependencies.md. A ligação com a TASK-176 sai quando o corte dela fechar; até lá, conserve. Corrija a estimativa para 4 h, que é o timebox da descrição. Pronto quando TASK-163 não cita DEC-01 como condição, a estimativa é 4 h e as dependências conferem com o arquivo.
+- **Aprovação:** Ichiro aprovou (#23); Wagner aprovou (#46).
+
+#### TASK-164: Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto
+
+**Manter**, versão 2, 8 → 4 h.
+
+- **Justificativa:** Decido não aprovar o corte e manter todas as verificações de permissões dentro do limite de 4 horas que a tarefa já tem. O corte tirava duas proteções exigidas pelo nível de segurança atual: as regras finas de acesso ao banco e as regras das chaves de criptografia. Outra tarefa depende direto de uma delas. E a tarefa já tinha limite de 4 horas, então o corte não pouparia nenhuma hora.
+- **O que se perde:** Nada em horas, porque o limite já era de 4 horas; só a chance de terminar antes sem esses testes.
+- **Rever se:** o limite de 4 horas acabar com itens sobrando, ou se uma das regras falhar no teste.
+- **Próximo passo:** Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado.
+- **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-164: mantenham-se PP-27, 28, 42, 45, 53, 56 e 57, o teste negativo de nome de sessão e o limite de 900 s no critério de aceite. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
+
+#### TASK-165: Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto
+
+**Manter**, versão 2, 8 → 4 h.
+
+- **Justificativa:** Decido não aprovar o corte e manter todas as verificações da barreira de entrada do site, dentro do limite de 4 horas que a tarefa já tem. O corte dependia de uma decisão geral que manteve o nível de segurança e não incluiu esta tarefa entre os cortes. O texto também deixava em dúvida a proteção que impede chegar ao servidor por fora do caminho previsto. A economia real seria de 1 hora.
+- **O que se perde:** Abro mão de cerca de 1 hora que o corte pouparia, se tudo coubesse em 3 horas.
+- **Rever se:** o limite de 4 horas acabar com itens sobrando, ou se uma das proteções falhar no teste.
+- **Próximo passo:** Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado.
+- **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-165: mantenham-se PP-17, 18, 19, 26, 38 e 44 e o critério de aceite atual, inclusive a recusa da origem direta. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Na execução, teste primeiro PP-18. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
+
+#### TASK-170: Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor
+
+**Manter**, versão 2, 8 → 4 h.
+
+- **Justificativa:** Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas.
+- **O que se perde:** Deixo de poupar cerca de uma hora nesta tarefa.
+- **Rever se:** Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes.
+- **Próximo passo:** Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa.
+- **Instruções:** Mantenha a tarefa com as oito premissas: PP-30, PP-54, PP-74, PP-75, PP-76, PP-77, PP-78 e PP-79. Se docs/infra/spikes/pp-resultados.md registrar alguma como já verificada, retire só essa e cite o registro. Não altere os casos de teste liberados nem as dependências com TASK-51, TASK-54 e TASK-207. Horas: 4, que é o timebox da descrição, ou menos só se alguma premissa sair por já estar verificada. Pronto quando a tarefa cobre todas as premissas ainda não verificadas e o critério de aceite libera os mesmos casos de teste. O texto da tarefa está no backlog da etapa 09.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
+
+
+## Parte 2: Decisões que ainda não valem (186)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -179,16 +254,10 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| TASK-161 | **Simplificar.** Verificar antes só as regras do lugar onde os PDFs ficam guardados | 8 → 2 | TASK-38 |
-| TASK-162 | **Manter.** Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto | 8 → 4 | - |
-| TASK-163 | **Manter.** Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura | 8 → 4 | - |
-| TASK-164 | **Manter.** Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto | 8 → 4 | - |
-| TASK-165 | **Manter.** Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-166 | **Manter.** Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas | 4 | - |
 | TASK-167 | **Cortar.** Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas | 2 → 0 | - |
 | TASK-168 | **Cortar.** Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles | 2 → 0 | - |
 | TASK-169 | **Manter.** Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas | 4 | - |
-| TASK-170 | **Manter.** Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor | 8 → 4 | - |
 | TASK-171 | **Cortar.** Spike: serviço de senhas vazadas | 2 → 0 | - |
 | TASK-14 | **Manter.** Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele | 4 | - |
 | TASK-15 | **Simplificar.** Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora | 2 → 1 | - |
@@ -374,62 +443,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 ### Infra
 
-#### TASK-161: Verificar antes só as regras do lugar onde os PDFs ficam guardados
-
-**Simplificar**, versão 2, 8 → 2 h.
-
-- **Justificativa:** Decido manter uma verificação menor. Ela confere regras de guarda dos PDFs que continuam no plano, como apagar versões antigas e aceitar só o formato certo. Descobrir uma falha nelas mais tarde obrigaria a refazer duas tarefas. A parte da busca de vírus sai, porque decidi tirar essa verificação do sistema.
-- **O que se perde:** cerca de 2 horas continuam no plano.
-- **Rever se:** essas regras já forem conferidas em outra tarefa.
-- **Próximo passo:** reduzir a tarefa às quatro regras que continuam valendo.
-- **Instruções:** Só execute se TASK-161 e TASK-38 estiverem fechadas. Reduza a TASK-161 às premissas PP-10, PP-11, PP-13 e PP-43. Na PP-11 e na PP-13, confira só o que não depende da varredura. Retire PP-06, PP-12 e PP-46 e a espera pela Q-09-11. Mantenha a dependência em TASK-37 e TASK-101; em TASK-22, 175 e 235, só se o texto delas usar essas premissas. Horas: 2, dentro do timebox de 4 h. Pronto quando a tarefa cita só as quatro premissas e nenhuma tarefa espera por ela por causa da varredura.
-- **Depende de:** TASK-38
-- **Aprovação:** Ichiro aprovou (#11); Wagner ainda não votou.
-
-#### TASK-162: Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto
-
-**Manter**, versão 2, 8 → 4 h.
-
-- **Justificativa:** Decido não aprovar o corte e manter todas as verificações do banco de dados dentro do limite de 4 horas que a tarefa já tem. O corte tirava testes do formato dos dados e da organização das buscas, que podem obrigar a refazer o banco se falharem tarde. Também tirava a checagem da expiração automática de sessões, que ainda está em uso. Frente ao limite já escrito, a economia real seria de 1 hora, e não de 5.
-- **O que se perde:** Abro mão de cerca de 1 hora que o corte pouparia, se tudo coubesse em 3 horas.
-- **Rever se:** o teste passar de 4 horas com itens menores sobrando, ou se uma premissa falhar.
-- **Próximo passo:** Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado.
-- **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-162: mantenham-se PP-21, 22, 23, 39, PP-65 a 73, PI-01, 02, 03 e 05 e o critério de aceite atual. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Na execução, teste primeiro PP-21, PP-22 e PP-65 a 73; se o timebox acabar com itens sobrando, registre o pendente e traga para decisão. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
-#### TASK-163: Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura
-
-**Manter**, versão 3, 8 → 4 h.
-
-- **Justificativa:** Decido manter esta verificação. Ela não serve só a alarmes que saíram. Ela confere o registro de quem mexe nos dados de notas, de clientes e da auditoria, algo que o responsável técnico decidiu manter. A decisão geral de segurança não cortou esta tarefa, então não pode servir de motivo para o corte. Corrijo só a estimativa: o limite já fixado para a tarefa é de quatro horas, não oito.
-- **O que se perde:** Não há economia de horas. A estimativa só cai de oito para quatro, que já era o limite da tarefa.
-- **Rever se:** uma decisão formal tirar do plano o registro de quem mexe nos dados, ou se esses pontos forem conferidos em outra tarefa.
-- **Próximo passo:** Tirar da tarefa a condição ligada à decisão geral e corrigir a lista das onze tarefas que dependem dela.
-- **Instruções:** Mantenha TASK-163 no backlog, sem condição ligada a DEC-01. Escopo: PP-24, PP-41, PP-51, Q-NS-37, PP-48, PP-49, PP-50 e PP-61. Se alguma premissa servir só a tarefas cortadas em DEC-01 (TASK-89 a 93 e 228), retire essa premissa e registre o motivo na tarefa. Mantenha as dependências de TASK-22, 27, 30, 31, 41, 160, 172, 175, 181 e 182, conforme draft_task_dependencies.md. A ligação com a TASK-176 sai quando o corte dela fechar; até lá, conserve. Corrija a estimativa para 4 h, que é o timebox da descrição. Pronto quando TASK-163 não cita DEC-01 como condição, a estimativa é 4 h e as dependências conferem com o arquivo.
-- **Aprovação:** Ichiro aprovou (#23); Wagner ainda não votou.
-
-#### TASK-164: Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto
-
-**Manter**, versão 2, 8 → 4 h.
-
-- **Justificativa:** Decido não aprovar o corte e manter todas as verificações de permissões dentro do limite de 4 horas que a tarefa já tem. O corte tirava duas proteções exigidas pelo nível de segurança atual: as regras finas de acesso ao banco e as regras das chaves de criptografia. Outra tarefa depende direto de uma delas. E a tarefa já tinha limite de 4 horas, então o corte não pouparia nenhuma hora.
-- **O que se perde:** Nada em horas, porque o limite já era de 4 horas; só a chance de terminar antes sem esses testes.
-- **Rever se:** o limite de 4 horas acabar com itens sobrando, ou se uma das regras falhar no teste.
-- **Próximo passo:** Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado.
-- **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-164: mantenham-se PP-27, 28, 42, 45, 53, 56 e 57, o teste negativo de nome de sessão e o limite de 900 s no critério de aceite. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
-#### TASK-165: Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto
-
-**Manter**, versão 2, 8 → 4 h.
-
-- **Justificativa:** Decido não aprovar o corte e manter todas as verificações da barreira de entrada do site, dentro do limite de 4 horas que a tarefa já tem. O corte dependia de uma decisão geral que manteve o nível de segurança e não incluiu esta tarefa entre os cortes. O texto também deixava em dúvida a proteção que impede chegar ao servidor por fora do caminho previsto. A economia real seria de 1 hora.
-- **O que se perde:** Abro mão de cerca de 1 hora que o corte pouparia, se tudo coubesse em 3 horas.
-- **Rever se:** o limite de 4 horas acabar com itens sobrando, ou se uma das proteções falhar no teste.
-- **Próximo passo:** Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado.
-- **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-165: mantenham-se PP-17, 18, 19, 26, 38 e 44 e o critério de aceite atual, inclusive a recusa da origem direta. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Na execução, teste primeiro PP-18. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
 #### TASK-166: Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas
 
 **Manter**, versão 2, 4 h.
@@ -472,17 +485,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Rever se:** ficar confirmado que o computador do desenvolvedor já foi conferido fora do projeto.
 - **Próximo passo:** Manter a tarefa como está no plano e executar começando pela guarda segura da credencial.
 - **Instruções:** Não edite a TASK-169 no backlog da etapa 09: mantenham-se PP-29, 52, 58, 59 e 62, a estimativa M, o timebox de 4 h e o critério de aceite atual. Não altere o texto da tarefa. Na execução, teste primeiro PP-59 e PP-52. Pronto quando DECISOES.md registra que a TASK-169 segue sem mudança.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
-#### TASK-170: Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor
-
-**Manter**, versão 2, 8 → 4 h.
-
-- **Justificativa:** Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas.
-- **O que se perde:** Deixo de poupar cerca de uma hora nesta tarefa.
-- **Rever se:** Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes.
-- **Próximo passo:** Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa.
-- **Instruções:** Mantenha a tarefa com as oito premissas: PP-30, PP-54, PP-74, PP-75, PP-76, PP-77, PP-78 e PP-79. Se docs/infra/spikes/pp-resultados.md registrar alguma como já verificada, retire só essa e cite o registro. Não altere os casos de teste liberados nem as dependências com TASK-51, TASK-54 e TASK-207. Horas: 4, que é o timebox da descrição, ou menos só se alguma premissa sair por já estar verificada. Pronto quando a tarefa cobre todas as premissas ainda não verificadas e o critério de aceite libera os mesmos casos de teste. O texto da tarefa está no backlog da etapa 09.
 - **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
 
 #### TASK-171: Spike: serviço de senhas vazadas

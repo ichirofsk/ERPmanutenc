@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 10
+- Aprovados pelos dois: 16
 - A decidir: 0
-- Em revisão: 192
+- Em revisão: 186
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -128,59 +128,69 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido registrar tudo num único arquivo e montar o plano passo a passo antes de mexer no sistema. Mudar tudo de uma vez seria difícil de conferir. Com um plano em ordem, cada passo é pequeno, tem o motivo anotado e pode ser verificado antes do próximo. Eu cuido do plano, e o Wagner só precisa aprovar as decisões. O que se perde: um começo mais rápido, porque o plano vem antes da implementação. Rever se: for preciso começar alguma parte antes de todas as decisões fecharem. Próximo passo: fechar as decisões e, em seguida, montar o plano. (#6)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#45)
 
-### Em revisão
-
-Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
 #### TASK-161: Verificar antes só as regras do lugar onde os PDFs ficam guardados
 
 - **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** A verificação continua, mas menor. Ela confere quatro regras do lugar onde os PDFs ficam guardados, como apagar versões antigas e aceitar só o formato certo. Se uma delas falhar depois, duas tarefas precisam ser refeitas. A parte da busca de vírus sai, junto com a TASK-38.
 - **O que se perde:** Cerca de 2 horas de verificação continuam no plano.
 - **Rever se:** essas regras já forem conferidas em outra tarefa, ou a verificação de vírus voltar ao plano
 - **Ichiro aprovou. Por quê:** Decido manter uma verificação menor. Ela confere regras de guarda dos PDFs que continuam no plano, como apagar versões antigas e aceitar só o formato certo. Descobrir uma falha nelas mais tarde obrigaria a refazer duas tarefas. A parte da busca de vírus sai, porque decidi tirar essa verificação do sistema. O que se perde: cerca de 2 horas continuam no plano. Rever se: essas regras já forem conferidas em outra tarefa. Próximo passo: reduzir a tarefa às quatro regras que continuam valendo. (#11)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
 
 #### TASK-162: Manter todas as verificações do banco de dados dentro do limite de 4 horas já previsto
 
 - **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Mantenho todas as verificações do banco de dados e fixo o esforço em 4 horas, o limite que a tarefa já tem. Os testes do formato dos dados e da organização das buscas podem obrigar a refazer o banco se falharem tarde. A expiração automática de sessões continua em uso e precisa ser conferida. Começo pelos itens que podem derrubar o desenho e encerro antes se terminar. Se o limite acabar com itens menores sobrando, eles voltam para decisão com o fato na mão.
 - **Risco de tirar:** A tarefa pode não caber em 4 horas, e algum item menor pode ficar para depois.
 - **Rever se:** O limite de 4 horas acabar com itens sobrando, ou uma premissa falhar no teste.
 - **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter todas as verificações do banco de dados dentro do limite de 4 horas que a tarefa já tem. O corte tirava testes do formato dos dados e da organização das buscas, que podem obrigar a refazer o banco se falharem tarde. Também tirava a checagem da expiração automática de sessões, que ainda está em uso. Frente ao limite já escrito, a economia real seria de 1 hora, e não de 5. O que se perde: Abro mão de cerca de 1 hora que o corte pouparia, se tudo coubesse em 3 horas. Rever se: o teste passar de 4 horas com itens menores sobrando, ou se uma premissa falhar. Próximo passo: Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado. (#8)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
 
 #### TASK-163: Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura
 
 - **Recomendação:** Manter (versão 3)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Defendo manter esta verificação antes de montar a infraestrutura. Ela confere se o sistema registra quem altera notas, clientes e a auditoria, como o responsável técnico decidiu. Esse registro segue exigido no nível de segurança atual. Se uma dessas premissas falhar com o código pronto, várias tarefas precisam ser refeitas. A tarefa tem limite de quatro horas.
 - **Risco de tirar:** Gasta até quatro horas antes da montagem, mesmo que todas as premissas se confirmem.
 - **Rever se:** Se uma decisão formal tirar do plano o registro de quem mexe nos dados, ou se esses pontos forem conferidos em outra tarefa.
 - **Ichiro aprovou. Por quê:** Decido manter esta verificação. Ela não serve só a alarmes que saíram. Ela confere o registro de quem mexe nos dados de notas, de clientes e da auditoria, algo que o responsável técnico decidiu manter. A decisão geral de segurança não cortou esta tarefa, então não pode servir de motivo para o corte. Corrijo só a estimativa: o limite já fixado para a tarefa é de quatro horas, não oito. O que se perde: Não há economia de horas. A estimativa só cai de oito para quatro, que já era o limite da tarefa. Rever se: uma decisão formal tirar do plano o registro de quem mexe nos dados, ou se esses pontos forem conferidos em outra tarefa. Próximo passo: Tirar da tarefa a condição ligada à decisão geral e corrigir a lista das onze tarefas que dependem dela. (#23)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
 
 #### TASK-164: Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto
 
 - **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Mantenho todas as verificações de permissões e fixo o esforço em 4 horas, o limite que a tarefa já tem. As regras finas de acesso ao banco e as regras das chaves de criptografia são proteções do nível de segurança atual. Outra tarefa depende delas. Começo pelo acesso da esteira de publicação e por essas proteções. Se terminar antes, encerro antes.
 - **Risco de tirar:** A tarefa pode não caber em 4 horas, e algum item pode ficar para depois.
 - **Rever se:** O limite de 4 horas acabar com itens sobrando, ou uma regra falhar no teste.
 - **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter todas as verificações de permissões dentro do limite de 4 horas que a tarefa já tem. O corte tirava duas proteções exigidas pelo nível de segurança atual: as regras finas de acesso ao banco e as regras das chaves de criptografia. Outra tarefa depende direto de uma delas. E a tarefa já tinha limite de 4 horas, então o corte não pouparia nenhuma hora. O que se perde: Nada em horas, porque o limite já era de 4 horas; só a chance de terminar antes sem esses testes. Rever se: o limite de 4 horas acabar com itens sobrando, ou se uma das regras falhar no teste. Próximo passo: Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado. (#8)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
 
 #### TASK-165: Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto
 
 - **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
+- **Estado:** aprovado pelos dois
 - **Por que esta recomendação:** Mantenho todas as verificações da barreira de entrada do site e fixo o esforço em 4 horas, o limite que a tarefa já tem. A tarefa protege o caminho por onde as chamadas chegam ao sistema, e isso sustenta o nível de segurança atual. Começo pela proteção que impede chegar ao servidor por fora do caminho previsto. Depois confiro o limite de chamadas, a identificação de quem acessa e o que fica guardado em memória temporária. Se terminar antes, encerro antes.
 - **Risco de tirar:** A tarefa pode não caber em 4 horas, e algum item menor pode ficar para depois.
 - **Rever se:** O limite de 4 horas acabar com itens sobrando, ou uma proteção falhar no teste.
 - **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter todas as verificações da barreira de entrada do site, dentro do limite de 4 horas que a tarefa já tem. O corte dependia de uma decisão geral que manteve o nível de segurança e não incluiu esta tarefa entre os cortes. O texto também deixava em dúvida a proteção que impede chegar ao servidor por fora do caminho previsto. A economia real seria de 1 hora. O que se perde: Abro mão de cerca de 1 hora que o corte pouparia, se tudo coubesse em 3 horas. Rever se: o limite de 4 horas acabar com itens sobrando, ou se uma das proteções falhar no teste. Próximo passo: Ajustar a estimativa da tarefa para 4 horas quando o plano de implementação for montado. (#8)
-- **Wagner:** ainda não revisou.
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
+
+#### TASK-170: Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Decido verificar, antes de construir, as oito suposições sobre o banco de testes local. Três delas tratam de gravar várias notas de uma vez, base da baixa em lote. Treze testes dependem dessa verificação. Só sai da tarefa a suposição que já tiver confirmação registrada.
+- **Risco de tirar:** Gastar algumas horas confirmando algo que já funcionaria.
+- **Rever se:** quando o registro de resultados mostrar suposições já confirmadas, ou o desenho deixar de depender delas
+- **Ichiro aprovou. Por quê:** Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas. O que se perde: Deixo de poupar cerca de uma hora nesta tarefa. Rever se: Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes. Próximo passo: Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa. (#8)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
+
+### Em revisão
+
+Já decididos, à espera da revisão. Nada aqui pode ser executado.
 
 #### TASK-166: Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas
 
@@ -220,16 +230,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Se o computador do desenvolvedor já estiver conferido, parte do trabalho se repete.
 - **Rever se:** Ficar confirmado que a guarda da credencial já foi conferida fora do projeto.
 - **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter todas as verificações da tarefa no limite de 4 horas que ela já tem. O corte tirava a conferência de que a credencial do desenvolvedor fica guardada de forma segura no computador dele. Nenhum teste do sistema pega isso depois. Também tirava travas contra atualizações de dependências sem conferência, sem dizer quem as testa. O que se perde: Abro mão de até 2 horas que o corte pouparia, se o resto coubesse nesse tempo. Rever se: ficar confirmado que o computador do desenvolvedor já foi conferido fora do projeto. Próximo passo: Manter a tarefa como está no plano e executar começando pela guarda segura da credencial. (#8)
-- **Wagner:** ainda não revisou.
-
-#### TASK-170: Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido verificar, antes de construir, as oito suposições sobre o banco de testes local. Três delas tratam de gravar várias notas de uma vez, base da baixa em lote. Treze testes dependem dessa verificação. Só sai da tarefa a suposição que já tiver confirmação registrada.
-- **Risco de tirar:** Gastar algumas horas confirmando algo que já funcionaria.
-- **Rever se:** quando o registro de resultados mostrar suposições já confirmadas, ou o desenho deixar de depender delas
-- **Ichiro aprovou. Por quê:** Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas. O que se perde: Deixo de poupar cerca de uma hora nesta tarefa. Rever se: Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes. Próximo passo: Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa. (#8)
 - **Wagner:** ainda não revisou.
 
 #### TASK-171: Spike: serviço de senhas vazadas
@@ -2669,5 +2669,11 @@ Horários em UTC.
 | 503 | 2026-12-28 20:06 | DEC-08 | v2 | Wagner | aprovado | - | #45 |
 | 504 | 2026-12-28 20:06 | DEC-09 | v2 | Wagner | aprovado | - | #45 |
 | 505 | 2026-12-28 20:06 | DEC-10 | v2 | Wagner | aprovado | - | #45 |
+| 506 | 2026-12-28 20:17 | TASK-161 | v2 | Wagner | aprovado | - | #46 |
+| 507 | 2026-12-28 20:17 | TASK-162 | v2 | Wagner | aprovado | - | #46 |
+| 508 | 2026-12-28 20:17 | TASK-163 | v3 | Wagner | aprovado | - | #46 |
+| 509 | 2026-12-28 20:17 | TASK-164 | v2 | Wagner | aprovado | - | #46 |
+| 510 | 2026-12-28 20:17 | TASK-165 | v2 | Wagner | aprovado | - | #46 |
+| 511 | 2026-12-28 20:17 | TASK-170 | v2 | Wagner | aprovado | - | #46 |
 
 <!-- registro:fim -->
