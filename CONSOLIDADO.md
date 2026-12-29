@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 511 (2026-12-28 20:17 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 541 (2026-12-29 14:48 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 16 de 202 decisões já valem. 186 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 46 de 202 decisões já valem. 156 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 186 decisões ainda não valem.
+- **Revisão:** 156 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (16)
+## Parte 1: Decisões que valem (46)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -59,6 +59,36 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-164 | **Manter.** Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-165 | **Manter.** Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-170 | **Manter.** Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor | 8 → 4 | - |
+| TASK-15 | **Simplificar.** Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora | 2 → 1 | - |
+| TASK-20 | **Cortar.** Cortar a conferência separada da chave do assistente, já coberta por outras tarefas | 2 → 0 | - |
+| TASK-25 | **Simplificar.** Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas | 8 → 5 | - |
+| TASK-28 | **Simplificar.** Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa | 4 → 3 | - |
+| TASK-30 | **Simplificar.** Manter os dois avisos de segurança da conta, com 2 horas | 4 → 2 | - |
+| TASK-38 | **Cortar.** Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | 4 → 0 | DEC-01 |
+| TASK-48 | **Simplificar.** Ficar só com os avisos do sistema que não se repetem | 8 → 5 | DEC-01 |
+| TASK-49 | **Simplificar.** Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus | 4 → 1 | TASK-38 |
+| TASK-180 | **Simplificar.** Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos | 4 → 3 | DEC-01 |
+| TASK-188 | **Cortar.** Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados | 8 → 0 | DEC-02 |
+| TASK-89 | **Cortar.** Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio | 2 → 0 | DEC-01 |
+| TASK-90 | **Cortar.** Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança | 2 → 0 | DEC-01 |
+| TASK-91 | **Cortar.** Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele | 4 → 0 | DEC-01 |
+| TASK-92 | **Cortar.** Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso | 2 → 0 | DEC-01 |
+| TASK-93 | **Cortar.** Cortar o aviso de falha do limite por usuária e manter os limites | 2 → 0 | DEC-01 |
+| TASK-94 | **Simplificar.** Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora | 2 → 1 | - |
+| TASK-95 | **Simplificar.** Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
+| TASK-189 | **Simplificar.** Manter só os dois avisos que mostram algo fora do normal na conta da usuária | 4 → 2 | DEC-01 |
+| TASK-190 | **Simplificar.** Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
+| TASK-191 | **Simplificar.** Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
+| TASK-192 | **Simplificar.** Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
+| TASK-101 | **Simplificar.** Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus | 8 → 5 | TASK-38 |
+| TASK-103 | **Simplificar.** Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido | 8 → 4 | - |
+| TASK-199 | **Adiar.** Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária | 4 | DEC-03 |
+| TASK-200 | **Adiar.** Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações | 4 | DEC-03 |
+| TASK-112 | **Cortar.** Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas | 4 → 0 | TASK-211 |
+| TASK-114 | **Simplificar.** Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir | 8 → 2 | DEC-02, DEC-06 |
+| TASK-115 | **Simplificar.** Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir | 8 → 2 | - |
+| TASK-116 | **Simplificar.** Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos | 4 → 2 | - |
+| TASK-212 | **Simplificar.** Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui | 8 → 4 | - |
 
 ### Decisões gerais
 
@@ -245,8 +275,370 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Mantenha a tarefa com as oito premissas: PP-30, PP-54, PP-74, PP-75, PP-76, PP-77, PP-78 e PP-79. Se docs/infra/spikes/pp-resultados.md registrar alguma como já verificada, retire só essa e cite o registro. Não altere os casos de teste liberados nem as dependências com TASK-51, TASK-54 e TASK-207. Horas: 4, que é o timebox da descrição, ou menos só se alguma premissa sair por já estar verificada. Pronto quando a tarefa cobre todas as premissas ainda não verificadas e o critério de aceite libera os mesmos casos de teste. O texto da tarefa está no backlog da etapa 09.
 - **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
 
+#### TASK-15: Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora
 
-## Parte 2: Decisões que ainda não valem (186)
+**Simplificar**, versão 2, 2 → 1 h.
+
+- **Justificativa:** Decido manter a tarefa, com instruções corrigidas e menos horas. Ela cria uma regra de uma linha para que os roteiros do projeto não quebrem em outro computador. A configuração atual protege só a máquina de hoje. O texto antigo mandava buscar a tarefa no lugar errado e ignorava a pausa da implementação. Duas horas é muito para uma mudança desse tamanho.
+- **O que se perde:** Quase nada. Perde-se a folga de tempo, que pode faltar se houver arquivos antigos para corrigir.
+- **Rever se:** Quando o projeto ganhar novos roteiros ou entrar alguém que trabalhe em outro tipo de computador.
+- **Próximo passo:** Fazer a tarefa junto com a proteção da pasta de segredos, quando a implementação for liberada.
+- **Instruções:** Só execute se TASK-15 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Antes, rode 'git ls-files --eol scripts/' e registre o resultado. Crie .gitattributes na raiz com '*.sh text eol=lf' e normalize os arquivos que precisarem. Pode ser feita no mesmo commit da TASK-16. Pronto quando 'git ls-files --eol scripts/' não mostrar nenhum arquivo com crlf.
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#47).
+
+#### TASK-20: Cortar a conferência separada da chave do assistente, já coberta por outras tarefas
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar a tarefa. Ela confere a chave de acesso do assistente, mas duas outras tarefas já conferem o mesmo. Ela não libera nenhum outro trabalho. A regra de pronto dela nem prova o que promete. A única conferência que faltava, o prazo de validade da chave, passa para a tarefa geral de conferência de acessos. Assim cumpro a regra de cortar só o que está repetido, sem perder proteção.
+- **O que se perde:** Some uma conferência separada da chave do assistente. O conteúdo dela continua coberto por duas outras tarefas.
+- **Rever se:** uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada.
+- **Próximo passo:** Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos.
+- **Instruções:** Se TASK-20 estiver fechada com esta decisão, não a execute. No backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md), marque TASK-20 como cortada por redundância com TASK-19 e TASK-169, com referência à DEC-01. Retire-a do grafo de dependências, onde ela não bloqueia nenhuma tarefa. Confira que PP-52 e PP-59 seguem rastreados para TASK-169 e que a checagem de validade da chave consta no critério da TASK-19. Faça essa mudança no backlog só quando DECISOES.md liberar a correção de documentos.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#47).
+
+#### TASK-25: Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas
+
+**Simplificar**, versão 3, 8 → 5 h.
+
+- **Justificativa:** Decido manter os seis papéis e ajustar as horas. Antes eu disse que uma redução pedia olhar criação e permissões juntas. Olhei: as permissões de dois papéis já são o trabalho de outras duas tarefas. Aqui ficam só as quatro restantes.
+- **O que se perde:** A folga de tempo contada duas vezes. Nenhum controle de acesso sai.
+- **Rever se:** A quantidade de papéis mudar, ou o tempo real passar de 5 horas.
+- **Próximo passo:** Fazer as duas tarefas que entregam as permissões prontas antes desta.
+- **Instruções:** Mantenha os seis papéis e as dependentes TASK-148, 149, 150, 151, 152 e 160. As políticas de claude-readonly e de claude-db-prod vêm prontas das TASK-59 e TASK-178: só anexe, sem reescrever. Escreva aqui as dos outros quatro, a partir da tabela de papéis da etapa 05. Não amplie nenhuma permissão além dessa tabela. Confira na ordem do plano se algum passo anterior já usa um papel que só fica completo aqui; se usar, avise os decisores antes de executar. Horas: de 8 para 5. Pronto quando o teste da TASK-148 passa para cada papel.
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#47).
+
+#### TASK-28: Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa
+
+**Simplificar**, versão 3, 4 → 3 h.
+
+- **Justificativa:** Mantenho o canal e o aviso de orçamento. Encontrei um erro no plano: a mesma chave aparece em duas tarefas, e o canal não esperava por ela. Escolho a tarefa das chaves como dona, acerto a ordem e tiro 1 hora daqui.
+- **O que se perde:** Nada. A chave continua no plano, em um lugar só.
+- **Rever se:** Os alertas gerarem ruído frequente, ou surgir proposta de canal único.
+- **Próximo passo:** Colocar a tarefa das chaves antes desta na ordem.
+- **Instruções:** Crie o tópico de segurança e o orçamento, com o alarme A-14, como na ficha. Não crie a chave aqui: use a que a TASK-34 cria. Acrescente a dependência da TASK-34; ela só depende das TASK-17, 22, 23 e 164, então não há ciclo. Não mude o escopo da TASK-34 e não crie dependência da TASK-45. Horas: de 4 para 3. Pronto quando o tópico usa a chave da TASK-34, a assinatura está confirmada e o TC-614 continua ligado a esta tarefa.
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#47).
+
+#### TASK-30: Manter os dois avisos de segurança da conta, com 2 horas
+
+**Simplificar**, versão 3, 4 → 2 h.
+
+- **Justificativa:** Mantenho os dois avisos, porque eles mostram uso indevido da conta principal e mudança no registro de auditoria. Reduzo as horas: outras tarefas montam cinco ou seis avisos iguais no tempo que esta reserva para dois.
+- **O que se perde:** Só a folga de tempo. Os dois avisos continuam.
+- **Rever se:** Quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas.
+- **Próximo passo:** Montar os dois junto com os outros avisos de auditoria.
+- **Instruções:** Mantenha os dois alarmes com o escopo da ficha, as dependências atuais, a dependente TASK-222 e os testes ligados a ela. Se possível, faça junto com a TASK-31, que usa a mesma trilha e o mesmo canal. Horas: de 4 para 2. Pronto quando os dois alarmes estão ativos e os testes deles na TASK-222 continuam apontando para esta tarefa.
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#47).
+
+#### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
+
+**Cortar**, versão 4, 4 → 0 h.
+
+- **Justificativa:** Decido tirar a verificação de vírus do sistema. Confirmei que o computador da usuária tem antivírus ativo. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download.
+- **O que se perde:** o sistema deixa de examinar os PDFs em busca de vírus.
+- **Rever se:** o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem.
+- **Próximo passo:** ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo.
+- **Instruções:** Só execute se TASK-38 estiver fechada e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Ichiro confirmou em 23/12/2026 que o computador da usuária tem antivírus ativo. Sem o aceite, não execute a TASK-38 nem a parte da varredura nas TASK-49, 101, 107, 115, 161 e 235. Remova a TASK-38 e risque o ID, sem reutilizá-lo. No mesmo passo, troque a regra de liberação do PDF: envio e download deixam de esperar a etiqueta da varredura e passam a depender só da checagem de tipo e tamanho; ajuste BR-25, o contrato da API e a permissão de leitura que exige a etiqueta. Mantenha a checagem do tipo pelo conteúdo e a entrega só como anexo, com teste próprio, porque hoje o TC-566 testa as duas coisas juntas. Revise TASK-49, 101, 107, 108, 115, 160, 211, 218, 226 e 235. Pronto quando um PDF válido é enviado e baixado sem a varredura, um arquivo de outro tipo é recusado e nenhum teste cita a varredura.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#28); Wagner aprovou (#47).
+
+#### TASK-48: Ficar só com os avisos do sistema que não se repetem
+
+**Simplificar**, versão 2, 8 → 5 h.
+
+- **Justificativa:** Decido encolher esta tarefa, e não apagá-la. Saem só os avisos repetidos, como já decidi na DEC-01. Continuam os avisos de falha grave e de segurança, porque com uma pessoa só cuidando do sistema um problema pode passar muito tempo sem ninguém ver.
+- **O que se perde:** a economia cai de 8 para cerca de 3 horas.
+- **Rever se:** um problema passar despercebido, ou se um aviso tocar sem ninguém agir.
+- **Próximo passo:** ajustar a lista de avisos e os testes ligados a eles no plano de implementação.
+- **Instruções:** Só execute se TASK-48 e DEC-01 estiverem fechadas. Não corte a tarefa inteira. A lista dos alarmes que saem fica no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Mantenha todos os outros, sem mover nenhum para a TASK-47. Se a TASK-176 estiver fechada com o corte, saem também os alarmes ligados à rotina que ela remove. Atualize os testes e a TASK-221 para os alarmes que ficam. Horas: de 8 para cerca de 5, a confirmar. Pronto quando cada alarme restante tem sinal de tarefa ativa e teste correspondente.
+- **Depende de:** DEC-01
+- **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#47).
+
+#### TASK-49: Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus
+
+**Simplificar**, versão 3, 4 → 1 h.
+
+- **Justificativa:** Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal.
+- **O que se perde:** A folga de 1 hora e, se a verificação de vírus sair, o aviso dela.
+- **Rever se:** A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora.
+- **Próximo passo:** Montar este alarme junto com os da tarefa principal.
+- **Instruções:** Só execute se TASK-49 e TASK-38 estiverem fechadas e se o pacote interno tiver o aceite pedido na TASK-38; sem isso, valem o escopo e as horas do backlog. Mantenha o filtro e o alarme de segredo em log nas 3 funções. Retire só a regra e o alarme da varredura de PDFs, com o teste TC-594. Não mova o aviso de segredo para a TASK-63: ela esconde o dado, mas não avisa. Se possível, faça junto com a TASK-48, no mesmo módulo. Retire a dependência da TASK-38. Horas: de 4 para 1. Pronto quando o alarme de segredo dispara no TC-583 e nada cita o alarme da varredura.
+- **Depende de:** TASK-38
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
+
+#### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
+
+**Simplificar**, versão 2, 4 → 3 h.
+
+- **Justificativa:** Decido manter quase todos os avisos do banco. Eles mostram quando alguém lê dados em quantidade fora do normal, o que pode ser sinal de vazamento. Com pouco uso no dia a dia, uma leitura assim chama ainda mais atenção. Tiro só os repetidos, como já decidi na DEC-01.
+- **O que se perde:** a economia cai de 4 para cerca de 1 hora.
+- **Rever se:** os avisos tocarem muito por engano nos primeiros 30 dias de uso.
+- **Próximo passo:** ajustar os limites dos avisos depois de 30 dias de uso real.
+- **Instruções:** Só execute se TASK-180 e DEC-01 estiverem fechadas. Não corte a tarefa inteira. A lista dos alarmes que saem fica no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Mantenha a dependência de TASK-223 e atualize os testes dos alarmes que saem. Horas: de 4 para cerca de 3, a confirmar. Pronto quando cada alarme restante tem teste correspondente e nenhum teste cita alarme retirado.
+- **Depende de:** DEC-01
+- **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#47).
+
+### Backend
+
+#### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
+
+**Cortar**, versão 3, 8 → 0 h.
+
+- **Justificativa:** Decido cortar a rotina que desfaz lotes parados. Gravar cada envio de uma vez só acaba com ela e com o tempo em que notas aparecem pagas sem estar. Cabem 49 notas por envio, ou 48, e não 50. A usuária não perde a operação única: seleciona até 200 notas, confirma uma vez, e a tela divide. O texto também cobre os alarmes e a regra de voltar a versão anterior, que dependiam da rotina.
+- **O que se perde:** Se uma parte falhar, as anteriores não são desfeitas: a usuária repete só o que faltou.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se os ajustes custarem mais que a economia.
+- **Próximo passo:** Somar as horas de ajuste nas outras tarefas.
+- **Instruções:** Só execute se esta decisão e a DEC-02 estiverem fechadas. A seleção de até 200 notas do RF-96 continua, dividida em envios pela tela. Limite por envio: 49 notas, ou 48 se a checagem de conta ativa entrar na mesma gravação; se a contagem de itens não puder ser confirmada, use 48. Antes do corte, ajuste: TASK-211 (retire a dependência e os testes de reversão de lotes parados); TASK-48 (retire a dependência e os alarmes dos sinais da rotina, conferindo os IDs pela numeração atual, que mudou na revisão r8); o critério de rollback que usa a falha da rotina; a regra BR-32 (troque baixa de até 200 notas em partes com reversão por seleção de até 200 notas dividida em envios, com tudo ou nada em cada envio); os documentos de dados e de infraestrutura (bloco da baixa, transação de reversão, agendamento e permissões da rotina); a rastreabilidade da mitigação AM-45; e os testes TC-240, TC-447 a TC-450, TC-532 e os de alarme da rotina. Confirme que a chave de repetição continua valendo na baixa, como diz a DEC-04. Depois, remova a TASK-188 do backlog e risque o ID, sem reutilizá-lo. Horas: de 8 para 0. Pronto quando nenhuma tarefa ativa, teste ou documento cita a rotina como obrigatória.
+- **Depende de:** DEC-02
+- **Aprovação:** Ichiro aprovou (#29); Wagner aprovou (#47).
+
+#### TASK-89: Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar este sinal e, junto, o aviso que ele alimentava. O sistema tem uma única conta real, e o bloqueio dela já tem um aviso próprio, que continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os bloqueios continuam gravados no registro de segurança.
+- **O que se perde:** Um aviso próprio para bloqueios de contas que não existem.
+- **Rever se:** entrar uma segunda usuária, ou se uma tentativa de ataque passar despercebida.
+- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
+- **Instruções:** Só execute se TASK-89 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Remova a TASK-89 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-89 como obrigatória.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#47).
+
+#### TASK-90: Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar este sinal e, junto, o aviso que ele alimentava. Quando ele tocaria, o sistema já recusou o acesso, então o aviso só copia o que fica no registro de segurança. É o tipo de aviso que a DEC-01 mandou tirar. Os avisos que mostram algo fora do normal na conta da usuária continuam no plano.
+- **O que se perde:** Um aviso rápido quando houver muitas recusas em pouco tempo.
+- **Rever se:** entrar uma segunda usuária, ou se uma tentativa de acesso indevido passar despercebida.
+- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
+- **Instruções:** Só execute se TASK-90 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Confira também se o roteiro de resposta a incidente cita este aviso e ajuste o texto. Remova a TASK-90 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-90 como obrigatória.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#47).
+
+#### TASK-91: Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele
+
+**Cortar**, versão 2, 4 → 0 h.
+
+- **Justificativa:** Decido cortar este sinal e, junto, o aviso e os testes que só existiam por causa dele. Se a falha afetar a usuária, ela vira erro do sistema, e o aviso geral de erros continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os registros continuam guardados.
+- **O que se perde:** Um aviso rápido quando um serviço de apoio falha sem derrubar o sistema.
+- **Rever se:** uma falha desse tipo passar despercebida, ou se o volume de notas crescer muito.
+- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
+- **Instruções:** Só execute se TASK-91 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Confira se algum teste da TASK-209 usa algo da TASK-91; se usar, pare e pergunte. Remova a TASK-91 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 4 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-91 como obrigatória.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#47).
+
+#### TASK-92: Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar este sinal e, junto, o aviso e o teste que só existiam por causa dele. As mesmas falhas contam no aviso geral de erros, que continua no plano. É uma repetição, como a DEC-01 definiu. O aviso geral pode demorar alguns minutos a mais, e isso é aceitável com uma só usuária.
+- **O que se perde:** Alguns minutos na chegada do aviso quando o sistema fica fora do ar.
+- **Rever se:** uma parada do sistema demorar a ser percebida, ou se o volume de notas crescer muito.
+- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
+- **Instruções:** Só execute se TASK-92 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Confirme que essas falhas contam no aviso geral de erros; se não contarem, pare e pergunte. Remova a TASK-92 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-92 como obrigatória.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#47).
+
+#### TASK-93: Cortar o aviso de falha do limite por usuária e manter os limites
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar.
+- **O que se perde:** O aviso de que o limite por usuária parou de funcionar por um momento.
+- **Rever se:** entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso.
+- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
+- **Instruções:** Só execute se TASK-93 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Não mexa nos limites da TASK-83: eles ficam. Remova a TASK-93 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-93 como obrigatória.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#47).
+
+#### TASK-94: Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora
+
+**Simplificar**, versão 3, 2 → 1 h.
+
+- **Justificativa:** Mantenho o sinal, porque uma falha no histórico é grave e precisa chegar a quem cuida do sistema. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
+- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
+- **Rever se:** O aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora.
+- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
+- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Emita a métrica de falha de gravação da trilha quando a operação é negada, como na ficha. Confirme que o alarme A-26 segue na TASK-48 e o TC-588 na TASK-221; se um deles saiu, pare e pergunte. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
+- **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
+
+#### TASK-95: Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora
+
+**Simplificar**, versão 3, 2 → 1 h.
+
+- **Justificativa:** Mantenho o aviso, porque uma importação incompleta pode deixar notas de fora sem ninguém perceber. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
+- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
+- **Rever se:** A importação passar a ser rara, ou o tempo real passar muito de 1 hora.
+- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
+- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Mantenha as ligações com TASK-66 e TASK-100, o alarme na TASK-48 e o teste na TASK-221. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
+- **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
+
+#### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
+
+**Simplificar**, versão 2, 4 → 2 h.
+
+- **Justificativa:** Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai.
+- **O que se perde:** Dois avisos sobre casos raros, que continuam gravados nos registros.
+- **Rever se:** entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados.
+- **Próximo passo:** Ajustar a tarefa para dois sinais, depois do aceite do pacote interno.
+- **Instruções:** Só execute se TASK-189 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. A lista dos dois sinais que saem fica nesse pacote. Antes, confirme que nenhum padrão do N3 obriga os que saem; se obrigar, pare e pergunte. Mantenha os outros dois, com alarme na TASK-48 e teste na TASK-221. Não mexa nas proteções de acesso. Se a TASK-171 estiver fechada como cortada, retire a dependência dela. Horas: de 4 para cerca de 2, a confirmar. Pronto quando cada sinal que fica tem alarme e teste, e nada cita os que saíram.
+- **Depende de:** DEC-01
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#19); Wagner aprovou (#47).
+
+#### TASK-190: Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora
+
+**Simplificar**, versão 3, 2 → 1 h.
+
+- **Justificativa:** Mantenho o aviso, porque os outros controles de segurança dependem de esse registro estar funcionando. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
+- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
+- **Rever se:** Existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora.
+- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
+- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Emita a métrica nas duas funções previstas na ficha. Mantenha o alarme na TASK-48 e o TC-592 na TASK-221. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
+- **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
+
+#### TASK-191: Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora
+
+**Simplificar**, versão 3, 2 → 1 h.
+
+- **Justificativa:** Mantenho o aviso, porque é o que distingue uma sessão roubada do uso normal. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
+- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
+- **Rever se:** Surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora.
+- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
+- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Emita o número de notas devolvidas por consulta, como na ficha. Mantenha o alarme na TASK-48 e o TC-593 na TASK-221. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
+- **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
+
+#### TASK-192: Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora
+
+**Simplificar**, versão 3, 2 → 1 h.
+
+- **Justificativa:** Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
+- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
+- **Rever se:** Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora.
+- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
+- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. A ficha da TASK-86 já cita este sinal: emita-o uma vez só. Mantenha a dependência da TASK-113, o alarme na TASK-48, TC-414 e TC-580. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
+- **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
+
+#### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
+
+**Simplificar**, versão 3, 8 → 5 h.
+
+- **Justificativa:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido.
+- **O que se perde:** A verificação de vírus no envio, como na TASK-38.
+- **Rever se:** a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos.
+- **Próximo passo:** Mudar o envio no mesmo passo da TASK-38.
+- **Instruções:** Só execute se TASK-101 e TASK-38 estiverem fechadas e se as condições da TASK-38 estiverem cumpridas, inclusive o aceite do pacote interno. Sem isso, mantenha a tarefa como está no backlog da etapa 09, com 8 horas. Retire só a espera pelo resultado da varredura e os testes dela. Mantenha a política fixa de envio, a conferência de tamanho e de tipo pelo conteúdo e as dependências de TASK-87 e TASK-161. Horas: de 8 para cerca de 5, a confirmar. Pronto quando um PDF válido é aceito sem varredura e um arquivo de outro tipo é recusado.
+- **Depende de:** TASK-38
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#28); Wagner aprovou (#47).
+
+#### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
+
+**Simplificar**, versão 3, 8 → 4 h.
+
+- **Justificativa:** Decido fazer a baixa numa gravação única por envio, com até 49 notas, e não 50, que pode passar do limite do banco. A usuária não perde a baixa do mês inteiro: ela seleciona até 200 notas, confirma uma vez, e a tela divide em partes. Mantenho a proteção contra envio repetido. Some a janela em que notas aparecem como pagas sem estar.
+- **O que se perde:** O tudo ou nada vale para cada parte de até 49 notas, e não para a seleção inteira.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela.
+- **Próximo passo:** Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa.
+- **Instruções:** Confirme no modelo de dados quantos itens a gravação da baixa leva além das notas e trilhas; use 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. Reescreva TASK-103: baixa numa única transação, tudo ou nada, sem reversão. O servidor não conhece a seleção inteira: a divisão de até 200 notas em envios é da tela (TASK-135, DEC-02), com uma chave contra envio repetido por envio. A resposta de cada envio diz se ele entrou ou não. Mantenha a dependência de TASK-87. Atualize a BR-32: tudo ou nada por envio. A TASK-188 tem decisão própria. Não altere aqui as TASK-114, 135, 208 e 211; anote o que precisa mudar nelas. Horas: 4. Pronto quando ficha, horas, critério de aceite e BR-32 refletem esse escopo.
+- **Aprovação:** Ichiro aprovou (#29); Wagner aprovou (#47).
+
+#### TASK-199: Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária
+
+**Adiar**, versão 3, 4 h.
+
+- **Justificativa:** Decido adiar este roteiro. Antes eu o mantive para não mexer nos testes e no guia duas vezes. Esse ajuste é pequeno, e o roteiro só teria uso 5 anos depois de a conta ser desativada. Prefiro que o primeiro lançamento tenha só o que vai ser usado.
+- **O que se perde:** Ter o roteiro pronto desde o lançamento.
+- **Rever se:** O encarregado de dados não aceitar o adiamento, ou o prazo de 5 anos mudar.
+- **Próximo passo:** Registrar a data limite para fazer o roteiro.
+- **Instruções:** Só execute se TASK-199 e DEC-03 estiverem fechadas nas versões atuais e se o encarregado de dados tiver aceitado o adiamento por escrito; sem isso, vale o plano original. Mova a TASK-199 para depois do primeiro deploy, com prazo final de 4 anos após a data dele. Não corte a tarefa nem reutilize o ID; mantenha descrição, 4 horas, critério de aceite e dependências. O TC-319 sai do aceite da TASK-210 no lançamento e passa a ser executado junto com esta tarefa; ele não conta como falha no Go/No-Go do primeiro deploy, e o motivo fica registrado lá. TC-442 e TC-615 continuam no lançamento pelas TASK-211 e 121. A TASK-197 continua no lançamento e elimina as credenciais na desativação. Se a TASK-206 chamar este roteiro na conferência após restauração, o passo é pulado enquanto ele não existir, com aviso na saída. Pronto quando a tarefa está fora do primeiro deploy, com data limite registrada.
+- **Depende de:** DEC-03
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#41); Wagner aprovou (#47).
+
+#### TASK-200: Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações
+
+**Adiar**, versão 3, 4 h.
+
+- **Justificativa:** Decido adiar este roteiro. Antes eu o mantive por dúvida sobre as notas antigas. Conferi a regra: o prazo conta do dia em que o sistema gravou o registro, e não da data da nota. Então não há nada para apagar nos primeiros 5 anos. Até lá, nenhum acesso precisa poder apagar o histórico, o que também é mais seguro.
+- **O que se perde:** Ter o roteiro pronto desde o lançamento.
+- **Rever se:** O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento.
+- **Próximo passo:** Garantir que os registros já nasçam com a marca usada para achá-los depois.
+- **Instruções:** Só execute se TASK-200 e DEC-03 estiverem fechadas nas versões atuais e se o encarregado de dados tiver aceitado o adiamento por escrito; sem isso, vale o plano original. Mova a TASK-200 para depois do primeiro deploy, com prazo final de 4 anos após a data dele. Não corte a tarefa nem reutilize o ID; mantenha descrição, 4 horas, critério de aceite e dependências, inclusive a da TASK-99. Mantenha no lançamento o índice gsi-auditoria-expurgo e a gravação das chaves dele: sem isso, os registros antigos não serão encontrados depois. O TC-468 e o passo 3 do TC-316 passam a ser executados junto com esta tarefa; os passos 1 e 2 do TC-316 ficam na TASK-210. No primeiro deploy, não dê ao papel dos roteiros a permissão de apagar itens da tabela auditoria; ela entra com esta tarefa. Se a TASK-206 chamar este roteiro, o passo é pulado enquanto ele não existir, com aviso na saída. Pronto quando a tarefa está fora do primeiro deploy, com data limite registrada.
+- **Depende de:** DEC-03
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#41); Wagner aprovou (#47).
+
+### QA Backend
+
+#### TASK-112: Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas
+
+**Cortar**, versão 2, 4 → 0 h.
+
+- **Justificativa:** Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes.
+- **O que se perde:** Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos.
+- **Rever se:** Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária.
+- **Próximo passo:** Conferir os donos dos cinco casos e só então remover a tarefa.
+- **Instruções:** Só execute se TASK-112 e TASK-211 estiverem fechadas nas versões atuais. Antes de remover, confirme no backlog da etapa 09 que TC-082 e TC-083 seguem no aceite da TASK-113, que TC-470, TC-471 e TC-472 seguem no aceite da TASK-211 e que o teste dos feriados de 2026 e 2027 segue no aceite da TASK-97. Se algum faltar, pare e pergunte. Depois, remova a TASK-112 e risque o ID, sem reutilizá-lo. Tire a TASK-112 da lista de dependentes das outras tarefas, inclusive da TASK-99, e ajuste a rastreabilidade. A cobertura mínima de 60% continua valendo para toda tarefa com código. Horas: de 4 para 0. Pronto quando os cinco casos têm um único dono e nada cita a TASK-112.
+- **Depende de:** TASK-211
+- **Aprovação:** Ichiro aprovou (#37); Wagner aprovou (#47).
+
+#### TASK-114: Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir
+
+**Simplificar**, versão 3, 8 → 2 h.
+
+- **Justificativa:** Decido escrever estes testes junto com o código, em vez de deixá-los para uma fase depois. Comparei caso a caso: os 67 testes já são exigidos nas cinco tarefas que criam essas funções. Sem os testes, elas nem poderiam ser dadas por prontas. Aqui fica a conferência final, com todos rodando juntos.
+- **O que se perde:** A folga de 6 horas, que pode voltar em parte para as tarefas de desenvolvimento.
+- **Rever se:** Um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes.
+- **Próximo passo:** Colocar a base de testes antes dessas tarefas na ordem do plano.
+- **Instruções:** Só execute se TASK-114 estiver fechada com esta versão e se o backlog da etapa 09 estiver alinhado à DEC-02 e à DEC-06. Os casos do aceite atual da TASK-114 passam a ser escritos em TASK-97, 98, 102, 104 e 105, que já os exigem; o comando de aceite de cada uma precisa rodar esses arquivos de teste. A base de testes (TASK-207, TASK-110, TASK-108 e TASK-111) passa a vir antes de TASK-97, 98, 100, 101, 102, 104, 105, 106 e 107 na ordem do plano; só a ordem muda, com escopo, horas e aceite das quatro iguais. Se as horas das tarefas de desenvolvimento não previam escrever esses testes, meça a diferença e avise os decisores antes de executar. Na TASK-114, rode a suíte de notas inteira, confira cada caso pelo número e escreva só o que faltar. Os casos de contrato seguem na TASK-108. Mantenha as dependências de TASK-87 e TASK-99 enquanto elas estiverem no plano. Horas: de 8 para 2. Pronto quando todos os casos do aceite atual passam juntos e cada um tem um único dono.
+- **Depende de:** DEC-02, DEC-06
+- **Aprovação:** Ichiro aprovou (#37); Wagner aprovou (#47).
+
+#### TASK-115: Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir
+
+**Simplificar**, versão 4, 8 → 2 h.
+
+- **Justificativa:** Decido escrever estes testes junto com o código. Comparei caso a caso: os 29 já são exigidos nas tarefas de importação e de envio do PDF. Aqui fica a conferência final. A parte da verificação de vírus continua ligada à TASK-38: só sai se ela sair, com o aceite de quem responde pelos dados e pela arquitetura.
+- **O que se perde:** A folga de horas desta tarefa, que pode voltar em parte para as tarefas de desenvolvimento.
+- **Rever se:** A TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária.
+- **Próximo passo:** Colocar a base de testes antes das tarefas de importação e de PDF.
+- **Instruções:** Os casos do aceite atual da TASK-115 passam a ser escritos em TASK-100 e TASK-101, que já os exigem; o comando de aceite de cada uma precisa rodar esses arquivos de teste. A base de testes (TASK-207, TASK-110, TASK-108 e TASK-111) passa a vir antes de TASK-97, 98, 100, 101, 102, 104, 105, 106 e 107 na ordem do plano; só a ordem muda, com escopo, horas e aceite das quatro iguais. Se as horas das tarefas de desenvolvimento não previam escrever esses testes, meça a diferença e avise os decisores antes de executar. Na TASK-115, rode a suíte de importação e PDF inteira, confira cada caso pelo número e escreva só o que faltar. Só retire os casos da varredura de PDFs se a TASK-38 estiver fechada e com as condições cumpridas, inclusive o aceite do pacote interno; nesse caso, inclua o download de um PDF válido sem varredura. Mantenha sempre os de importação, tipo pelo conteúdo, tamanho e entrega como anexo. Os casos de contrato seguem na TASK-108. Horas: de 8 para 2. Pronto quando todos os casos que ficam passam juntos e cada um tem um único dono.
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#37); Wagner aprovou (#47).
+
+#### TASK-116: Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos
+
+**Simplificar**, versão 2, 4 → 2 h.
+
+- **Justificativa:** Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta.
+- **O que se perde:** A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento.
+- **Rever se:** Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes.
+- **Próximo passo:** Colocar a base de testes antes das tarefas de consulta.
+- **Instruções:** TC-163 a TC-167, TC-169 a TC-178, TC-312 a TC-315, TC-332, TC-455, TC-456 e TC-457 passam a ser escritos em TASK-106 e TASK-107, que já os exigem; o comando de aceite de cada uma precisa rodar esses arquivos de teste. TC-168, TC-311, TC-453, TC-454 e TC-459 são escritos na TASK-116. A base de testes (TASK-207, TASK-110, TASK-108 e TASK-111) passa a vir antes de TASK-97, 98, 100, 101, 102, 104, 105, 106 e 107 na ordem do plano; só a ordem muda, com escopo, horas e aceite das quatro iguais. Se as horas das tarefas de desenvolvimento não previam escrever esses testes, meça a diferença e avise os decisores antes de executar. Na TASK-116, rode também a suíte de consulta inteira, confira cada caso pelo número e escreva o que faltar. Mantenha os casos de download do PDF só como anexo. Os casos de contrato seguem na TASK-108. Horas: de 4 para 2. Pronto quando os 28 casos passam juntos e cada um tem um único dono.
+- **Aprovação:** Ichiro aprovou (#37); Wagner aprovou (#47).
+
+#### TASK-212: Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui
+
+**Simplificar**, versão 3, 8 → 4 h.
+
+- **Justificativa:** Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda.
+- **O que se perde:** A segunda conferência das mesmas mudanças de situação.
+- **Rever se:** As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano.
+- **Próximo passo:** Atualizar a lista de cobertura junto com a retirada dos casos.
+- **Instruções:** Retire do aceite, cada um já conferido pelo caso entre parênteses: TC-333 (092), 334 (094), 335 (109), 336 (126 e 127), 337 (134), 338 (142), 339 (148), 340 e 342 (310), 343 (119), 346 a 350 (473), 351 e 352 (110 e 111), 353 (112, 113 e 117), 354 (107, 108, 114, 115 e 224), 356 e 359 (232), 358 (233 e 317), 361 (235 e 317), 362 (234), 364 (321 e 622), 365 (236 e 321), 366 e 367 (237 e 320). Antes, confirme que cada caso entre parênteses segue no plano; se algum saiu, conserve o da TASK-212. Mantenha TC-341, 344, 345, 355, 357, 360, 363, 473, 535 e TC-493 a TC-503. Na etapa 08, risque os IDs retirados, sem reutilizá-los, e aponte a matriz de cobertura para os casos que ficam. Se algum padrão exigir um caso próprio por transição, pare e pergunte. Horas: de 8 para 4. Pronto quando nenhuma linha da matriz fica sem caso e os 20 passam.
+- **Aprovação:** Ichiro aprovou (#37); Wagner aprovou (#47).
+
+
+## Parte 2: Decisões que ainda não valem (156)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -260,30 +652,24 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-169 | **Manter.** Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas | 4 | - |
 | TASK-171 | **Cortar.** Spike: serviço de senhas vazadas | 2 → 0 | - |
 | TASK-14 | **Manter.** Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele | 4 | - |
-| TASK-15 | **Simplificar.** Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora | 2 → 1 | - |
 | TASK-16 | **Manter.** Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente | 2 | - |
 | TASK-17 | **Manter.** Manter o roteiro de checagens com todas as verificações, inclusive as de segurança | 8 | - |
 | TASK-52 | **Manter.** Manter as quatro varreduras de segurança obrigatórias antes de aceitar mudanças no código | 4 | - |
 | TASK-172 | **Manter.** Manter o registro de quem grava nos dados e resolver antes uma contradição do plano | 4 | - |
 | TASK-19 | **Manter.** Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem | 2 | - |
-| TASK-20 | **Cortar.** Cortar a conferência separada da chave do assistente, já coberta por outras tarefas | 2 → 0 | - |
 | TASK-21 | **Manter.** Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação | 4 | - |
 | TASK-22 | **Manter.** Manter todos os acessos automáticos e seus limites, com todas as verificações prévias | 8 | - |
 | TASK-23 | **Manter.** Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado | 4 | - |
 | TASK-24 | **Manter.** Manter o teto de permissões das automações do projeto | 4 | - |
-| TASK-25 | **Simplificar.** Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas | 8 → 5 | - |
 | TASK-26 | **Manter.** Manter as travas de acesso do processo automático de publicação como estão no plano | 8 | - |
 | TASK-27 | **Manter.** Manter a trilha de auditoria própria do sistema, como está no plano | 4 | - |
-| TASK-28 | **Simplificar.** Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa | 4 → 3 | - |
 | TASK-29 | **Manter.** Manter os registros de segurança com cópia protegida contra apagamento por um ano | 4 | - |
-| TASK-30 | **Simplificar.** Manter os dois avisos de segurança da conta, com 2 horas | 4 → 2 | - |
 | TASK-31 | **Manter.** Manter os cinco avisos de acesso e permissão até revisão aviso por aviso | 4 | - |
 | TASK-173 | **Manter.** Manter a proteção da entrada do sistema e corrigir o número usado no teste | 4 | - |
 | TASK-174 | **Manter.** Manter domínio, certificado e a proteção atual da porta de entrada do sistema | 8 | - |
 | TASK-34 | **Manter.** Manter as chaves próprias de proteção previstas no plano | 4 | - |
 | TASK-175 | **Manter.** Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes | 8 | - |
 | TASK-37 | **Manter.** Manter os seis espaços de guarda de arquivos, todos privados e protegidos | 4 | - |
-| TASK-38 | **Cortar.** Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | 4 → 0 | DEC-01 |
 | TASK-40 | **Manter.** Manter a troca do segredo do sistema por roteiro automático | 4 | - |
 | TASK-41 | **Manter.** Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema | 2 | - |
 | TASK-176 | **Cortar.** Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez | 4 → 0 | DEC-02 |
@@ -293,9 +679,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-45 | **Manter.** Manter um canal único de avisos por e-mail para problemas do sistema | 2 | - |
 | TASK-46 | **Manter.** Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados | 2 | - |
 | TASK-47 | **Manter.** Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos | 4 | - |
-| TASK-48 | **Simplificar.** Ficar só com os avisos do sistema que não se repetem | 8 → 5 | DEC-01 |
-| TASK-49 | **Simplificar.** Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus | 4 → 1 | TASK-38 |
-| TASK-180 | **Simplificar.** Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos | 4 → 3 | DEC-01 |
 | TASK-181 | **Manter.** Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema | 4 | - |
 | TASK-182 | **Manter.** Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual | 4 | - |
 | TASK-50 | **Manter.** Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas | 4 | - |
@@ -326,25 +709,11 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-187 | **Manter.** Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio | 8 | TASK-186 |
 | TASK-86 | **Manter.** Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema | 4 | - |
 | TASK-87 | **Manter.** Manter a proteção contra registro em dobro | 4 | - |
-| TASK-188 | **Cortar.** Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados | 8 → 0 | DEC-02 |
-| TASK-89 | **Cortar.** Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio | 2 → 0 | DEC-01 |
-| TASK-90 | **Cortar.** Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança | 2 → 0 | DEC-01 |
-| TASK-91 | **Cortar.** Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele | 4 → 0 | DEC-01 |
-| TASK-92 | **Cortar.** Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso | 2 → 0 | DEC-01 |
-| TASK-93 | **Cortar.** Cortar o aviso de falha do limite por usuária e manter os limites | 2 → 0 | DEC-01 |
-| TASK-94 | **Simplificar.** Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora | 2 → 1 | - |
-| TASK-95 | **Simplificar.** Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
-| TASK-189 | **Simplificar.** Manter só os dois avisos que mostram algo fora do normal na conta da usuária | 4 → 2 | DEC-01 |
-| TASK-190 | **Simplificar.** Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
-| TASK-191 | **Simplificar.** Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
-| TASK-192 | **Simplificar.** Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
 | TASK-97 | **Manter.** Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento | 4 | - |
 | TASK-98 | **Manter.** Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços | 8 | - |
 | TASK-99 | **Manter.** Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota | 4 | - |
 | TASK-100 | **Manter.** Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal | 8 | - |
-| TASK-101 | **Simplificar.** Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus | 8 → 5 | TASK-38 |
 | TASK-102 | **Manter.** Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro | 4 | - |
-| TASK-103 | **Simplificar.** Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido | 8 → 4 | - |
 | TASK-104 | **Manter.** Manter cancelar nota, ligado à proteção contra registro em dobro | 4 | - |
 | TASK-105 | **Manter.** Manter editar nota, ligado à proteção contra registro em dobro | 4 | - |
 | TASK-106 | **Manter.** Consultar notas e total em aberto | 8 | - |
@@ -355,8 +724,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-196 | **Manter.** Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso | 4 | TASK-82 |
 | TASK-197 | **Manter.** Manter o roteiro de desativar conta com todas as travas de segurança atuais | 4 | - |
 | TASK-198 | **Manter.** Manter antes do lançamento o roteiro manual de anonimização de cliente | 4 | - |
-| TASK-199 | **Adiar.** Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária | 4 | DEC-03 |
-| TASK-200 | **Adiar.** Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações | 4 | DEC-03 |
 | TASK-201 | **Manter.** Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos | 4 | - |
 | TASK-202 | **Manter.** Manter o roteiro que entrega ao cliente os dados dele, completo e sem esperar outra decisão | 4 | - |
 | TASK-203 | **Manter.** Manter antes do lançamento o roteiro de troca de emergência da chave que protege dados pessoais | 4 | - |
@@ -367,18 +734,13 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-108 | **Manter.** Teste de contrato da API | 4 | - |
 | TASK-110 | **Manter.** Manter os roteiros de teste com a conferência automática de cada caso previsto, em 4 horas | 4 | - |
 | TASK-111 | **Manter.** Manter os dados de teste com as 3 contas, as 8 notas e as 8 horas atuais | 8 | - |
-| TASK-112 | **Cortar.** Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas | 4 → 0 | TASK-211 |
 | TASK-113 | **Manter.** Manter os testes de entrada no sistema e de sessão, com até 8 horas | 8 | - |
-| TASK-114 | **Simplificar.** Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir | 8 → 2 | DEC-02, DEC-06 |
-| TASK-115 | **Simplificar.** Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir | 8 → 2 | - |
-| TASK-116 | **Simplificar.** Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos | 4 → 2 | - |
 | TASK-117 | **Manter.** Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro | 4 | - |
 | TASK-118 | **Manter.** Manter o teste dos eventos internos que gravam o histórico das notas e o prazo de guarda | 4 | - |
 | TASK-208 | **Manter.** Manter completos os testes de gravação e busca de dados, com 8 horas | 8 | - |
 | TASK-209 | **Manter.** Testar falhas de todos os serviços externos em uso, sem a parte do alarme que saiu, com 4 horas | 4 | DEC-01, TASK-91 |
 | TASK-210 | **Manter.** Testar os roteiros de dados pessoais que entram no lançamento e deixar os outros testes com os dois adiados | 8 | - |
 | TASK-211 | **Manter.** Testar a baixa em envios de até 49 notas (ou 48) e manter todos os testes de falhas e envios repetidos | 8 | DEC-02, DEC-04 |
-| TASK-212 | **Simplificar.** Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui | 8 → 4 | - |
 | TASK-121 | **Manter.** Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações | 4 | - |
 | TASK-233 | **Manter.** Manter o teste que confere a troca segura de segredos do sistema | 4 | - |
 | TASK-234 | **Manter.** Manter a checagem de permissões em contas antes de o sistema ir ao ar | 2 | - |
@@ -509,17 +871,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-14 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Gere uma revisão nova de passos.yaml e runbook.md com a arquitetura atual. Tire qualquer menção ao banco relacional antigo, inclua o banco local descrito na TASK-14 e alinhe o passo da conta do assistente à conta usada hoje. Ajuste scripts/setup-ambiente.sh se ele divergir. Pronto quando houver uma execução nova, iniciada depois da nova revisão, com situação 'concluida' e passos de instalação na mesma ordem e com os mesmos IDs do script. A execução de 20/11/2026 não vale.
 - **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
 
-#### TASK-15: Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora
-
-**Simplificar**, versão 2, 2 → 1 h.
-
-- **Justificativa:** Decido manter a tarefa, com instruções corrigidas e menos horas. Ela cria uma regra de uma linha para que os roteiros do projeto não quebrem em outro computador. A configuração atual protege só a máquina de hoje. O texto antigo mandava buscar a tarefa no lugar errado e ignorava a pausa da implementação. Duas horas é muito para uma mudança desse tamanho.
-- **O que se perde:** Quase nada. Perde-se a folga de tempo, que pode faltar se houver arquivos antigos para corrigir.
-- **Rever se:** Quando o projeto ganhar novos roteiros ou entrar alguém que trabalhe em outro tipo de computador.
-- **Próximo passo:** Fazer a tarefa junto com a proteção da pasta de segredos, quando a implementação for liberada.
-- **Instruções:** Só execute se TASK-15 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Antes, rode 'git ls-files --eol scripts/' e registre o resultado. Crie .gitattributes na raiz com '*.sh text eol=lf' e normalize os arquivos que precisarem. Pode ser feita no mesmo commit da TASK-16. Pronto quando 'git ls-files --eol scripts/' não mostrar nenhum arquivo com crlf.
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
 #### TASK-16: Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente
 
 **Manter**, versão 2, 2 h.
@@ -576,17 +927,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-19 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Primeiro confirme se a pilha base de identidades foi aplicada. Se não foi, pare, registre o bloqueio no runbook e não crie identidades. Mantenha o critério de aceite original e acrescente: cada perfil de assistente previsto responde à consulta de identidade com a conta esperada; a chave de acesso do assistente ao repositório tem escopo 'api' e validade registrada; se ela vencer em menos de 30 dias, registre um alerta. Grave o resultado no diretório do runbook de setup local, sem copiar chaves nem números de conta para arquivos públicos.
 - **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
 
-#### TASK-20: Cortar a conferência separada da chave do assistente, já coberta por outras tarefas
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar a tarefa. Ela confere a chave de acesso do assistente, mas duas outras tarefas já conferem o mesmo. Ela não libera nenhum outro trabalho. A regra de pronto dela nem prova o que promete. A única conferência que faltava, o prazo de validade da chave, passa para a tarefa geral de conferência de acessos. Assim cumpro a regra de cortar só o que está repetido, sem perder proteção.
-- **O que se perde:** Some uma conferência separada da chave do assistente. O conteúdo dela continua coberto por duas outras tarefas.
-- **Rever se:** uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada.
-- **Próximo passo:** Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos.
-- **Instruções:** Se TASK-20 estiver fechada com esta decisão, não a execute. No backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md), marque TASK-20 como cortada por redundância com TASK-19 e TASK-169, com referência à DEC-01. Retire-a do grafo de dependências, onde ela não bloqueia nenhuma tarefa. Confira que PP-52 e PP-59 seguem rastreados para TASK-169 e que a checagem de validade da chave consta no critério da TASK-19. Faça essa mudança no backlog só quando DECISOES.md liberar a correção de documentos.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
 #### TASK-21: Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação
 
 **Manter**, versão 2, 4 h.
@@ -631,17 +971,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Não remova a TASK-24. Mantenha a estimativa de 4 horas, as seis tarefas dependentes (TASK-23, 25, 26, 148, 179 e 218) e os dois testes ligados a ela, como estão no backlog da etapa 09. Registre no backlog que o pedido de corte foi recusado porque a tarefa protege a auditoria. Pronto quando backlog, mapa de dependências e matriz de rastreabilidade seguem citando a tarefa sem alteração.
 - **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
 
-#### TASK-25: Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas
-
-**Simplificar**, versão 3, 8 → 5 h.
-
-- **Justificativa:** Decido manter os seis papéis e ajustar as horas. Antes eu disse que uma redução pedia olhar criação e permissões juntas. Olhei: as permissões de dois papéis já são o trabalho de outras duas tarefas. Aqui ficam só as quatro restantes.
-- **O que se perde:** A folga de tempo contada duas vezes. Nenhum controle de acesso sai.
-- **Rever se:** A quantidade de papéis mudar, ou o tempo real passar de 5 horas.
-- **Próximo passo:** Fazer as duas tarefas que entregam as permissões prontas antes desta.
-- **Instruções:** Mantenha os seis papéis e as dependentes TASK-148, 149, 150, 151, 152 e 160. As políticas de claude-readonly e de claude-db-prod vêm prontas das TASK-59 e TASK-178: só anexe, sem reescrever. Escreva aqui as dos outros quatro, a partir da tabela de papéis da etapa 05. Não amplie nenhuma permissão além dessa tabela. Confira na ordem do plano se algum passo anterior já usa um papel que só fica completo aqui; se usar, avise os decisores antes de executar. Horas: de 8 para 5. Pronto quando o teste da TASK-148 passa para cada papel.
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
 #### TASK-26: Manter as travas de acesso do processo automático de publicação como estão no plano
 
 **Manter**, versão 2, 8 h.
@@ -664,17 +993,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Mantenha a TASK-27 como está no backlog da etapa 09: trilha própria, 4 horas e critério de aceite atual. Mantenha a dependência de TASK-163. Se TASK-163 sair por outra decisão, não remova a ligação sozinho: registre o conflito para as duas pessoas. Pronto quando a tarefa no backlog estiver igual ao texto atual.
 - **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
 
-#### TASK-28: Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa
-
-**Simplificar**, versão 3, 4 → 3 h.
-
-- **Justificativa:** Mantenho o canal e o aviso de orçamento. Encontrei um erro no plano: a mesma chave aparece em duas tarefas, e o canal não esperava por ela. Escolho a tarefa das chaves como dona, acerto a ordem e tiro 1 hora daqui.
-- **O que se perde:** Nada. A chave continua no plano, em um lugar só.
-- **Rever se:** Os alertas gerarem ruído frequente, ou surgir proposta de canal único.
-- **Próximo passo:** Colocar a tarefa das chaves antes desta na ordem.
-- **Instruções:** Crie o tópico de segurança e o orçamento, com o alarme A-14, como na ficha. Não crie a chave aqui: use a que a TASK-34 cria. Acrescente a dependência da TASK-34; ela só depende das TASK-17, 22, 23 e 164, então não há ciclo. Não mude o escopo da TASK-34 e não crie dependência da TASK-45. Horas: de 4 para 3. Pronto quando o tópico usa a chave da TASK-34, a assinatura está confirmada e o TC-614 continua ligado a esta tarefa.
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
 #### TASK-29: Manter os registros de segurança com cópia protegida contra apagamento por um ano
 
 **Manter**, versão 2, 4 h.
@@ -685,17 +1003,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Executar a tarefa como está no plano, com a cópia protegida contra apagamento.
 - **Instruções:** Mantenha a TASK-29 como está no backlog da etapa 09: grupo de logs de segurança, cópia e armazenamento com retenção protegida, 4 horas e critério de aceite atual. Não altere as tarefas que dependem dela. Pronto quando a tarefa no backlog estiver igual ao texto atual.
 - **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-30: Manter os dois avisos de segurança da conta, com 2 horas
-
-**Simplificar**, versão 3, 4 → 2 h.
-
-- **Justificativa:** Mantenho os dois avisos, porque eles mostram uso indevido da conta principal e mudança no registro de auditoria. Reduzo as horas: outras tarefas montam cinco ou seis avisos iguais no tempo que esta reserva para dois.
-- **O que se perde:** Só a folga de tempo. Os dois avisos continuam.
-- **Rever se:** Quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas.
-- **Próximo passo:** Montar os dois junto com os outros avisos de auditoria.
-- **Instruções:** Mantenha os dois alarmes com o escopo da ficha, as dependências atuais, a dependente TASK-222 e os testes ligados a ela. Se possível, faça junto com a TASK-31, que usa a mesma trilha e o mesmo canal. Horas: de 4 para 2. Pronto quando os dois alarmes estão ativos e os testes deles na TASK-222 continuam apontando para esta tarefa.
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
 
 #### TASK-31: Manter os cinco avisos de acesso e permissão até revisão aviso por aviso
 
@@ -762,19 +1069,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
 - **Instruções:** Só aja se TASK-37 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem as dependências de TASK-161 e TASK-172 no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
 - **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
-
-**Cortar**, versão 4, 4 → 0 h.
-
-- **Justificativa:** Decido tirar a verificação de vírus do sistema. Confirmei que o computador da usuária tem antivírus ativo. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download.
-- **O que se perde:** o sistema deixa de examinar os PDFs em busca de vírus.
-- **Rever se:** o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem.
-- **Próximo passo:** ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo.
-- **Instruções:** Só execute se TASK-38 estiver fechada e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Ichiro confirmou em 23/12/2026 que o computador da usuária tem antivírus ativo. Sem o aceite, não execute a TASK-38 nem a parte da varredura nas TASK-49, 101, 107, 115, 161 e 235. Remova a TASK-38 e risque o ID, sem reutilizá-lo. No mesmo passo, troque a regra de liberação do PDF: envio e download deixam de esperar a etiqueta da varredura e passam a depender só da checagem de tipo e tamanho; ajuste BR-25, o contrato da API e a permissão de leitura que exige a etiqueta. Mantenha a checagem do tipo pelo conteúdo e a entrega só como anexo, com teste próprio, porque hoje o TC-566 testa as duas coisas juntas. Revise TASK-49, 101, 107, 108, 115, 160, 211, 218, 226 e 235. Pronto quando um PDF válido é enviado e baixado sem a varredura, um arquivo de outro tipo é recusado e nenhum teste cita a varredura.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#28); Wagner ainda não votou.
 
 #### TASK-40: Manter a troca do segredo do sistema por roteiro automático
 
@@ -875,43 +1169,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Ligar o alarme aos quatro lembretes.
 - **Instruções:** Mantenha o escopo, as horas e o critério de aceite do backlog da etapa 09, inclusive o alarme A-42. Se a TASK-176 estiver fechada com o corte, o A-42 passa a vigiar só os quatro lembretes da TASK-41: tire da descrição dele a rotina cortada e troque a dependência da TASK-176 pela da TASK-41. Se a TASK-168 estiver fechada com o corte, retire a ligação com ela e ponha a PP-63 no critério de aceite. Não retire nenhum alarme. Horas: 4. Pronto quando cada alarme tem sinal e teste, e nada cita a rotina cortada.
 - **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
-#### TASK-48: Ficar só com os avisos do sistema que não se repetem
-
-**Simplificar**, versão 2, 8 → 5 h.
-
-- **Justificativa:** Decido encolher esta tarefa, e não apagá-la. Saem só os avisos repetidos, como já decidi na DEC-01. Continuam os avisos de falha grave e de segurança, porque com uma pessoa só cuidando do sistema um problema pode passar muito tempo sem ninguém ver.
-- **O que se perde:** a economia cai de 8 para cerca de 3 horas.
-- **Rever se:** um problema passar despercebido, ou se um aviso tocar sem ninguém agir.
-- **Próximo passo:** ajustar a lista de avisos e os testes ligados a eles no plano de implementação.
-- **Instruções:** Só execute se TASK-48 e DEC-01 estiverem fechadas. Não corte a tarefa inteira. A lista dos alarmes que saem fica no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Mantenha todos os outros, sem mover nenhum para a TASK-47. Se a TASK-176 estiver fechada com o corte, saem também os alarmes ligados à rotina que ela remove. Atualize os testes e a TASK-221 para os alarmes que ficam. Horas: de 8 para cerca de 5, a confirmar. Pronto quando cada alarme restante tem sinal de tarefa ativa e teste correspondente.
-- **Depende de:** DEC-01
-- **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
-
-#### TASK-49: Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus
-
-**Simplificar**, versão 3, 4 → 1 h.
-
-- **Justificativa:** Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal.
-- **O que se perde:** A folga de 1 hora e, se a verificação de vírus sair, o aviso dela.
-- **Rever se:** A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora.
-- **Próximo passo:** Montar este alarme junto com os da tarefa principal.
-- **Instruções:** Só execute se TASK-49 e TASK-38 estiverem fechadas e se o pacote interno tiver o aceite pedido na TASK-38; sem isso, valem o escopo e as horas do backlog. Mantenha o filtro e o alarme de segredo em log nas 3 funções. Retire só a regra e o alarme da varredura de PDFs, com o teste TC-594. Não mova o aviso de segredo para a TASK-63: ela esconde o dado, mas não avisa. Se possível, faça junto com a TASK-48, no mesmo módulo. Retire a dependência da TASK-38. Horas: de 4 para 1. Pronto quando o alarme de segredo dispara no TC-583 e nada cita o alarme da varredura.
-- **Depende de:** TASK-38
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#39); Wagner ainda não votou.
-
-#### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
-
-**Simplificar**, versão 2, 4 → 3 h.
-
-- **Justificativa:** Decido manter quase todos os avisos do banco. Eles mostram quando alguém lê dados em quantidade fora do normal, o que pode ser sinal de vazamento. Com pouco uso no dia a dia, uma leitura assim chama ainda mais atenção. Tiro só os repetidos, como já decidi na DEC-01.
-- **O que se perde:** a economia cai de 4 para cerca de 1 hora.
-- **Rever se:** os avisos tocarem muito por engano nos primeiros 30 dias de uso.
-- **Próximo passo:** ajustar os limites dos avisos depois de 30 dias de uso real.
-- **Instruções:** Só execute se TASK-180 e DEC-01 estiverem fechadas. Não corte a tarefa inteira. A lista dos alarmes que saem fica no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Mantenha a dependência de TASK-223 e atualize os testes dos alarmes que saem. Horas: de 4 para cerca de 3, a confirmar. Pronto quando cada alarme restante tem teste correspondente e nenhum teste cita alarme retirado.
-- **Depende de:** DEC-01
-- **Aprovação:** Ichiro aprovou (#9); Wagner ainda não votou.
 
 #### TASK-181: Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema
 
@@ -1248,151 +1505,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Mantenha a TASK-87 no backlog com o mesmo ID, as mesmas dependências e os mesmos testes: TASK-64 e TASK-184 antes; TASK-98, 100, 101, 102, 103, 104, 105, 114 e 117 depois. Não remova a chave de repetição de nenhuma rota. Corrija só a ficha da tarefa para dizer que a chave é obrigatória em E8 e em E12, como já diz a especificação da API. Não mude aqui o desenho da baixa em lote: ele segue a DEC-02. Horas: 4 (tamanho M). Pronto quando a ficha e a especificação concordarem sobre as rotas com chave obrigatória.
 - **Aprovação:** Ichiro aprovou (#21); Wagner ainda não votou.
 
-#### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
-
-**Cortar**, versão 3, 8 → 0 h.
-
-- **Justificativa:** Decido cortar a rotina que desfaz lotes parados. Gravar cada envio de uma vez só acaba com ela e com o tempo em que notas aparecem pagas sem estar. Cabem 49 notas por envio, ou 48, e não 50. A usuária não perde a operação única: seleciona até 200 notas, confirma uma vez, e a tela divide. O texto também cobre os alarmes e a regra de voltar a versão anterior, que dependiam da rotina.
-- **O que se perde:** Se uma parte falhar, as anteriores não são desfeitas: a usuária repete só o que faltou.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se os ajustes custarem mais que a economia.
-- **Próximo passo:** Somar as horas de ajuste nas outras tarefas.
-- **Instruções:** Só execute se esta decisão e a DEC-02 estiverem fechadas. A seleção de até 200 notas do RF-96 continua, dividida em envios pela tela. Limite por envio: 49 notas, ou 48 se a checagem de conta ativa entrar na mesma gravação; se a contagem de itens não puder ser confirmada, use 48. Antes do corte, ajuste: TASK-211 (retire a dependência e os testes de reversão de lotes parados); TASK-48 (retire a dependência e os alarmes dos sinais da rotina, conferindo os IDs pela numeração atual, que mudou na revisão r8); o critério de rollback que usa a falha da rotina; a regra BR-32 (troque baixa de até 200 notas em partes com reversão por seleção de até 200 notas dividida em envios, com tudo ou nada em cada envio); os documentos de dados e de infraestrutura (bloco da baixa, transação de reversão, agendamento e permissões da rotina); a rastreabilidade da mitigação AM-45; e os testes TC-240, TC-447 a TC-450, TC-532 e os de alarme da rotina. Confirme que a chave de repetição continua valendo na baixa, como diz a DEC-04. Depois, remova a TASK-188 do backlog e risque o ID, sem reutilizá-lo. Horas: de 8 para 0. Pronto quando nenhuma tarefa ativa, teste ou documento cita a rotina como obrigatória.
-- **Depende de:** DEC-02
-- **Aprovação:** Ichiro aprovou (#29); Wagner ainda não votou.
-
-#### TASK-89: Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar este sinal e, junto, o aviso que ele alimentava. O sistema tem uma única conta real, e o bloqueio dela já tem um aviso próprio, que continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os bloqueios continuam gravados no registro de segurança.
-- **O que se perde:** Um aviso próprio para bloqueios de contas que não existem.
-- **Rever se:** entrar uma segunda usuária, ou se uma tentativa de ataque passar despercebida.
-- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
-- **Instruções:** Só execute se TASK-89 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Remova a TASK-89 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-89 como obrigatória.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-90: Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar este sinal e, junto, o aviso que ele alimentava. Quando ele tocaria, o sistema já recusou o acesso, então o aviso só copia o que fica no registro de segurança. É o tipo de aviso que a DEC-01 mandou tirar. Os avisos que mostram algo fora do normal na conta da usuária continuam no plano.
-- **O que se perde:** Um aviso rápido quando houver muitas recusas em pouco tempo.
-- **Rever se:** entrar uma segunda usuária, ou se uma tentativa de acesso indevido passar despercebida.
-- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
-- **Instruções:** Só execute se TASK-90 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Confira também se o roteiro de resposta a incidente cita este aviso e ajuste o texto. Remova a TASK-90 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-90 como obrigatória.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-91: Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele
-
-**Cortar**, versão 2, 4 → 0 h.
-
-- **Justificativa:** Decido cortar este sinal e, junto, o aviso e os testes que só existiam por causa dele. Se a falha afetar a usuária, ela vira erro do sistema, e o aviso geral de erros continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os registros continuam guardados.
-- **O que se perde:** Um aviso rápido quando um serviço de apoio falha sem derrubar o sistema.
-- **Rever se:** uma falha desse tipo passar despercebida, ou se o volume de notas crescer muito.
-- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
-- **Instruções:** Só execute se TASK-91 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Confira se algum teste da TASK-209 usa algo da TASK-91; se usar, pare e pergunte. Remova a TASK-91 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 4 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-91 como obrigatória.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-92: Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar este sinal e, junto, o aviso e o teste que só existiam por causa dele. As mesmas falhas contam no aviso geral de erros, que continua no plano. É uma repetição, como a DEC-01 definiu. O aviso geral pode demorar alguns minutos a mais, e isso é aceitável com uma só usuária.
-- **O que se perde:** Alguns minutos na chegada do aviso quando o sistema fica fora do ar.
-- **Rever se:** uma parada do sistema demorar a ser percebida, ou se o volume de notas crescer muito.
-- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
-- **Instruções:** Só execute se TASK-92 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Confirme que essas falhas contam no aviso geral de erros; se não contarem, pare e pergunte. Remova a TASK-92 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-92 como obrigatória.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-93: Cortar o aviso de falha do limite por usuária e manter os limites
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar.
-- **O que se perde:** O aviso de que o limite por usuária parou de funcionar por um momento.
-- **Rever se:** entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso.
-- **Próximo passo:** Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno.
-- **Instruções:** Só execute se TASK-93 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. Antes, confirme que o evento continua gravado no log, com a mesma retenção, e que nenhum padrão do N3 obriga este aviso; se obrigar, pare e pergunte. Não mexa nos limites da TASK-83: eles ficam. Remova a TASK-93 e risque o ID, sem reutilizá-lo. No mesmo passo, retire da TASK-48 o alarme que ela alimentava, da TASK-221 o teste dele e do catálogo a métrica, e ajuste a rastreabilidade. Horas: de 2 para 0. Pronto quando nenhum alarme fica sem sinal e nenhuma tarefa, teste ou documento cita a TASK-93 como obrigatória.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-94: Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora
-
-**Simplificar**, versão 3, 2 → 1 h.
-
-- **Justificativa:** Mantenho o sinal, porque uma falha no histórico é grave e precisa chegar a quem cuida do sistema. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
-- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
-- **Rever se:** O aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora.
-- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
-- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Emita a métrica de falha de gravação da trilha quando a operação é negada, como na ficha. Confirme que o alarme A-26 segue na TASK-48 e o TC-588 na TASK-221; se um deles saiu, pare e pergunte. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
-- **Aprovação:** Ichiro aprovou (#39); Wagner ainda não votou.
-
-#### TASK-95: Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora
-
-**Simplificar**, versão 3, 2 → 1 h.
-
-- **Justificativa:** Mantenho o aviso, porque uma importação incompleta pode deixar notas de fora sem ninguém perceber. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
-- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
-- **Rever se:** A importação passar a ser rara, ou o tempo real passar muito de 1 hora.
-- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
-- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Mantenha as ligações com TASK-66 e TASK-100, o alarme na TASK-48 e o teste na TASK-221. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
-- **Aprovação:** Ichiro aprovou (#39); Wagner ainda não votou.
-
-#### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
-
-**Simplificar**, versão 2, 4 → 2 h.
-
-- **Justificativa:** Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai.
-- **O que se perde:** Dois avisos sobre casos raros, que continuam gravados nos registros.
-- **Rever se:** entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados.
-- **Próximo passo:** Ajustar a tarefa para dois sinais, depois do aceite do pacote interno.
-- **Instruções:** Só execute se TASK-189 e DEC-01 estiverem fechadas e se o pacote interno citado na DEC-01, fora deste repositório, tiver o aceite de quem responde pelos dados e pela arquitetura; peça a Ichiro. A lista dos dois sinais que saem fica nesse pacote. Antes, confirme que nenhum padrão do N3 obriga os que saem; se obrigar, pare e pergunte. Mantenha os outros dois, com alarme na TASK-48 e teste na TASK-221. Não mexa nas proteções de acesso. Se a TASK-171 estiver fechada como cortada, retire a dependência dela. Horas: de 4 para cerca de 2, a confirmar. Pronto quando cada sinal que fica tem alarme e teste, e nada cita os que saíram.
-- **Depende de:** DEC-01
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
-
-#### TASK-190: Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora
-
-**Simplificar**, versão 3, 2 → 1 h.
-
-- **Justificativa:** Mantenho o aviso, porque os outros controles de segurança dependem de esse registro estar funcionando. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
-- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
-- **Rever se:** Existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora.
-- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
-- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Emita a métrica nas duas funções previstas na ficha. Mantenha o alarme na TASK-48 e o TC-592 na TASK-221. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
-- **Aprovação:** Ichiro aprovou (#39); Wagner ainda não votou.
-
-#### TASK-191: Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora
-
-**Simplificar**, versão 3, 2 → 1 h.
-
-- **Justificativa:** Mantenho o aviso, porque é o que distingue uma sessão roubada do uso normal. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
-- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
-- **Rever se:** Surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora.
-- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
-- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. Emita o número de notas devolvidas por consulta, como na ficha. Mantenha o alarme na TASK-48 e o TC-593 na TASK-221. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
-- **Aprovação:** Ichiro aprovou (#39); Wagner ainda não votou.
-
-#### TASK-192: Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora
-
-**Simplificar**, versão 3, 2 → 1 h.
-
-- **Justificativa:** Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação.
-- **O que se perde:** A folga de 1 hora. O sinal, o alarme e o teste continuam.
-- **Rever se:** Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora.
-- **Próximo passo:** Fazer os cinco sinais no mesmo bloco de trabalho.
-- **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. A ficha da TASK-86 já cita este sinal: emita-o uma vez só. Mantenha a dependência da TASK-113, o alarme na TASK-48, TC-414 e TC-580. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
-- **Aprovação:** Ichiro aprovou (#39); Wagner ainda não votou.
-
 #### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
 
 **Manter**, versão 2, 4 h.
@@ -1437,19 +1549,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só comece quando TASK-100 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-100 conforme a ficha do backlog da etapa 09. Mantenha todas as dependências, inclusive a TASK-87: a chave contra envio repetido é obrigatória na importação, como define a DEC-04. Use a rota da especificação no padrão /api/v1 (POST /api/v1/notas/importacoes), como define a DEC-06, mesmo que a ficha mostre outro caminho. Se a TASK-95 ou alguma das TASK-98, 184 e 194 tiver saído do plano, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
 - **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
 
-#### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
-
-**Simplificar**, versão 3, 8 → 5 h.
-
-- **Justificativa:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido.
-- **O que se perde:** A verificação de vírus no envio, como na TASK-38.
-- **Rever se:** a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos.
-- **Próximo passo:** Mudar o envio no mesmo passo da TASK-38.
-- **Instruções:** Só execute se TASK-101 e TASK-38 estiverem fechadas e se as condições da TASK-38 estiverem cumpridas, inclusive o aceite do pacote interno. Sem isso, mantenha a tarefa como está no backlog da etapa 09, com 8 horas. Retire só a espera pelo resultado da varredura e os testes dela. Mantenha a política fixa de envio, a conferência de tamanho e de tipo pelo conteúdo e as dependências de TASK-87 e TASK-161. Horas: de 8 para cerca de 5, a confirmar. Pronto quando um PDF válido é aceito sem varredura e um arquivo de outro tipo é recusado.
-- **Depende de:** TASK-38
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#28); Wagner ainda não votou.
-
 #### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
 
 **Manter**, versão 2, 4 h.
@@ -1460,17 +1559,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
 - **Instruções:** Só execute se TASK-102 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
 - **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
-
-#### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
-
-**Simplificar**, versão 3, 8 → 4 h.
-
-- **Justificativa:** Decido fazer a baixa numa gravação única por envio, com até 49 notas, e não 50, que pode passar do limite do banco. A usuária não perde a baixa do mês inteiro: ela seleciona até 200 notas, confirma uma vez, e a tela divide em partes. Mantenho a proteção contra envio repetido. Some a janela em que notas aparecem como pagas sem estar.
-- **O que se perde:** O tudo ou nada vale para cada parte de até 49 notas, e não para a seleção inteira.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela.
-- **Próximo passo:** Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa.
-- **Instruções:** Confirme no modelo de dados quantos itens a gravação da baixa leva além das notas e trilhas; use 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. Reescreva TASK-103: baixa numa única transação, tudo ou nada, sem reversão. O servidor não conhece a seleção inteira: a divisão de até 200 notas em envios é da tela (TASK-135, DEC-02), com uma chave contra envio repetido por envio. A resposta de cada envio diz se ele entrou ou não. Mantenha a dependência de TASK-87. Atualize a BR-32: tudo ou nada por envio. A TASK-188 tem decisão própria. Não altere aqui as TASK-114, 135, 208 e 211; anote o que precisa mudar nelas. Horas: 4. Pronto quando ficha, horas, critério de aceite e BR-32 refletem esse escopo.
-- **Aprovação:** Ichiro aprovou (#29); Wagner ainda não votou.
 
 #### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
 
@@ -1582,32 +1670,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico.
 - **Instruções:** Só execute se esta decisão estiver aprovada lá. Mantenha a TASK-198 no plano de lançamento, com 4 horas. Não remova as dependências de TASK-156, TASK-210 e TASK-227, nem a dependência dela em TASK-99. Pronto quando a tarefa segue no plano de lançamento com as dependências intactas.
 - **Aprovação:** Ichiro aprovou (#20); Wagner ainda não votou.
-
-#### TASK-199: Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária
-
-**Adiar**, versão 3, 4 h.
-
-- **Justificativa:** Decido adiar este roteiro. Antes eu o mantive para não mexer nos testes e no guia duas vezes. Esse ajuste é pequeno, e o roteiro só teria uso 5 anos depois de a conta ser desativada. Prefiro que o primeiro lançamento tenha só o que vai ser usado.
-- **O que se perde:** Ter o roteiro pronto desde o lançamento.
-- **Rever se:** O encarregado de dados não aceitar o adiamento, ou o prazo de 5 anos mudar.
-- **Próximo passo:** Registrar a data limite para fazer o roteiro.
-- **Instruções:** Só execute se TASK-199 e DEC-03 estiverem fechadas nas versões atuais e se o encarregado de dados tiver aceitado o adiamento por escrito; sem isso, vale o plano original. Mova a TASK-199 para depois do primeiro deploy, com prazo final de 4 anos após a data dele. Não corte a tarefa nem reutilize o ID; mantenha descrição, 4 horas, critério de aceite e dependências. O TC-319 sai do aceite da TASK-210 no lançamento e passa a ser executado junto com esta tarefa; ele não conta como falha no Go/No-Go do primeiro deploy, e o motivo fica registrado lá. TC-442 e TC-615 continuam no lançamento pelas TASK-211 e 121. A TASK-197 continua no lançamento e elimina as credenciais na desativação. Se a TASK-206 chamar este roteiro na conferência após restauração, o passo é pulado enquanto ele não existir, com aviso na saída. Pronto quando a tarefa está fora do primeiro deploy, com data limite registrada.
-- **Depende de:** DEC-03
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#41); Wagner ainda não votou.
-
-#### TASK-200: Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações
-
-**Adiar**, versão 3, 4 h.
-
-- **Justificativa:** Decido adiar este roteiro. Antes eu o mantive por dúvida sobre as notas antigas. Conferi a regra: o prazo conta do dia em que o sistema gravou o registro, e não da data da nota. Então não há nada para apagar nos primeiros 5 anos. Até lá, nenhum acesso precisa poder apagar o histórico, o que também é mais seguro.
-- **O que se perde:** Ter o roteiro pronto desde o lançamento.
-- **Rever se:** O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento.
-- **Próximo passo:** Garantir que os registros já nasçam com a marca usada para achá-los depois.
-- **Instruções:** Só execute se TASK-200 e DEC-03 estiverem fechadas nas versões atuais e se o encarregado de dados tiver aceitado o adiamento por escrito; sem isso, vale o plano original. Mova a TASK-200 para depois do primeiro deploy, com prazo final de 4 anos após a data dele. Não corte a tarefa nem reutilize o ID; mantenha descrição, 4 horas, critério de aceite e dependências, inclusive a da TASK-99. Mantenha no lançamento o índice gsi-auditoria-expurgo e a gravação das chaves dele: sem isso, os registros antigos não serão encontrados depois. O TC-468 e o passo 3 do TC-316 passam a ser executados junto com esta tarefa; os passos 1 e 2 do TC-316 ficam na TASK-210. No primeiro deploy, não dê ao papel dos roteiros a permissão de apagar itens da tabela auditoria; ela entra com esta tarefa. Se a TASK-206 chamar este roteiro, o passo é pulado enquanto ele não existir, com aviso na saída. Pronto quando a tarefa está fora do primeiro deploy, com data limite registrada.
-- **Depende de:** DEC-03
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#41); Wagner ainda não votou.
 
 #### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
 
@@ -1722,18 +1784,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Não altere a TASK-111: itens do seed, horas (8) e critério de aceite ficam como estão no backlog da etapa 09. Pronto quando a TASK-111 no backlog estiver igual à versão atual.
 - **Aprovação:** Ichiro aprovou (#25); Wagner ainda não votou.
 
-#### TASK-112: Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas
-
-**Cortar**, versão 2, 4 → 0 h.
-
-- **Justificativa:** Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes.
-- **O que se perde:** Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos.
-- **Rever se:** Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária.
-- **Próximo passo:** Conferir os donos dos cinco casos e só então remover a tarefa.
-- **Instruções:** Só execute se TASK-112 e TASK-211 estiverem fechadas nas versões atuais. Antes de remover, confirme no backlog da etapa 09 que TC-082 e TC-083 seguem no aceite da TASK-113, que TC-470, TC-471 e TC-472 seguem no aceite da TASK-211 e que o teste dos feriados de 2026 e 2027 segue no aceite da TASK-97. Se algum faltar, pare e pergunte. Depois, remova a TASK-112 e risque o ID, sem reutilizá-lo. Tire a TASK-112 da lista de dependentes das outras tarefas, inclusive da TASK-99, e ajuste a rastreabilidade. A cobertura mínima de 60% continua valendo para toda tarefa com código. Horas: de 4 para 0. Pronto quando os cinco casos têm um único dono e nada cita a TASK-112.
-- **Depende de:** TASK-211
-- **Aprovação:** Ichiro aprovou (#37); Wagner ainda não votou.
-
 #### TASK-113: Manter os testes de entrada no sistema e de sessão, com até 8 horas
 
 **Manter**, versão 2, 8 h.
@@ -1744,41 +1794,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter.
 - **Instruções:** Comece só depois que o parecer de TASK-113 estiver votado e o backlog da etapa 09 estiver alinhado à DEC-06 (rotas de autenticação em /api/auth/ sem versão). Execute TASK-113 com o escopo do backlog: acesso de E1 a E4 e E20 a E23, autorização, sessão e limites de uso. Mantenha a dependência de TASK-192 enquanto ela estiver no plano. Se DECISOES.md registrar a saída de TASK-192, retire essa dependência e retire TC-414 do critério de aceite desta tarefa. Pronto quando a suíte de acesso passa com todos os casos que ficaram no critério de aceite.
 - **Aprovação:** Ichiro aprovou (#25); Wagner ainda não votou.
-
-#### TASK-114: Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir
-
-**Simplificar**, versão 3, 8 → 2 h.
-
-- **Justificativa:** Decido escrever estes testes junto com o código, em vez de deixá-los para uma fase depois. Comparei caso a caso: os 67 testes já são exigidos nas cinco tarefas que criam essas funções. Sem os testes, elas nem poderiam ser dadas por prontas. Aqui fica a conferência final, com todos rodando juntos.
-- **O que se perde:** A folga de 6 horas, que pode voltar em parte para as tarefas de desenvolvimento.
-- **Rever se:** Um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes.
-- **Próximo passo:** Colocar a base de testes antes dessas tarefas na ordem do plano.
-- **Instruções:** Só execute se TASK-114 estiver fechada com esta versão e se o backlog da etapa 09 estiver alinhado à DEC-02 e à DEC-06. Os casos do aceite atual da TASK-114 passam a ser escritos em TASK-97, 98, 102, 104 e 105, que já os exigem; o comando de aceite de cada uma precisa rodar esses arquivos de teste. A base de testes (TASK-207, TASK-110, TASK-108 e TASK-111) passa a vir antes de TASK-97, 98, 100, 101, 102, 104, 105, 106 e 107 na ordem do plano; só a ordem muda, com escopo, horas e aceite das quatro iguais. Se as horas das tarefas de desenvolvimento não previam escrever esses testes, meça a diferença e avise os decisores antes de executar. Na TASK-114, rode a suíte de notas inteira, confira cada caso pelo número e escreva só o que faltar. Os casos de contrato seguem na TASK-108. Mantenha as dependências de TASK-87 e TASK-99 enquanto elas estiverem no plano. Horas: de 8 para 2. Pronto quando todos os casos do aceite atual passam juntos e cada um tem um único dono.
-- **Depende de:** DEC-02, DEC-06
-- **Aprovação:** Ichiro aprovou (#37); Wagner ainda não votou.
-
-#### TASK-115: Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir
-
-**Simplificar**, versão 4, 8 → 2 h.
-
-- **Justificativa:** Decido escrever estes testes junto com o código. Comparei caso a caso: os 29 já são exigidos nas tarefas de importação e de envio do PDF. Aqui fica a conferência final. A parte da verificação de vírus continua ligada à TASK-38: só sai se ela sair, com o aceite de quem responde pelos dados e pela arquitetura.
-- **O que se perde:** A folga de horas desta tarefa, que pode voltar em parte para as tarefas de desenvolvimento.
-- **Rever se:** A TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária.
-- **Próximo passo:** Colocar a base de testes antes das tarefas de importação e de PDF.
-- **Instruções:** Os casos do aceite atual da TASK-115 passam a ser escritos em TASK-100 e TASK-101, que já os exigem; o comando de aceite de cada uma precisa rodar esses arquivos de teste. A base de testes (TASK-207, TASK-110, TASK-108 e TASK-111) passa a vir antes de TASK-97, 98, 100, 101, 102, 104, 105, 106 e 107 na ordem do plano; só a ordem muda, com escopo, horas e aceite das quatro iguais. Se as horas das tarefas de desenvolvimento não previam escrever esses testes, meça a diferença e avise os decisores antes de executar. Na TASK-115, rode a suíte de importação e PDF inteira, confira cada caso pelo número e escreva só o que faltar. Só retire os casos da varredura de PDFs se a TASK-38 estiver fechada e com as condições cumpridas, inclusive o aceite do pacote interno; nesse caso, inclua o download de um PDF válido sem varredura. Mantenha sempre os de importação, tipo pelo conteúdo, tamanho e entrega como anexo. Os casos de contrato seguem na TASK-108. Horas: de 8 para 2. Pronto quando todos os casos que ficam passam juntos e cada um tem um único dono.
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#37); Wagner ainda não votou.
-
-#### TASK-116: Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos
-
-**Simplificar**, versão 2, 4 → 2 h.
-
-- **Justificativa:** Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta.
-- **O que se perde:** A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento.
-- **Rever se:** Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes.
-- **Próximo passo:** Colocar a base de testes antes das tarefas de consulta.
-- **Instruções:** TC-163 a TC-167, TC-169 a TC-178, TC-312 a TC-315, TC-332, TC-455, TC-456 e TC-457 passam a ser escritos em TASK-106 e TASK-107, que já os exigem; o comando de aceite de cada uma precisa rodar esses arquivos de teste. TC-168, TC-311, TC-453, TC-454 e TC-459 são escritos na TASK-116. A base de testes (TASK-207, TASK-110, TASK-108 e TASK-111) passa a vir antes de TASK-97, 98, 100, 101, 102, 104, 105, 106 e 107 na ordem do plano; só a ordem muda, com escopo, horas e aceite das quatro iguais. Se as horas das tarefas de desenvolvimento não previam escrever esses testes, meça a diferença e avise os decisores antes de executar. Na TASK-116, rode também a suíte de consulta inteira, confira cada caso pelo número e escreva o que faltar. Mantenha os casos de download do PDF só como anexo. Os casos de contrato seguem na TASK-108. Horas: de 4 para 2. Pronto quando os 28 casos passam juntos e cada um tem um único dono.
-- **Aprovação:** Ichiro aprovou (#37); Wagner ainda não votou.
 
 #### TASK-117: Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro
 
@@ -1847,17 +1862,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Confirmar se o limite é 49 ou 48 e reescrever só a parte da baixa.
 - **Instruções:** Só execute se TASK-211, DEC-02 e DEC-04 estiverem fechadas e as especificações já descreverem a baixa numa gravação única. Parte 1, baixa em lote (TC-134 a TC-141, TC-308, TC-309 e TC-447): reescreva para o limite da DEC-02, 49 notas e recusa de 50; se a checagem de conta ativa entrar na gravação, 48 e recusa de 49. Cubra tudo ou nada, trilha de cada nota, repetição com a mesma chave, corrida na mesma nota, 200 notas em 5 envios contra a meta de 1 segundo do RF-96 e falha no meio. A divisão na tela é testada na TASK-135 e na TASK-140. Retire TC-448 a TC-450 e a ligação com a TASK-188 só se ela sair. Parte 2, sem corte: mantenha TC-322 a TC-331, TC-435 a TC-446, TC-451, TC-452, TC-458, TC-460 a TC-466, TC-470 a TC-472 e TC-476. Onde um deles citar blocos ou reversão de lote, ajuste só essa parte. Se uma decisão fechada tirar do sistema a função que um caso confere, retire só esse caso. Horas: até 8. Pronto quando as duas partes estão no aceite e nenhum caso ficou sem dono.
 - **Depende de:** DEC-02, DEC-04
-- **Aprovação:** Ichiro aprovou (#37); Wagner ainda não votou.
-
-#### TASK-212: Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui
-
-**Simplificar**, versão 3, 8 → 4 h.
-
-- **Justificativa:** Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda.
-- **O que se perde:** A segunda conferência das mesmas mudanças de situação.
-- **Rever se:** As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano.
-- **Próximo passo:** Atualizar a lista de cobertura junto com a retirada dos casos.
-- **Instruções:** Retire do aceite, cada um já conferido pelo caso entre parênteses: TC-333 (092), 334 (094), 335 (109), 336 (126 e 127), 337 (134), 338 (142), 339 (148), 340 e 342 (310), 343 (119), 346 a 350 (473), 351 e 352 (110 e 111), 353 (112, 113 e 117), 354 (107, 108, 114, 115 e 224), 356 e 359 (232), 358 (233 e 317), 361 (235 e 317), 362 (234), 364 (321 e 622), 365 (236 e 321), 366 e 367 (237 e 320). Antes, confirme que cada caso entre parênteses segue no plano; se algum saiu, conserve o da TASK-212. Mantenha TC-341, 344, 345, 355, 357, 360, 363, 473, 535 e TC-493 a TC-503. Na etapa 08, risque os IDs retirados, sem reutilizá-los, e aponte a matriz de cobertura para os casos que ficam. Se algum padrão exigir um caso próprio por transição, pare e pergunte. Horas: de 8 para 4. Pronto quando nenhuma linha da matriz fica sem caso e os 20 passam.
 - **Aprovação:** Ichiro aprovou (#37); Wagner ainda não votou.
 
 #### TASK-121: Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações

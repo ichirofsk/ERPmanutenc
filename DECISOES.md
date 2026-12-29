@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 16
+- Aprovados pelos dois: 46
 - A decidir: 0
-- Em revisão: 186
+- Em revisão: 156
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -188,6 +188,306 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas. O que se perde: Deixo de poupar cerca de uma hora nesta tarefa. Rever se: Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes. Próximo passo: Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa. (#8)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
 
+#### TASK-15: Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Os roteiros do projeto precisam funcionar em qualquer computador. Uma regra de uma linha, guardada no próprio projeto, garante isso para todos e não depende da configuração de cada máquina. O trabalho é pequeno e pode ser feito junto com a proteção da pasta de segredos. Ele só começa quando o registro de decisões liberar a implementação.
+- **O que se perde:** Se já houver roteiros com formato errado no histórico, a correção leva mais tempo.
+- **Rever se:** Quando o projeto ganhar novos roteiros ou entrar alguém que use outro tipo de computador.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com instruções corrigidas e menos horas. Ela cria uma regra de uma linha para que os roteiros do projeto não quebrem em outro computador. A configuração atual protege só a máquina de hoje. O texto antigo mandava buscar a tarefa no lugar errado e ignorava a pausa da implementação. Duas horas é muito para uma mudança desse tamanho. O que se perde: Quase nada. Perde-se a folga de tempo, que pode faltar se houver arquivos antigos para corrigir. Rever se: Quando o projeto ganhar novos roteiros ou entrar alguém que trabalhe em outro tipo de computador. Próximo passo: Fazer a tarefa junto com a proteção da pasta de segredos, quando a implementação for liberada. (#14)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-20: Cortar a conferência separada da chave do assistente, já coberta por outras tarefas
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A conferência da chave de acesso do assistente já é feita em duas outras tarefas do plano, e esta não libera nenhum outro trabalho. Por isso ela sai do plano. A conferência do prazo de validade da chave fica na tarefa geral de conferência de acessos. A proteção continua a mesma, com menos trabalho repetido.
+- **O que se perde:** Se uma regra externa exigir essa conferência como tarefa separada, ela terá de voltar ao plano.
+- **Rever se:** Se uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada.
+- **Ichiro aprovou. Por quê:** Decido cortar a tarefa. Ela confere a chave de acesso do assistente, mas duas outras tarefas já conferem o mesmo. Ela não libera nenhum outro trabalho. A regra de pronto dela nem prova o que promete. A única conferência que faltava, o prazo de validade da chave, passa para a tarefa geral de conferência de acessos. Assim cumpro a regra de cortar só o que está repetido, sem perder proteção. O que se perde: Some uma conferência separada da chave do assistente. O conteúdo dela continua coberto por duas outras tarefas. Rever se: uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada. Próximo passo: Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos. (#15)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-25: Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa fala em seis papéis de acesso, mas as permissões de dois deles já são feitas em outras duas tarefas. Aqui sobram quatro. Reservar tempo para os seis conta o mesmo trabalho duas vezes. Nenhum papel sai e nenhuma permissão muda.
+- **O que se perde:** As 5 horas são estimativa, pela proporção dos papéis. Juntar as partes prontas também gasta algum tempo.
+- **Rever se:** a quantidade de papéis mudar, ou o tempo real passar de 5 horas
+- **Ichiro aprovou. Por quê:** Decido manter os seis papéis e ajustar as horas. Antes eu disse que uma redução pedia olhar criação e permissões juntas. Olhei: as permissões de dois papéis já são o trabalho de outras duas tarefas. Aqui ficam só as quatro restantes. O que se perde: A folga de tempo contada duas vezes. Nenhum controle de acesso sai. Rever se: A quantidade de papéis mudar, ou o tempo real passar de 5 horas. Próximo passo: Fazer as duas tarefas que entregam as permissões prontas antes desta. (#40)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-28: Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O canal que recebe alertas graves e o aviso de orçamento ficam. A chave que protege o canal também aparece em outra tarefa, que cria todas as chaves do sistema. Duas tarefas criando a mesma chave dá erro na montagem. Deixo a chave com um dono só e corrijo a ordem: primeiro a chave, depois o canal.
+- **O que se perde:** As 3 horas são estimativa. O canal passa a esperar a tarefa das chaves ficar pronta.
+- **Rever se:** os alertas gerarem ruído frequente, ou surgir proposta de canal único
+- **Ichiro aprovou. Por quê:** Mantenho o canal e o aviso de orçamento. Encontrei um erro no plano: a mesma chave aparece em duas tarefas, e o canal não esperava por ela. Escolho a tarefa das chaves como dona, acerto a ordem e tiro 1 hora daqui. O que se perde: Nada. A chave continua no plano, em um lugar só. Rever se: Os alertas gerarem ruído frequente, ou surgir proposta de canal único. Próximo passo: Colocar a tarefa das chaves antes desta na ordem. (#40)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-30: Manter os dois avisos de segurança da conta, com 2 horas
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Os dois avisos cobrem situações graves que não ocorrem no uso normal, por isso ficam. Só ajusto as horas. Tarefas do mesmo tipo montam cinco e seis avisos em 4 horas, e esta monta dois.
+- **O que se perde:** As 2 horas são estimativa. Se ninguém agir quando o aviso chegar, ele não serve para nada.
+- **Rever se:** quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas
+- **Ichiro aprovou. Por quê:** Mantenho os dois avisos, porque eles mostram uso indevido da conta principal e mudança no registro de auditoria. Reduzo as horas: outras tarefas montam cinco ou seis avisos iguais no tempo que esta reserva para dois. O que se perde: Só a folga de tempo. Os dois avisos continuam. Rever se: Quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas. Próximo passo: Montar os dois junto com os outros avisos de auditoria. (#40)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
+
+- **Recomendação:** Cortar (versão 4)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. O computador da usuária tem antivírus ativo. Ela é a única pessoa que envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
+- **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus. Se a regra de liberação não mudar junto, os downloads param.
+- **Rever se:** o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
+- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Confirmei que o computador da usuária tem antivírus ativo. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. (#28)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-48: Ficar só com os avisos do sistema que não se repetem
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa cria os avisos automáticos do sistema. Saem os que repetem outro aviso ou só copiam o que já fica guardado no histórico, como a DEC-01 decidiu. Ficam os de falha grave e os de segurança.
+- **O que se perde:** Alguns problemas podem ser percebidos um pouco mais tarde, porque passam a depender de um aviso mais geral.
+- **Rever se:** um problema passar despercebido, um aviso tocar sem ninguém agir ou entrarem mais usuários
+- **Ichiro aprovou. Por quê:** Decido encolher esta tarefa, e não apagá-la. Saem só os avisos repetidos, como já decidi na DEC-01. Continuam os avisos de falha grave e de segurança, porque com uma pessoa só cuidando do sistema um problema pode passar muito tempo sem ninguém ver. O que se perde: a economia cai de 8 para cerca de 3 horas. Rever se: um problema passar despercebido, ou se um aviso tocar sem ninguém agir. Próximo passo: ajustar a lista de avisos e os testes ligados a eles no plano de implementação. (#10)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-49: Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O aviso que toca se uma senha ou chave aparecer por engano no registro do sistema fica, porque é o único que mostra isso. O aviso de arquivo infectado sai junto com a verificação de vírus dos PDFs. Sobra um alarme só, montado da mesma forma que os da tarefa principal de alarmes, que custam bem menos de 1 hora cada.
+- **O que se perde:** Não haverá aviso de arquivo infectado, porque a verificação sai do sistema. A 1 hora é estimativa.
+- **Rever se:** a verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal. O que se perde: A folga de 1 hora e, se a verificação de vírus sair, o aviso dela. Rever se: A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora. Próximo passo: Montar este alarme junto com os da tarefa principal. (#39)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa cria os avisos automáticos do banco de dados. Ficam os que avisam de leitura fora do normal nos dados mais importantes, como notas e clientes. Saem só os que repetem outro aviso ou cobrem dados de apoio, como a DEC-01 decidiu.
+- **O que se perde:** Um comportamento estranho em dados de apoio pode ser percebido mais tarde.
+- **Rever se:** depois de 30 dias de uso real, ou se entrarem mais usuários
+- **Ichiro aprovou. Por quê:** Decido manter quase todos os avisos do banco. Eles mostram quando alguém lê dados em quantidade fora do normal, o que pode ser sinal de vazamento. Com pouco uso no dia a dia, uma leitura assim chama ainda mais atenção. Tiro só os repetidos, como já decidi na DEC-01. O que se perde: a economia cai de 4 para cerca de 1 hora. Rever se: os avisos tocarem muito por engano nos primeiros 30 dias de uso. Próximo passo: ajustar os limites dos avisos depois de 30 dias de uso real. (#9)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
+
+- **Recomendação:** Cortar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Cada envio da baixa passa a ser gravado de uma só vez: ou todas as notas dele ficam pagas, ou nenhuma fica. O limite é de 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. A usuária continua selecionando até 200 notas e confirmando uma vez, e a tela divide em partes, como diz a DEC-02. Com isso, a rotina que roda a cada minuto para desfazer lotes parados deixa de ser necessária, e some o intervalo em que notas aparecem como pagas sem estar. A regra da baixa, os alarmes ligados à rotina e o critério de voltar a versão anterior são ajustados junto.
+- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas. O custo dos ajustes em outras tarefas e testes ainda não foi somado.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou os ajustes custarem mais que a economia
+- **Ichiro aprovou. Por quê:** Decido cortar a rotina que desfaz lotes parados. Gravar cada envio de uma vez só acaba com ela e com o tempo em que notas aparecem pagas sem estar. Cabem 49 notas por envio, ou 48, e não 50. A usuária não perde a operação única: seleciona até 200 notas, confirma uma vez, e a tela divide. O texto também cobre os alarmes e a regra de voltar a versão anterior, que dependiam da rotina. O que se perde: Se uma parte falhar, as anteriores não são desfeitas: a usuária repete só o que faltou. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se os ajustes custarem mais que a economia. Próximo passo: Somar as horas de ajuste nas outras tarefas. (#29)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-89: Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. O sistema tem uma única conta real, e o bloqueio dela já dispara outro aviso, que continua no plano. Cada bloqueio segue gravado no registro de segurança.
+- **O que se perde:** Um ataque contra contas que não existem só aparece no registro, sem aviso próprio.
+- **Rever se:** entrar uma segunda usuária, ou uma tentativa de ataque passar despercebida
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso que ele alimentava. O sistema tem uma única conta real, e o bloqueio dela já tem um aviso próprio, que continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os bloqueios continuam gravados no registro de segurança. O que se perde: Um aviso próprio para bloqueios de contas que não existem. Rever se: entrar uma segunda usuária, ou se uma tentativa de ataque passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-90: Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. Quando o aviso tocaria, o sistema já recusou o acesso. Cada recusa continua gravada no registro de segurança, para investigar.
+- **O que se perde:** Muitas tentativas recusadas em pouco tempo só aparecem para quem abrir o registro.
+- **Rever se:** entrar uma segunda usuária, ou uma tentativa de acesso indevido passar despercebida
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso que ele alimentava. Quando ele tocaria, o sistema já recusou o acesso, então o aviso só copia o que fica no registro de segurança. É o tipo de aviso que a DEC-01 mandou tirar. Os avisos que mostram algo fora do normal na conta da usuária continuam no plano. O que se perde: Um aviso rápido quando houver muitas recusas em pouco tempo. Rever se: entrar uma segunda usuária, ou se uma tentativa de acesso indevido passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-91: Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. Se a falha afetar a usuária, ela aparece como erro do sistema, e o aviso geral de erros continua. Os registros da falha ficam guardados para investigar.
+- **O que se perde:** Uma falha que o sistema contorna sem mostrar erro só aparece para quem abrir os registros.
+- **Rever se:** uma falha desse tipo passar despercebida, ou o volume crescer muito
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e os testes que só existiam por causa dele. Se a falha afetar a usuária, ela vira erro do sistema, e o aviso geral de erros continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os registros continuam guardados. O que se perde: Um aviso rápido quando um serviço de apoio falha sem derrubar o sistema. Rever se: uma falha desse tipo passar despercebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-92: Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. As mesmas falhas contam no aviso geral de erros do sistema, que continua no plano. Com uma só pessoa usando o sistema, alguns minutos a mais são aceitáveis.
+- **O que se perde:** Se o sistema ficar fora do ar, o aviso pode levar cerca de 10 minutos, em vez de 5.
+- **Rever se:** uma parada demorar a ser percebida, ou o volume crescer muito
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que só existiam por causa dele. As mesmas falhas contam no aviso geral de erros, que continua no plano. É uma repetição, como a DEC-01 definiu. O aviso geral pode demorar alguns minutos a mais, e isso é aceitável com uma só usuária. O que se perde: Alguns minutos na chegada do aviso quando o sistema fica fora do ar. Rever se: uma parada do sistema demorar a ser percebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-93: Cortar o aviso de falha do limite por usuária e manter os limites
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. O limite por usuária continua no plano, na TASK-83, e os outros limites também. Só sai o aviso de que esse limite falhou por um momento.
+- **O que se perde:** Uma falha desse limite só aparece para quem abrir os registros. Os outros limites continuam valendo.
+- **Rever se:** entrar uma segunda usuária, ou o padrão de segurança exigir este aviso
+- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar. O que se perde: O aviso de que o limite por usuária parou de funcionar por um momento. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-94: Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Quando o histórico de alterações falha, o sistema barra a gravação para não perder o registro. Este sinal avisa o responsável, porque a usuária pode só tentar de novo e não contar a ninguém. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se o aviso não chegar, a falha pode durar mais, mas nada é gravado sem registro. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** o aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o sinal, porque uma falha no histórico é grave e precisa chegar a quem cuida do sistema. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: O aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-95: Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O sinal avisa o desenvolvedor quando uma importação de planilha para no meio. A usuária vê na tela quais linhas entraram, mas pode só tentar de novo sem avisar ninguém. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** O caso deve ser raro, então o aviso pode quase nunca tocar. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** a importação passar a ser rara, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque uma importação incompleta pode deixar notas de fora sem ninguém perceber. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: A importação passar a ser rara, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa cria quatro sinais ligados ao acesso. Ficam os dois que mostram algo fora do normal na conta da usuária. Saem os dois que só avisam de algo que outra proteção já resolveu na hora. As proteções em si não mudam.
+- **O que se perde:** Dois acontecimentos raros do acesso só aparecem para quem abrir os registros.
+- **Rever se:** entrar uma segunda usuária, ou o padrão de segurança exigir um dos avisos retirados
+- **Ichiro aprovou. Por quê:** Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai. O que se perde: Dois avisos sobre casos raros, que continuam gravados nos registros. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados. Próximo passo: Ajustar a tarefa para dois sinais, depois do aceite do pacote interno. (#19)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-190: Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que toca quando o registro de segurança para de gravar. Sem ele, a falha seria notada tarde e o período sem registro não poderia ser investigado. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se for mal configurado, o aviso pode tocar sem motivo. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque os outros controles de segurança dependem de esse registro estar funcionando. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-191: Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que percebe quando alguém puxa notas em volume anormal, como numa sessão roubada. Ter uma única usuária não elimina esse risco. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se o limite ficar mal ajustado, o aviso pode tocar sem motivo ou deixar passar abuso. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque é o que distingue uma sessão roubada do uso normal. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-192: Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que toca na primeira vez que aparece um acesso aberto por fora da entrada normal. Isso indica invasão, e esperar alguém ler os registros atrasa a reação. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
+- **O que se perde:** Se for mal configurado, pode tocar sem motivo. A redução é estimativa e depende de fazer os cinco sinais juntos.
+- **Rever se:** surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora
+- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A usuária envia o PDF da nota, e o sistema confere o tipo pelo conteúdo e o tamanho. A espera pela verificação de vírus sai, porque decidi tirar essa verificação na TASK-38. A proteção contra envio repetido continua. Se a TASK-38 não for adiante, a espera fica como está hoje.
+- **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus, como descrito na TASK-38.
+- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
+- **Ichiro aprovou. Por quê:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar o envio no mesmo passo da TASK-38. (#28)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O servidor grava cada envio de uma só vez, com até 49 notas, ou 48 se a checagem de conta ativa entrar na mesma gravação. Cada envio é tudo ou nada, sem rotina de desfazer. A usuária continua selecionando até 200 notas e confirmando uma vez: é a tela que divide em partes, como diz a DEC-02. A proteção contra envio repetido continua, com uma chave por parte.
+- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas e a tela precisa mostrar o que faltou. A estimativa de horas não tem conta detalhada.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
+- **Ichiro aprovou. Por quê:** Decido fazer a baixa numa gravação única por envio, com até 49 notas, e não 50, que pode passar do limite do banco. A usuária não perde a baixa do mês inteiro: ela seleciona até 200 notas, confirma uma vez, e a tela divide em partes. Mantenho a proteção contra envio repetido. Some a janela em que notas aparecem como pagas sem estar. O que se perde: O tudo ou nada vale para cada parte de até 49 notas, e não para a seleção inteira. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa. (#29)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-199: Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária
+
+- **Recomendação:** Adiar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Este roteiro esconde o nome e o e-mail da usuária 5 anos depois de a conta ser desativada. O sistema nem entrou no ar, então ele não terá uso antes desse prazo. Quando a conta é desativada, as senhas e os acessos já são eliminados na hora, por outra tarefa que continua no lançamento. As 4 horas continuam no plano, só que mais tarde.
+- **O que se perde:** O roteiro pode ser esquecido, ou o sistema pode mudar até lá e exigir ajustes nele.
+- **Rever se:** o encarregado de dados não aceitar o adiamento, ou o prazo de 5 anos mudar
+- **Ichiro aprovou. Por quê:** Decido adiar este roteiro. Antes eu o mantive para não mexer nos testes e no guia duas vezes. Esse ajuste é pequeno, e o roteiro só teria uso 5 anos depois de a conta ser desativada. Prefiro que o primeiro lançamento tenha só o que vai ser usado. O que se perde: Ter o roteiro pronto desde o lançamento. Rever se: O encarregado de dados não aceitar o adiamento, ou o prazo de 5 anos mudar. Próximo passo: Registrar a data limite para fazer o roteiro. (#41)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-200: Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações
+
+- **Recomendação:** Adiar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Este roteiro apaga registros do histórico com mais de 5 anos, contados do dia em que o próprio sistema os gravou. Como o sistema é novo, nada chega a esse prazo antes de 5 anos, mesmo com a carga de notas antigas. O histórico das notas nunca é apagado por ele. As 4 horas continuam no plano, só que mais tarde.
+- **O que se perde:** O roteiro pode ser esquecido, e registros ficariam guardados além do prazo.
+- **Rever se:** o encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento
+- **Ichiro aprovou. Por quê:** Decido adiar este roteiro. Antes eu o mantive por dúvida sobre as notas antigas. Conferi a regra: o prazo conta do dia em que o sistema gravou o registro, e não da data da nota. Então não há nada para apagar nos primeiros 5 anos. Até lá, nenhum acesso precisa poder apagar o histórico, o que também é mais seguro. O que se perde: Ter o roteiro pronto desde o lançamento. Rever se: O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento. Próximo passo: Garantir que os registros já nasçam com a marca usada para achá-los depois. (#41)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-112: Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Comparei esta tarefa com as outras, caso a caso. Os cinco testes que ela pede já são exigidos em outras tarefas: dois no teste de login e três no teste de falhas e envios repetidos. A conferência dos feriados já faz parte da tarefa que calcula o vencimento, e a cobertura mínima de testes vale para toda tarefa com código. Nenhum teste deixa de existir.
+- **O que se perde:** Se a correção da TASK-211 não for aprovada, três desses testes ficam sem dono.
+- **Rever se:** um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária
+- **Ichiro aprovou. Por quê:** Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes. O que se perde: Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos. Rever se: Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária. Próximo passo: Conferir os donos dos cinco casos e só então remover a tarefa. (#37)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-114: Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Os 67 testes desta tarefa já são exigidos para dar por prontas as tarefas que criam o cálculo do vencimento, o registro, a edição, o pagamento e o cancelamento. Defendo escrever cada teste junto com o código que ele confere. Esta tarefa fica para rodar tudo junto e fechar lacunas. Os 67 testes continuam no plano.
+- **O que se perde:** A redução de 6 horas é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte dessas horas volta para elas.
+- **Rever se:** um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes
+- **Ichiro aprovou. Por quê:** Decido escrever estes testes junto com o código, em vez de deixá-los para uma fase depois. Comparei caso a caso: os 67 testes já são exigidos nas cinco tarefas que criam essas funções. Sem os testes, elas nem poderiam ser dadas por prontas. Aqui fica a conferência final, com todos rodando juntos. O que se perde: A folga de 6 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes. Próximo passo: Colocar a base de testes antes dessas tarefas na ordem do plano. (#37)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-115: Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir
+
+- **Recomendação:** Simplificar (versão 4)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Os 29 testes desta tarefa já são exigidos para dar por prontas as tarefas de importação da planilha e de envio do PDF. Defendo escrever cada teste junto com o código e deixar aqui a conferência final. Os testes da verificação de vírus só saem se ela sair do plano pela TASK-38.
+- **O que se perde:** A redução é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte das horas volta para elas.
+- **Rever se:** a TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária
+- **Ichiro aprovou. Por quê:** Decido escrever estes testes junto com o código. Comparei caso a caso: os 29 já são exigidos nas tarefas de importação e de envio do PDF. Aqui fica a conferência final. A parte da verificação de vírus continua ligada à TASK-38: só sai se ela sair, com o aceite de quem responde pelos dados e pela arquitetura. O que se perde: A folga de horas desta tarefa, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: A TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária. Próximo passo: Colocar a base de testes antes das tarefas de importação e de PDF. (#37)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-116: Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos
+
+- **Recomendação:** Simplificar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Dos 28 testes desta tarefa, 23 já são exigidos para dar por prontas as tarefas de consulta e de detalhe da nota. Defendo escrever esses 23 junto com o código. Os outros cinco, da busca por cliente e serviço, continuam sendo escritos aqui. Nenhum teste sai do plano.
+- **O que se perde:** A redução de 2 horas é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte dela some.
+- **Rever se:** um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes
+- **Ichiro aprovou. Por quê:** Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta. O que se perde: A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes. Próximo passo: Colocar a base de testes antes das tarefas de consulta. (#37)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-212: Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui
+
+- **Recomendação:** Simplificar (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A versão anterior só aceitava um corte com comparação caso a caso. Fiz a comparação. Dos 48 testes, 28 conferem o que outros testes do plano já conferem. Simulei a retirada na lista de cobertura do projeto, e nenhum item ficou sem teste. Os outros 20 ficam, inclusive o que confere todas as mudanças de situação permitidas e proibidas.
+- **O que se perde:** Se um dos testes que cobrem os repetidos sair do plano depois, a mudança de situação dele fica sem conferência.
+- **Rever se:** as situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano
+- **Ichiro aprovou. Por quê:** Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda. O que se perde: A segunda conferência das mesmas mudanças de situação. Rever se: As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano. Próximo passo: Atualizar a lista de cobertura junto com a retirada dos casos. (#37)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
 ### Em revisão
 
 Já decididos, à espera da revisão. Nada aqui pode ser executado.
@@ -259,16 +559,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com o texto refeito. O guia de montagem do computador de trabalho ainda descreve o banco de dados antigo, que foi trocado em dezembro. Já existe uma montagem marcada como concluída com esse guia velho. Pelo texto atual, a tarefa poderia ser dada como pronta sem corrigir nada. Por isso exijo um guia novo e uma montagem nova feita com ele. O que se perde: A montagem já registrada como concluída deixa de valer e terá de ser feita de novo. Rever se: Quando entrar mais gente no projeto, surgir outro ambiente ou o banco de dados mudar de novo. Próximo passo: Refazer o guia e montar tudo de novo com ele, quando o plano liberar o início da implementação. (#14)
 - **Wagner:** ainda não revisou.
 
-#### TASK-15: Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora
-
-- **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os roteiros do projeto precisam funcionar em qualquer computador. Uma regra de uma linha, guardada no próprio projeto, garante isso para todos e não depende da configuração de cada máquina. O trabalho é pequeno e pode ser feito junto com a proteção da pasta de segredos. Ele só começa quando o registro de decisões liberar a implementação.
-- **O que se perde:** Se já houver roteiros com formato errado no histórico, a correção leva mais tempo.
-- **Rever se:** Quando o projeto ganhar novos roteiros ou entrar alguém que use outro tipo de computador.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com instruções corrigidas e menos horas. Ela cria uma regra de uma linha para que os roteiros do projeto não quebrem em outro computador. A configuração atual protege só a máquina de hoje. O texto antigo mandava buscar a tarefa no lugar errado e ignorava a pausa da implementação. Duas horas é muito para uma mudança desse tamanho. O que se perde: Quase nada. Perde-se a folga de tempo, que pode faltar se houver arquivos antigos para corrigir. Rever se: Quando o projeto ganhar novos roteiros ou entrar alguém que trabalhe em outro tipo de computador. Próximo passo: Fazer a tarefa junto com a proteção da pasta de segredos, quando a implementação for liberada. (#14)
-- **Wagner:** ainda não revisou.
-
 #### TASK-16: Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente
 
 - **Recomendação:** Manter (versão 2)
@@ -319,16 +609,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, mas com o texto refeito. Ela confere se os acessos humanos e do assistente funcionam antes de qualquer trabalho na nuvem. O texto antigo a justificava como se ela cortasse permissões, mas ela só confere. A regra de pronto também deixava de fora parte do que deve ser conferido. A nova versão passa a cobrir tudo, inclusive o prazo da chave do assistente. O que se perde: Nada de proteção. Perde-se só o texto antigo, que descrevia outra tarefa. Rever se: Quando entrar mais gente no projeto ou a conta na nuvem exigir mais separação de acessos. Próximo passo: Confirmar se a estrutura de acessos na nuvem já foi criada, antes de começar a conferência. (#15)
 - **Wagner:** ainda não revisou.
 
-#### TASK-20: Cortar a conferência separada da chave do assistente, já coberta por outras tarefas
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A conferência da chave de acesso do assistente já é feita em duas outras tarefas do plano, e esta não libera nenhum outro trabalho. Por isso ela sai do plano. A conferência do prazo de validade da chave fica na tarefa geral de conferência de acessos. A proteção continua a mesma, com menos trabalho repetido.
-- **O que se perde:** Se uma regra externa exigir essa conferência como tarefa separada, ela terá de voltar ao plano.
-- **Rever se:** Se uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada.
-- **Ichiro aprovou. Por quê:** Decido cortar a tarefa. Ela confere a chave de acesso do assistente, mas duas outras tarefas já conferem o mesmo. Ela não libera nenhum outro trabalho. A regra de pronto dela nem prova o que promete. A única conferência que faltava, o prazo de validade da chave, passa para a tarefa geral de conferência de acessos. Assim cumpro a regra de cortar só o que está repetido, sem perder proteção. O que se perde: Some uma conferência separada da chave do assistente. O conteúdo dela continua coberto por duas outras tarefas. Rever se: uma regra de segurança ou de auditoria exigir essa conferência como tarefa separada. Próximo passo: Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos. (#15)
-- **Wagner:** ainda não revisou.
-
 #### TASK-21: Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação
 
 - **Recomendação:** Manter (versão 2)
@@ -369,16 +649,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela cria um teto de permissões para as automações do projeto. Esse teto impede, por exemplo, que uma automação desligue o registro de auditoria, mesmo por erro. Ele é uma das proteções combinadas do plano. O próprio pedido de corte mandava conferir antes com quem administra a conta, e isso não foi feito. O que se perde: Ficam no plano 4 horas de trabalho que o corte economizaria. Rever se: quem responde pela arquitetura aprovar outra trava equivalente. Próximo passo: Seguir com a tarefa como está no plano, com as mesmas dependências e testes. (#10)
 - **Wagner:** ainda não revisou.
 
-#### TASK-25: Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa fala em seis papéis de acesso, mas as permissões de dois deles já são feitas em outras duas tarefas. Aqui sobram quatro. Reservar tempo para os seis conta o mesmo trabalho duas vezes. Nenhum papel sai e nenhuma permissão muda.
-- **O que se perde:** As 5 horas são estimativa, pela proporção dos papéis. Juntar as partes prontas também gasta algum tempo.
-- **Rever se:** a quantidade de papéis mudar, ou o tempo real passar de 5 horas
-- **Ichiro aprovou. Por quê:** Decido manter os seis papéis e ajustar as horas. Antes eu disse que uma redução pedia olhar criação e permissões juntas. Olhei: as permissões de dois papéis já são o trabalho de outras duas tarefas. Aqui ficam só as quatro restantes. O que se perde: A folga de tempo contada duas vezes. Nenhum controle de acesso sai. Rever se: A quantidade de papéis mudar, ou o tempo real passar de 5 horas. Próximo passo: Fazer as duas tarefas que entregam as permissões prontas antes desta. (#40)
-- **Wagner:** ainda não revisou.
-
 #### TASK-26: Manter as travas de acesso do processo automático de publicação como estão no plano
 
 - **Recomendação:** Manter (versão 2)
@@ -399,16 +669,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a trilha de auditoria própria do sistema, como está no plano. A proposta depende da decisão geral de manter o nível de segurança, mas essa decisão não lista esta tarefa entre os cortes. A ideia de reaproveitar outra trilha já foi analisada e descartada no projeto. A regra pede um registro que nem quem administra consegue editar. Dez tarefas dependem desta. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outra trilha que cumpra formalmente todas as exigências, ou se o volume crescer muito. Próximo passo: Executar a tarefa como está no plano, mantendo antes dela a verificação técnica já prevista. (#15)
 - **Wagner:** ainda não revisou.
 
-#### TASK-28: Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O canal que recebe alertas graves e o aviso de orçamento ficam. A chave que protege o canal também aparece em outra tarefa, que cria todas as chaves do sistema. Duas tarefas criando a mesma chave dá erro na montagem. Deixo a chave com um dono só e corrijo a ordem: primeiro a chave, depois o canal.
-- **O que se perde:** As 3 horas são estimativa. O canal passa a esperar a tarefa das chaves ficar pronta.
-- **Rever se:** os alertas gerarem ruído frequente, ou surgir proposta de canal único
-- **Ichiro aprovou. Por quê:** Mantenho o canal e o aviso de orçamento. Encontrei um erro no plano: a mesma chave aparece em duas tarefas, e o canal não esperava por ela. Escolho a tarefa das chaves como dona, acerto a ordem e tiro 1 hora daqui. O que se perde: Nada. A chave continua no plano, em um lugar só. Rever se: Os alertas gerarem ruído frequente, ou surgir proposta de canal único. Próximo passo: Colocar a tarefa das chaves antes desta na ordem. (#40)
-- **Wagner:** ainda não revisou.
-
 #### TASK-29: Manter os registros de segurança com cópia protegida contra apagamento por um ano
 
 - **Recomendação:** Manter (versão 2)
@@ -417,16 +677,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** A tarefa custa 4 horas e há mais peças para montar e manter.
 - **Rever se:** houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros
 - **Ichiro aprovou. Por quê:** Decido manter a cópia dos registros de segurança que ninguém consegue apagar antes do prazo. As regras do projeto pedem registro que não pode ser alterado, guardado por um ano. A proposta depende da decisão geral de manter o nível de segurança, que não liberou este corte. O argumento dela fala de alarmes e não trata do risco de alguém com acesso indevido apagar as provas. Cinco tarefas usam o local de guarda criado aqui. O que se perde: Deixo de economizar 3 horas nesta tarefa. Rever se: houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros. Próximo passo: Executar a tarefa como está no plano, com a cópia protegida contra apagamento. (#15)
-- **Wagner:** ainda não revisou.
-
-#### TASK-30: Manter os dois avisos de segurança da conta, com 2 horas
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os dois avisos cobrem situações graves que não ocorrem no uso normal, por isso ficam. Só ajusto as horas. Tarefas do mesmo tipo montam cinco e seis avisos em 4 horas, e esta monta dois.
-- **O que se perde:** As 2 horas são estimativa. Se ninguém agir quando o aviso chegar, ele não serve para nada.
-- **Rever se:** quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas
-- **Ichiro aprovou. Por quê:** Mantenho os dois avisos, porque eles mostram uso indevido da conta principal e mudança no registro de auditoria. Reduzo as horas: outras tarefas montam cinco ou seis avisos iguais no tempo que esta reserva para dois. O que se perde: Só a folga de tempo. Os dois avisos continuam. Rever se: Quem administra a conta confirmar avisos equivalentes com responsável definido, ou o tempo real passar de 2 horas. Próximo passo: Montar os dois junto com os outros avisos de auditoria. (#40)
 - **Wagner:** ainda não revisou.
 
 #### TASK-31: Manter os cinco avisos de acesso e permissão até revisão aviso por aviso
@@ -487,16 +737,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Mais espaços para configurar no início.
 - **Rever se:** Uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário.
 - **Ichiro aprovou. Por quê:** Decido manter os seis espaços de guarda de arquivos previstos no plano. O parecer deixaria só dois. Os outros quatro guardam o histórico de auditoria, os registros de segurança e a base da própria estrutura. Nenhum documento diz para onde iriam. A decisão geral de segurança não liberou este corte. E o texto do parecer foi copiado de outra tarefa, sem falar do risco real. O que se perde: Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano. Rever se: uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário. Próximo passo: Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões. (#15)
-- **Wagner:** ainda não revisou.
-
-#### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
-
-- **Recomendação:** Cortar (versão 4)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A verificação automática de vírus sai do sistema. O computador da usuária tem antivírus ativo. Ela é a única pessoa que envia os PDFs, com acesso em duas etapas. O sistema continua conferindo se o arquivo é mesmo um PDF e só entrega o arquivo como download. Hoje o download espera essa verificação, então a regra de liberação muda junto.
-- **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus. Se a regra de liberação não mudar junto, os downloads param.
-- **Rever se:** o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos, os PDFs passarem a vir de outra origem ou o padrão de segurança exigir a verificação
-- **Ichiro aprovou. Por quê:** Decido tirar a verificação de vírus do sistema. Confirmei que o computador da usuária tem antivírus ativo. Só ela envia os PDFs, com acesso em duas etapas. O sistema continua recusando arquivo que não seja PDF e só entrega o arquivo como download. O que se perde: o sistema deixa de examinar os PDFs em busca de vírus. Rever se: o computador da usuária deixar de ter antivírus ativo, outra pessoa passar a enviar arquivos ou os PDFs passarem a vir de outra origem. Próximo passo: ter o aceite de quem responde pelos dados e mudar a regra de liberação do download no mesmo passo. (#28)
 - **Wagner:** ainda não revisou.
 
 #### TASK-40: Manter a troca do segredo do sistema por roteiro automático
@@ -587,36 +827,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Alguns avisos podem tocar sem exigir ação e acabar ignorados.
 - **Rever se:** um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real
 - **Ichiro aprovou. Por quê:** Corrijo um erro meu. Na versão anterior, tirei um alarme junto com a rotina de desfazer baixas. Conferindo a especificação, vi que ele também avisa quando um lembrete automático falha. Os lembretes ficam no plano, então o alarme também fica. O que se perde: Nada. O alarme volta ao plano. Rever se: Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real. Próximo passo: Ligar o alarme aos quatro lembretes. (#40)
-- **Wagner:** ainda não revisou.
-
-#### TASK-48: Ficar só com os avisos do sistema que não se repetem
-
-- **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa cria os avisos automáticos do sistema. Saem os que repetem outro aviso ou só copiam o que já fica guardado no histórico, como a DEC-01 decidiu. Ficam os de falha grave e os de segurança.
-- **O que se perde:** Alguns problemas podem ser percebidos um pouco mais tarde, porque passam a depender de um aviso mais geral.
-- **Rever se:** um problema passar despercebido, um aviso tocar sem ninguém agir ou entrarem mais usuários
-- **Ichiro aprovou. Por quê:** Decido encolher esta tarefa, e não apagá-la. Saem só os avisos repetidos, como já decidi na DEC-01. Continuam os avisos de falha grave e de segurança, porque com uma pessoa só cuidando do sistema um problema pode passar muito tempo sem ninguém ver. O que se perde: a economia cai de 8 para cerca de 3 horas. Rever se: um problema passar despercebido, ou se um aviso tocar sem ninguém agir. Próximo passo: ajustar a lista de avisos e os testes ligados a eles no plano de implementação. (#10)
-- **Wagner:** ainda não revisou.
-
-#### TASK-49: Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O aviso que toca se uma senha ou chave aparecer por engano no registro do sistema fica, porque é o único que mostra isso. O aviso de arquivo infectado sai junto com a verificação de vírus dos PDFs. Sobra um alarme só, montado da mesma forma que os da tarefa principal de alarmes, que custam bem menos de 1 hora cada.
-- **O que se perde:** Não haverá aviso de arquivo infectado, porque a verificação sai do sistema. A 1 hora é estimativa.
-- **Rever se:** a verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora
-- **Ichiro aprovou. Por quê:** Mantenho o aviso de senha exposta, porque nenhum outro mostra esse erro. O de vírus sai com a verificação. Baixo de 2 para 1 hora porque sobra um único alarme, igual em forma aos da tarefa principal. O que se perde: A folga de 1 hora e, se a verificação de vírus sair, o aviso dela. Rever se: A verificação de vírus voltar ao plano, ou o tempo real passar muito de 1 hora. Próximo passo: Montar este alarme junto com os da tarefa principal. (#39)
-- **Wagner:** ainda não revisou.
-
-#### TASK-180: Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos
-
-- **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa cria os avisos automáticos do banco de dados. Ficam os que avisam de leitura fora do normal nos dados mais importantes, como notas e clientes. Saem só os que repetem outro aviso ou cobrem dados de apoio, como a DEC-01 decidiu.
-- **O que se perde:** Um comportamento estranho em dados de apoio pode ser percebido mais tarde.
-- **Rever se:** depois de 30 dias de uso real, ou se entrarem mais usuários
-- **Ichiro aprovou. Por quê:** Decido manter quase todos os avisos do banco. Eles mostram quando alguém lê dados em quantidade fora do normal, o que pode ser sinal de vazamento. Com pouco uso no dia a dia, uma leitura assim chama ainda mais atenção. Tiro só os repetidos, como já decidi na DEC-01. O que se perde: a economia cai de 4 para cerca de 1 hora. Rever se: os avisos tocarem muito por engano nos primeiros 30 dias de uso. Próximo passo: ajustar os limites dos avisos depois de 30 dias de uso real. (#9)
 - **Wagner:** ainda não revisou.
 
 #### TASK-181: Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema
@@ -940,126 +1150,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter. O que se perde: Não economizamos agora até 4 horas. A proteção também continua onde ela sobra. Rever se: Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez. Próximo passo: Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória. (#21)
 - **Wagner:** ainda não revisou.
 
-#### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
-
-- **Recomendação:** Cortar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Cada envio da baixa passa a ser gravado de uma só vez: ou todas as notas dele ficam pagas, ou nenhuma fica. O limite é de 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. A usuária continua selecionando até 200 notas e confirmando uma vez, e a tela divide em partes, como diz a DEC-02. Com isso, a rotina que roda a cada minuto para desfazer lotes parados deixa de ser necessária, e some o intervalo em que notas aparecem como pagas sem estar. A regra da baixa, os alarmes ligados à rotina e o critério de voltar a versão anterior são ajustados junto.
-- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas. O custo dos ajustes em outras tarefas e testes ainda não foi somado.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou os ajustes custarem mais que a economia
-- **Ichiro aprovou. Por quê:** Decido cortar a rotina que desfaz lotes parados. Gravar cada envio de uma vez só acaba com ela e com o tempo em que notas aparecem pagas sem estar. Cabem 49 notas por envio, ou 48, e não 50. A usuária não perde a operação única: seleciona até 200 notas, confirma uma vez, e a tela divide. O texto também cobre os alarmes e a regra de voltar a versão anterior, que dependiam da rotina. O que se perde: Se uma parte falhar, as anteriores não são desfeitas: a usuária repete só o que faltou. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou se os ajustes custarem mais que a economia. Próximo passo: Somar as horas de ajuste nas outras tarefas. (#29)
-- **Wagner:** ainda não revisou.
-
-#### TASK-89: Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. O sistema tem uma única conta real, e o bloqueio dela já dispara outro aviso, que continua no plano. Cada bloqueio segue gravado no registro de segurança.
-- **O que se perde:** Um ataque contra contas que não existem só aparece no registro, sem aviso próprio.
-- **Rever se:** entrar uma segunda usuária, ou uma tentativa de ataque passar despercebida
-- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso que ele alimentava. O sistema tem uma única conta real, e o bloqueio dela já tem um aviso próprio, que continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os bloqueios continuam gravados no registro de segurança. O que se perde: Um aviso próprio para bloqueios de contas que não existem. Rever se: entrar uma segunda usuária, ou se uma tentativa de ataque passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-90: Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. Quando o aviso tocaria, o sistema já recusou o acesso. Cada recusa continua gravada no registro de segurança, para investigar.
-- **O que se perde:** Muitas tentativas recusadas em pouco tempo só aparecem para quem abrir o registro.
-- **Rever se:** entrar uma segunda usuária, ou uma tentativa de acesso indevido passar despercebida
-- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso que ele alimentava. Quando ele tocaria, o sistema já recusou o acesso, então o aviso só copia o que fica no registro de segurança. É o tipo de aviso que a DEC-01 mandou tirar. Os avisos que mostram algo fora do normal na conta da usuária continuam no plano. O que se perde: Um aviso rápido quando houver muitas recusas em pouco tempo. Rever se: entrar uma segunda usuária, ou se uma tentativa de acesso indevido passar despercebida. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-91: Cortar o sinal de falha nos serviços de apoio, com o aviso e os testes que dependiam dele
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. Se a falha afetar a usuária, ela aparece como erro do sistema, e o aviso geral de erros continua. Os registros da falha ficam guardados para investigar.
-- **O que se perde:** Uma falha que o sistema contorna sem mostrar erro só aparece para quem abrir os registros.
-- **Rever se:** uma falha desse tipo passar despercebida, ou o volume crescer muito
-- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e os testes que só existiam por causa dele. Se a falha afetar a usuária, ela vira erro do sistema, e o aviso geral de erros continua no plano. Este é um dos avisos repetidos que a DEC-01 mandou tirar. Os registros continuam guardados. O que se perde: Um aviso rápido quando um serviço de apoio falha sem derrubar o sistema. Rever se: uma falha desse tipo passar despercebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-92: Cortar o sinal de serviço indisponível, porque o aviso geral de erros já cobre esse caso
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. As mesmas falhas contam no aviso geral de erros do sistema, que continua no plano. Com uma só pessoa usando o sistema, alguns minutos a mais são aceitáveis.
-- **O que se perde:** Se o sistema ficar fora do ar, o aviso pode levar cerca de 10 minutos, em vez de 5.
-- **Rever se:** uma parada demorar a ser percebida, ou o volume crescer muito
-- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que só existiam por causa dele. As mesmas falhas contam no aviso geral de erros, que continua no plano. É uma repetição, como a DEC-01 definiu. O aviso geral pode demorar alguns minutos a mais, e isso é aceitável com uma só usuária. O que se perde: Alguns minutos na chegada do aviso quando o sistema fica fora do ar. Rever se: uma parada do sistema demorar a ser percebida, ou se o volume de notas crescer muito. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-93: Cortar o aviso de falha do limite por usuária e manter os limites
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Esta tarefa cria um sinal que só alimenta um aviso, e os dois saem juntos. O limite por usuária continua no plano, na TASK-83, e os outros limites também. Só sai o aviso de que esse limite falhou por um momento.
-- **O que se perde:** Uma falha desse limite só aparece para quem abrir os registros. Os outros limites continuam valendo.
-- **Rever se:** entrar uma segunda usuária, ou o padrão de segurança exigir este aviso
-- **Ichiro aprovou. Por quê:** Decido cortar este sinal e, junto, o aviso e o teste que dependiam dele. O limite por usuária continua no plano, com os outros limites. Há uma única usuária, que já entrou com senha e segundo fator, então uma falha curta nesse limite tem efeito pequeno. É um dos avisos que a DEC-01 mandou tirar. O que se perde: O aviso de que o limite por usuária parou de funcionar por um momento. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir este aviso. Próximo passo: Tirar o aviso, o sinal e o teste dele no mesmo passo, depois do aceite do pacote interno. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-94: Manter o sinal de falha no histórico de alterações, feito junto com outros quatro, em 1 hora
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Quando o histórico de alterações falha, o sistema barra a gravação para não perder o registro. Este sinal avisa o responsável, porque a usuária pode só tentar de novo e não contar a ninguém. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
-- **O que se perde:** Se o aviso não chegar, a falha pode durar mais, mas nada é gravado sem registro. A redução é estimativa e depende de fazer os cinco sinais juntos.
-- **Rever se:** o aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora
-- **Ichiro aprovou. Por quê:** Mantenho o sinal, porque uma falha no histórico é grave e precisa chegar a quem cuida do sistema. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: O aviso sair do plano de alarmes, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
-- **Wagner:** ainda não revisou.
-
-#### TASK-95: Manter o aviso de importação parada no meio, feito junto com outros quatro sinais, em 1 hora
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O sinal avisa o desenvolvedor quando uma importação de planilha para no meio. A usuária vê na tela quais linhas entraram, mas pode só tentar de novo sem avisar ninguém. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
-- **O que se perde:** O caso deve ser raro, então o aviso pode quase nunca tocar. A redução é estimativa e depende de fazer os cinco sinais juntos.
-- **Rever se:** a importação passar a ser rara, ou o tempo real passar muito de 1 hora
-- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque uma importação incompleta pode deixar notas de fora sem ninguém perceber. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: A importação passar a ser rara, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
-- **Wagner:** ainda não revisou.
-
-#### TASK-189: Manter só os dois avisos que mostram algo fora do normal na conta da usuária
-
-- **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa cria quatro sinais ligados ao acesso. Ficam os dois que mostram algo fora do normal na conta da usuária. Saem os dois que só avisam de algo que outra proteção já resolveu na hora. As proteções em si não mudam.
-- **O que se perde:** Dois acontecimentos raros do acesso só aparecem para quem abrir os registros.
-- **Rever se:** entrar uma segunda usuária, ou o padrão de segurança exigir um dos avisos retirados
-- **Ichiro aprovou. Por quê:** Decido manter dois dos quatro avisos. Ficam os que mostram algo fora do normal na conta da usuária, porque nenhum outro aviso faz isso. Saem os dois que só contam algo que outra proteção já resolveu na hora, como a DEC-01 definiu. Nenhuma proteção de acesso sai. O que se perde: Dois avisos sobre casos raros, que continuam gravados nos registros. Rever se: entrar uma segunda usuária, ou se o padrão de segurança exigir um dos avisos retirados. Próximo passo: Ajustar a tarefa para dois sinais, depois do aceite do pacote interno. (#19)
-- **Wagner:** ainda não revisou.
-
-#### TASK-190: Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que toca quando o registro de segurança para de gravar. Sem ele, a falha seria notada tarde e o período sem registro não poderia ser investigado. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
-- **O que se perde:** Se for mal configurado, o aviso pode tocar sem motivo. A redução é estimativa e depende de fazer os cinco sinais juntos.
-- **Rever se:** existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora
-- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque os outros controles de segurança dependem de esse registro estar funcionando. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Existir outro aviso independente que detecte a mesma falha, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
-- **Wagner:** ainda não revisou.
-
-#### TASK-191: Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que percebe quando alguém puxa notas em volume anormal, como numa sessão roubada. Ter uma única usuária não elimina esse risco. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
-- **O que se perde:** Se o limite ficar mal ajustado, o aviso pode tocar sem motivo ou deixar passar abuso. A redução é estimativa e depende de fazer os cinco sinais juntos.
-- **Rever se:** surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora
-- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque é o que distingue uma sessão roubada do uso normal. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso que cubra a consulta em massa, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
-- **Wagner:** ainda não revisou.
-
-#### TASK-192: Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Este sinal alimenta um aviso crítico, que toca na primeira vez que aparece um acesso aberto por fora da entrada normal. Isso indica invasão, e esperar alguém ler os registros atrasa a reação. Só ajusto as horas. O emissor de sinais já vem pronto de outra tarefa, e o próprio plano previa cerca de 1 hora por sinal numa tarefa parecida. Feitos juntos, os cinco sinais custam 5 horas em vez de 10.
-- **O que se perde:** Se for mal configurado, pode tocar sem motivo. A redução é estimativa e depende de fazer os cinco sinais juntos.
-- **Rever se:** surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora
-- **Ichiro aprovou. Por quê:** Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
-- **Wagner:** ainda não revisou.
-
 #### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
 
 - **Recomendação:** Manter (versão 2)
@@ -1100,16 +1190,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente. Rever se: a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera. Próximo passo: Testar uma planilha real da usuária antes de começar. (#19)
 - **Wagner:** ainda não revisou.
 
-#### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A usuária envia o PDF da nota, e o sistema confere o tipo pelo conteúdo e o tamanho. A espera pela verificação de vírus sai, porque decidi tirar essa verificação na TASK-38. A proteção contra envio repetido continua. Se a TASK-38 não for adiante, a espera fica como está hoje.
-- **O que se perde:** O sistema deixa de examinar os PDFs em busca de vírus, como descrito na TASK-38.
-- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
-- **Ichiro aprovou. Por quê:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar o envio no mesmo passo da TASK-38. (#28)
-- **Wagner:** ainda não revisou.
-
 #### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
 
 - **Recomendação:** Manter (versão 2)
@@ -1118,16 +1198,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Sem esta função, a usuária continua na planilha. Desfazer pagamento pode ter pouco uso real, o que ainda não foi medido.
 - **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos.
 - **Ichiro aprovou. Por quê:** Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
-- **Wagner:** ainda não revisou.
-
-#### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O servidor grava cada envio de uma só vez, com até 49 notas, ou 48 se a checagem de conta ativa entrar na mesma gravação. Cada envio é tudo ou nada, sem rotina de desfazer. A usuária continua selecionando até 200 notas e confirmando uma vez: é a tela que divide em partes, como diz a DEC-02. A proteção contra envio repetido continua, com uma chave por parte.
-- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas e a tela precisa mostrar o que faltou. A estimativa de horas não tem conta detalhada.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
-- **Ichiro aprovou. Por quê:** Decido fazer a baixa numa gravação única por envio, com até 49 notas, e não 50, que pode passar do limite do banco. A usuária não perde a baixa do mês inteiro: ela seleciona até 200 notas, confirma uma vez, e a tela divide em partes. Mantenho a proteção contra envio repetido. Some a janela em que notas aparecem como pagas sem estar. O que se perde: O tudo ou nada vale para cada parte de até 49 notas, e não para a seleção inteira. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa. (#29)
 - **Wagner:** ainda não revisou.
 
 #### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
@@ -1235,26 +1305,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
 - **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
 - **Ichiro aprovou. Por quê:** Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico. (#20)
-- **Wagner:** ainda não revisou.
-
-#### TASK-199: Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária
-
-- **Recomendação:** Adiar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Este roteiro esconde o nome e o e-mail da usuária 5 anos depois de a conta ser desativada. O sistema nem entrou no ar, então ele não terá uso antes desse prazo. Quando a conta é desativada, as senhas e os acessos já são eliminados na hora, por outra tarefa que continua no lançamento. As 4 horas continuam no plano, só que mais tarde.
-- **O que se perde:** O roteiro pode ser esquecido, ou o sistema pode mudar até lá e exigir ajustes nele.
-- **Rever se:** o encarregado de dados não aceitar o adiamento, ou o prazo de 5 anos mudar
-- **Ichiro aprovou. Por quê:** Decido adiar este roteiro. Antes eu o mantive para não mexer nos testes e no guia duas vezes. Esse ajuste é pequeno, e o roteiro só teria uso 5 anos depois de a conta ser desativada. Prefiro que o primeiro lançamento tenha só o que vai ser usado. O que se perde: Ter o roteiro pronto desde o lançamento. Rever se: O encarregado de dados não aceitar o adiamento, ou o prazo de 5 anos mudar. Próximo passo: Registrar a data limite para fazer o roteiro. (#41)
-- **Wagner:** ainda não revisou.
-
-#### TASK-200: Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações
-
-- **Recomendação:** Adiar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Este roteiro apaga registros do histórico com mais de 5 anos, contados do dia em que o próprio sistema os gravou. Como o sistema é novo, nada chega a esse prazo antes de 5 anos, mesmo com a carga de notas antigas. O histórico das notas nunca é apagado por ele. As 4 horas continuam no plano, só que mais tarde.
-- **O que se perde:** O roteiro pode ser esquecido, e registros ficariam guardados além do prazo.
-- **Rever se:** o encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento
-- **Ichiro aprovou. Por quê:** Decido adiar este roteiro. Antes eu o mantive por dúvida sobre as notas antigas. Conferi a regra: o prazo conta do dia em que o sistema gravou o registro, e não da data da nota. Então não há nada para apagar nos primeiros 5 anos. Até lá, nenhum acesso precisa poder apagar o histórico, o que também é mais seguro. O que se perde: Ter o roteiro pronto desde o lançamento. Rever se: O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento. Próximo passo: Garantir que os registros já nasçam com a marca usada para achá-los depois. (#41)
 - **Wagner:** ainda não revisou.
 
 #### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
@@ -1366,16 +1416,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Ichiro aprovou. Por quê:** Decido manter os dados de teste como estão, com 8 horas. O parecer pede poucas contas e notas, mas o plano já tem só 3 contas e 8 notas. Cada conta mostra uma situação diferente que os testes precisam. A tarefa também inclui proteções e conferências desses dados, e o parecer não diz como tudo caberia em 3 horas. Cortar mais pode obrigar as outras tarefas a criar seus próprios dados. O que se perde: Deixo de economizar 5 horas que, pelo que conferi, não têm de onde sair sem perder algo. Rever se: alguém mostrar um item dos dados de teste que nenhuma tarefa usa. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
 - **Wagner:** ainda não revisou.
 
-#### TASK-112: Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Comparei esta tarefa com as outras, caso a caso. Os cinco testes que ela pede já são exigidos em outras tarefas: dois no teste de login e três no teste de falhas e envios repetidos. A conferência dos feriados já faz parte da tarefa que calcula o vencimento, e a cobertura mínima de testes vale para toda tarefa com código. Nenhum teste deixa de existir.
-- **O que se perde:** Se a correção da TASK-211 não for aprovada, três desses testes ficam sem dono.
-- **Rever se:** um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária
-- **Ichiro aprovou. Por quê:** Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes. O que se perde: Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos. Rever se: Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária. Próximo passo: Conferir os donos dos cinco casos e só então remover a tarefa. (#37)
-- **Wagner:** ainda não revisou.
-
 #### TASK-113: Manter os testes de entrada no sistema e de sessão, com até 8 horas
 
 - **Recomendação:** Manter (versão 2)
@@ -1384,36 +1424,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** Se a tarefa que registra sessões desconhecidas sair sem esse ajuste, um caso de teste daqui não terá como passar.
 - **Rever se:** Se o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano.
 - **Ichiro aprovou. Por quê:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas, porque é a área mais sensível e os dados são financeiros. Corrigi o texto porque o anterior manda retirar a ligação com a tarefa que registra sessões desconhecidas e, ao mesmo tempo, exige um caso de teste que depende dela. Mantenho a ligação enquanto essa tarefa estiver no plano. Se ela sair, o caso sai junto. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes do próprio login até alguém escolher um dono. Rever se: o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano. Próximo passo: Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-114: Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os 67 testes desta tarefa já são exigidos para dar por prontas as tarefas que criam o cálculo do vencimento, o registro, a edição, o pagamento e o cancelamento. Defendo escrever cada teste junto com o código que ele confere. Esta tarefa fica para rodar tudo junto e fechar lacunas. Os 67 testes continuam no plano.
-- **O que se perde:** A redução de 6 horas é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte dessas horas volta para elas.
-- **Rever se:** um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes
-- **Ichiro aprovou. Por quê:** Decido escrever estes testes junto com o código, em vez de deixá-los para uma fase depois. Comparei caso a caso: os 67 testes já são exigidos nas cinco tarefas que criam essas funções. Sem os testes, elas nem poderiam ser dadas por prontas. Aqui fica a conferência final, com todos rodando juntos. O que se perde: A folga de 6 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito escapar para a usuária, ou as tarefas de desenvolvimento estourarem as horas por causa dos testes. Próximo passo: Colocar a base de testes antes dessas tarefas na ordem do plano. (#37)
-- **Wagner:** ainda não revisou.
-
-#### TASK-115: Escrever os testes de importação e de PDF junto com o código e usar esta tarefa só para conferir
-
-- **Recomendação:** Simplificar (versão 4)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os 29 testes desta tarefa já são exigidos para dar por prontas as tarefas de importação da planilha e de envio do PDF. Defendo escrever cada teste junto com o código e deixar aqui a conferência final. Os testes da verificação de vírus só saem se ela sair do plano pela TASK-38.
-- **O que se perde:** A redução é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte das horas volta para elas.
-- **Rever se:** a TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária
-- **Ichiro aprovou. Por quê:** Decido escrever estes testes junto com o código. Comparei caso a caso: os 29 já são exigidos nas tarefas de importação e de envio do PDF. Aqui fica a conferência final. A parte da verificação de vírus continua ligada à TASK-38: só sai se ela sair, com o aceite de quem responde pelos dados e pela arquitetura. O que se perde: A folga de horas desta tarefa, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: A TASK-38 mudar, outra pessoa passar a enviar arquivos, ou um defeito de importação escapar para a usuária. Próximo passo: Colocar a base de testes antes das tarefas de importação e de PDF. (#37)
-- **Wagner:** ainda não revisou.
-
-#### TASK-116: Escrever os testes de consulta e histórico junto com o código e deixar aqui a conferência e cinco casos
-
-- **Recomendação:** Simplificar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Dos 28 testes desta tarefa, 23 já são exigidos para dar por prontas as tarefas de consulta e de detalhe da nota. Defendo escrever esses 23 junto com o código. Os outros cinco, da busca por cliente e serviço, continuam sendo escritos aqui. Nenhum teste sai do plano.
-- **O que se perde:** A redução de 2 horas é estimativa. Se as tarefas de desenvolvimento não previam escrever os testes, parte dela some.
-- **Rever se:** um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes
-- **Ichiro aprovou. Por quê:** Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta. O que se perde: A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes. Próximo passo: Colocar a base de testes antes das tarefas de consulta. (#37)
 - **Wagner:** ainda não revisou.
 
 #### TASK-117: Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro
@@ -1474,16 +1484,6 @@ Já decididos, à espera da revisão. Nada aqui pode ser executado.
 - **Risco de tirar:** As 8 horas são um teto do plano original, não uma medição.
 - **Rever se:** o limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
 - **Ichiro aprovou. Por quê:** Decido corrigir a minha versão anterior. Ela reescrevia a tarefa só para a baixa em lote e deixava de fora 36 testes que não são de lote. Trinta deles não estão em nenhuma outra tarefa, e seis fazem parte dos testes mínimos do nível de segurança que mantivemos. Eles voltam, junto com a baixa no novo limite. Por isso a tarefa volta para até 8 horas. O que se perde: As 4 horas que a versão anterior dizia economizar. Rever se: O limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite é 49 ou 48 e reescrever só a parte da baixa. (#37)
-- **Wagner:** ainda não revisou.
-
-#### TASK-212: Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui
-
-- **Recomendação:** Simplificar (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A versão anterior só aceitava um corte com comparação caso a caso. Fiz a comparação. Dos 48 testes, 28 conferem o que outros testes do plano já conferem. Simulei a retirada na lista de cobertura do projeto, e nenhum item ficou sem teste. Os outros 20 ficam, inclusive o que confere todas as mudanças de situação permitidas e proibidas.
-- **O que se perde:** Se um dos testes que cobrem os repetidos sair do plano depois, a mudança de situação dele fica sem conferência.
-- **Rever se:** as situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano
-- **Ichiro aprovou. Por quê:** Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda. O que se perde: A segunda conferência das mesmas mudanças de situação. Rever se: As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano. Próximo passo: Atualizar a lista de cobertura junto com a retirada dos casos. (#37)
 - **Wagner:** ainda não revisou.
 
 #### TASK-121: Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações
@@ -2675,5 +2675,35 @@ Horários em UTC.
 | 509 | 2026-12-28 20:17 | TASK-164 | v2 | Wagner | aprovado | - | #46 |
 | 510 | 2026-12-28 20:17 | TASK-165 | v2 | Wagner | aprovado | - | #46 |
 | 511 | 2026-12-28 20:17 | TASK-170 | v2 | Wagner | aprovado | - | #46 |
+| 512 | 2026-12-29 14:48 | TASK-15 | v2 | Wagner | aprovado | - | #47 |
+| 513 | 2026-12-29 14:48 | TASK-20 | v2 | Wagner | aprovado | - | #47 |
+| 514 | 2026-12-29 14:48 | TASK-25 | v3 | Wagner | aprovado | - | #47 |
+| 515 | 2026-12-29 14:48 | TASK-28 | v3 | Wagner | aprovado | - | #47 |
+| 516 | 2026-12-29 14:48 | TASK-30 | v3 | Wagner | aprovado | - | #47 |
+| 517 | 2026-12-29 14:48 | TASK-38 | v4 | Wagner | aprovado | - | #47 |
+| 518 | 2026-12-29 14:48 | TASK-48 | v2 | Wagner | aprovado | - | #47 |
+| 519 | 2026-12-29 14:48 | TASK-49 | v3 | Wagner | aprovado | - | #47 |
+| 520 | 2026-12-29 14:48 | TASK-180 | v2 | Wagner | aprovado | - | #47 |
+| 521 | 2026-12-29 14:48 | TASK-188 | v3 | Wagner | aprovado | - | #47 |
+| 522 | 2026-12-29 14:48 | TASK-89 | v2 | Wagner | aprovado | - | #47 |
+| 523 | 2026-12-29 14:48 | TASK-90 | v2 | Wagner | aprovado | - | #47 |
+| 524 | 2026-12-29 14:48 | TASK-91 | v2 | Wagner | aprovado | - | #47 |
+| 525 | 2026-12-29 14:48 | TASK-92 | v2 | Wagner | aprovado | - | #47 |
+| 526 | 2026-12-29 14:48 | TASK-93 | v2 | Wagner | aprovado | - | #47 |
+| 527 | 2026-12-29 14:48 | TASK-94 | v3 | Wagner | aprovado | - | #47 |
+| 528 | 2026-12-29 14:48 | TASK-95 | v3 | Wagner | aprovado | - | #47 |
+| 529 | 2026-12-29 14:48 | TASK-189 | v2 | Wagner | aprovado | - | #47 |
+| 530 | 2026-12-29 14:48 | TASK-190 | v3 | Wagner | aprovado | - | #47 |
+| 531 | 2026-12-29 14:48 | TASK-191 | v3 | Wagner | aprovado | - | #47 |
+| 532 | 2026-12-29 14:48 | TASK-192 | v3 | Wagner | aprovado | - | #47 |
+| 533 | 2026-12-29 14:48 | TASK-101 | v3 | Wagner | aprovado | - | #47 |
+| 534 | 2026-12-29 14:48 | TASK-103 | v3 | Wagner | aprovado | - | #47 |
+| 535 | 2026-12-29 14:48 | TASK-199 | v3 | Wagner | aprovado | - | #47 |
+| 536 | 2026-12-29 14:48 | TASK-200 | v3 | Wagner | aprovado | - | #47 |
+| 537 | 2026-12-29 14:48 | TASK-112 | v2 | Wagner | aprovado | - | #47 |
+| 538 | 2026-12-29 14:48 | TASK-114 | v3 | Wagner | aprovado | - | #47 |
+| 539 | 2026-12-29 14:48 | TASK-115 | v4 | Wagner | aprovado | - | #47 |
+| 540 | 2026-12-29 14:48 | TASK-116 | v2 | Wagner | aprovado | - | #47 |
+| 541 | 2026-12-29 14:48 | TASK-212 | v3 | Wagner | aprovado | - | #47 |
 
 <!-- registro:fim -->
