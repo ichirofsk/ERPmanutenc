@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 99
+- Aprovados pelos dois: 103
 - A decidir: 0
-- Em revisão: 103
+- Em revisão: 99
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -188,6 +188,26 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido não aprovar o corte e manter as três verificações da tarefa no limite de 4 horas que ela já tem. A tarefa só tem três itens, e o texto do corte não diz qual sai. Também resumia o teste da senha a 'funciona ou não', quando o que importa é rodar rápido e sem faltar memória. Como 4 horas é teto, terminar em 2 continua possível sem reescrever nada. O que se perde: Nada de fato: se tudo couber em 2 horas, a tarefa termina em 2 horas mesmo com o teto de 4. Rever se: o teste da senha passar do tempo ou da memória previstos, ou se faltar cota na conta. Próximo passo: Manter a tarefa como está no plano e executar começando pelo teste da senha. (#8)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#49)
 
+#### TASK-167: Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo cortar esta verificação separada. A recuperação contínua do banco já é conferida em outra tarefa. O que resta é conferir se a cópia feita antes de ajustes em massa é apagada no prazo certo. Essa conferência passa a ser critério da tarefa que cria o local das cópias. Assim, nada fica sem checagem e o caminho fica mais curto.
+- **O que se perde:** Se a regra de prazo não funcionar como esperado, a tarefa que cria o local das cópias precisa de ajuste.
+- **Rever se:** Se a regra de prazo falhar na montagem, ou se a cópia antes de ajustes em massa sair do plano.
+- **Ichiro aprovou. Por quê:** Decido cortar esta verificação separada, mas pelo motivo certo. Ela não confere a recuperação contínua do banco, que já é verificada em outra tarefa. Ela confere se a cópia feita antes de ajustes em massa nos dados é apagada no prazo certo. Essa cópia segue no plano. Por isso, essa conferência passa para a tarefa que cria o local das cópias, em vez de sumir. O que se perde: Se a regra de prazo falhar, isso aparece na montagem do local das cópias, e não antes dela. Rever se: a regra de prazo falhar na montagem, ou se for decidido que a cópia antes de ajustes em massa não é mais necessária. Próximo passo: Remover a verificação separada e pôr a conferência do prazo nos critérios da tarefa que cria o local das cópias. (#8)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#50)
+
+#### TASK-168: Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles
+
+- **Recomendação:** Cortar (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo cortar esta verificação separada. O custo dos alarmes cabe no orçamento mesmo no pior caso. O nível em que cada alarme dispara passa a ser ajustado na tarefa que monta o alarme, com dados reais de uso. A conferência do preço também vai para essa montagem. Assim, nada fica sem checagem e o caminho fica mais curto.
+- **O que se perde:** Um nível de disparo mal ajustado pode gerar alarmes demais ou de menos até a primeira calibração.
+- **Rever se:** Se a nova conta de custo passar perto do orçamento, ou se o ajuste dos níveis exigir mudar o desenho.
+- **Ichiro aprovou. Por quê:** Decido cortar esta verificação separada. Conferi a conta: mesmo no pior caso, e com mais alarmes do que restaram, o custo fica abaixo do orçamento. Mas a tarefa também define o nível em que cada alarme dispara, e isso não pode sumir. Por isso, a conferência do preço e o ajuste desses níveis passam para as tarefas que montam os alarmes. O que se perde: O ajuste dos níveis de disparo acontece durante a montagem dos alarmes, não antes dela. Rever se: a nova conta de custo passar perto do orçamento, ou se o ajuste dos níveis exigir mudar o desenho dos alarmes. Próximo passo: Remover a verificação separada e pôr a conferência do preço e o ajuste dos níveis nas tarefas que montam os alarmes. (#8)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#50)
+
 #### TASK-169: Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas
 
 - **Recomendação:** Manter (versão 2)
@@ -207,6 +227,23 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Rever se:** quando o registro de resultados mostrar suposições já confirmadas, ou o desenho deixar de depender delas
 - **Ichiro aprovou. Por quê:** Decido manter a verificação completa das oito suposições sobre o banco de testes local. O plano manda confirmar antes toda suposição ainda não confirmada, e treze testes dependem disso. Três delas tratam de gravar várias notas de uma vez, que é a base da baixa em lote. Descobrir tarde que o banco de testes age diferente do real custa mais do que a verificação. A tarefa já tem um limite de 4 horas. O que se perde: Deixo de poupar cerca de uma hora nesta tarefa. Rever se: Quando o registro de resultados mostrar que alguma dessas suposições já foi confirmada antes. Próximo passo: Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa. (#8)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#46)
+
+#### TASK-171: Spike: serviço de senhas vazadas
+
+- **Recomendação:** Cortar (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** É uma chamada opcional que falha aberta. Testar junto com o login. Verificar premissas antes de construir evita retrabalho, mas só vale para as que podem derrubar o desenho. As outras aparecem de graça nos primeiros testes.
+- **O que se perde:** Uma premissa errada pode aparecer mais tarde, já com código escrito.
+- **Rever se:** a mesma premissa falhar em um teste, ou o desenho voltar a depender dela
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o corte desta verificação separada. A checagem de senhas vazadas é uma consulta simples, que já faz parte da tarefa de entrada no sistema e tem lista de reserva interna. Se algo der errado, o ajuste fica nessa tarefa e não muda o desenho do sistema. Manter uma etapa separada só atrasaria o desenvolvedor. A dúvida sobre o padrão de segurança é de leitura de norma e não depende desta verificação.
+  - A favor: Tira uma etapa separada do caminho do desenvolvedor.
+  - A favor: O teste acontece onde a checagem é usada.
+  - A favor: Baixo risco de retrabalho, porque a consulta é simples.
+  - Contra: Parte do tempo só muda de tarefa.
+  - Contra: Ainda falta confirmar no padrão de segurança a regra usada quando o serviço cai.
+  - Objeção mais forte: Ninguém confirmou no próprio padrão de segurança que a checagem pode seguir sem o serviço externo. Descobrir isso só na montagem da entrada no sistema gera retrabalho. Resposta: É verdade. Mas a verificação cortada não lia o padrão: ela testava o acesso ao serviço. A leitura do padrão segue como pergunta aberta. Se ela mudar a regra, este corte deve ser revisto.
+- **Ichiro aprovou. Por quê:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas. O que se perde: A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar. Rever se: o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema. Próximo passo: Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema. (#7)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#50)
 
 #### TASK-14: Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele
 
@@ -477,6 +514,16 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Rever se:** Se surgir proposta de outro canal de aviso, com aval do responsável pelos dados, agenda compartilhada com responsável definido e revisão do roteiro ligado.
 - **Ichiro aprovou. Por quê:** Decido manter os quatro lembretes automáticos do sistema. O parecer de corte justifica com outro assunto, a publicação de novas versões, e não fala dos lembretes reais. Um deles é o aviso anual que o responsável pelos dados exigiu ao aceitar a limpeza manual de dados antigos. Os outros avisam da troca periódica de chaves secretas, do vencimento de um certificado e de uma conferência mensal. O custo previsto é zero e a tarefa leva até 2 horas. O que se perde: Perco a economia de até 2 horas de trabalho. Rever se: alguém propuser outro jeito de avisar, com aval do responsável pelos dados e sem depender da conta de uma só pessoa. Próximo passo: manter a tarefa como está no plano. (#10)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#49)
+
+#### TASK-176: Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez
+
+- **Recomendação:** Cortar (versão 4)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A rotina que desfaz baixas interrompidas continua cortada. Cada envio aceita até 49 notas e é gravado de uma só vez: ou entram todas, ou nenhuma. Corrijo só um ponto: o alarme que vigiava a rotina também vigia os lembretes automáticos, então ele e os testes dele ficam no plano.
+- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas. Se o teste mostrar que cabem menos notas, o limite por envio cai. Ajustar a regra da baixa, permissões e testes custa horas em outras tarefas.
+- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar
+- **Ichiro aprovou. Por quê:** Continuo cortando a rotina que desfaz baixas: com cada envio gravado de uma vez, não há nada para desfazer. Corrijo um erro da versão anterior, que mandava tirar também um alarme e dois testes. Eles cobrem outras partes que continuam no plano. O que se perde: A volta automática das partes já pagas quando uma parte seguinte falha. Rever se: O volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar. Próximo passo: Rodar o teste que confirma quantas notas cabem numa gravação. (#40)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#50)
 
 #### TASK-42: Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados
 
@@ -1021,53 +1068,6 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 ### Em revisão
 
 Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
-#### TASK-167: Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo cortar esta verificação separada. A recuperação contínua do banco já é conferida em outra tarefa. O que resta é conferir se a cópia feita antes de ajustes em massa é apagada no prazo certo. Essa conferência passa a ser critério da tarefa que cria o local das cópias. Assim, nada fica sem checagem e o caminho fica mais curto.
-- **O que se perde:** Se a regra de prazo não funcionar como esperado, a tarefa que cria o local das cópias precisa de ajuste.
-- **Rever se:** Se a regra de prazo falhar na montagem, ou se a cópia antes de ajustes em massa sair do plano.
-- **Ichiro aprovou. Por quê:** Decido cortar esta verificação separada, mas pelo motivo certo. Ela não confere a recuperação contínua do banco, que já é verificada em outra tarefa. Ela confere se a cópia feita antes de ajustes em massa nos dados é apagada no prazo certo. Essa cópia segue no plano. Por isso, essa conferência passa para a tarefa que cria o local das cópias, em vez de sumir. O que se perde: Se a regra de prazo falhar, isso aparece na montagem do local das cópias, e não antes dela. Rever se: a regra de prazo falhar na montagem, ou se for decidido que a cópia antes de ajustes em massa não é mais necessária. Próximo passo: Remover a verificação separada e pôr a conferência do prazo nos critérios da tarefa que cria o local das cópias. (#8)
-- **Wagner:** ainda não revisou.
-
-#### TASK-168: Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles
-
-- **Recomendação:** Cortar (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo cortar esta verificação separada. O custo dos alarmes cabe no orçamento mesmo no pior caso. O nível em que cada alarme dispara passa a ser ajustado na tarefa que monta o alarme, com dados reais de uso. A conferência do preço também vai para essa montagem. Assim, nada fica sem checagem e o caminho fica mais curto.
-- **O que se perde:** Um nível de disparo mal ajustado pode gerar alarmes demais ou de menos até a primeira calibração.
-- **Rever se:** Se a nova conta de custo passar perto do orçamento, ou se o ajuste dos níveis exigir mudar o desenho.
-- **Ichiro aprovou. Por quê:** Decido cortar esta verificação separada. Conferi a conta: mesmo no pior caso, e com mais alarmes do que restaram, o custo fica abaixo do orçamento. Mas a tarefa também define o nível em que cada alarme dispara, e isso não pode sumir. Por isso, a conferência do preço e o ajuste desses níveis passam para as tarefas que montam os alarmes. O que se perde: O ajuste dos níveis de disparo acontece durante a montagem dos alarmes, não antes dela. Rever se: a nova conta de custo passar perto do orçamento, ou se o ajuste dos níveis exigir mudar o desenho dos alarmes. Próximo passo: Remover a verificação separada e pôr a conferência do preço e o ajuste dos níveis nas tarefas que montam os alarmes. (#8)
-- **Wagner:** ainda não revisou.
-
-#### TASK-171: Spike: serviço de senhas vazadas
-
-- **Recomendação:** Cortar (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** É uma chamada opcional que falha aberta. Testar junto com o login. Verificar premissas antes de construir evita retrabalho, mas só vale para as que podem derrubar o desenho. As outras aparecem de graça nos primeiros testes.
-- **O que se perde:** Uma premissa errada pode aparecer mais tarde, já com código escrito.
-- **Rever se:** a mesma premissa falhar em um teste, ou o desenho voltar a depender dela
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o corte desta verificação separada. A checagem de senhas vazadas é uma consulta simples, que já faz parte da tarefa de entrada no sistema e tem lista de reserva interna. Se algo der errado, o ajuste fica nessa tarefa e não muda o desenho do sistema. Manter uma etapa separada só atrasaria o desenvolvedor. A dúvida sobre o padrão de segurança é de leitura de norma e não depende desta verificação.
-  - A favor: Tira uma etapa separada do caminho do desenvolvedor.
-  - A favor: O teste acontece onde a checagem é usada.
-  - A favor: Baixo risco de retrabalho, porque a consulta é simples.
-  - Contra: Parte do tempo só muda de tarefa.
-  - Contra: Ainda falta confirmar no padrão de segurança a regra usada quando o serviço cai.
-  - Objeção mais forte: Ninguém confirmou no próprio padrão de segurança que a checagem pode seguir sem o serviço externo. Descobrir isso só na montagem da entrada no sistema gera retrabalho. Resposta: É verdade. Mas a verificação cortada não lia o padrão: ela testava o acesso ao serviço. A leitura do padrão segue como pergunta aberta. Se ela mudar a regra, este corte deve ser revisto.
-- **Ichiro aprovou. Por quê:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas. O que se perde: A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar. Rever se: o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema. Próximo passo: Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema. (#7)
-- **Wagner:** ainda não revisou.
-
-#### TASK-176: Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez
-
-- **Recomendação:** Cortar (versão 4)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A rotina que desfaz baixas interrompidas continua cortada. Cada envio aceita até 49 notas e é gravado de uma só vez: ou entram todas, ou nenhuma. Corrijo só um ponto: o alarme que vigiava a rotina também vigia os lembretes automáticos, então ele e os testes dele ficam no plano.
-- **O que se perde:** Se uma parte falhar, as anteriores continuam pagas. Se o teste mostrar que cabem menos notas, o limite por envio cai. Ajustar a regra da baixa, permissões e testes custa horas em outras tarefas.
-- **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar
-- **Ichiro aprovou. Por quê:** Continuo cortando a rotina que desfaz baixas: com cada envio gravado de uma vez, não há nada para desfazer. Corrijo um erro da versão anterior, que mandava tirar também um alarme e dois testes. Eles cobrem outras partes que continuam no plano. O que se perde: A volta automática das partes já pagas quando uma parte seguinte falha. Rever se: O volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar. Próximo passo: Rodar o teste que confirma quantas notas cabem numa gravação. (#40)
-- **Wagner:** ainda não revisou.
 
 #### TASK-58: Manter inteiro o roteiro de volta de versão, testado e registrado
 
@@ -2758,5 +2758,9 @@ Horários em UTC.
 | 592 | 2026-12-29 14:58 | TASK-183 | v2 | Wagner | aprovado | - | #49 |
 | 593 | 2026-12-29 14:58 | TASK-56 | v2 | Wagner | aprovado | - | #49 |
 | 594 | 2026-12-29 14:58 | TASK-57 | v2 | Wagner | aprovado | - | #49 |
+| 595 | 2026-12-29 15:00 | TASK-167 | v2 | Wagner | aprovado | - | #50 |
+| 596 | 2026-12-29 15:00 | TASK-168 | v2 | Wagner | aprovado | - | #50 |
+| 597 | 2026-12-29 15:00 | TASK-171 | v1 | Wagner | aprovado | - | #50 |
+| 598 | 2026-12-29 15:00 | TASK-176 | v4 | Wagner | aprovado | - | #50 |
 
 <!-- registro:fim -->

@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 594 (2026-12-29 14:58 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 598 (2026-12-29 15:00 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 99 de 202 decisões já valem. 103 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 103 de 202 decisões já valem. 99 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 103 decisões ainda não valem.
+- **Revisão:** 99 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (99)
+## Parte 1: Decisões que valem (103)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -59,8 +59,11 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-164 | **Manter.** Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-165 | **Manter.** Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-166 | **Manter.** Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas | 4 | - |
+| TASK-167 | **Cortar.** Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas | 2 → 0 | - |
+| TASK-168 | **Cortar.** Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles | 2 → 0 | - |
 | TASK-169 | **Manter.** Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas | 4 | - |
 | TASK-170 | **Manter.** Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor | 8 → 4 | - |
+| TASK-171 | **Cortar.** Spike: serviço de senhas vazadas | 2 → 0 | - |
 | TASK-14 | **Manter.** Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele | 4 | - |
 | TASK-15 | **Simplificar.** Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora | 2 → 1 | - |
 | TASK-16 | **Manter.** Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente | 2 | - |
@@ -88,6 +91,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-38 | **Cortar.** Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | 4 → 0 | DEC-01 |
 | TASK-40 | **Manter.** Manter a troca do segredo do sistema por roteiro automático | 4 | - |
 | TASK-41 | **Manter.** Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema | 2 | - |
+| TASK-176 | **Cortar.** Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez | 4 → 0 | DEC-02 |
 | TASK-42 | **Manter.** Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados | 8 | - |
 | TASK-43 | **Manter.** Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login | 8 | - |
 | TASK-177 | **Manter.** Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção | 4 | - |
@@ -328,6 +332,28 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Não edite a TASK-166 no backlog da etapa 09: mantenham-se PP-05, PP-25 e PP-37, a estimativa M, o timebox de 4 h e o critério de aceite com os parâmetros completos da PP-25. Não altere o texto da tarefa. Na execução, teste primeiro PP-25 e encerre ao fechar as três premissas. Pronto quando DECISOES.md registra que a TASK-166 segue sem mudança.
 - **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#49).
 
+#### TASK-167: Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar esta verificação separada, mas pelo motivo certo. Ela não confere a recuperação contínua do banco, que já é verificada em outra tarefa. Ela confere se a cópia feita antes de ajustes em massa nos dados é apagada no prazo certo. Essa cópia segue no plano. Por isso, essa conferência passa para a tarefa que cria o local das cópias, em vez de sumir.
+- **O que se perde:** Se a regra de prazo falhar, isso aparece na montagem do local das cópias, e não antes dela.
+- **Rever se:** a regra de prazo falhar na montagem, ou se for decidido que a cópia antes de ajustes em massa não é mais necessária.
+- **Próximo passo:** Remover a verificação separada e pôr a conferência do prazo nos critérios da tarefa que cria o local das cópias.
+- **Instruções:** Remova TASK-167 do backlog e risque o ID, sem reutilizá-lo. Antes, mova a verificação da PP-40 (regra de ciclo de vida de 14 dias do cofre para o backup sob demanda) para o critério de aceite da TASK-177. Retire a dependência de TASK-22, TASK-175 e TASK-177. Não mexa na TASK-162: a verificação do PITR segue lá. Horas: de 2 para 0. Pronto quando TASK-177 cita a PP-40 no critério de aceite, nenhuma tarefa ativa depende de TASK-167 e nenhum teste ou documento a cita como obrigatória.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#50).
+
+#### TASK-168: Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles
+
+**Cortar**, versão 2, 2 → 0 h.
+
+- **Justificativa:** Decido cortar esta verificação separada. Conferi a conta: mesmo no pior caso, e com mais alarmes do que restaram, o custo fica abaixo do orçamento. Mas a tarefa também define o nível em que cada alarme dispara, e isso não pode sumir. Por isso, a conferência do preço e o ajuste desses níveis passam para as tarefas que montam os alarmes.
+- **O que se perde:** O ajuste dos níveis de disparo acontece durante a montagem dos alarmes, não antes dela.
+- **Rever se:** a nova conta de custo passar perto do orçamento, ou se o ajuste dos níveis exigir mudar o desenho dos alarmes.
+- **Próximo passo:** Remover a verificação separada e pôr a conferência do preço e o ajuste dos níveis nas tarefas que montam os alarmes.
+- **Instruções:** Remova TASK-168 do backlog e risque o ID, sem reutilizá-lo. Antes, ponha a PP-63 no critério de aceite da TASK-47: conferir na tabela de preços oficial o custo do alarme com expressão. Ponha a PP-64 (calibrar limiares de A-51 a A-58 e A-62 a A-65 pelo consumo de leitura) no critério de aceite da tarefa que cria cada um desses alarmes, se ele continuar no plano depois de DEC-01. Refaça a contagem de alarmes e métricas depois de DEC-01 e confirme que o custo mensal fica abaixo do orçamento A-14. Retire a dependência de TASK-47, TASK-48 e TASK-180. Horas: de 2 para 0. Pronto quando PP-63 e PP-64 estão nos critérios das tarefas que montam os alarmes, a conta nova está registrada e nenhuma tarefa ativa depende de TASK-168.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#50).
+
 #### TASK-169: Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas
 
 **Manter**, versão 2, 4 h.
@@ -349,6 +375,17 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa.
 - **Instruções:** Mantenha a tarefa com as oito premissas: PP-30, PP-54, PP-74, PP-75, PP-76, PP-77, PP-78 e PP-79. Se docs/infra/spikes/pp-resultados.md registrar alguma como já verificada, retire só essa e cite o registro. Não altere os casos de teste liberados nem as dependências com TASK-51, TASK-54 e TASK-207. Horas: 4, que é o timebox da descrição, ou menos só se alguma premissa sair por já estar verificada. Pronto quando a tarefa cobre todas as premissas ainda não verificadas e o critério de aceite libera os mesmos casos de teste. O texto da tarefa está no backlog da etapa 09.
 - **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
+
+#### TASK-171: Spike: serviço de senhas vazadas
+
+**Cortar**, versão 1, 2 → 0 h.
+
+- **Justificativa:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas.
+- **O que se perde:** A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar.
+- **Rever se:** o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema.
+- **Próximo passo:** Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema.
+- **Instruções:** Remova a tarefa do backlog e risque o ID, sem reutilizá-lo. Motivo: É uma chamada opcional que falha aberta. Testar junto com o login. Horas: de 2 para 0. Antes, retire esta dependência de TASK-186, TASK-187, TASK-246. Pronto quando nenhuma tarefa ativa depende dela e nenhum teste ou documento a cita como obrigatória. O texto completo da tarefa está no backlog da etapa 09, no GitLab.
+- **Aprovação:** Ichiro aprovou (#7); Wagner aprovou (#50).
 
 #### TASK-14: Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele
 
@@ -649,6 +686,18 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** manter a tarefa como está no plano.
 - **Instruções:** Mantenha a TASK-41 no backlog com 2 h, sem mudar descrição nem prioridade. Não remova a dependência da TASK-231 nem a cobertura da ameaça AM-22. O texto da tarefa está no backlog da etapa 09, no próprio repositório do ERP. Pronto quando DECISOES.md registra TASK-41 como mantida e nenhuma tarefa, teste ou documento foi alterado por esta decisão.
 - **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#49).
+
+#### TASK-176: Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez
+
+**Cortar**, versão 4, 4 → 0 h.
+
+- **Justificativa:** Continuo cortando a rotina que desfaz baixas: com cada envio gravado de uma vez, não há nada para desfazer. Corrijo um erro da versão anterior, que mandava tirar também um alarme e dois testes. Eles cobrem outras partes que continuam no plano.
+- **O que se perde:** A volta automática das partes já pagas quando uma parte seguinte falha.
+- **Rever se:** O volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar.
+- **Próximo passo:** Rodar o teste que confirma quantas notas cabem numa gravação.
+- **Instruções:** Só execute se TASK-176 estiver fechada com esta versão e DEC-02 também. 1) Rode o teste prático da PP-21: confirme quantos itens cabem numa gravação, contando nota, trilha, o item contra envio duplicado e, se houver, a checagem de conta ativa. Se não couberem 48 notas, pare e reporte. 2) Reescreva a BR-32 com o limite confirmado (49, ou 48 com a checagem), gravação única e sem reversão. O RF-96 mantém a seleção de até 200 notas, como na DEC-02. 3) Leia a TASK-50; se ela precisar da rotina, pare e reporte. Senão, retire a dependência da TASK-176 em TASK-47, 50 e 179. 4) Mantenha o alarme A-42, o TC-612 e o TC-613: eles cobrem os lembretes da TASK-41 e os outros alarmes; tire deles só a citação à rotina. Retire da TASK-179 a permissão e o teste do agendamento da rotina. 5) Na TASK-188, remova o tratamento de lotes parados e os sinais de A-17, A-18 e A-36; avise a TASK-48. 6) Se a importação em lote usar esta rotina, pare e reporte. 7) Revise TC-576 a TC-578. Remova a tarefa e risque o ID, sem reutilizá-lo. Horas: de 4 para 0. Pronto quando nada ativo depende da rotina.
+- **Depende de:** DEC-02
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#50).
 
 #### TASK-42: Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados
 
@@ -1295,7 +1344,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#48).
 
 
-## Parte 2: Decisões que ainda não valem (103)
+## Parte 2: Decisões que ainda não valem (99)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -1303,10 +1352,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| TASK-167 | **Cortar.** Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas | 2 → 0 | - |
-| TASK-168 | **Cortar.** Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles | 2 → 0 | - |
-| TASK-171 | **Cortar.** Spike: serviço de senhas vazadas | 2 → 0 | - |
-| TASK-176 | **Cortar.** Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez | 4 → 0 | DEC-02 |
 | TASK-58 | **Manter.** Manter inteiro o roteiro de volta de versão, testado e registrado | 4 | - |
 | TASK-59 | **Manter.** Manter a tarefa que limita o assistente automático a ler só o necessário para operar o sistema | 4 | - |
 | TASK-178 | **Manter.** Manter a tarefa que limita a leitura de diagnóstico do assistente automático no banco de dados | 4 | - |
@@ -1408,51 +1453,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
 
 ### Infra
-
-#### TASK-167: Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar esta verificação separada, mas pelo motivo certo. Ela não confere a recuperação contínua do banco, que já é verificada em outra tarefa. Ela confere se a cópia feita antes de ajustes em massa nos dados é apagada no prazo certo. Essa cópia segue no plano. Por isso, essa conferência passa para a tarefa que cria o local das cópias, em vez de sumir.
-- **O que se perde:** Se a regra de prazo falhar, isso aparece na montagem do local das cópias, e não antes dela.
-- **Rever se:** a regra de prazo falhar na montagem, ou se for decidido que a cópia antes de ajustes em massa não é mais necessária.
-- **Próximo passo:** Remover a verificação separada e pôr a conferência do prazo nos critérios da tarefa que cria o local das cópias.
-- **Instruções:** Remova TASK-167 do backlog e risque o ID, sem reutilizá-lo. Antes, mova a verificação da PP-40 (regra de ciclo de vida de 14 dias do cofre para o backup sob demanda) para o critério de aceite da TASK-177. Retire a dependência de TASK-22, TASK-175 e TASK-177. Não mexa na TASK-162: a verificação do PITR segue lá. Horas: de 2 para 0. Pronto quando TASK-177 cita a PP-40 no critério de aceite, nenhuma tarefa ativa depende de TASK-167 e nenhum teste ou documento a cita como obrigatória.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
-#### TASK-168: Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles
-
-**Cortar**, versão 2, 2 → 0 h.
-
-- **Justificativa:** Decido cortar esta verificação separada. Conferi a conta: mesmo no pior caso, e com mais alarmes do que restaram, o custo fica abaixo do orçamento. Mas a tarefa também define o nível em que cada alarme dispara, e isso não pode sumir. Por isso, a conferência do preço e o ajuste desses níveis passam para as tarefas que montam os alarmes.
-- **O que se perde:** O ajuste dos níveis de disparo acontece durante a montagem dos alarmes, não antes dela.
-- **Rever se:** a nova conta de custo passar perto do orçamento, ou se o ajuste dos níveis exigir mudar o desenho dos alarmes.
-- **Próximo passo:** Remover a verificação separada e pôr a conferência do preço e o ajuste dos níveis nas tarefas que montam os alarmes.
-- **Instruções:** Remova TASK-168 do backlog e risque o ID, sem reutilizá-lo. Antes, ponha a PP-63 no critério de aceite da TASK-47: conferir na tabela de preços oficial o custo do alarme com expressão. Ponha a PP-64 (calibrar limiares de A-51 a A-58 e A-62 a A-65 pelo consumo de leitura) no critério de aceite da tarefa que cria cada um desses alarmes, se ele continuar no plano depois de DEC-01. Refaça a contagem de alarmes e métricas depois de DEC-01 e confirme que o custo mensal fica abaixo do orçamento A-14. Retire a dependência de TASK-47, TASK-48 e TASK-180. Horas: de 2 para 0. Pronto quando PP-63 e PP-64 estão nos critérios das tarefas que montam os alarmes, a conta nova está registrada e nenhuma tarefa ativa depende de TASK-168.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
-#### TASK-171: Spike: serviço de senhas vazadas
-
-**Cortar**, versão 1, 2 → 0 h.
-
-- **Justificativa:** Decido aprovar o corte. A checagem de senhas vazadas é uma consulta simples a um serviço externo. Só sai do sistema um pedaço pequeno e embaralhado da senha, e há uma lista de reserva interna. Testar essa consulta junto com a tarefa de entrada no sistema custa pouco e não muda o desenho. O parecer esquece uma tarefa dependente, mas a regra de pronto obriga a revisar todas.
-- **O que se perde:** A conferência do acesso ao serviço passa para a tarefa de entrada no sistema. Parte do tempo só muda de lugar.
-- **Rever se:** o padrão de segurança exigir que a checagem bloqueie quando o serviço cair, ou se o teste falhar na entrada no sistema.
-- **Próximo passo:** Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema.
-- **Instruções:** Remova a tarefa do backlog e risque o ID, sem reutilizá-lo. Motivo: É uma chamada opcional que falha aberta. Testar junto com o login. Horas: de 2 para 0. Antes, retire esta dependência de TASK-186, TASK-187, TASK-246. Pronto quando nenhuma tarefa ativa depende dela e nenhum teste ou documento a cita como obrigatória. O texto completo da tarefa está no backlog da etapa 09, no GitLab.
-- **Aprovação:** Ichiro aprovou (#7); Wagner ainda não votou.
-
-#### TASK-176: Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez
-
-**Cortar**, versão 4, 4 → 0 h.
-
-- **Justificativa:** Continuo cortando a rotina que desfaz baixas: com cada envio gravado de uma vez, não há nada para desfazer. Corrijo um erro da versão anterior, que mandava tirar também um alarme e dois testes. Eles cobrem outras partes que continuam no plano.
-- **O que se perde:** A volta automática das partes já pagas quando uma parte seguinte falha.
-- **Rever se:** O volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela, ou o teste da gravação única falhar.
-- **Próximo passo:** Rodar o teste que confirma quantas notas cabem numa gravação.
-- **Instruções:** Só execute se TASK-176 estiver fechada com esta versão e DEC-02 também. 1) Rode o teste prático da PP-21: confirme quantos itens cabem numa gravação, contando nota, trilha, o item contra envio duplicado e, se houver, a checagem de conta ativa. Se não couberem 48 notas, pare e reporte. 2) Reescreva a BR-32 com o limite confirmado (49, ou 48 com a checagem), gravação única e sem reversão. O RF-96 mantém a seleção de até 200 notas, como na DEC-02. 3) Leia a TASK-50; se ela precisar da rotina, pare e reporte. Senão, retire a dependência da TASK-176 em TASK-47, 50 e 179. 4) Mantenha o alarme A-42, o TC-612 e o TC-613: eles cobrem os lembretes da TASK-41 e os outros alarmes; tire deles só a citação à rotina. Retire da TASK-179 a permissão e o teste do agendamento da rotina. 5) Na TASK-188, remova o tratamento de lotes parados e os sinais de A-17, A-18 e A-36; avise a TASK-48. 6) Se a importação em lote usar esta rotina, pare e reporte. 7) Revise TC-576 a TC-578. Remova a tarefa e risque o ID, sem reutilizá-lo. Horas: de 4 para 0. Pronto quando nada ativo depende da rotina.
-- **Depende de:** DEC-02
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
 
 #### TASK-58: Manter inteiro o roteiro de volta de versão, testado e registrado
 
