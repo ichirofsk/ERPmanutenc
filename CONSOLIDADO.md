@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 667 (2026-12-29 21:06 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 697 (2026-12-29 22:13 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 172 de 202 decisões já valem. 30 esperam: estão na parte 2 e não podem ser executadas.
+**Pronto para começar, com as pendências abaixo.** 202 de 202 decisões já valem.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,14 +30,14 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 30 decisões ainda não valem.
+- **Revisão:** nenhuma.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (172)
+## Parte 1: Decisões que valem (202)
 
-Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
+Todas têm as duas aprovações. Siga as regras e as pendências acima.
 
 ### Resumo
 
@@ -206,15 +206,45 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-135 | **Simplificar.** Tela de baixa: selecionar até 200 notas, confirmar uma vez e enviar em partes de até 49 | 4 | DEC-02 |
 | TASK-136 | **Manter.** Manter a tela de edição da nota, com as regras que protegem os dados | 4 | - |
 | TASK-137 | **Simplificar.** Preparar os testes de tela em um só tipo de navegador, com a base comum inteira | 8 → 6 | DEC-05 |
+| TASK-138 | **Manter.** Testar na tela a entrada no sistema e o vencimento, no navegador definido pelas decisões gerais | 4 | DEC-05, DEC-06 |
+| TASK-139 | **Manter.** Testar na tela o registro, a importação, o arquivo da nota e a edição, sem o caso da verificação de vírus | 8 | DEC-04, DEC-05, DEC-06 |
+| TASK-140 | **Manter.** Testar na tela pagamento, baixa em lote com o novo limite e cancelamento, sem desfazimento automático | 4 | DEC-02, DEC-04, DEC-05, DEC-06 |
+| TASK-141 | **Manter.** Testar na tela consulta, filtros e detalhe da nota, no navegador e nos endereços definidos pelas decisões | 4 | DEC-04, DEC-05, DEC-06 |
+| TASK-216 | **Manter.** Manter o teste de tela de conta e primeiro acesso completo | 8 | - |
 | TASK-217 | **Simplificar.** Manter o teste de tela de conta desativada dentro do teste de login, com 2 horas | 4 → 2 | - |
+| TASK-142 | **Manter.** Manter completa a verificação de segurança e privacidade das telas | 4 | - |
+| TASK-143 | **Manter.** Manter completa a verificação automática de acessibilidade das telas | 4 | - |
+| TASK-144 | **Manter.** Manter a tarefa que roda os testes rápidos de tela, até conferir o que depende dela | 4 | - |
+| TASK-220 | **Manter.** Manter a conferência completa dos testes de segurança, com 8 horas | 8 | - |
+| TASK-145 | **Manter.** Manter o roteiro de testes no sistema real, com autorização, limpeza e volta atrás | 4 | - |
+| TASK-146 | **Manter.** Manter a preparação da varredura do sistema no computador local, com 4 horas | 4 | - |
+| TASK-147 | **Manter.** Rodar o teste de ataque simulado, tratar falhas graves e repetir o teste na versão que vai ao ar | 4 | - |
+| TASK-148 | **Manter.** Manter a bateria de testes de acessos para todos os perfis que existirem no sistema | 4 | - |
+| TASK-149 | **Manter.** Manter a ferramenta que testa o disparo real de cada alarme do sistema | 4 | - |
+| TASK-150 | **Manter.** Manter completo o teste da porta de entrada do sistema no ar, com 4 horas | 4 | - |
+| TASK-151 | **Manter.** Manter o teste de troca de emergência dos segredos no sistema real | 4 | - |
+| TASK-152 | **Manter.** Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança | 2 | - |
 | TASK-153 | **Cortar.** Cortar a revisão de privacidade separada e juntá-la à aprovação do encarregado de dados | 2 → 0 | TASK-231 |
+| TASK-218 | **Manter.** Manter completo o teste de permissões e chaves e incluir a leitura final das permissões | 8 | - |
 | TASK-219 | **Simplificar.** Teste de entrada e prazos de guarda: tirar repetições e reunir aqui as leituras da proteção de entrada | 4 | - |
 | TASK-221 | **Simplificar.** Testar no sistema real só os alarmes da aplicação que continuam no plano | 8 → 5 | DEC-01 |
+| TASK-222 | **Manter.** Manter o teste de todos os alarmes de auditoria, inclusive o dos lembretes automáticos, com 8 horas | 8 | - |
+| TASK-223 | **Manter.** Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar | 4 | - |
+| TASK-224 | **Manter.** Manter o teste real de recuperação da cópia de segurança antes de o sistema entrar no ar | 4 | - |
+| TASK-225 | **Manter.** Manter a limpeza dos dados de teste antes de carregar as notas reais, como última etapa dos testes | 2 | - |
 | TASK-226 | **Simplificar.** Fazer a conferência final sem repetir leituras que outras duas tarefas já fazem | 8 → 6 | TASK-218, TASK-219 |
 | TASK-160 | **Simplificar.** Conferir no sistema no ar só o que nenhuma outra tarefa prova, com 2 horas | 4 → 2 | - |
+| TASK-246 | **Manter.** Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa | 4 | - |
 | TASK-154 | **Cortar.** Cortar a tarefa separada do mapa de contas técnicas, que já está na especificação e no roteiro | 2 → 0 | - |
 | TASK-155 | **Cortar.** Cortar a tarefa de indicar a conta técnica em cada passo, porque o gerador de roteiros já faz isso | 2 → 0 | - |
+| TASK-156 | **Manter.** Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados | 4 | - |
+| TASK-157 | **Manter.** Fazer o guia de resposta a vazamento de dados, com o bloqueio de acessos já emitidos escrito nele | 4 | - |
+| TASK-227 | **Manter.** Manter o guia das rotinas do administrador e anotar nele o prazo dos dois roteiros adiados | 4 | - |
 | TASK-228 | **Cortar.** Juntar ao roteiro de incidente o passo de cortar acessos de conta comprometida, com teste simulado | 2 → 0 | DEC-01, TASK-157 |
+| TASK-229 | **Manter.** Manter o roteiro de renovação e troca do certificado que protege a entrada do sistema | 2 | - |
+| TASK-230 | **Manter.** Fazer um guia curto de restauração do banco que usa o roteiro automático de conferência | 2 | - |
+| TASK-231 | **Manter.** Manter a base legal do fornecedor de rede e juntar aqui a revisão da lista de dados pessoais | 2 | - |
+| TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
 
 ### Decisões gerais
 
@@ -2070,6 +2100,66 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Depende de:** DEC-05
 - **Aprovação:** Ichiro aprovou (#31); Wagner aprovou (#48).
 
+#### TASK-138: Testar na tela a entrada no sistema e o vencimento, no navegador definido pelas decisões gerais
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste automático da entrada no sistema e do vencimento, mas não do jeito que está escrito. A lista de tarefas ainda manda testar em quatro navegadores, o que contraria a decisão já tomada sobre navegadores. O critério de pronto aponta para arquivos com nomes que não batem com os casos. E o teste de entrada confere se a sessão está protegida, uma falha que a usuária nunca perceberia sozinha.
+- **O que se perde:** Perde-se o teste automático em quatro navegadores e um pouco de tempo para acertar a tarefa antes de começar.
+- **Rever se:** um defeito de entrada ou de sessão escapar, ou se a usuária trocar de navegador ou de computador.
+- **Próximo passo:** Conferir se a decisão sobre navegadores já fechou e acertar a tarefa na lista antes de executá-la.
+- **Instruções:** Só execute quando DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pelas regras de DEC-08 a DEC-10. Execute TASK-138 com os casos TC-368 a TC-372 no conjunto de navegadores definido em DEC-05, não nos quatro herdados da TASK-137. Use rotas no padrão de DEC-06. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos nos casos. Não remova as checagens de proteção da sessão do TC-368. Pronto quando os 5 casos passam nesse conjunto de navegadores.
+- **Depende de:** DEC-05, DEC-06
+- **Aprovação:** Ichiro aprovou (#31); Wagner aprovou (#54).
+
+#### TASK-139: Testar na tela o registro, a importação, o arquivo da nota e a edição, sem o caso da verificação de vírus
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter o teste automático de registro, importação, arquivo da nota e edição. Sai só o caso da verificação de vírus, porque decidi tirar essa verificação em outra tarefa. O texto anterior também mandava testar em quatro navegadores e tinha um critério de pronto com nomes de arquivo errados. É a maior tarefa do bloco, então precisa estar certa antes de começar.
+- **O que se perde:** O teste de tela do arquivo reprovado na verificação de vírus e os outros três navegadores.
+- **Rever se:** a decisão sobre a verificação de vírus mudar, ou se um defeito de registro ou importação escapar.
+- **Próximo passo:** Ajustar a tarefa junto com a TASK-38 e a regra geral sobre navegadores.
+- **Instruções:** Só execute quando TASK-139, DEC-04, DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pela DEC-10. Execute TASK-139 com TC-373 a TC-380, TC-390 e TC-391, só no navegador da DEC-05. Se a TASK-38 estiver fechada e com as condições cumpridas, inclusive o aceite do pacote interno, retire o TC-381 e, no TC-380, a varredura simulada e a mensagem de espera. Se não, mantenha os dois como estão. Mantenha a recusa de arquivo que não é PDF. Use as rotas da DEC-06 e a chave de repetição da DEC-04. Antes de escrever cada caso, confira se um teste de API, contrato ou unidade já cobre a mesma regra e mantenha na tela só o que depende da tela. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos. Pronto quando os casos mantidos passam, dentro de 8 horas.
+- **Depende de:** DEC-04, DEC-05, DEC-06
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#31); Wagner aprovou (#54).
+
+#### TASK-140: Testar na tela pagamento, baixa em lote com o novo limite e cancelamento, sem desfazimento automático
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste automático de pagamento, baixa em lote e cancelamento, mas com a regra de lote que já foi decidida. O texto original mandava testar lotes de até 200 notas em pedaços, com desfazimento automático se um pedaço falhasse. Agora a tela divide a seleção em envios menores, cada um tudo ou nada, sem desfazimento. Testar a regra antiga seria gastar tempo com algo que vai sumir. Também saem os quatro navegadores.
+- **O que se perde:** Sai o teste do desfazimento automático de lotes grandes, que deixa de existir, e saem os quatro navegadores.
+- **Rever se:** o limite do lote mudar de novo, ou se um erro de pagamento ou cancelamento escapar para a usuária.
+- **Próximo passo:** Confirmar o limite final do lote e acertar os casos na lista.
+- **Instruções:** Só execute quando DEC-02, DEC-04, DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pelas regras de DEC-08 a DEC-10. Execute TASK-140 com os casos TC-382 a TC-389 reescritos pela regra de DEC-02: seleção de até 200 notas, dividida pela tela em envios de até 49 (48 se a checagem de conta ativa entrar na baixa), com tudo ou nada em cada envio. Retire qualquer caso que teste a reversão automática de blocos. Mantenha os casos do UC-11: a volta de paga para emitida, feita pela usuária para corrigir um engano, continua existindo. Mantenha a chave de repetição conforme DEC-04. O limite do lote fica nos testes de API e contrato; na tela, confira uma seleção que gere dois envios, no caminho normal e com falha no segundo. Rode no conjunto de navegadores de DEC-05, não nos quatro da TASK-137. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos. Pronto quando os casos ajustados passam.
+- **Depende de:** DEC-02, DEC-04, DEC-05, DEC-06
+- **Aprovação:** Ichiro aprovou (#31); Wagner aprovou (#54).
+
+#### TASK-141: Testar na tela consulta, filtros e detalhe da nota, no navegador e nos endereços definidos pelas decisões
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste automático da consulta, dos filtros e do detalhe da nota, mas alinhado às decisões gerais. O texto original mandava testar em quatro navegadores e tinha um critério de pronto com nomes de arquivo errados. Também não conferia se o teste usa os endereços internos e as formas de consulta já decididas. A consulta é como a usuária acha suas notas todo dia, então o teste vale, mas não com regras velhas.
+- **O que se perde:** Saem os quatro navegadores e se gasta um pouco de tempo para acertar a tarefa antes de começar.
+- **Rever se:** um erro de consulta escapar, ou se o teste quebrar com frequência por mudanças pequenas de tela.
+- **Próximo passo:** Conferir as decisões fechadas e quais formas de consulta cada caso usa, e acertar a tarefa na lista.
+- **Instruções:** Só execute quando DEC-04, DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pelas regras de DEC-08 a DEC-10. Execute TASK-141 com TC-392 a TC-397 no conjunto de navegadores de DEC-05, não nos quatro da TASK-137. Confira qual forma de consulta cada caso usa e siga DEC-04. Use rotas no padrão de DEC-06. Na tela, cubra o caminho principal; combinações de filtros ficam nos testes de API e contrato. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos. Pronto quando os 6 casos passam.
+- **Depende de:** DEC-04, DEC-05, DEC-06
+- **Aprovação:** Ichiro aprovou (#31); Wagner aprovou (#54).
+
+#### TASK-216: Manter o teste de tela de conta e primeiro acesso completo
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter inteiro o teste de conta e primeiro acesso. O corte tiraria da tela a entrada com código de recuperação, a sessão que expira, o aviso de falha ao dar baixa em várias notas e a busca por cliente. Não há prova de que outro teste de tela cubra isso. Com uma só usuária, um erro na recuperação de conta trava todo o trabalho. A tarefa não atrasa o fim da fase, então o ganho de prazo seria pequeno.
+- **O que se perde:** As cerca de 4 horas de esforço que o corte prometia economizar.
+- **Rever se:** Quando houver prova de que outro teste de tela já cobre algum desses casos. Aí só esse caso sai.
+- **Próximo passo:** Conferir quais desses casos já passam pela tela em outra tarefa e tirar só os repetidos, como a saída do sistema.
+- **Instruções:** Mantenha a TASK-216 no backlog da etapa 09 com TC-478 a TC-492 e 8 horas. Se a DEC-02 estiver fechada, reescreva o TC-491: a tela divide a seleção em envios, para na primeira falha e mostra o que entrou e o que faltou; sai a espera pela reversão automática. Só retire um TC se outra tarefa de QA Frontend já o executar na tela, como o logout coberto pela TASK-138. Nesse caso, registre na matriz de rastreabilidade qual tarefa passa a cobrir o TC. Pronto quando a descrição, o critério de aceite e a matriz estiverem coerentes entre si.
+- **Aprovação:** Ichiro aprovou (#33); Wagner aprovou (#54).
+
 #### TASK-217: Manter o teste de tela de conta desativada dentro do teste de login, com 2 horas
 
 **Simplificar**, versão 3, 4 → 2 h.
@@ -2081,7 +2171,139 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Confira se o texto da TASK-217 no backlog da etapa 09, no GitLab, bate com o rascunho local; se divergir, pare e avise. Escreva o cenário do TC-637 dentro de e2e/uc01-login.spec.ts, como o TC-637 prevê, e não num arquivo separado; corrija a ficha para esse arquivo. Use a conta de teste de conta desativada já prevista no seed. Aceite: a tela fica no login, mostra a mesma mensagem no mesmo lugar do caso de senha errada (AM-02), não há cookie de sessão nem dados em localStorage ou sessionStorage, e nenhuma sessão é criada. Mantenha os vínculos com TASK-128, TASK-144, a matriz de cobertura e a rastreabilidade. Horas: de 4 para 2. Pronto quando o TC-637 passa.
 - **Aprovação:** Ichiro aprovou (#37); Wagner aprovou (#48).
 
+#### TASK-142: Manter completa a verificação de segurança e privacidade das telas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter como está a tarefa de segurança das telas. A decisão geral manteve o nível de segurança atual e não pôs esta tarefa na lista de cortes. O próprio texto dizia para rever o corte nesse caso. Além disso, o corte tiraria o teste do aviso de privacidade, embora o texto prometa manter a privacidade. Não achei nenhuma parte do sistema que tenha saído para justificar o corte.
+- **O que se perde:** Cerca de 2 horas de esforço, fora do caminho que define o fim da fase.
+- **Rever se:** o nível de segurança do projeto baixar, ou se a tela do aviso de privacidade sair do sistema.
+- **Próximo passo:** Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões.
+- **Instruções:** Mantenha a TASK-142 no backlog da etapa 09 sem mudança: TC-558 e TC-631, 4 horas, aceite com e2e/seguranca verde. Não altere as referências à TASK-142 em outras tarefas nem no documento 3. Pronto quando DECISOES.md registrar esta decisão e o backlog seguir igual.
+- **Aprovação:** Ichiro aprovou (#31); Wagner aprovou (#54).
+
+#### TASK-143: Manter completa a verificação automática de acessibilidade das telas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter como está o teste de acessibilidade. O texto dizia passar o teste manual para a entrega, mas esta tarefa não tem teste manual. Tudo nela já roda sozinho, inclusive usar o sistema só pelo teclado. O documento de requisitos pede que isso seja verificado de forma automática. O ganho seria de no máximo 2 horas e não encurtava o fim da fase.
+- **O que se perde:** Cerca de 2 horas de esforço, fora do caminho que define o fim da fase.
+- **Rever se:** o documento de requisitos mudar a exigência de acessibilidade, ou se surgir uma proposta que diga o que cortar.
+- **Próximo passo:** Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões.
+- **Instruções:** Mantenha a TASK-143 no backlog da etapa 09 sem mudança: TC-635 completo, 4 horas, aceite com e2e/acessibilidade verde. Pronto quando DECISOES.md registrar esta decisão e o backlog seguir igual.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
+
+#### TASK-144: Manter a tarefa que roda os testes rápidos de tela, até conferir o que depende dela
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido não aprovar o corte e manter a tarefa por enquanto. O parecer diz que ela só repete testes automáticos, mas ela também completa e roda os testes rápidos de tela e confirma o teste de conta desativada. Duas outras tarefas dependem dela, e o parecer só cita uma. Pode haver motivo para dispensar o roteiro escrito, porque o nível de testes do projeto não o exige, mas isso precisa de conferência e de um parecer próprio.
+- **O que se perde:** Não se ganham agora as até 4 horas do corte, e a fase de testes de tela segue com essa tarefa no fim.
+- **Rever se:** Quando se souber o que as duas tarefas dependentes usam dela e quais passos o roteiro tem além dos testes automáticos.
+- **Próximo passo:** Conferir a lista oficial de tarefas e registrar o que cada tarefa dependente precisa desta, antes de qualquer novo pedido de corte.
+- **Instruções:** Mantenha a TASK-144 no backlog da etapa 09, com 4 h e as dependências da TASK-59 e da TASK-147. Conteúdo: executar o runbook de testes de UI local e registrar a execução, completar os SMK de frontend do smoke local com todas as linhas ok e confirmar a TASK-217. Na parte de navegadores, siga a DEC-05. Só proponha novo corte depois de listar os passos do runbook além do P04 e os SMK previstos, e de registrar o que a TASK-59 e a TASK-147 usam desta tarefa. Pronto quando a execução de testes-ui/local estiver 'concluida' e o smoke local passar.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
+
 ### QA Segurança
+
+#### TASK-220: Manter a conferência completa dos testes de segurança, com 8 horas
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter como está, com 8 horas, a tarefa que confere se os testes de segurança rodam sempre. A regra geral já decidida mantém o nível de segurança atual e só corta o que é repetido. Esta tarefa não está entre os cortes. Ela confere cerca de 33 testes, e só 6 deles são feitos por outra tarefa. Ninguém listou o que sairia. Reduzir às cegas pode apagar provas de login, da proteção das páginas e de uma proteção criada em outra tarefa.
+- **O que se perde:** Perde-se uma economia estimada de até 5 horas. Esse número é o teto de uma faixa, não uma medição.
+- **Rever se:** o nível de segurança for rebaixado ou se alguém mostrar, teste por teste, o que outra tarefa já cobre.
+- **Próximo passo:** Registrar a decisão no plano de implementação, sem mudar a tarefa.
+- **Instruções:** Mantenha a TASK-220 no backlog da etapa 09. Ficam como estão a descrição, a estimativa G, a prioridade, os TCs do aceite e as dependências, inclusive TASK-52 e TASK-245. Se um TC da lista conferir um alarme ou uma rotina retirados por decisão fechada, ajuste só essa parte dele. Registre a decisão no plano de implementação da DEC-10, com a referência à decisão. Pronto quando o registro existir e a tarefa estiver sem mudanças.
+- **Aprovação:** Ichiro aprovou (#33); Wagner aprovou (#54).
+
+#### TASK-145: Manter o roteiro de testes no sistema real, com autorização, limpeza e volta atrás
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o roteiro de testes no sistema real, com as mesmas horas. O corte dependia de uma decisão geral que não o sustenta: ela mantém o nível de segurança atual e deixa este roteiro no plano. Ele é o único que cobre autorização, horário, limpeza e volta atrás de cada teste no sistema real. Sete tarefas ativas dependem dele.
+- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
+- **Rever se:** o nível de segurança do projeto baixar, ou se outro documento passar a cobrir limpeza e volta atrás dos testes.
+- **Próximo passo:** Seguir com a tarefa como está no plano.
+- **Instruções:** Mantenha TASK-145 no backlog da etapa 09 com escopo, estimativa (M, até 4 h) e dependências atuais. Ela segue como pré-requisito de TASK-59, 150, 151, 152, 218, 219 e 224. Não remova vínculos nem menções a ela em testes ou documentos. Pronto quando o backlog e DECISOES.md mostrarem TASK-145 ativa, sem mudança de escopo.
+- **Aprovação:** Ichiro aprovou (#35); Wagner aprovou (#54).
+
+#### TASK-146: Manter a preparação da varredura do sistema no computador local, com 4 horas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter como está, com 4 horas, a preparação da varredura que testa o sistema em funcionamento. Ela já é só um roteiro para rodar no computador local, e o documento de requisitos aceita isso. A varredura em si fica em outra tarefa. O pedido de reduzir não diz o que sairia. Então ou a economia é só no papel, ou o trabalho passa para outra tarefa. A regra geral mantém o nível de segurança atual e não lista esta tarefa entre os cortes.
+- **O que se perde:** Perde-se uma economia estimada de até 2 horas. Esse número é o teto de uma faixa, não uma medição.
+- **Rever se:** o nível de segurança for rebaixado ou se alguém apontar uma parte da preparação que seja mesmo dispensável.
+- **Próximo passo:** Registrar a decisão no plano de implementação, sem mudar a tarefa.
+- **Instruções:** Só execute se a decisão sobre TASK-146 estiver fechada. Não altere a TASK-146 em docs/specs/09-task-breakdown/draft_task_backlog.md. Ficam como estão a descrição, a estimativa M, a prioridade, o critério de aceite e as ligações com TASK-59 e TASK-147. Registre a decisão no plano de implementação da DEC-10, com a referência à decisão. Pronto quando o registro existir e a tarefa estiver sem mudanças.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
+
+#### TASK-147: Rodar o teste de ataque simulado, tratar falhas graves e repetir o teste na versão que vai ao ar
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa do teste de ataque simulado, com as mesmas 4 horas, mas com outro texto. O texto antigo manda rodar o teste uma vez só. O plano do projeto pede duas rodadas: uma na fase de testes de segurança e outra na versão que vai ao ar. O texto antigo também fala de um risco que não existe mais, porque o nível de segurança foi mantido. E manda tirar uma tarefa anterior que não foi cortada.
+- **O que se perde:** Não se perde proteção. O custo é revisar o texto e confirmar ou criar a tarefa da segunda rodada do teste.
+- **Rever se:** a segunda rodada já estiver coberta em outra etapa, ou se a correção de falhas graves passar do tempo previsto.
+- **Próximo passo:** Confirmar onde fica a segunda rodada do teste e o estado das tarefas anteriores no arquivo de decisões.
+- **Instruções:** Execute a tarefa como está no backlog da etapa 09: rode a varredura autenticada da API e a varredura básica da interface na pilha local (TC-543 e TC-544) e trate os achados de nível alto ou crítico. Alertas médios ficam registrados com prazo de correção. Mantenha as dependências TASK-144 e TASK-146, salvo se DECISOES.md registrar que alguma saiu. Pronto quando o critério de aceite original passa. Se a correção de achados altos ou críticos passar das 4 horas, pare, registre uma tarefa de correção separada e deixe o Go bloqueado até o teste passar. Esta tarefa não substitui a rodada na versão candidata exigida pelo PRD. Se não houver tarefa para essa rodada, avise os decisores, sem criá-la por conta própria.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
+
+#### TASK-148: Manter a bateria de testes de acessos para todos os perfis que existirem no sistema
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a bateria de testes de acessos, com as mesmas horas. O corte supunha que os perfis testados tinham saído, mas eles seguem no plano. A decisão geral mantém o nível de segurança atual e não corta esta tarefa. A ferramenta que esta bateria entrega também é usada por outra tarefa ativa. Com uma pessoa só no desenvolvimento, conferir acessos à mão falha fácil.
+- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
+- **Rever se:** perfis de acesso saírem de fato do plano, ou se o nível de segurança baixar. Aí a bateria encolhe junto.
+- **Próximo passo:** Seguir com a tarefa como está no plano.
+- **Instruções:** Mantenha TASK-148 no backlog da etapa 09 com estimativa M (até 4 h). Ela segue como pré-requisito de TASK-218, e sua ferramenta segue usada no critério de aceite de TASK-59. Se um perfil sair do backlog por decisão fechada, retire só o teste desse perfil. Pronto quando TASK-148 estiver ativa e testar todos os perfis que existem no backlog.
+- **Aprovação:** Ichiro aprovou (#35); Wagner aprovou (#54).
+
+#### TASK-149: Manter a ferramenta que testa o disparo real de cada alarme do sistema
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a ferramenta que testa os alarmes, com as mesmas horas. O corte falava em 5 alarmes, número que não achei em nenhum documento: o plano ainda tem dezenas. Duas tarefas ativas de teste usam essa ferramenta. O teste manual previsto só confere se o aviso chega, não se o alarme dispara numa falha real. A decisão geral mantém o nível de segurança atual e não corta esta tarefa.
+- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
+- **Rever se:** o total de alarmes cair a ponto de o teste à mão sair mais barato que manter a ferramenta.
+- **Próximo passo:** Seguir com a tarefa como está no plano.
+- **Instruções:** Mantenha TASK-149 no backlog da etapa 09 com estimativa M (até 4 h). Ela segue como pré-requisito de TASK-221, 222 e 223 e segue cobrindo, com TASK-179, a lista fechada da role de teste de alarmes. Se um alarme sair do backlog por decisão fechada, retire-o só da lista testada. Pronto quando TASK-149 estiver ativa e sua lista bater com os alarmes ativos no backlog.
+- **Aprovação:** Ichiro aprovou (#35); Wagner aprovou (#54).
+
+#### TASK-150: Manter completo o teste da porta de entrada do sistema no ar, com 4 horas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste da entrada do sistema como está, com 4 horas. A proposta supunha baixar o nível de segurança, mas a decisão geral manteve o nível atual. Os seis testes cobrem coisas diferentes e não se repetem em outra tarefa. Um deles, o limite de tentativas na entrada, é exigido no nível atual. As tarefas de que este teste depende, como o roteiro de teste e a trava de autorização para testar com o sistema no ar, continuam no plano.
+- **O que se perde:** Deixo de economizar 2 horas de trabalho, uma única vez, antes de o sistema ir ao ar.
+- **Rever se:** o nível de segurança baixar por decisão registrada, ou se uma conferência achar teste repetido nesta tarefa.
+- **Próximo passo:** Seguir com a tarefa como está no plano.
+- **Instruções:** Não altere a TASK-150 no backlog da etapa 09. Ela segue com os casos TC-542, TC-548, TC-552, TC-553, TC-554 e TC-557, tamanho M (4h), e com todas as dependências atuais, inclusive TASK-25, TASK-59, TASK-145 e TASK-244. Pronto quando DECISOES.md mostrar TASK-150 mantida sem mudança de escopo.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
+
+#### TASK-151: Manter o teste de troca de emergência dos segredos no sistema real
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste de troca de emergência dos segredos, com as mesmas horas. O corte se apoiava numa troca automática que o plano não tem e numa mudança de chaves que nenhum documento mostra. A decisão geral mantém o nível de segurança atual e não corta este teste. Ele prova que o sistema aguenta uma troca de segredo às pressas, que é o que importa num vazamento.
+- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
+- **Rever se:** a forma de trocar segredos mudar de fato no plano, ou se outra tarefa ativa passar a fazer este teste no sistema real.
+- **Próximo passo:** Definir quem executa os dois testes de segredo que os documentos atribuem a tarefas diferentes.
+- **Instruções:** Mantenha TASK-151 no backlog da etapa 09 com escopo e estimativa M (até 4 h). Ela segue dependendo de TASK-145 e sendo pré-requisito de TASK-225. Não altere TASK-218 nem TASK-233 por esta decisão. O dono de TC-568 e TC-569 em produção será definido à parte. Pronto quando TASK-151 estiver ativa, sem mudança de escopo.
+- **Aprovação:** Ichiro aprovou (#35); Wagner aprovou (#54).
+
+#### TASK-152: Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter a conferência de que os registros do sistema não guardam dado pessoal, com as mesmas 2 horas e todas as travas de segurança. O texto antigo manda tirar tarefas que protegem o ambiente real. Uma delas é exigida pelo próprio critério de pronto. Nenhuma foi cortada pela decisão geral. O texto também fala de um risco que não existe mais, porque o nível de segurança foi mantido.
+- **O que se perde:** Não se perde proteção. O custo é só acertar o texto da tarefa.
+- **Rever se:** o arquivo de decisões mostrar que alguma tarefa anterior saiu, ou se o texto oficial da tarefa for diferente do que li.
+- **Próximo passo:** Conferir o estado das tarefas anteriores no arquivo de decisões antes de executar.
+- **Instruções:** Execute a tarefa como está no backlog da etapa 09, sem mudança de escopo. Mantenha todas as dependências: TASK-25, TASK-43, TASK-46, TASK-63, TASK-145 e TASK-244. A TASK-225 continua dependendo desta. Não execute sem a trava comum de produção (TASK-244) passando, como exige a pré-condição do critério de aceite. Siga o roteiro de testes em produção (TASK-145) para autorização, janela e limpeza, e confirme que a nota de teste foi removida. Se DECISOES.md mostrar que alguma dependência saiu, pare e peça decisão humana. Pronto quando o critério de aceite original passa para TC-617 e TC-618.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
 
 #### TASK-153: Cortar a revisão de privacidade separada e juntá-la à aprovação do encarregado de dados
 
@@ -2094,6 +2316,18 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-153 e TASK-231 estiverem fechadas nas versões atuais. Antes de remover, confirme que TC-575 e TC-633 seguem no aceite da TASK-220 e que a TASK-231 inclui a revisão humana do resultado. Se algo faltar, pare e pergunte. Remova a TASK-153 do backlog da etapa 09 e risque o ID, sem reutilizá-lo. Na TASK-225, troque a dependência da TASK-153 pela da TASK-231, que já existe. A menção à TASK-153 na decisão da TASK-245 sai com este corte; as outras dependências dela não mudam. Ajuste a rastreabilidade de TC-575 e TC-633. Horas: de 2 para 0. Pronto quando os dois testes têm dono ativo, a revisão está na TASK-231 e nada cita a TASK-153.
 - **Depende de:** TASK-231
 - **Aprovação:** Ichiro aprovou (#38); Wagner aprovou (#48).
+
+#### TASK-218: Manter completo o teste de permissões e chaves e incluir a leitura final das permissões
+
+**Manter**, versão 3, 8 h.
+
+- **Justificativa:** Mantenho o teste inteiro, porque ele prova que nenhuma conta passa do que pode fazer. Trago para cá uma leitura que estava na conferência final e olhava as mesmas permissões. Assim ela é feita uma vez só.
+- **O que se perde:** Nada. Um teste muda de tarefa.
+- **Rever se:** O nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar.
+- **Próximo passo:** Incluir o teste que vem da conferência final.
+- **Instruções:** Mantenha TC-559, 560, 561, 562, 563, 565 e 574 e todas as dependências atuais: TASK-24, 145, 148, 178, 233, 244 e 245. Se a TASK-226 estiver fechada na versão que tira o TC-272, execute-o aqui, junto com TC-559 e TC-562, sem repetir a mesma simulação. Use o script da TASK-148 onde ele servir. TC-565 e TC-563 continuam donos das conferências do bucket de PDFs e da retenção da trilha. Se a TASK-38 estiver fechada e com as condições cumpridas, inclusive o aceite do pacote interno, retire do TC-565 os passos da varredura e da etiqueta dela, e do TC-562 a permissão dada à varredura. No TC-574, confira só os alarmes de leitura que continuam ativos depois da DEC-01. O vínculo do TC-569 entre TASK-233, 218 e 151 é contraditório no backlog: avise os decisores, sem corrigir sozinho. Horas: 8. Pronto quando os oito casos passam e a ficha cita só o que continua no plano.
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#38); Wagner aprovou (#54).
 
 #### TASK-219: Teste de entrada e prazos de guarda: tirar repetições e reunir aqui as leituras da proteção de entrada
 
@@ -2118,6 +2352,50 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Depende de:** DEC-01
 - **Exige aceite por escrito** (regra 7).
 - **Aprovação:** Ichiro aprovou (#35); Wagner aprovou (#48).
+
+#### TASK-222: Manter o teste de todos os alarmes de auditoria, inclusive o dos lembretes automáticos, com 8 horas
+
+**Manter**, versão 3, 8 h.
+
+- **Justificativa:** Mantenho o teste completo. Na versão anterior, tirei a prova de um alarme que achei ligado só à rotina de desfazer baixas. Ele também vigia os lembretes automáticos, que ficam no plano, então o teste dele volta.
+- **O que se perde:** Nada. O teste volta ao plano.
+- **Rever se:** Alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou outra tarefa assumir estes testes.
+- **Próximo passo:** Conferir a lista de alarmes junto com a tarefa que os cria.
+- **Instruções:** Mantenha a TASK-222 no backlog da etapa 09 com 8 h, prioridade Alta e os testes TC-595 a TC-612 dos alarmes das TASK-30, 31, 47, 181 e 182. No TC-612, se a TASK-176 estiver fechada com o corte, confira só os quatro lembretes da TASK-41 e tire a citação à rotina cortada. Mantenha a dependência da TASK-225 em relação à TASK-222 e a trava da TASK-244. Registre em pp-resultados.md as premissas que a TASK-160 aponta para cá. Leve para o plano de implementação da DEC-10: o texto da TASK-225 não cita a TASK-222, embora a tabela de dependências cite. Pronto quando cada alarme que continua no plano tem teste aqui e os critérios das TASK-30, 181 e 182 continuam apontando para ela.
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#54).
+
+#### TASK-223: Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste de todos os alarmes que continuam ligados, e não só de 5. Hoje o plano testa cerca de 27 alarmes e também confere se os avisos chegam de forma protegida. O parecer não diz quais seriam os 5. A regra geral de segurança só permite cortar o que é repetido. O teste é automático e leva poucos minutos a mais para cada alarme extra, então a economia de 3 horas não está provada.
+- **O que se perde:** Perde-se uma economia de até 3 horas, que o parecer não comprovou.
+- **Rever se:** Quando a lista de alarmes ligados mudar, ou após o primeiro mês de uso, na revisão dos limites com o uso real.
+- **Próximo passo:** Confirmar quantos alarmes sobraram após o corte geral e ajustar a tarefa junto com as outras mudanças do planejamento.
+- **Instruções:** Só execute se TASK-223 estiver fechada, e aplique a mudança seguindo o plano de implementação da DEC-10. Confira antes o texto atual da TASK-223 no backlog da etapa 09. Mantenha no aceite o TC-613 e o TC-614. Ajuste a lista do TC-613 para exatamente os alarmes nativos que continuam ativos após a DEC-01, incluindo o que sobrou da TASK-180. Nenhum alarme ativo pode ficar fora. Mantenha as dependências do plano: TASK-45, TASK-47, TASK-149, TASK-179, TASK-180 e TASK-244. Retire uma delas só se DECISOES.md a marcar como cortada, e nesse caso registre o que a substitui. Mantenha o gate de produção (TASK-244) como pré-condição. Horas: 4. Reestime só se a lista de alarmes cair de forma relevante. Pronto quando a lista do TC-613 bate com os alarmes ativos, o TC-614 segue no aceite e as dependências batem com DECISOES.md.
+- **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#54).
+
+#### TASK-224: Manter o teste real de recuperação da cópia de segurança antes de o sistema entrar no ar
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o teste real de recuperação da cópia de segurança, com 4 horas e texto novo. Uma cópia só vale se já foi recuperada uma vez, e é melhor descobrir uma falha antes de haver dados reais. O texto antigo justificava o teste com notas duplicadas e mudanças sem autor, que não são o assunto da tarefa. Ele também mandava soltar a conferência que o próprio teste precisa rodar.
+- **O que se perde:** Nenhuma proteção se perde. O teste usa uma tabela pequena e não prova o comportamento com o volume real.
+- **Rever se:** Quando mudarem o banco de dados, a forma de cópia de segurança ou o acesso de emergência.
+- **Próximo passo:** Conferir se a conferência pós-recuperação ainda cobre alarmes já cortados e registrar esta decisão no arquivo de decisões.
+- **Instruções:** Só comece quando esta decisão estiver votada ali e a pausa da implementação (DEC-08 e DEC-09) tiver terminado. Confira se a ficha da TASK-224 no backlog da etapa 09 do repositório do ERP é igual à do GitLab; se divergir, pare e avise. Execute a TASK-224 como está na ficha. Não altere dependências: TASK-145, TASK-162, TASK-175, TASK-206, TASK-230 e TASK-244 continuam como pré-requisitos. Se a conferência da TASK-206 ainda tratar de alarmes cortados na DEC-01, não edite; registre o ponto para o plano de implementação da DEC-10. Pronto quando o critério de aceite original passa: TC-626 e TC-627, recuperação em menos de 24 horas, conferência com saída 0 e cópia temporária removida.
+- **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#54).
+
+#### TASK-225: Manter a limpeza dos dados de teste antes de carregar as notas reais, como última etapa dos testes
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, com 2 horas e texto novo. O plano de lançamento exige sistema vazio antes do primeiro dado real. A limpeza tem de vir depois de todos os testes que deixam dados para trás. O texto antigo falava de entrega de versões, outro assunto, e mandava soltar ligações, até uma que outra decisão já manteve. Isso podia deixar sobra de teste entre as notas reais.
+- **O que se perde:** Nenhuma proteção se perde. A limpeza segue esperando muitas etapas e travas, o que custa um pouco de tempo.
+- **Rever se:** Quando mudar o plano de lançamento, entrar ou sair um teste que deixa dados, ou mudar a data da carga das notas antigas.
+- **Próximo passo:** Definir quem autoriza a limpeza e registrar esta decisão no arquivo de decisões.
+- **Instruções:** Só comece quando esta decisão estiver votada ali e a pausa da implementação (DEC-08 e DEC-09) tiver terminado. Confira se a ficha da TASK-225 no backlog da etapa 09 do repositório do ERP é igual à do GitLab; se divergir, pare e avise. Execute a TASK-225 como está na ficha. Não altere dependências: as 15 tarefas da ficha continuam como pré-requisitos, incluindo a TASK-221 na versão reduzida pela DEC-01 e a TASK-244. Não comece sem a autorização registrada do responsável técnico. Antes de rodar, confirme que as regras de vencimento reaplicadas não afetam as notas antigas da carga do histórico; se houver dúvida, pare e pergunte. Qualquer ajuste de dependência vai para o plano de implementação da DEC-10. Pronto quando o critério de aceite original passa: TC-573 e contagem de itens de teste igual a 0. A carga do histórico só começa depois.
+- **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#54).
 
 #### TASK-226: Fazer a conferência final sem repetir leituras que outras duas tarefas já fazem
 
@@ -2146,6 +2424,17 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 ### Documentação
 
+#### TASK-246: Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o inventário de dados pessoais, com 4 horas. Ele mostra quais dados o sistema guarda, por quanto tempo e quem mais os recebe, e isso ajuda a responder rápido a um vazamento. O texto anterior mandava soltar a tarefa que limita para onde o sistema se conecta. A conferência automática do inventário precisa dela, e ela continua no plano. Então essa ligação fica.
+- **O que se perde:** Até 4 horas de trabalho.
+- **Rever se:** mudarem os dados guardados ou os fornecedores.
+- **Próximo passo:** Confirmar se a empresa já tem um inventário geral onde este sistema possa entrar como anexo curto.
+- **Instruções:** Execute a TASK-246 como está no backlog da etapa 09: registrar cada dado pessoal tratado e cada fornecedor, com a avaliação, conferido contra o código. Mantenha as dependências de TASK-110, TASK-173 e TASK-245. A da TASK-171 sai se o corte dela estiver fechado; o serviço de senhas vazadas continua no inventário, porque o sistema ainda o consulta. Horas: 4. Pronto quando TC-633 e TC-575 passam na verificação de segurança do CI e o arquivo do inventário existe em docs/privacidade/.
+- **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#54).
+
 #### TASK-154: Cortar a tarefa separada do mapa de contas técnicas, que já está na especificação e no roteiro
 
 **Cortar**, versão 3, 2 → 0 h.
@@ -2168,6 +2457,40 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Antes de remover, gere de novo um roteiro com o estado.py e confirme que cada passo mostra a identidade; se não mostrar, pare e pergunte. Remova a TASK-155 do backlog da etapa 09 e risque o ID, sem reutilizá-lo. Na TASK-59, tire a dependência da TASK-155 e mantenha as das TASK-58, 123 e 159, que geram os roteiros usados por ela. As menções à TASK-155 nas decisões da TASK-50 e da TASK-159 saem com este corte; o resto delas não muda. Todo roteiro novo deve ser gerado pelo estado.py. Horas: de 2 para 0. Pronto quando nenhum runbook.md fica sem a identidade de cada passo e nada cita a TASK-155.
 - **Aprovação:** Ichiro aprovou (#38); Wagner aprovou (#48).
 
+#### TASK-156: Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido não aprovar o encurtamento e manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados. A regra interna manda responder em 15 dias, entregar uma cópia dos dados, tornar os dados anônimos quando o prazo de guarda vence e registrar todo pedido, mesmo o não atendido. O texto curto ficava só com a consulta. A decisão geral sobre limpeza de dados mantém essas rotinas. Vazamento é tratado em outro roteiro.
+- **O que se perde:** Deixo de poupar até 2 horas estimadas de escrita, num projeto com um só desenvolvedor.
+- **Rever se:** a regra interna mudar o atendimento a clientes, ou se anonimizar e registrar pedidos saírem do plano com aval do encarregado.
+- **Próximo passo:** Conferir o texto oficial da tarefa e manter nele o prazo de 15 dias, a cópia dos dados, a anonimização e o registro.
+- **Instruções:** Mantenha a descrição e o critério de aceite atuais: roteiro com TX-13, TX-16 e TX-17, prazo de 15 dias, responsável e registro de cada atendimento, com os testes TC-628 a TC-630 e TC-632 citados. Mantenha as dependências de TASK-14, TASK-198, TASK-201 e TASK-202. Não inclua resposta a vazamento: isso é da TASK-157. Se TASK-198 ou TASK-201 aparecerem como cortadas em DECISOES.md, não altere a tarefa e registre a divergência para nova votação. Horas: 4. Pronto quando a tarefa no backlog da etapa 09 segue com esse escopo e cita esta decisão.
+- **Aprovação:** Ichiro aprovou (#32); Wagner aprovou (#54).
+
+#### TASK-157: Fazer o guia de resposta a vazamento de dados, com o bloqueio de acessos já emitidos escrito nele
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o guia de resposta a vazamento de dados, porque o prazo para avisar é curto. O texto anterior soltava a tarefa separada que explicava como bloquear acessos já emitidos, sem dizer onde esse passo ficaria. Agora ele fica escrito e testado neste guia. As horas continuam em 4, porque a descrição da tarefa já citava esse passo.
+- **O que se perde:** Nada do plano atual. O guia só fica um pouco maior.
+- **Rever se:** a empresa tiver um plano geral de incidentes, ou se mudarem os dados guardados ou os fornecedores.
+- **Próximo passo:** Escrever o passo de bloqueio neste guia antes de retirar a tarefa separada.
+- **Instruções:** Execute a TASK-157 do backlog da etapa 09: contenção, avaliação e comunicação. Escreva no próprio runbook o passo a passo da Q-NS-35 (negar sessões já emitidas da função comprometida), que a descrição da tarefa já cita, e simule esse passo na mesma execução. Se a TASK-228 estiver fechada com o corte, retire a dependência dela só depois de esse passo estar escrito; se não, mantenha. Mantenha a TASK-14. Horas: 4. Se passar disso, avise os decisores. Pronto quando a execução registrada por 'estado.py runbook' estiver 'concluida', com esse passo incluído.
+- **Aprovação:** Ichiro aprovou (#33); Wagner aprovou (#54).
+
+#### TASK-227: Manter o guia das rotinas do administrador e anotar nele o prazo dos dois roteiros adiados
+
+**Manter**, versão 3, 4 h.
+
+- **Justificativa:** Mantenho o guia completo para tudo o que existe no lançamento. Os dois roteiros adiados ficam anotados com data limite, e a limpeza anual lembra de conferir. Assim o adiamento não depende da memória de ninguém.
+- **O que se perde:** Nada. O guia recebe os dois roteiros quando eles forem feitos.
+- **Rever se:** O adiamento dos dois roteiros não for aceito, a limpeza anual sair do plano, ou outra pessoa assumir a operação.
+- **Próximo passo:** Escrever o passo que confere a data limite na rotina anual.
+- **Instruções:** Se a DEC-03 estiver fechada e com o aceite do encarregado de dados, escreva o guia com TX-11, 12, 13, 16, 17 e 18. Para TX-14 e TX-15, inclua na rotina anual um passo que confere a data limite: 4 anos após o primeiro deploy. Mantenha na rotina anual a conferência do número de contas ativas (esperado: 1), que a etapa 06 descreve junto do TX-14. Sem o aceite, escreva o guia com TX-11 a TX-18. Mantenha o mês da rotina anual, o backup prévio, --confirmar ‹N›, a data de referência não futura e as dependências de TASK-14, 177, 179, 196, 197, 198, 201, 202 e 203. As dependências de TASK-199 e TASK-200 deixam de bloquear o primeiro deploy; quando elas forem feitas, complete o guia. Horas: 4. Pronto quando o guia roda com --simular e traz a data limite.
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#41); Wagner aprovou (#54).
+
 #### TASK-228: Juntar ao roteiro de incidente o passo de cortar acessos de conta comprometida, com teste simulado
 
 **Cortar**, versão 2, 2 → 0 h.
@@ -2181,345 +2504,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Exige aceite por escrito** (regra 7).
 - **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#48).
 
-
-## Parte 2: Decisões que ainda não valem (30)
-
-**Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
-
-### Resumo
-
-| Decisão | O que fazer | Horas | Depende de |
-|---|---|---|---|
-| TASK-138 | **Manter.** Testar na tela a entrada no sistema e o vencimento, no navegador definido pelas decisões gerais | 4 | DEC-05, DEC-06 |
-| TASK-139 | **Manter.** Testar na tela o registro, a importação, o arquivo da nota e a edição, sem o caso da verificação de vírus | 8 | DEC-04, DEC-05, DEC-06 |
-| TASK-140 | **Manter.** Testar na tela pagamento, baixa em lote com o novo limite e cancelamento, sem desfazimento automático | 4 | DEC-02, DEC-04, DEC-05, DEC-06 |
-| TASK-141 | **Manter.** Testar na tela consulta, filtros e detalhe da nota, no navegador e nos endereços definidos pelas decisões | 4 | DEC-04, DEC-05, DEC-06 |
-| TASK-216 | **Manter.** Manter o teste de tela de conta e primeiro acesso completo | 8 | - |
-| TASK-142 | **Manter.** Manter completa a verificação de segurança e privacidade das telas | 4 | - |
-| TASK-143 | **Manter.** Manter completa a verificação automática de acessibilidade das telas | 4 | - |
-| TASK-144 | **Manter.** Manter a tarefa que roda os testes rápidos de tela, até conferir o que depende dela | 4 | - |
-| TASK-220 | **Manter.** Manter a conferência completa dos testes de segurança, com 8 horas | 8 | - |
-| TASK-145 | **Manter.** Manter o roteiro de testes no sistema real, com autorização, limpeza e volta atrás | 4 | - |
-| TASK-146 | **Manter.** Manter a preparação da varredura do sistema no computador local, com 4 horas | 4 | - |
-| TASK-147 | **Manter.** Rodar o teste de ataque simulado, tratar falhas graves e repetir o teste na versão que vai ao ar | 4 | - |
-| TASK-148 | **Manter.** Manter a bateria de testes de acessos para todos os perfis que existirem no sistema | 4 | - |
-| TASK-149 | **Manter.** Manter a ferramenta que testa o disparo real de cada alarme do sistema | 4 | - |
-| TASK-150 | **Manter.** Manter completo o teste da porta de entrada do sistema no ar, com 4 horas | 4 | - |
-| TASK-151 | **Manter.** Manter o teste de troca de emergência dos segredos no sistema real | 4 | - |
-| TASK-152 | **Manter.** Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança | 2 | - |
-| TASK-218 | **Manter.** Manter completo o teste de permissões e chaves e incluir a leitura final das permissões | 8 | - |
-| TASK-222 | **Manter.** Manter o teste de todos os alarmes de auditoria, inclusive o dos lembretes automáticos, com 8 horas | 8 | - |
-| TASK-223 | **Manter.** Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar | 4 | - |
-| TASK-224 | **Manter.** Manter o teste real de recuperação da cópia de segurança antes de o sistema entrar no ar | 4 | - |
-| TASK-225 | **Manter.** Manter a limpeza dos dados de teste antes de carregar as notas reais, como última etapa dos testes | 2 | - |
-| TASK-246 | **Manter.** Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa | 4 | - |
-| TASK-156 | **Manter.** Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados | 4 | - |
-| TASK-157 | **Manter.** Fazer o guia de resposta a vazamento de dados, com o bloqueio de acessos já emitidos escrito nele | 4 | - |
-| TASK-227 | **Manter.** Manter o guia das rotinas do administrador e anotar nele o prazo dos dois roteiros adiados | 4 | - |
-| TASK-229 | **Manter.** Manter o roteiro de renovação e troca do certificado que protege a entrada do sistema | 2 | - |
-| TASK-230 | **Manter.** Fazer um guia curto de restauração do banco que usa o roteiro automático de conferência | 2 | - |
-| TASK-231 | **Manter.** Manter a base legal do fornecedor de rede e juntar aqui a revisão da lista de dados pessoais | 2 | - |
-| TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
-
-### QA Frontend
-
-#### TASK-138: Testar na tela a entrada no sistema e o vencimento, no navegador definido pelas decisões gerais
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste automático da entrada no sistema e do vencimento, mas não do jeito que está escrito. A lista de tarefas ainda manda testar em quatro navegadores, o que contraria a decisão já tomada sobre navegadores. O critério de pronto aponta para arquivos com nomes que não batem com os casos. E o teste de entrada confere se a sessão está protegida, uma falha que a usuária nunca perceberia sozinha.
-- **O que se perde:** Perde-se o teste automático em quatro navegadores e um pouco de tempo para acertar a tarefa antes de começar.
-- **Rever se:** um defeito de entrada ou de sessão escapar, ou se a usuária trocar de navegador ou de computador.
-- **Próximo passo:** Conferir se a decisão sobre navegadores já fechou e acertar a tarefa na lista antes de executá-la.
-- **Instruções:** Só execute quando DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pelas regras de DEC-08 a DEC-10. Execute TASK-138 com os casos TC-368 a TC-372 no conjunto de navegadores definido em DEC-05, não nos quatro herdados da TASK-137. Use rotas no padrão de DEC-06. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos nos casos. Não remova as checagens de proteção da sessão do TC-368. Pronto quando os 5 casos passam nesse conjunto de navegadores.
-- **Depende de:** DEC-05, DEC-06
-- **Aprovação:** Ichiro aprovou (#31); Wagner ainda não votou.
-
-#### TASK-139: Testar na tela o registro, a importação, o arquivo da nota e a edição, sem o caso da verificação de vírus
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter o teste automático de registro, importação, arquivo da nota e edição. Sai só o caso da verificação de vírus, porque decidi tirar essa verificação em outra tarefa. O texto anterior também mandava testar em quatro navegadores e tinha um critério de pronto com nomes de arquivo errados. É a maior tarefa do bloco, então precisa estar certa antes de começar.
-- **O que se perde:** O teste de tela do arquivo reprovado na verificação de vírus e os outros três navegadores.
-- **Rever se:** a decisão sobre a verificação de vírus mudar, ou se um defeito de registro ou importação escapar.
-- **Próximo passo:** Ajustar a tarefa junto com a TASK-38 e a regra geral sobre navegadores.
-- **Instruções:** Só execute quando TASK-139, DEC-04, DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pela DEC-10. Execute TASK-139 com TC-373 a TC-380, TC-390 e TC-391, só no navegador da DEC-05. Se a TASK-38 estiver fechada e com as condições cumpridas, inclusive o aceite do pacote interno, retire o TC-381 e, no TC-380, a varredura simulada e a mensagem de espera. Se não, mantenha os dois como estão. Mantenha a recusa de arquivo que não é PDF. Use as rotas da DEC-06 e a chave de repetição da DEC-04. Antes de escrever cada caso, confira se um teste de API, contrato ou unidade já cobre a mesma regra e mantenha na tela só o que depende da tela. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos. Pronto quando os casos mantidos passam, dentro de 8 horas.
-- **Depende de:** DEC-04, DEC-05, DEC-06
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#31); Wagner ainda não votou.
-
-#### TASK-140: Testar na tela pagamento, baixa em lote com o novo limite e cancelamento, sem desfazimento automático
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste automático de pagamento, baixa em lote e cancelamento, mas com a regra de lote que já foi decidida. O texto original mandava testar lotes de até 200 notas em pedaços, com desfazimento automático se um pedaço falhasse. Agora a tela divide a seleção em envios menores, cada um tudo ou nada, sem desfazimento. Testar a regra antiga seria gastar tempo com algo que vai sumir. Também saem os quatro navegadores.
-- **O que se perde:** Sai o teste do desfazimento automático de lotes grandes, que deixa de existir, e saem os quatro navegadores.
-- **Rever se:** o limite do lote mudar de novo, ou se um erro de pagamento ou cancelamento escapar para a usuária.
-- **Próximo passo:** Confirmar o limite final do lote e acertar os casos na lista.
-- **Instruções:** Só execute quando DEC-02, DEC-04, DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pelas regras de DEC-08 a DEC-10. Execute TASK-140 com os casos TC-382 a TC-389 reescritos pela regra de DEC-02: seleção de até 200 notas, dividida pela tela em envios de até 49 (48 se a checagem de conta ativa entrar na baixa), com tudo ou nada em cada envio. Retire qualquer caso que teste a reversão automática de blocos. Mantenha os casos do UC-11: a volta de paga para emitida, feita pela usuária para corrigir um engano, continua existindo. Mantenha a chave de repetição conforme DEC-04. O limite do lote fica nos testes de API e contrato; na tela, confira uma seleção que gere dois envios, no caminho normal e com falha no segundo. Rode no conjunto de navegadores de DEC-05, não nos quatro da TASK-137. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos. Pronto quando os casos ajustados passam.
-- **Depende de:** DEC-02, DEC-04, DEC-05, DEC-06
-- **Aprovação:** Ichiro aprovou (#31); Wagner ainda não votou.
-
-#### TASK-141: Testar na tela consulta, filtros e detalhe da nota, no navegador e nos endereços definidos pelas decisões
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste automático da consulta, dos filtros e do detalhe da nota, mas alinhado às decisões gerais. O texto original mandava testar em quatro navegadores e tinha um critério de pronto com nomes de arquivo errados. Também não conferia se o teste usa os endereços internos e as formas de consulta já decididas. A consulta é como a usuária acha suas notas todo dia, então o teste vale, mas não com regras velhas.
-- **O que se perde:** Saem os quatro navegadores e se gasta um pouco de tempo para acertar a tarefa antes de começar.
-- **Rever se:** um erro de consulta escapar, ou se o teste quebrar com frequência por mudanças pequenas de tela.
-- **Próximo passo:** Conferir as decisões fechadas e quais formas de consulta cada caso usa, e acertar a tarefa na lista.
-- **Instruções:** Só execute quando DEC-04, DEC-05 e DEC-06 estiverem fechadas e a implementação estiver liberada pelas regras de DEC-08 a DEC-10. Execute TASK-141 com TC-392 a TC-397 no conjunto de navegadores de DEC-05, não nos quatro da TASK-137. Confira qual forma de consulta cada caso usa e siga DEC-04. Use rotas no padrão de DEC-06. Na tela, cubra o caminho principal; combinações de filtros ficam nos testes de API e contrato. Ajuste o filtro do critério de aceite para os nomes de arquivo previstos. Pronto quando os 6 casos passam.
-- **Depende de:** DEC-04, DEC-05, DEC-06
-- **Aprovação:** Ichiro aprovou (#31); Wagner ainda não votou.
-
-#### TASK-216: Manter o teste de tela de conta e primeiro acesso completo
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter inteiro o teste de conta e primeiro acesso. O corte tiraria da tela a entrada com código de recuperação, a sessão que expira, o aviso de falha ao dar baixa em várias notas e a busca por cliente. Não há prova de que outro teste de tela cubra isso. Com uma só usuária, um erro na recuperação de conta trava todo o trabalho. A tarefa não atrasa o fim da fase, então o ganho de prazo seria pequeno.
-- **O que se perde:** As cerca de 4 horas de esforço que o corte prometia economizar.
-- **Rever se:** Quando houver prova de que outro teste de tela já cobre algum desses casos. Aí só esse caso sai.
-- **Próximo passo:** Conferir quais desses casos já passam pela tela em outra tarefa e tirar só os repetidos, como a saída do sistema.
-- **Instruções:** Mantenha a TASK-216 no backlog da etapa 09 com TC-478 a TC-492 e 8 horas. Se a DEC-02 estiver fechada, reescreva o TC-491: a tela divide a seleção em envios, para na primeira falha e mostra o que entrou e o que faltou; sai a espera pela reversão automática. Só retire um TC se outra tarefa de QA Frontend já o executar na tela, como o logout coberto pela TASK-138. Nesse caso, registre na matriz de rastreabilidade qual tarefa passa a cobrir o TC. Pronto quando a descrição, o critério de aceite e a matriz estiverem coerentes entre si.
-- **Aprovação:** Ichiro aprovou (#33); Wagner ainda não votou.
-
-#### TASK-142: Manter completa a verificação de segurança e privacidade das telas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter como está a tarefa de segurança das telas. A decisão geral manteve o nível de segurança atual e não pôs esta tarefa na lista de cortes. O próprio texto dizia para rever o corte nesse caso. Além disso, o corte tiraria o teste do aviso de privacidade, embora o texto prometa manter a privacidade. Não achei nenhuma parte do sistema que tenha saído para justificar o corte.
-- **O que se perde:** Cerca de 2 horas de esforço, fora do caminho que define o fim da fase.
-- **Rever se:** o nível de segurança do projeto baixar, ou se a tela do aviso de privacidade sair do sistema.
-- **Próximo passo:** Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões.
-- **Instruções:** Mantenha a TASK-142 no backlog da etapa 09 sem mudança: TC-558 e TC-631, 4 horas, aceite com e2e/seguranca verde. Não altere as referências à TASK-142 em outras tarefas nem no documento 3. Pronto quando DECISOES.md registrar esta decisão e o backlog seguir igual.
-- **Aprovação:** Ichiro aprovou (#31); Wagner ainda não votou.
-
-#### TASK-143: Manter completa a verificação automática de acessibilidade das telas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter como está o teste de acessibilidade. O texto dizia passar o teste manual para a entrega, mas esta tarefa não tem teste manual. Tudo nela já roda sozinho, inclusive usar o sistema só pelo teclado. O documento de requisitos pede que isso seja verificado de forma automática. O ganho seria de no máximo 2 horas e não encurtava o fim da fase.
-- **O que se perde:** Cerca de 2 horas de esforço, fora do caminho que define o fim da fase.
-- **Rever se:** o documento de requisitos mudar a exigência de acessibilidade, ou se surgir uma proposta que diga o que cortar.
-- **Próximo passo:** Nenhuma mudança na tarefa. Só registrar a decisão no arquivo de decisões.
-- **Instruções:** Mantenha a TASK-143 no backlog da etapa 09 sem mudança: TC-635 completo, 4 horas, aceite com e2e/acessibilidade verde. Pronto quando DECISOES.md registrar esta decisão e o backlog seguir igual.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-#### TASK-144: Manter a tarefa que roda os testes rápidos de tela, até conferir o que depende dela
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido não aprovar o corte e manter a tarefa por enquanto. O parecer diz que ela só repete testes automáticos, mas ela também completa e roda os testes rápidos de tela e confirma o teste de conta desativada. Duas outras tarefas dependem dela, e o parecer só cita uma. Pode haver motivo para dispensar o roteiro escrito, porque o nível de testes do projeto não o exige, mas isso precisa de conferência e de um parecer próprio.
-- **O que se perde:** Não se ganham agora as até 4 horas do corte, e a fase de testes de tela segue com essa tarefa no fim.
-- **Rever se:** Quando se souber o que as duas tarefas dependentes usam dela e quais passos o roteiro tem além dos testes automáticos.
-- **Próximo passo:** Conferir a lista oficial de tarefas e registrar o que cada tarefa dependente precisa desta, antes de qualquer novo pedido de corte.
-- **Instruções:** Mantenha a TASK-144 no backlog da etapa 09, com 4 h e as dependências da TASK-59 e da TASK-147. Conteúdo: executar o runbook de testes de UI local e registrar a execução, completar os SMK de frontend do smoke local com todas as linhas ok e confirmar a TASK-217. Na parte de navegadores, siga a DEC-05. Só proponha novo corte depois de listar os passos do runbook além do P04 e os SMK previstos, e de registrar o que a TASK-59 e a TASK-147 usam desta tarefa. Pronto quando a execução de testes-ui/local estiver 'concluida' e o smoke local passar.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-### QA Segurança
-
-#### TASK-220: Manter a conferência completa dos testes de segurança, com 8 horas
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter como está, com 8 horas, a tarefa que confere se os testes de segurança rodam sempre. A regra geral já decidida mantém o nível de segurança atual e só corta o que é repetido. Esta tarefa não está entre os cortes. Ela confere cerca de 33 testes, e só 6 deles são feitos por outra tarefa. Ninguém listou o que sairia. Reduzir às cegas pode apagar provas de login, da proteção das páginas e de uma proteção criada em outra tarefa.
-- **O que se perde:** Perde-se uma economia estimada de até 5 horas. Esse número é o teto de uma faixa, não uma medição.
-- **Rever se:** o nível de segurança for rebaixado ou se alguém mostrar, teste por teste, o que outra tarefa já cobre.
-- **Próximo passo:** Registrar a decisão no plano de implementação, sem mudar a tarefa.
-- **Instruções:** Mantenha a TASK-220 no backlog da etapa 09. Ficam como estão a descrição, a estimativa G, a prioridade, os TCs do aceite e as dependências, inclusive TASK-52 e TASK-245. Se um TC da lista conferir um alarme ou uma rotina retirados por decisão fechada, ajuste só essa parte dele. Registre a decisão no plano de implementação da DEC-10, com a referência à decisão. Pronto quando o registro existir e a tarefa estiver sem mudanças.
-- **Aprovação:** Ichiro aprovou (#33); Wagner ainda não votou.
-
-#### TASK-145: Manter o roteiro de testes no sistema real, com autorização, limpeza e volta atrás
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o roteiro de testes no sistema real, com as mesmas horas. O corte dependia de uma decisão geral que não o sustenta: ela mantém o nível de segurança atual e deixa este roteiro no plano. Ele é o único que cobre autorização, horário, limpeza e volta atrás de cada teste no sistema real. Sete tarefas ativas dependem dele.
-- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
-- **Rever se:** o nível de segurança do projeto baixar, ou se outro documento passar a cobrir limpeza e volta atrás dos testes.
-- **Próximo passo:** Seguir com a tarefa como está no plano.
-- **Instruções:** Mantenha TASK-145 no backlog da etapa 09 com escopo, estimativa (M, até 4 h) e dependências atuais. Ela segue como pré-requisito de TASK-59, 150, 151, 152, 218, 219 e 224. Não remova vínculos nem menções a ela em testes ou documentos. Pronto quando o backlog e DECISOES.md mostrarem TASK-145 ativa, sem mudança de escopo.
-- **Aprovação:** Ichiro aprovou (#35); Wagner ainda não votou.
-
-#### TASK-146: Manter a preparação da varredura do sistema no computador local, com 4 horas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter como está, com 4 horas, a preparação da varredura que testa o sistema em funcionamento. Ela já é só um roteiro para rodar no computador local, e o documento de requisitos aceita isso. A varredura em si fica em outra tarefa. O pedido de reduzir não diz o que sairia. Então ou a economia é só no papel, ou o trabalho passa para outra tarefa. A regra geral mantém o nível de segurança atual e não lista esta tarefa entre os cortes.
-- **O que se perde:** Perde-se uma economia estimada de até 2 horas. Esse número é o teto de uma faixa, não uma medição.
-- **Rever se:** o nível de segurança for rebaixado ou se alguém apontar uma parte da preparação que seja mesmo dispensável.
-- **Próximo passo:** Registrar a decisão no plano de implementação, sem mudar a tarefa.
-- **Instruções:** Só execute se a decisão sobre TASK-146 estiver fechada. Não altere a TASK-146 em docs/specs/09-task-breakdown/draft_task_backlog.md. Ficam como estão a descrição, a estimativa M, a prioridade, o critério de aceite e as ligações com TASK-59 e TASK-147. Registre a decisão no plano de implementação da DEC-10, com a referência à decisão. Pronto quando o registro existir e a tarefa estiver sem mudanças.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-#### TASK-147: Rodar o teste de ataque simulado, tratar falhas graves e repetir o teste na versão que vai ao ar
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa do teste de ataque simulado, com as mesmas 4 horas, mas com outro texto. O texto antigo manda rodar o teste uma vez só. O plano do projeto pede duas rodadas: uma na fase de testes de segurança e outra na versão que vai ao ar. O texto antigo também fala de um risco que não existe mais, porque o nível de segurança foi mantido. E manda tirar uma tarefa anterior que não foi cortada.
-- **O que se perde:** Não se perde proteção. O custo é revisar o texto e confirmar ou criar a tarefa da segunda rodada do teste.
-- **Rever se:** a segunda rodada já estiver coberta em outra etapa, ou se a correção de falhas graves passar do tempo previsto.
-- **Próximo passo:** Confirmar onde fica a segunda rodada do teste e o estado das tarefas anteriores no arquivo de decisões.
-- **Instruções:** Execute a tarefa como está no backlog da etapa 09: rode a varredura autenticada da API e a varredura básica da interface na pilha local (TC-543 e TC-544) e trate os achados de nível alto ou crítico. Alertas médios ficam registrados com prazo de correção. Mantenha as dependências TASK-144 e TASK-146, salvo se DECISOES.md registrar que alguma saiu. Pronto quando o critério de aceite original passa. Se a correção de achados altos ou críticos passar das 4 horas, pare, registre uma tarefa de correção separada e deixe o Go bloqueado até o teste passar. Esta tarefa não substitui a rodada na versão candidata exigida pelo PRD. Se não houver tarefa para essa rodada, avise os decisores, sem criá-la por conta própria.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-#### TASK-148: Manter a bateria de testes de acessos para todos os perfis que existirem no sistema
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a bateria de testes de acessos, com as mesmas horas. O corte supunha que os perfis testados tinham saído, mas eles seguem no plano. A decisão geral mantém o nível de segurança atual e não corta esta tarefa. A ferramenta que esta bateria entrega também é usada por outra tarefa ativa. Com uma pessoa só no desenvolvimento, conferir acessos à mão falha fácil.
-- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
-- **Rever se:** perfis de acesso saírem de fato do plano, ou se o nível de segurança baixar. Aí a bateria encolhe junto.
-- **Próximo passo:** Seguir com a tarefa como está no plano.
-- **Instruções:** Mantenha TASK-148 no backlog da etapa 09 com estimativa M (até 4 h). Ela segue como pré-requisito de TASK-218, e sua ferramenta segue usada no critério de aceite de TASK-59. Se um perfil sair do backlog por decisão fechada, retire só o teste desse perfil. Pronto quando TASK-148 estiver ativa e testar todos os perfis que existem no backlog.
-- **Aprovação:** Ichiro aprovou (#35); Wagner ainda não votou.
-
-#### TASK-149: Manter a ferramenta que testa o disparo real de cada alarme do sistema
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a ferramenta que testa os alarmes, com as mesmas horas. O corte falava em 5 alarmes, número que não achei em nenhum documento: o plano ainda tem dezenas. Duas tarefas ativas de teste usam essa ferramenta. O teste manual previsto só confere se o aviso chega, não se o alarme dispara numa falha real. A decisão geral mantém o nível de segurança atual e não corta esta tarefa.
-- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
-- **Rever se:** o total de alarmes cair a ponto de o teste à mão sair mais barato que manter a ferramenta.
-- **Próximo passo:** Seguir com a tarefa como está no plano.
-- **Instruções:** Mantenha TASK-149 no backlog da etapa 09 com estimativa M (até 4 h). Ela segue como pré-requisito de TASK-221, 222 e 223 e segue cobrindo, com TASK-179, a lista fechada da role de teste de alarmes. Se um alarme sair do backlog por decisão fechada, retire-o só da lista testada. Pronto quando TASK-149 estiver ativa e sua lista bater com os alarmes ativos no backlog.
-- **Aprovação:** Ichiro aprovou (#35); Wagner ainda não votou.
-
-#### TASK-150: Manter completo o teste da porta de entrada do sistema no ar, com 4 horas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste da entrada do sistema como está, com 4 horas. A proposta supunha baixar o nível de segurança, mas a decisão geral manteve o nível atual. Os seis testes cobrem coisas diferentes e não se repetem em outra tarefa. Um deles, o limite de tentativas na entrada, é exigido no nível atual. As tarefas de que este teste depende, como o roteiro de teste e a trava de autorização para testar com o sistema no ar, continuam no plano.
-- **O que se perde:** Deixo de economizar 2 horas de trabalho, uma única vez, antes de o sistema ir ao ar.
-- **Rever se:** o nível de segurança baixar por decisão registrada, ou se uma conferência achar teste repetido nesta tarefa.
-- **Próximo passo:** Seguir com a tarefa como está no plano.
-- **Instruções:** Não altere a TASK-150 no backlog da etapa 09. Ela segue com os casos TC-542, TC-548, TC-552, TC-553, TC-554 e TC-557, tamanho M (4h), e com todas as dependências atuais, inclusive TASK-25, TASK-59, TASK-145 e TASK-244. Pronto quando DECISOES.md mostrar TASK-150 mantida sem mudança de escopo.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-#### TASK-151: Manter o teste de troca de emergência dos segredos no sistema real
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste de troca de emergência dos segredos, com as mesmas horas. O corte se apoiava numa troca automática que o plano não tem e numa mudança de chaves que nenhum documento mostra. A decisão geral mantém o nível de segurança atual e não corta este teste. Ele prova que o sistema aguenta uma troca de segredo às pressas, que é o que importa num vazamento.
-- **O que se perde:** Não economizo as até 4 horas que o corte prometia.
-- **Rever se:** a forma de trocar segredos mudar de fato no plano, ou se outra tarefa ativa passar a fazer este teste no sistema real.
-- **Próximo passo:** Definir quem executa os dois testes de segredo que os documentos atribuem a tarefas diferentes.
-- **Instruções:** Mantenha TASK-151 no backlog da etapa 09 com escopo e estimativa M (até 4 h). Ela segue dependendo de TASK-145 e sendo pré-requisito de TASK-225. Não altere TASK-218 nem TASK-233 por esta decisão. O dono de TC-568 e TC-569 em produção será definido à parte. Pronto quando TASK-151 estiver ativa, sem mudança de escopo.
-- **Aprovação:** Ichiro aprovou (#35); Wagner ainda não votou.
-
-#### TASK-152: Conferir no sistema em uso que os registros não guardam dado pessoal, com todas as travas de segurança
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter a conferência de que os registros do sistema não guardam dado pessoal, com as mesmas 2 horas e todas as travas de segurança. O texto antigo manda tirar tarefas que protegem o ambiente real. Uma delas é exigida pelo próprio critério de pronto. Nenhuma foi cortada pela decisão geral. O texto também fala de um risco que não existe mais, porque o nível de segurança foi mantido.
-- **O que se perde:** Não se perde proteção. O custo é só acertar o texto da tarefa.
-- **Rever se:** o arquivo de decisões mostrar que alguma tarefa anterior saiu, ou se o texto oficial da tarefa for diferente do que li.
-- **Próximo passo:** Conferir o estado das tarefas anteriores no arquivo de decisões antes de executar.
-- **Instruções:** Execute a tarefa como está no backlog da etapa 09, sem mudança de escopo. Mantenha todas as dependências: TASK-25, TASK-43, TASK-46, TASK-63, TASK-145 e TASK-244. A TASK-225 continua dependendo desta. Não execute sem a trava comum de produção (TASK-244) passando, como exige a pré-condição do critério de aceite. Siga o roteiro de testes em produção (TASK-145) para autorização, janela e limpeza, e confirme que a nota de teste foi removida. Se DECISOES.md mostrar que alguma dependência saiu, pare e peça decisão humana. Pronto quando o critério de aceite original passa para TC-617 e TC-618.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-#### TASK-218: Manter completo o teste de permissões e chaves e incluir a leitura final das permissões
-
-**Manter**, versão 3, 8 h.
-
-- **Justificativa:** Mantenho o teste inteiro, porque ele prova que nenhuma conta passa do que pode fazer. Trago para cá uma leitura que estava na conferência final e olhava as mesmas permissões. Assim ela é feita uma vez só.
-- **O que se perde:** Nada. Um teste muda de tarefa.
-- **Rever se:** O nível de segurança mudar por decisão registrada, ou a decisão da TASK-38 mudar.
-- **Próximo passo:** Incluir o teste que vem da conferência final.
-- **Instruções:** Mantenha TC-559, 560, 561, 562, 563, 565 e 574 e todas as dependências atuais: TASK-24, 145, 148, 178, 233, 244 e 245. Se a TASK-226 estiver fechada na versão que tira o TC-272, execute-o aqui, junto com TC-559 e TC-562, sem repetir a mesma simulação. Use o script da TASK-148 onde ele servir. TC-565 e TC-563 continuam donos das conferências do bucket de PDFs e da retenção da trilha. Se a TASK-38 estiver fechada e com as condições cumpridas, inclusive o aceite do pacote interno, retire do TC-565 os passos da varredura e da etiqueta dela, e do TC-562 a permissão dada à varredura. No TC-574, confira só os alarmes de leitura que continuam ativos depois da DEC-01. O vínculo do TC-569 entre TASK-233, 218 e 151 é contraditório no backlog: avise os decisores, sem corrigir sozinho. Horas: 8. Pronto quando os oito casos passam e a ficha cita só o que continua no plano.
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#38); Wagner ainda não votou.
-
-#### TASK-222: Manter o teste de todos os alarmes de auditoria, inclusive o dos lembretes automáticos, com 8 horas
-
-**Manter**, versão 3, 8 h.
-
-- **Justificativa:** Mantenho o teste completo. Na versão anterior, tirei a prova de um alarme que achei ligado só à rotina de desfazer baixas. Ele também vigia os lembretes automáticos, que ficam no plano, então o teste dele volta.
-- **O que se perde:** Nada. O teste volta ao plano.
-- **Rever se:** Alarmes das TASK-30, 31, 47, 181 ou 182 forem cortados, ou outra tarefa assumir estes testes.
-- **Próximo passo:** Conferir a lista de alarmes junto com a tarefa que os cria.
-- **Instruções:** Mantenha a TASK-222 no backlog da etapa 09 com 8 h, prioridade Alta e os testes TC-595 a TC-612 dos alarmes das TASK-30, 31, 47, 181 e 182. No TC-612, se a TASK-176 estiver fechada com o corte, confira só os quatro lembretes da TASK-41 e tire a citação à rotina cortada. Mantenha a dependência da TASK-225 em relação à TASK-222 e a trava da TASK-244. Registre em pp-resultados.md as premissas que a TASK-160 aponta para cá. Leve para o plano de implementação da DEC-10: o texto da TASK-225 não cita a TASK-222, embora a tabela de dependências cite. Pronto quando cada alarme que continua no plano tem teste aqui e os critérios das TASK-30, 181 e 182 continuam apontando para ela.
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
-#### TASK-223: Testar todos os alarmes que continuarem ligados e a entrega protegida dos avisos antes de ir ao ar
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste de todos os alarmes que continuam ligados, e não só de 5. Hoje o plano testa cerca de 27 alarmes e também confere se os avisos chegam de forma protegida. O parecer não diz quais seriam os 5. A regra geral de segurança só permite cortar o que é repetido. O teste é automático e leva poucos minutos a mais para cada alarme extra, então a economia de 3 horas não está provada.
-- **O que se perde:** Perde-se uma economia de até 3 horas, que o parecer não comprovou.
-- **Rever se:** Quando a lista de alarmes ligados mudar, ou após o primeiro mês de uso, na revisão dos limites com o uso real.
-- **Próximo passo:** Confirmar quantos alarmes sobraram após o corte geral e ajustar a tarefa junto com as outras mudanças do planejamento.
-- **Instruções:** Só execute se TASK-223 estiver fechada, e aplique a mudança seguindo o plano de implementação da DEC-10. Confira antes o texto atual da TASK-223 no backlog da etapa 09. Mantenha no aceite o TC-613 e o TC-614. Ajuste a lista do TC-613 para exatamente os alarmes nativos que continuam ativos após a DEC-01, incluindo o que sobrou da TASK-180. Nenhum alarme ativo pode ficar fora. Mantenha as dependências do plano: TASK-45, TASK-47, TASK-149, TASK-179, TASK-180 e TASK-244. Retire uma delas só se DECISOES.md a marcar como cortada, e nesse caso registre o que a substitui. Mantenha o gate de produção (TASK-244) como pré-condição. Horas: 4. Reestime só se a lista de alarmes cair de forma relevante. Pronto quando a lista do TC-613 bate com os alarmes ativos, o TC-614 segue no aceite e as dependências batem com DECISOES.md.
-- **Aprovação:** Ichiro aprovou (#34); Wagner ainda não votou.
-
-#### TASK-224: Manter o teste real de recuperação da cópia de segurança antes de o sistema entrar no ar
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o teste real de recuperação da cópia de segurança, com 4 horas e texto novo. Uma cópia só vale se já foi recuperada uma vez, e é melhor descobrir uma falha antes de haver dados reais. O texto antigo justificava o teste com notas duplicadas e mudanças sem autor, que não são o assunto da tarefa. Ele também mandava soltar a conferência que o próprio teste precisa rodar.
-- **O que se perde:** Nenhuma proteção se perde. O teste usa uma tabela pequena e não prova o comportamento com o volume real.
-- **Rever se:** Quando mudarem o banco de dados, a forma de cópia de segurança ou o acesso de emergência.
-- **Próximo passo:** Conferir se a conferência pós-recuperação ainda cobre alarmes já cortados e registrar esta decisão no arquivo de decisões.
-- **Instruções:** Só comece quando esta decisão estiver votada ali e a pausa da implementação (DEC-08 e DEC-09) tiver terminado. Confira se a ficha da TASK-224 no backlog da etapa 09 do repositório do ERP é igual à do GitLab; se divergir, pare e avise. Execute a TASK-224 como está na ficha. Não altere dependências: TASK-145, TASK-162, TASK-175, TASK-206, TASK-230 e TASK-244 continuam como pré-requisitos. Se a conferência da TASK-206 ainda tratar de alarmes cortados na DEC-01, não edite; registre o ponto para o plano de implementação da DEC-10. Pronto quando o critério de aceite original passa: TC-626 e TC-627, recuperação em menos de 24 horas, conferência com saída 0 e cópia temporária removida.
-- **Aprovação:** Ichiro aprovou (#34); Wagner ainda não votou.
-
-#### TASK-225: Manter a limpeza dos dados de teste antes de carregar as notas reais, como última etapa dos testes
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, com 2 horas e texto novo. O plano de lançamento exige sistema vazio antes do primeiro dado real. A limpeza tem de vir depois de todos os testes que deixam dados para trás. O texto antigo falava de entrega de versões, outro assunto, e mandava soltar ligações, até uma que outra decisão já manteve. Isso podia deixar sobra de teste entre as notas reais.
-- **O que se perde:** Nenhuma proteção se perde. A limpeza segue esperando muitas etapas e travas, o que custa um pouco de tempo.
-- **Rever se:** Quando mudar o plano de lançamento, entrar ou sair um teste que deixa dados, ou mudar a data da carga das notas antigas.
-- **Próximo passo:** Definir quem autoriza a limpeza e registrar esta decisão no arquivo de decisões.
-- **Instruções:** Só comece quando esta decisão estiver votada ali e a pausa da implementação (DEC-08 e DEC-09) tiver terminado. Confira se a ficha da TASK-225 no backlog da etapa 09 do repositório do ERP é igual à do GitLab; se divergir, pare e avise. Execute a TASK-225 como está na ficha. Não altere dependências: as 15 tarefas da ficha continuam como pré-requisitos, incluindo a TASK-221 na versão reduzida pela DEC-01 e a TASK-244. Não comece sem a autorização registrada do responsável técnico. Antes de rodar, confirme que as regras de vencimento reaplicadas não afetam as notas antigas da carga do histórico; se houver dúvida, pare e pergunte. Qualquer ajuste de dependência vai para o plano de implementação da DEC-10. Pronto quando o critério de aceite original passa: TC-573 e contagem de itens de teste igual a 0. A carga do histórico só começa depois.
-- **Aprovação:** Ichiro aprovou (#34); Wagner ainda não votou.
-
-### Documentação
-
-#### TASK-246: Fazer o inventário de dados pessoais e fornecedores, conferido contra o programa
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o inventário de dados pessoais, com 4 horas. Ele mostra quais dados o sistema guarda, por quanto tempo e quem mais os recebe, e isso ajuda a responder rápido a um vazamento. O texto anterior mandava soltar a tarefa que limita para onde o sistema se conecta. A conferência automática do inventário precisa dela, e ela continua no plano. Então essa ligação fica.
-- **O que se perde:** Até 4 horas de trabalho.
-- **Rever se:** mudarem os dados guardados ou os fornecedores.
-- **Próximo passo:** Confirmar se a empresa já tem um inventário geral onde este sistema possa entrar como anexo curto.
-- **Instruções:** Execute a TASK-246 como está no backlog da etapa 09: registrar cada dado pessoal tratado e cada fornecedor, com a avaliação, conferido contra o código. Mantenha as dependências de TASK-110, TASK-173 e TASK-245. A da TASK-171 sai se o corte dela estiver fechado; o serviço de senhas vazadas continua no inventário, porque o sistema ainda o consulta. Horas: 4. Pronto quando TC-633 e TC-575 passam na verificação de segurança do CI e o arquivo do inventário existe em docs/privacidade/.
-- **Aprovação:** Ichiro aprovou (#34); Wagner ainda não votou.
-
-#### TASK-156: Manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido não aprovar o encurtamento e manter completo o roteiro de atendimento a pedidos de clientes sobre seus dados. A regra interna manda responder em 15 dias, entregar uma cópia dos dados, tornar os dados anônimos quando o prazo de guarda vence e registrar todo pedido, mesmo o não atendido. O texto curto ficava só com a consulta. A decisão geral sobre limpeza de dados mantém essas rotinas. Vazamento é tratado em outro roteiro.
-- **O que se perde:** Deixo de poupar até 2 horas estimadas de escrita, num projeto com um só desenvolvedor.
-- **Rever se:** a regra interna mudar o atendimento a clientes, ou se anonimizar e registrar pedidos saírem do plano com aval do encarregado.
-- **Próximo passo:** Conferir o texto oficial da tarefa e manter nele o prazo de 15 dias, a cópia dos dados, a anonimização e o registro.
-- **Instruções:** Mantenha a descrição e o critério de aceite atuais: roteiro com TX-13, TX-16 e TX-17, prazo de 15 dias, responsável e registro de cada atendimento, com os testes TC-628 a TC-630 e TC-632 citados. Mantenha as dependências de TASK-14, TASK-198, TASK-201 e TASK-202. Não inclua resposta a vazamento: isso é da TASK-157. Se TASK-198 ou TASK-201 aparecerem como cortadas em DECISOES.md, não altere a tarefa e registre a divergência para nova votação. Horas: 4. Pronto quando a tarefa no backlog da etapa 09 segue com esse escopo e cita esta decisão.
-- **Aprovação:** Ichiro aprovou (#32); Wagner ainda não votou.
-
-#### TASK-157: Fazer o guia de resposta a vazamento de dados, com o bloqueio de acessos já emitidos escrito nele
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o guia de resposta a vazamento de dados, porque o prazo para avisar é curto. O texto anterior soltava a tarefa separada que explicava como bloquear acessos já emitidos, sem dizer onde esse passo ficaria. Agora ele fica escrito e testado neste guia. As horas continuam em 4, porque a descrição da tarefa já citava esse passo.
-- **O que se perde:** Nada do plano atual. O guia só fica um pouco maior.
-- **Rever se:** a empresa tiver um plano geral de incidentes, ou se mudarem os dados guardados ou os fornecedores.
-- **Próximo passo:** Escrever o passo de bloqueio neste guia antes de retirar a tarefa separada.
-- **Instruções:** Execute a TASK-157 do backlog da etapa 09: contenção, avaliação e comunicação. Escreva no próprio runbook o passo a passo da Q-NS-35 (negar sessões já emitidas da função comprometida), que a descrição da tarefa já cita, e simule esse passo na mesma execução. Se a TASK-228 estiver fechada com o corte, retire a dependência dela só depois de esse passo estar escrito; se não, mantenha. Mantenha a TASK-14. Horas: 4. Se passar disso, avise os decisores. Pronto quando a execução registrada por 'estado.py runbook' estiver 'concluida', com esse passo incluído.
-- **Aprovação:** Ichiro aprovou (#33); Wagner ainda não votou.
-
-#### TASK-227: Manter o guia das rotinas do administrador e anotar nele o prazo dos dois roteiros adiados
-
-**Manter**, versão 3, 4 h.
-
-- **Justificativa:** Mantenho o guia completo para tudo o que existe no lançamento. Os dois roteiros adiados ficam anotados com data limite, e a limpeza anual lembra de conferir. Assim o adiamento não depende da memória de ninguém.
-- **O que se perde:** Nada. O guia recebe os dois roteiros quando eles forem feitos.
-- **Rever se:** O adiamento dos dois roteiros não for aceito, a limpeza anual sair do plano, ou outra pessoa assumir a operação.
-- **Próximo passo:** Escrever o passo que confere a data limite na rotina anual.
-- **Instruções:** Se a DEC-03 estiver fechada e com o aceite do encarregado de dados, escreva o guia com TX-11, 12, 13, 16, 17 e 18. Para TX-14 e TX-15, inclua na rotina anual um passo que confere a data limite: 4 anos após o primeiro deploy. Mantenha na rotina anual a conferência do número de contas ativas (esperado: 1), que a etapa 06 descreve junto do TX-14. Sem o aceite, escreva o guia com TX-11 a TX-18. Mantenha o mês da rotina anual, o backup prévio, --confirmar ‹N›, a data de referência não futura e as dependências de TASK-14, 177, 179, 196, 197, 198, 201, 202 e 203. As dependências de TASK-199 e TASK-200 deixam de bloquear o primeiro deploy; quando elas forem feitas, complete o guia. Horas: 4. Pronto quando o guia roda com --simular e traz a data limite.
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#41); Wagner ainda não votou.
-
 #### TASK-229: Manter o roteiro de renovação e troca do certificado que protege a entrada do sistema
 
 **Manter**, versão 2, 2 h.
@@ -2529,7 +2513,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Rever se:** uma decisão aprovada retirar esse certificado da entrada do sistema.
 - **Próximo passo:** Manter a tarefa no plano, com o escopo e as 2 horas atuais.
 - **Instruções:** Mantenha a TASK-229 no backlog da etapa 09 com o escopo atual: runbook de rotação da CA própria e do certificado de cliente usado na origem, cobrindo renovação programada e troca por vazamento (Q-NS-38, AM-44). Inclua o passo de atualizar a data de vencimento usada pelo lembrete. Na Fase 0, faça só validate e plan com data de teste. A aplicação com a data real fica na etapa 11. Estimativa: 2 horas. Pronto quando o runbook cobrir renovação, troca emergencial e atualização do lembrete, e o critério de aceite da ficha passar.
-- **Aprovação:** Ichiro aprovou (#34); Wagner ainda não votou.
+- **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#54).
 
 #### TASK-230: Fazer um guia curto de restauração do banco que usa o roteiro automático de conferência
 
@@ -2540,7 +2524,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Rever se:** o banco ou o volume mudarem, ou se alguma decisão cortar o roteiro automático de conferência.
 - **Próximo passo:** Fazer o guia junto com o roteiro automático de conferência.
 - **Instruções:** Execute TASK-230 do backlog da etapa 09 como guia curto: restaurar para tabela temporária, rodar scripts/pos-restauracao.sh (entrega da TASK-206) e só então trocar o nome e apontar a aplicação, na ordem do TC-627 e conforme 06-data-modeling §2.8. Não copie a lógica do script para o runbook. Mantenha as dependências de TASK-14 e TASK-206 e o bloqueio sobre TASK-224. Pronto quando a execução registrada por 'estado.py runbook' estiver 'concluida'. Se DECISOES.md registrar corte da TASK-206, pare e peça nova decisão.
-- **Aprovação:** Ichiro aprovou (#34); Wagner ainda não votou.
+- **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#54).
 
 #### TASK-231: Manter a base legal do fornecedor de rede e juntar aqui a revisão da lista de dados pessoais
 
@@ -2551,7 +2535,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Rever se:** A base legal passar para outro documento aceito pela checagem de liberação, ou mudar o fornecedor.
 - **Próximo passo:** Combinar com o encarregado de dados a data da aprovação.
 - **Instruções:** Mantenha a descrição e o critério de aceite atuais: passos do lembrete de auditoria do fornecedor de rede e registro da base legal e da aprovação do encarregado no arquivo lido pela checagem de liberação (TASK-54). Mantenha as dependências de TASK-41, TASK-54 e TASK-173 e o bloqueio da TASK-225. Se a TASK-153 estiver fechada com o corte, acrescente: revisão humana do inventário de dados pessoais e dos destinos de rede, com TC-575 e TC-633 verdes na TASK-220, e o relatório arquivado com nome e data. Acrescente então as dependências de TASK-220 e TASK-246. Horas: 2. Pronto quando o arquivo traz a base legal, a aprovação e o resultado da revisão.
-- **Aprovação:** Ichiro aprovou (#38); Wagner ainda não votou.
+- **Aprovação:** Ichiro aprovou (#38); Wagner aprovou (#54).
 
 #### TASK-159: Manter um roteiro curto para investigar falhas no ambiente local
 
@@ -2562,4 +2546,9 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Rever se:** surgir outro guia testado para investigar falhas e as tarefas que dependem desta passarem a usar esse guia.
 - **Próximo passo:** Manter a tarefa como está, com as 4 horas previstas, e escrever um roteiro curto.
 - **Instruções:** Mantenha a TASK-159 no backlog da etapa 09 com o escopo atual: gerar docs/runbooks/debug/local/passos.yaml e runbook.md com o painel e as consultas salvas da TASK-50. Mantenha as dependências: a TASK-155 e a TASK-59 dependem da TASK-159, que fecha o caminho crítico da Fase 0. Escreva um roteiro curto: onde abrir o painel, qual consulta usar e como seguir um pedido pelo identificador de correlação. Não crie aqui o roteiro de produção, que é assunto separado. Estimativa: 4 horas. Pronto quando a execução estiver registrada como 'concluida'.
-- **Aprovação:** Ichiro aprovou (#33); Wagner ainda não votou.
+- **Aprovação:** Ichiro aprovou (#33); Wagner aprovou (#54).
+
+
+## Parte 2: Decisões que ainda não valem (0)
+
+Nenhuma.
