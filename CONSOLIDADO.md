@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 612 (2026-12-29 15:15 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 632 (2026-12-29 15:45 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 117 de 202 decisões já valem. 85 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 137 de 202 decisões já valem. 65 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 85 decisões ainda não valem.
+- **Revisão:** 65 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (117)
+## Parte 1: Decisões que valem (137)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -126,6 +126,11 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-82 | **Manter.** Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas | 4 | - |
 | TASK-83 | **Manter.** Manter todos os limites de tentativas e de uso, com 4 horas | 4 | - |
 | TASK-184 | **Manter.** Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio | 8 | - |
+| TASK-194 | **Manter.** Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados | 8 | - |
+| TASK-186 | **Manter.** Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto | 8 | - |
+| TASK-187 | **Manter.** Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio | 8 | TASK-186 |
+| TASK-86 | **Manter.** Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema | 4 | - |
+| TASK-87 | **Manter.** Manter a proteção contra registro em dobro | 4 | - |
 | TASK-188 | **Cortar.** Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados | 8 → 0 | DEC-02 |
 | TASK-89 | **Cortar.** Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio | 2 → 0 | DEC-01 |
 | TASK-90 | **Cortar.** Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança | 2 → 0 | DEC-01 |
@@ -138,8 +143,23 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-190 | **Simplificar.** Manter o aviso de falha no registro de segurança, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
 | TASK-191 | **Simplificar.** Manter o aviso de consulta anormal de notas, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
 | TASK-192 | **Simplificar.** Manter o aviso de acesso fora do caminho normal, feito junto com outros quatro sinais, em 1 hora | 2 → 1 | - |
+| TASK-97 | **Manter.** Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento | 4 | - |
+| TASK-98 | **Manter.** Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços | 8 | - |
+| TASK-99 | **Manter.** Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota | 4 | - |
+| TASK-100 | **Manter.** Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal | 8 | - |
 | TASK-101 | **Simplificar.** Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus | 8 → 5 | TASK-38 |
+| TASK-102 | **Manter.** Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro | 4 | - |
 | TASK-103 | **Simplificar.** Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido | 8 → 4 | - |
+| TASK-104 | **Manter.** Manter cancelar nota, ligado à proteção contra registro em dobro | 4 | - |
+| TASK-105 | **Manter.** Manter editar nota, ligado à proteção contra registro em dobro | 4 | - |
+| TASK-106 | **Manter.** Consultar notas e total em aberto | 8 | - |
+| TASK-193 | **Manter.** Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas | 4 | - |
+| TASK-107 | **Manter.** Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38 | 4 | - |
+| TASK-245 | **Manter.** Manter a lista curta de destinos externos que o sistema pode chamar | 4 | - |
+| TASK-195 | **Manter.** Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso | 4 | - |
+| TASK-196 | **Manter.** Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso | 4 | TASK-82 |
+| TASK-197 | **Manter.** Manter o roteiro de desativar conta com todas as travas de segurança atuais | 4 | - |
+| TASK-198 | **Manter.** Manter antes do lançamento o roteiro manual de anonimização de cliente | 4 | - |
 | TASK-199 | **Adiar.** Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária | 4 | DEC-03 |
 | TASK-200 | **Adiar.** Adiar para depois do primeiro lançamento o roteiro que apaga registros antigos do histórico de operações | 4 | DEC-03 |
 | TASK-112 | **Cortar.** Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas | 4 → 0 | TASK-211 |
@@ -1095,6 +1115,62 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-184 estiver fechada e se a ficha dela no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Escopo: camada de dados com transações, itens de unicidade de nota, CPF e e-mail, token de requisição da transação e cifra de campos. Ajustes obrigatórios: baixa em lote com até 49 notas por transação, ou 48 se a checagem de conta ativa entrar na baixa (DEC-02), sem reversão entre blocos; token da transação derivado da chave de repetição mantida pela DEC-04 na importação e na baixa em lote. Se a DEC-07 criar uma exigência que caiba nesta camada, registre isso na ficha. Pronto quando o critério de aceite da ficha atualizada passa, incluindo o cancelamento de transação mapeado ao erro de negócio.
 - **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#51).
 
+#### TASK-194: Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a tarefa, com o texto corrigido. A trilha que registra quem mudou o quê é central e fica. Mas o parecer manda cortar a operação interna que disfarça dados pessoais. Três rotinas dependem dela: o cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo. Não achei aval do responsável pelos dados para esse corte. E o texto se contradiz.
+- **O que se perde:** Perde-se a economia, ainda sem tamanho conhecido, que viria de cortar a operação interna de disfarce de dados.
+- **Rever se:** surgir uma forma aprovada de substituir essa operação nas três rotinas que dependem dela, ou se o tipo de banco mudar.
+- **Próximo passo:** Corrigir a ficha no plano de implementação, mantendo a operação interna, e executar depois.
+- **Instruções:** Só execute se TASK-194 estiver fechada e se a ficha dela no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Escopo: trilha de auditoria na mesma transação da mudança, histórico e a operação interna de pseudonimização (AP-37), usada pelo roteiro de contas, pela busca por CPF e pela rotação emergencial da chave. Não dispense AP-37. Os itens de trilha da baixa em lote entram na mesma transação e contam no limite de itens da DEC-02. Pronto quando o critério de aceite da ficha passa: testes do módulo verdes e transação cancelada sem deixar item de trilha.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#52).
+
+#### TASK-186: Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria.
+- **O que se perde:** Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas.
+- **Rever se:** a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado.
+- **Próximo passo:** Incluir na ficha do login o teste da consulta de senhas vazadas.
+- **Instruções:** Só execute se TASK-186 estiver fechada e se a ficha dela no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Mantenha a checagem de senhas vazadas no escopo. Se a TASK-171 fechar como cortada, retire a dependência dela e confira aqui o acesso ao serviço externo, inclusive o comportamento quando ele estiver fora do ar. Mantenha a dependência de TASK-245 até a decisão dela fechar. Confirme e corrija no critério de aceite a frase 'conta inexistente e inexistente', que deve comparar o tempo de resposta de conta inexistente com o de senha errada. Rotas de autenticação no prefixo sem versão da DEC-06. Pronto quando o critério de aceite da ficha atualizada passa.
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#52).
+
+#### TASK-187: Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas.
+- **O que se perde:** Nada da proteção. A tarefa continua presa à de login.
+- **Rever se:** o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão.
+- **Próximo passo:** Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login.
+- **Instruções:** Só execute se TASK-186 e TASK-187 estiverem fechadas, com TASK-186 mantida, e se a ficha desta tarefa no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Se TASK-186 sair, esta tarefa sai junto. A definição e a troca de senha usam a consulta de senhas vazadas: reaproveite a checagem feita na TASK-186. Se a TASK-171 fechar como cortada, retire a dependência dela. Mantenha a dependência de TASK-245 até a decisão dela fechar. Escreva as rotas com o prefixo completo de autenticação sem versão da DEC-06. Teste login, link e sessão no navegador definido pela DEC-05. Pronto quando o critério de aceite da ficha atualizada passa.
+- **Depende de:** TASK-186
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#52).
+
+#### TASK-86: Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui.
+- **O que se perde:** Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa.
+- **Rever se:** o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende.
+- **Próximo passo:** Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos.
+- **Instruções:** Só comece quando TASK-86 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-86 conforme a ficha do backlog da etapa 09: conferir a sessão em cada chamada e negar sessão revogada ou de conta desativada. Login, senha e segundo fator não fazem parte desta tarefa. Antes de começar, confirme em DECISOES.md que TASK-113 e TASK-192 continuam no plano. Se alguma saiu, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
+- **Aprovação:** Ichiro aprovou (#21); Wagner aprovou (#52).
+
+#### TASK-87: Manter a proteção contra registro em dobro
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter.
+- **O que se perde:** Não economizamos agora até 4 horas. A proteção também continua onde ela sobra.
+- **Rever se:** Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez.
+- **Próximo passo:** Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória.
+- **Instruções:** Mantenha a TASK-87 no backlog com o mesmo ID, as mesmas dependências e os mesmos testes: TASK-64 e TASK-184 antes; TASK-98, 100, 101, 102, 103, 104, 105, 114 e 117 depois. Não remova a chave de repetição de nenhuma rota. Corrija só a ficha da tarefa para dizer que a chave é obrigatória em E8 e em E12, como já diz a especificação da API. Não mude aqui o desenho da baixa em lote: ele segue a DEC-02. Horas: 4 (tamanho M). Pronto quando a ficha e a especificação concordarem sobre as rotas com chave obrigatória.
+- **Aprovação:** Ichiro aprovou (#21); Wagner aprovou (#52).
+
 #### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
 
 **Cortar**, versão 3, 8 → 0 h.
@@ -1240,6 +1316,50 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Faça as TASK-94, 95, 190, 191 e 192 num único bloco, depois das TASK-86, 100, 106 e 194, com o emissor de métricas da TASK-63 e um commit por tarefa. A ficha da TASK-86 já cita este sinal: emita-o uma vez só. Mantenha a dependência da TASK-113, o alarme na TASK-48, TC-414 e TC-580. Não mude alarme, teste nem rastreabilidade. Horas: de 2 para 1. Pronto quando o critério de aceite do backlog passa.
 - **Aprovação:** Ichiro aprovou (#39); Wagner aprovou (#47).
 
+#### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o cálculo da data de vencimento das notas e o cadastro das regras, com até 4 horas. É parte central para a usuária deixar a planilha, e o registro de notas depende dele. A tarefa precisa seguir o padrão único de endereços já decidido. Do contrário, o trabalho não bate com os testes prontos e precisa ser refeito. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **O que se perde:** Nada sai do plano. Só se troca a ordem de seguir o texto antigo pela de seguir o padrão já decidido.
+- **Rever se:** a usuária mostrar no uso real que calcula o vencimento de outro jeito ou que quase nunca muda as regras.
+- **Próximo passo:** Conferir as regras com a planilha real da usuária e confirmar que a lista de tarefas já usa o padrão de endereços.
+- **Instruções:** Só comece quando TASK-97 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-97 conforme a ficha do backlog da etapa 09, mas use as rotas da especificação (draft_rest_apis.md, E5 e E6), no padrão /api/v1/regras-vencimento e /api/v1/regras-vencimento/{empresaEmissora}, como define a DEC-06. Siga esse padrão mesmo que a ficha mostre outro caminho. Se os testes TC-088 a 091 e TC-298 a 304 usarem outro caminho, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#52).
+
+#### TASK-98: Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter o registro de notas, com até 8 horas. É o coração do sistema: sem ele, a usuária continua na planilha. Mantenho a proteção contra o registro em dobro, que outra decisão já preservou. Não há decisão formal para tirá-la. A tarefa segue o padrão único de endereços já decidido. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **O que se perde:** Nada sai do plano. Cai a ordem de retirar a proteção contra registro em dobro, que contrariava outra decisão.
+- **Rever se:** uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar que registra notas de outro jeito.
+- **Próximo passo:** Conferir os campos com a planilha real da usuária antes de começar.
+- **Instruções:** Só comece quando TASK-98 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-98 conforme a ficha do backlog da etapa 09. Mantenha todas as dependências, inclusive a TASK-87 (chave contra envio repetido, mantida pela DEC-04). Use a rota da especificação no padrão /api/v1 (POST /api/v1/notas), como define a DEC-06, mesmo que a ficha mostre outro caminho. Se DECISOES.md trouxer decisão formal cortando a TASK-87, ou se alguma das TASK-61, 64, 97, 184 e 194 tiver saído, pare e peça decisão. Pronto quando o critério de aceite da ficha passa e as mitigações AM-15 e AM-16 seguem cobertas.
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#52).
+
+#### TASK-99: Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a contagem do prazo de guarda antes do lançamento. O pedido de adiar parte de uma premissa errada. Ele diz que dá para calcular o prazo uma vez por ano, mas o plano pede recalcular a cada mudança de nota. Ele também esquece duas tarefas de limpeza que dependem desta. E a decisão geral sobre limpeza de dados já mandou manter essas rotinas no plano.
+- **O que se perde:** Gasto até 4 horas do desenvolvedor antes do lançamento.
+- **Rever se:** Revejo se o esforço real medido ficar muito acima de 4 horas ou se a regra do prazo de guarda mudar.
+- **Próximo passo:** O desenvolvedor mede o esforço real e confirma quais tarefas dependem desta.
+- **Instruções:** Só execute se esta decisão estiver aprovada lá. Mantenha a TASK-99 no plano de lançamento, com 4 horas. Confira que a lista de dependentes traz TASK-112, TASK-114, TASK-198, TASK-200 e TASK-210, e complete a lista se faltar alguma. Não remova dependências. Pronto quando a tarefa segue no plano de lançamento com a lista de dependentes completa.
+- **Aprovação:** Ichiro aprovou (#22); Wagner aprovou (#52).
+
+#### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido.
+- **O que se perde:** Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente.
+- **Rever se:** a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera.
+- **Próximo passo:** Testar uma planilha real da usuária antes de começar.
+- **Instruções:** Só comece quando TASK-100 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-100 conforme a ficha do backlog da etapa 09. Mantenha todas as dependências, inclusive a TASK-87: a chave contra envio repetido é obrigatória na importação, como define a DEC-04. Use a rota da especificação no padrão /api/v1 (POST /api/v1/notas/importacoes), como define a DEC-06, mesmo que a ficha mostre outro caminho. Se a TASK-95 ou alguma das TASK-98, 184 e 194 tiver saído do plano, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
+- **Aprovação:** Ichiro aprovou (#19); Wagner aprovou (#52).
+
 #### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
 
 **Simplificar**, versão 3, 8 → 5 h.
@@ -1253,6 +1373,17 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Exige aceite por escrito** (regra 7).
 - **Aprovação:** Ichiro aprovou (#28); Wagner aprovou (#47).
 
+#### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano.
+- **O que se perde:** Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro.
+- **Rever se:** uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos.
+- **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
+- **Instruções:** Só execute se TASK-102 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
+- **Aprovação:** Ichiro aprovou (#19); Wagner aprovou (#52).
+
 #### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
 
 **Simplificar**, versão 3, 8 → 4 h.
@@ -1263,6 +1394,117 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa.
 - **Instruções:** Confirme no modelo de dados quantos itens a gravação da baixa leva além das notas e trilhas; use 49 notas por envio, ou 48 se a checagem de conta ativa entrar na mesma gravação. Reescreva TASK-103: baixa numa única transação, tudo ou nada, sem reversão. O servidor não conhece a seleção inteira: a divisão de até 200 notas em envios é da tela (TASK-135, DEC-02), com uma chave contra envio repetido por envio. A resposta de cada envio diz se ele entrou ou não. Mantenha a dependência de TASK-87. Atualize a BR-32: tudo ou nada por envio. A TASK-188 tem decisão própria. Não altere aqui as TASK-114, 135, 208 e 211; anote o que precisa mudar nelas. Horas: 4. Pronto quando ficha, horas, critério de aceite e BR-32 refletem esse escopo.
 - **Aprovação:** Ichiro aprovou (#29); Wagner aprovou (#47).
+
+#### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o cancelamento de nota, com 4 horas, com o texto corrigido. Cancelar nota com motivo faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano.
+- **O que se perde:** Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro.
+- **Rever se:** uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas.
+- **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
+- **Instruções:** Só execute se TASK-104 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
+- **Aprovação:** Ichiro aprovou (#19); Wagner aprovou (#52).
+
+#### TASK-105: Manter editar nota, ligado à proteção contra registro em dobro
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a edição de nota, com 4 horas, com o texto corrigido. Corrigir uma nota lançada faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano.
+- **O que se perde:** Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro.
+- **Rever se:** uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas.
+- **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
+- **Instruções:** Só execute se TASK-105 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
+- **Aprovação:** Ichiro aprovou (#19); Wagner aprovou (#52).
+
+#### TASK-106: Consultar notas e total em aberto
+
+**Manter**, versão 1, 8 h.
+
+- **Justificativa:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer.
+- **O que se perde:** Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início.
+- **Rever se:** a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas.
+- **Próximo passo:** Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar.
+- **Instruções:** Execute a tarefa como está no backlog, com esta observação: Função de negócio. Pronto quando o critério de aceite original passa. O texto completo da tarefa está no backlog da etapa 09, no GitLab.
+- **Aprovação:** Ichiro aprovou (#18); Wagner aprovou (#52).
+
+#### TASK-193: Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter esta tarefa como está, com 4 horas. Ela é justamente a forma de consulta que guarda os dados pessoais fora do endereço da página, e a proposta de ficar só com ela não a reduz. Outra decisão geral mantém as duas formas de consulta. A outra forma já recusa dados pessoais no endereço. O texto da proposta ainda mistura um assunto diferente, sobre envio repetido.
+- **O que se perde:** Nada se perde além da economia estimada de 3 horas, que vinha de um texto apontado para a tarefa errada.
+- **Rever se:** Quando surgir uma proposta própria, clara e alinhada às decisões gerais, sobre juntar as duas formas de consulta.
+- **Próximo passo:** Manter a tarefa no plano com o escopo e as horas atuais.
+- **Instruções:** Mantenha todo o escopo atual de TASK-193 no backlog da etapa 09. Horas: 4. Não altere TASK-106 nem os testes ligados às duas consultas. Pronto quando a ficha, as horas e o critério de aceite de TASK-193 estão iguais aos atuais.
+- **Aprovação:** Ichiro aprovou (#20); Wagner aprovou (#52).
+
+#### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
+
+**Manter**, versão 3, 4 h.
+
+- **Justificativa:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura.
+- **O que se perde:** Nada da função.
+- **Rever se:** a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos.
+- **Próximo passo:** Mudar a regra do download junto com a TASK-38.
+- **Instruções:** Só execute se TASK-107 estiver fechada e quando a pausa de implementação da DEC-08 terminar. Execute a tarefa do backlog da etapa 09, com as rotas no padrão com versão da DEC-06. Se a TASK-38 estiver fechada e com as condições cumpridas, retire a exigência da etiqueta da varredura no download, no mesmo passo dela. Se não, mantenha a exigência. Mantenha a entrega só como anexo. Pronto quando o critério de aceite passa e um PDF válido pode ser baixado.
+- **Aprovação:** Ichiro aprovou (#28); Wagner aprovou (#52).
+
+#### TASK-245: Manter a lista curta de destinos externos que o sistema pode chamar
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa. Ela limita a quais serviços externos o sistema pode se conectar, e essa limitação fica no próprio programa. O parecer fala de outra coisa, a porta de entrada, e por isso não pode valer como está. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e a decisão geral que o parecer cita não a inclui entre os cortes.
+- **O que se perde:** Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa.
+- **Rever se:** Quando a rede passar a fazer essa limitação, ou se um parecer próprio mostrar que uma versão mais simples basta.
+- **Próximo passo:** Manter a tarefa no plano como está e não mexer nas seis tarefas que dependem dela.
+- **Instruções:** Mantenha a TASK-245 no backlog da etapa 09 como está, com até 4 h e prioridade Alta. Não retire a dependência de TASK-153, 186, 187, 218, 220 e 246, e não altere TC-574 nem TC-575. Uma simplificação só entra com parecer próprio, depois de ler a seção PA r13 §6, o PAD-WF-SEG-010 e a barreira técnica de DEC-07. Pronto quando o critério de aceite da TASK-245 for cumprido.
+- **Aprovação:** Ichiro aprovou (#21); Wagner aprovou (#52).
+
+#### TASK-195: Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa que entrega o site à usuária, mas com um texto novo. O texto antigo dizia que todas as outras tarefas dependem dela. Isso não é verdade: só três dependem. A tarefa entrega as telas, liga proteções de segurança do navegador e abre a página do link de primeiro acesso. A usuária precisa disso para usar o sistema. As 4 horas são um limite máximo, não uma medida.
+- **O que se perde:** Nada no sistema. Só sai o texto antigo, que exagerava a importância da tarefa.
+- **Rever se:** a forma de entregar o site mudar, ou se o limite de tamanho dos arquivos deixar de servir.
+- **Próximo passo:** Conferir no registro de decisões se a pausa da implementação acabou e então executar a tarefa.
+- **Instruções:** Só execute se TASK-195 estiver fechada e se a pausa da implementação das DEC-08, DEC-09 e DEC-10 já tiver acabado. Siga a ficha da TASK-195 no backlog da etapa 09: entregar o site e os arquivos com os cabeçalhos de segurança e de cache previstos, os binários dentro do limite de tamanho e a rota /acesso. Pronto quando o critério de aceite da ficha passa e os testes ligados a ela (TC-556, TC-558 e TC-631) passam. Se as cópias do backlog divergirem, pare e pergunte qual vale.
+- **Aprovação:** Ichiro aprovou (#20); Wagner aprovou (#52).
+
+#### TASK-196: Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso. O texto antigo dizia que esta tarefa faz o login com segundo fator e controla as sessões. Ela não faz isso. Ela só cria a conta e o link, que vale 24 horas e serve para a usuária criar a senha e cadastrar o autenticador. A proteção do login fica em outra parte do plano. Sem este roteiro, a usuária não entra pela primeira vez.
+- **O que se perde:** Nada no sistema. Sai a ideia errada de que esta tarefa sozinha protege o login.
+- **Rever se:** o grupo adotar um login único para todos, ou se houver mais de uma usuária.
+- **Próximo passo:** Executar este roteiro depois das tarefas de login e de link de acesso, quando o plano liberar.
+- **Instruções:** Só execute se TASK-196 estiver fechada, se a pausa da implementação das DEC-08, DEC-09 e DEC-10 tiver acabado e se TASK-82, 184, 187 e 194 seguirem mantidas ou prontas. Siga a ficha da TASK-196: roteiro que cria a conta e gera o link de uso único, conforme BR-02 e BR-50, com modo de simulação, proteção contra execução em dobro e trilha gravada na mesma operação. Não construa aqui a tela de login nem o controle de sessão. Pronto quando o modo de simulação termina com sucesso sem gravar nada e o teste da TASK-210 passa.
+- **Depende de:** TASK-82
+- **Aprovação:** Ichiro aprovou (#20); Wagner aprovou (#52).
+
+#### TASK-197: Manter o roteiro de desativar conta com todas as travas de segurança atuais
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido não aprovar a redução e manter a tarefa como está. Ela já faz só o que o parecer pede: desativa a conta e encerra as sessões de uma vez. O resto são travas: registro de quem fez, proteção contra repetir a ação, ensaio sem gravar e acesso com confirmação extra. O parecer não diz qual trava sairia. Cortar sem saber o quê enfraquece a proteção que o projeto decidiu manter.
+- **O que se perde:** Perde-se uma economia de até 2 horas, que era só estimada e nunca foi medida.
+- **Rever se:** Quando alguém apontar por escrito uma trava repetida nesta tarefa, ou quando o login passar a ser único para todo o grupo.
+- **Próximo passo:** Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais.
+- **Instruções:** Não reduza escopo nem horas. Mantenha a tarefa como está no backlog da etapa 09, no repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md): mesma descrição, tamanho M (até 4 h), mesmo critério de aceite e mesmas dependências. Se algum texto de escopo menor já tiver sido aplicado, restaure o original. Pronto quando a tarefa no backlog estiver igual à versão original, sem menção a escopo menor.
+- **Aprovação:** Ichiro aprovou (#20); Wagner aprovou (#52).
+
+#### TASK-198: Manter antes do lançamento o roteiro manual de anonimização de cliente
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas.
+- **O que se perde:** Gasto até 4 horas do desenvolvedor antes do lançamento.
+- **Rever se:** Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas.
+- **Próximo passo:** O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico.
+- **Instruções:** Só execute se esta decisão estiver aprovada lá. Mantenha a TASK-198 no plano de lançamento, com 4 horas. Não remova as dependências de TASK-156, TASK-210 e TASK-227, nem a dependência dela em TASK-99. Pronto quando a tarefa segue no plano de lançamento com as dependências intactas.
+- **Aprovação:** Ichiro aprovou (#20); Wagner aprovou (#52).
 
 #### TASK-199: Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária
 
@@ -1514,7 +1756,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#48).
 
 
-## Parte 2: Decisões que ainda não valem (85)
+## Parte 2: Decisões que ainda não valem (65)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -1522,26 +1764,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| TASK-194 | **Manter.** Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados | 8 | - |
-| TASK-186 | **Manter.** Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto | 8 | - |
-| TASK-187 | **Manter.** Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio | 8 | TASK-186 |
-| TASK-86 | **Manter.** Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema | 4 | - |
-| TASK-87 | **Manter.** Manter a proteção contra registro em dobro | 4 | - |
-| TASK-97 | **Manter.** Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento | 4 | - |
-| TASK-98 | **Manter.** Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços | 8 | - |
-| TASK-99 | **Manter.** Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota | 4 | - |
-| TASK-100 | **Manter.** Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal | 8 | - |
-| TASK-102 | **Manter.** Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro | 4 | - |
-| TASK-104 | **Manter.** Manter cancelar nota, ligado à proteção contra registro em dobro | 4 | - |
-| TASK-105 | **Manter.** Manter editar nota, ligado à proteção contra registro em dobro | 4 | - |
-| TASK-106 | **Manter.** Consultar notas e total em aberto | 8 | - |
-| TASK-193 | **Manter.** Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas | 4 | - |
-| TASK-107 | **Manter.** Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38 | 4 | - |
-| TASK-245 | **Manter.** Manter a lista curta de destinos externos que o sistema pode chamar | 4 | - |
-| TASK-195 | **Manter.** Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso | 4 | - |
-| TASK-196 | **Manter.** Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso | 4 | TASK-82 |
-| TASK-197 | **Manter.** Manter o roteiro de desativar conta com todas as travas de segurança atuais | 4 | - |
-| TASK-198 | **Manter.** Manter antes do lançamento o roteiro manual de anonimização de cliente | 4 | - |
 | TASK-201 | **Manter.** Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos | 4 | - |
 | TASK-202 | **Manter.** Manter o roteiro que entrega ao cliente os dados dele, completo e sem esperar outra decisão | 4 | - |
 | TASK-203 | **Manter.** Manter antes do lançamento o roteiro de troca de emergência da chave que protege dados pessoais | 4 | - |
@@ -1609,228 +1831,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-159 | **Manter.** Manter um roteiro curto para investigar falhas no ambiente local | 4 | - |
 
 ### Backend
-
-#### TASK-194: Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a tarefa, com o texto corrigido. A trilha que registra quem mudou o quê é central e fica. Mas o parecer manda cortar a operação interna que disfarça dados pessoais. Três rotinas dependem dela: o cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo. Não achei aval do responsável pelos dados para esse corte. E o texto se contradiz.
-- **O que se perde:** Perde-se a economia, ainda sem tamanho conhecido, que viria de cortar a operação interna de disfarce de dados.
-- **Rever se:** surgir uma forma aprovada de substituir essa operação nas três rotinas que dependem dela, ou se o tipo de banco mudar.
-- **Próximo passo:** Corrigir a ficha no plano de implementação, mantendo a operação interna, e executar depois.
-- **Instruções:** Só execute se TASK-194 estiver fechada e se a ficha dela no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Escopo: trilha de auditoria na mesma transação da mudança, histórico e a operação interna de pseudonimização (AP-37), usada pelo roteiro de contas, pela busca por CPF e pela rotação emergencial da chave. Não dispense AP-37. Os itens de trilha da baixa em lote entram na mesma transação e contam no limite de itens da DEC-02. Pronto quando o critério de aceite da ficha passa: testes do módulo verdes e transação cancelada sem deixar item de trilha.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-186: Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria.
-- **O que se perde:** Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas.
-- **Rever se:** a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado.
-- **Próximo passo:** Incluir na ficha do login o teste da consulta de senhas vazadas.
-- **Instruções:** Só execute se TASK-186 estiver fechada e se a ficha dela no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Mantenha a checagem de senhas vazadas no escopo. Se a TASK-171 fechar como cortada, retire a dependência dela e confira aqui o acesso ao serviço externo, inclusive o comportamento quando ele estiver fora do ar. Mantenha a dependência de TASK-245 até a decisão dela fechar. Confirme e corrija no critério de aceite a frase 'conta inexistente e inexistente', que deve comparar o tempo de resposta de conta inexistente com o de senha errada. Rotas de autenticação no prefixo sem versão da DEC-06. Pronto quando o critério de aceite da ficha atualizada passa.
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
-#### TASK-187: Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas.
-- **O que se perde:** Nada da proteção. A tarefa continua presa à de login.
-- **Rever se:** o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão.
-- **Próximo passo:** Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login.
-- **Instruções:** Só execute se TASK-186 e TASK-187 estiverem fechadas, com TASK-186 mantida, e se a ficha desta tarefa no backlog da etapa 09 já tiver sido atualizada pelo plano de implementação (DEC-10). Se TASK-186 sair, esta tarefa sai junto. A definição e a troca de senha usam a consulta de senhas vazadas: reaproveite a checagem feita na TASK-186. Se a TASK-171 fechar como cortada, retire a dependência dela. Mantenha a dependência de TASK-245 até a decisão dela fechar. Escreva as rotas com o prefixo completo de autenticação sem versão da DEC-06. Teste login, link e sessão no navegador definido pela DEC-05. Pronto quando o critério de aceite da ficha atualizada passa.
-- **Depende de:** TASK-186
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
-#### TASK-86: Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui.
-- **O que se perde:** Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa.
-- **Rever se:** o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende.
-- **Próximo passo:** Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos.
-- **Instruções:** Só comece quando TASK-86 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-86 conforme a ficha do backlog da etapa 09: conferir a sessão em cada chamada e negar sessão revogada ou de conta desativada. Login, senha e segundo fator não fazem parte desta tarefa. Antes de começar, confirme em DECISOES.md que TASK-113 e TASK-192 continuam no plano. Se alguma saiu, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
-- **Aprovação:** Ichiro aprovou (#21); Wagner ainda não votou.
-
-#### TASK-87: Manter a proteção contra registro em dobro
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter.
-- **O que se perde:** Não economizamos agora até 4 horas. A proteção também continua onde ela sobra.
-- **Rever se:** Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez.
-- **Próximo passo:** Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória.
-- **Instruções:** Mantenha a TASK-87 no backlog com o mesmo ID, as mesmas dependências e os mesmos testes: TASK-64 e TASK-184 antes; TASK-98, 100, 101, 102, 103, 104, 105, 114 e 117 depois. Não remova a chave de repetição de nenhuma rota. Corrija só a ficha da tarefa para dizer que a chave é obrigatória em E8 e em E12, como já diz a especificação da API. Não mude aqui o desenho da baixa em lote: ele segue a DEC-02. Horas: 4 (tamanho M). Pronto quando a ficha e a especificação concordarem sobre as rotas com chave obrigatória.
-- **Aprovação:** Ichiro aprovou (#21); Wagner ainda não votou.
-
-#### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o cálculo da data de vencimento das notas e o cadastro das regras, com até 4 horas. É parte central para a usuária deixar a planilha, e o registro de notas depende dele. A tarefa precisa seguir o padrão único de endereços já decidido. Do contrário, o trabalho não bate com os testes prontos e precisa ser refeito. Ela só começa quando terminar a revisão dos documentos de planejamento.
-- **O que se perde:** Nada sai do plano. Só se troca a ordem de seguir o texto antigo pela de seguir o padrão já decidido.
-- **Rever se:** a usuária mostrar no uso real que calcula o vencimento de outro jeito ou que quase nunca muda as regras.
-- **Próximo passo:** Conferir as regras com a planilha real da usuária e confirmar que a lista de tarefas já usa o padrão de endereços.
-- **Instruções:** Só comece quando TASK-97 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-97 conforme a ficha do backlog da etapa 09, mas use as rotas da especificação (draft_rest_apis.md, E5 e E6), no padrão /api/v1/regras-vencimento e /api/v1/regras-vencimento/{empresaEmissora}, como define a DEC-06. Siga esse padrão mesmo que a ficha mostre outro caminho. Se os testes TC-088 a 091 e TC-298 a 304 usarem outro caminho, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-98: Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter o registro de notas, com até 8 horas. É o coração do sistema: sem ele, a usuária continua na planilha. Mantenho a proteção contra o registro em dobro, que outra decisão já preservou. Não há decisão formal para tirá-la. A tarefa segue o padrão único de endereços já decidido. Ela só começa quando terminar a revisão dos documentos de planejamento.
-- **O que se perde:** Nada sai do plano. Cai a ordem de retirar a proteção contra registro em dobro, que contrariava outra decisão.
-- **Rever se:** uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar que registra notas de outro jeito.
-- **Próximo passo:** Conferir os campos com a planilha real da usuária antes de começar.
-- **Instruções:** Só comece quando TASK-98 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-98 conforme a ficha do backlog da etapa 09. Mantenha todas as dependências, inclusive a TASK-87 (chave contra envio repetido, mantida pela DEC-04). Use a rota da especificação no padrão /api/v1 (POST /api/v1/notas), como define a DEC-06, mesmo que a ficha mostre outro caminho. Se DECISOES.md trouxer decisão formal cortando a TASK-87, ou se alguma das TASK-61, 64, 97, 184 e 194 tiver saído, pare e peça decisão. Pronto quando o critério de aceite da ficha passa e as mitigações AM-15 e AM-16 seguem cobertas.
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-99: Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a contagem do prazo de guarda antes do lançamento. O pedido de adiar parte de uma premissa errada. Ele diz que dá para calcular o prazo uma vez por ano, mas o plano pede recalcular a cada mudança de nota. Ele também esquece duas tarefas de limpeza que dependem desta. E a decisão geral sobre limpeza de dados já mandou manter essas rotinas no plano.
-- **O que se perde:** Gasto até 4 horas do desenvolvedor antes do lançamento.
-- **Rever se:** Revejo se o esforço real medido ficar muito acima de 4 horas ou se a regra do prazo de guarda mudar.
-- **Próximo passo:** O desenvolvedor mede o esforço real e confirma quais tarefas dependem desta.
-- **Instruções:** Só execute se esta decisão estiver aprovada lá. Mantenha a TASK-99 no plano de lançamento, com 4 horas. Confira que a lista de dependentes traz TASK-112, TASK-114, TASK-198, TASK-200 e TASK-210, e complete a lista se faltar alguma. Não remova dependências. Pronto quando a tarefa segue no plano de lançamento com a lista de dependentes completa.
-- **Aprovação:** Ichiro aprovou (#22); Wagner ainda não votou.
-
-#### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido.
-- **O que se perde:** Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente.
-- **Rever se:** a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera.
-- **Próximo passo:** Testar uma planilha real da usuária antes de começar.
-- **Instruções:** Só comece quando TASK-100 estiver fechada e quando a pausa de implementação das DEC-08, DEC-09 e DEC-10 tiver terminado. Execute a TASK-100 conforme a ficha do backlog da etapa 09. Mantenha todas as dependências, inclusive a TASK-87: a chave contra envio repetido é obrigatória na importação, como define a DEC-04. Use a rota da especificação no padrão /api/v1 (POST /api/v1/notas/importacoes), como define a DEC-06, mesmo que a ficha mostre outro caminho. Se a TASK-95 ou alguma das TASK-98, 184 e 194 tiver saído do plano, pare e peça decisão. Pronto quando o critério de aceite da ficha passa.
-- **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
-
-#### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano.
-- **O que se perde:** Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro.
-- **Rever se:** uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos.
-- **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
-- **Instruções:** Só execute se TASK-102 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
-- **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
-
-#### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o cancelamento de nota, com 4 horas, com o texto corrigido. Cancelar nota com motivo faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano.
-- **O que se perde:** Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro.
-- **Rever se:** uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas.
-- **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
-- **Instruções:** Só execute se TASK-104 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
-- **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
-
-#### TASK-105: Manter editar nota, ligado à proteção contra registro em dobro
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a edição de nota, com 4 horas, com o texto corrigido. Corrigir uma nota lançada faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano.
-- **O que se perde:** Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro.
-- **Rever se:** uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas.
-- **Próximo passo:** Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar.
-- **Instruções:** Só execute se TASK-105 estiver fechada e se a pausa de implementação da DEC-08 tiver terminado. Execute a tarefa do backlog da etapa 09, no repositório do sistema. Mantenha as dependências de TASK-87, TASK-98 e TASK-194, como no plano. Use as rotas no padrão com versão decidido na DEC-06. Pronto quando o critério de aceite original passa.
-- **Aprovação:** Ichiro aprovou (#19); Wagner ainda não votou.
-
-#### TASK-106: Consultar notas e total em aberto
-
-**Manter**, versão 1, 8 h.
-
-- **Justificativa:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer.
-- **O que se perde:** Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início.
-- **Rever se:** a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas.
-- **Próximo passo:** Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar.
-- **Instruções:** Execute a tarefa como está no backlog, com esta observação: Função de negócio. Pronto quando o critério de aceite original passa. O texto completo da tarefa está no backlog da etapa 09, no GitLab.
-- **Aprovação:** Ichiro aprovou (#18); Wagner ainda não votou.
-
-#### TASK-193: Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter esta tarefa como está, com 4 horas. Ela é justamente a forma de consulta que guarda os dados pessoais fora do endereço da página, e a proposta de ficar só com ela não a reduz. Outra decisão geral mantém as duas formas de consulta. A outra forma já recusa dados pessoais no endereço. O texto da proposta ainda mistura um assunto diferente, sobre envio repetido.
-- **O que se perde:** Nada se perde além da economia estimada de 3 horas, que vinha de um texto apontado para a tarefa errada.
-- **Rever se:** Quando surgir uma proposta própria, clara e alinhada às decisões gerais, sobre juntar as duas formas de consulta.
-- **Próximo passo:** Manter a tarefa no plano com o escopo e as horas atuais.
-- **Instruções:** Mantenha todo o escopo atual de TASK-193 no backlog da etapa 09. Horas: 4. Não altere TASK-106 nem os testes ligados às duas consultas. Pronto quando a ficha, as horas e o critério de aceite de TASK-193 estão iguais aos atuais.
-- **Aprovação:** Ichiro aprovou (#20); Wagner ainda não votou.
-
-#### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
-
-**Manter**, versão 3, 4 h.
-
-- **Justificativa:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura.
-- **O que se perde:** Nada da função.
-- **Rever se:** a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos.
-- **Próximo passo:** Mudar a regra do download junto com a TASK-38.
-- **Instruções:** Só execute se TASK-107 estiver fechada e quando a pausa de implementação da DEC-08 terminar. Execute a tarefa do backlog da etapa 09, com as rotas no padrão com versão da DEC-06. Se a TASK-38 estiver fechada e com as condições cumpridas, retire a exigência da etiqueta da varredura no download, no mesmo passo dela. Se não, mantenha a exigência. Mantenha a entrega só como anexo. Pronto quando o critério de aceite passa e um PDF válido pode ser baixado.
-- **Aprovação:** Ichiro aprovou (#28); Wagner ainda não votou.
-
-#### TASK-245: Manter a lista curta de destinos externos que o sistema pode chamar
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa. Ela limita a quais serviços externos o sistema pode se conectar, e essa limitação fica no próprio programa. O parecer fala de outra coisa, a porta de entrada, e por isso não pode valer como está. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e a decisão geral que o parecer cita não a inclui entre os cortes.
-- **O que se perde:** Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa.
-- **Rever se:** Quando a rede passar a fazer essa limitação, ou se um parecer próprio mostrar que uma versão mais simples basta.
-- **Próximo passo:** Manter a tarefa no plano como está e não mexer nas seis tarefas que dependem dela.
-- **Instruções:** Mantenha a TASK-245 no backlog da etapa 09 como está, com até 4 h e prioridade Alta. Não retire a dependência de TASK-153, 186, 187, 218, 220 e 246, e não altere TC-574 nem TC-575. Uma simplificação só entra com parecer próprio, depois de ler a seção PA r13 §6, o PAD-WF-SEG-010 e a barreira técnica de DEC-07. Pronto quando o critério de aceite da TASK-245 for cumprido.
-- **Aprovação:** Ichiro aprovou (#21); Wagner ainda não votou.
-
-#### TASK-195: Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa que entrega o site à usuária, mas com um texto novo. O texto antigo dizia que todas as outras tarefas dependem dela. Isso não é verdade: só três dependem. A tarefa entrega as telas, liga proteções de segurança do navegador e abre a página do link de primeiro acesso. A usuária precisa disso para usar o sistema. As 4 horas são um limite máximo, não uma medida.
-- **O que se perde:** Nada no sistema. Só sai o texto antigo, que exagerava a importância da tarefa.
-- **Rever se:** a forma de entregar o site mudar, ou se o limite de tamanho dos arquivos deixar de servir.
-- **Próximo passo:** Conferir no registro de decisões se a pausa da implementação acabou e então executar a tarefa.
-- **Instruções:** Só execute se TASK-195 estiver fechada e se a pausa da implementação das DEC-08, DEC-09 e DEC-10 já tiver acabado. Siga a ficha da TASK-195 no backlog da etapa 09: entregar o site e os arquivos com os cabeçalhos de segurança e de cache previstos, os binários dentro do limite de tamanho e a rota /acesso. Pronto quando o critério de aceite da ficha passa e os testes ligados a ela (TC-556, TC-558 e TC-631) passam. Se as cópias do backlog divergirem, pare e pergunte qual vale.
-- **Aprovação:** Ichiro aprovou (#20); Wagner ainda não votou.
-
-#### TASK-196: Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso. O texto antigo dizia que esta tarefa faz o login com segundo fator e controla as sessões. Ela não faz isso. Ela só cria a conta e o link, que vale 24 horas e serve para a usuária criar a senha e cadastrar o autenticador. A proteção do login fica em outra parte do plano. Sem este roteiro, a usuária não entra pela primeira vez.
-- **O que se perde:** Nada no sistema. Sai a ideia errada de que esta tarefa sozinha protege o login.
-- **Rever se:** o grupo adotar um login único para todos, ou se houver mais de uma usuária.
-- **Próximo passo:** Executar este roteiro depois das tarefas de login e de link de acesso, quando o plano liberar.
-- **Instruções:** Só execute se TASK-196 estiver fechada, se a pausa da implementação das DEC-08, DEC-09 e DEC-10 tiver acabado e se TASK-82, 184, 187 e 194 seguirem mantidas ou prontas. Siga a ficha da TASK-196: roteiro que cria a conta e gera o link de uso único, conforme BR-02 e BR-50, com modo de simulação, proteção contra execução em dobro e trilha gravada na mesma operação. Não construa aqui a tela de login nem o controle de sessão. Pronto quando o modo de simulação termina com sucesso sem gravar nada e o teste da TASK-210 passa.
-- **Depende de:** TASK-82
-- **Aprovação:** Ichiro aprovou (#20); Wagner ainda não votou.
-
-#### TASK-197: Manter o roteiro de desativar conta com todas as travas de segurança atuais
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido não aprovar a redução e manter a tarefa como está. Ela já faz só o que o parecer pede: desativa a conta e encerra as sessões de uma vez. O resto são travas: registro de quem fez, proteção contra repetir a ação, ensaio sem gravar e acesso com confirmação extra. O parecer não diz qual trava sairia. Cortar sem saber o quê enfraquece a proteção que o projeto decidiu manter.
-- **O que se perde:** Perde-se uma economia de até 2 horas, que era só estimada e nunca foi medida.
-- **Rever se:** Quando alguém apontar por escrito uma trava repetida nesta tarefa, ou quando o login passar a ser único para todo o grupo.
-- **Próximo passo:** Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais.
-- **Instruções:** Não reduza escopo nem horas. Mantenha a tarefa como está no backlog da etapa 09, no repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md): mesma descrição, tamanho M (até 4 h), mesmo critério de aceite e mesmas dependências. Se algum texto de escopo menor já tiver sido aplicado, restaure o original. Pronto quando a tarefa no backlog estiver igual à versão original, sem menção a escopo menor.
-- **Aprovação:** Ichiro aprovou (#20); Wagner ainda não votou.
-
-#### TASK-198: Manter antes do lançamento o roteiro manual de anonimização de cliente
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas.
-- **O que se perde:** Gasto até 4 horas do desenvolvedor antes do lançamento.
-- **Rever se:** Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas.
-- **Próximo passo:** O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico.
-- **Instruções:** Só execute se esta decisão estiver aprovada lá. Mantenha a TASK-198 no plano de lançamento, com 4 horas. Não remova as dependências de TASK-156, TASK-210 e TASK-227, nem a dependência dela em TASK-99. Pronto quando a tarefa segue no plano de lançamento com as dependências intactas.
-- **Aprovação:** Ichiro aprovou (#20); Wagner ainda não votou.
 
 #### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
 

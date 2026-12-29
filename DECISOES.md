@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 117
+- Aprovados pelos dois: 137
 - A decidir: 0
-- Em revisão: 85
+- Em revisão: 65
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -886,6 +886,56 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa é essencial: impede notas repetidas e grava cada mudança inteira de uma vez, sem meio-termo. Mas o parecer escreve 'garante duplicidade', o contrário do que quer dizer. E manda seguir a ficha atual, que ainda não traz o limite de 49 notas por envio já decidido. Executar assim daria retrabalho certo. O que se perde: Nenhuma proteção. Perde-se só a chance de começar já, antes de corrigir a ficha da tarefa. Rever se: o tipo de banco mudar, se o volume de notas crescer muito ou se o limite de notas por envio for revisto. Próximo passo: Atualizar a ficha com o limite de 49 notas e a proteção contra envio repetido, no plano de implementação. (#14)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
 
+#### TASK-194: Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas. Ela registra quem fez cada mudança, na mesma gravação da mudança, e guarda o histórico. Também mantém a operação interna que disfarça dados pessoais. O cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo dependem dessa operação. Sem trilha confiável, ninguém consegue provar o que aconteceu com uma nota.
+- **Risco de tirar:** Sem a trilha, mudanças ficariam sem registro de autor. Sem a operação interna, três rotinas parariam ou exigiriam abrir acesso ao segredo.
+- **Rever se:** surgir um substituto aprovado para a operação interna nas três rotinas que dependem dela, ou o tipo de banco mudar
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A trilha que registra quem mudou o quê é central e fica. Mas o parecer manda cortar a operação interna que disfarça dados pessoais. Três rotinas dependem dela: o cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo. Não achei aval do responsável pelos dados para esse corte. E o texto se contradiz. O que se perde: Perde-se a economia, ainda sem tamanho conhecido, que viria de cortar a operação interna de disfarce de dados. Rever se: surgir uma forma aprovada de substituir essa operação nas três rotinas que dependem dela, ou se o tipo de banco mudar. Próximo passo: Corrigir a ficha no plano de implementação, mantendo a operação interna, e executar depois. (#15)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-186: Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho o login com senha e segundo fator, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A checagem de senhas vazadas continua. O teste da consulta externa passa a ser feito aqui, porque decidi cortar a tarefa separada que fazia só isso. A tarefa que limita os destinos do sistema tem decisão própria, e a ligação com ela fica até lá.
+- **Risco de tirar:** Sem segundo fator, uma senha vazada bastaria para ver e alterar as notas. Login feito em casa exige cuidado constante de quem mantém.
+- **Rever se:** a empresa oferecer um login único com segundo fator, ou o sistema sair da internet aberta para acesso privado
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria. O que se perde: Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas. Rever se: a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado. Próximo passo: Incluir na ficha do login o teste da consulta de senhas vazadas. (#14)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-187: Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas, enquanto o login próprio existir. Ela cuida do link de acesso de uso único, da definição de senha, dos códigos de recuperação, da saída do sistema e do controle de sessão. Se o login próprio sair, esta tarefa sai junto. Definir e trocar a senha também usa a consulta de senhas vazadas, que será testada na tarefa de login.
+- **Risco de tirar:** Sem este fluxo, a usuária não teria um jeito seguro de criar ou recuperar a senha. Uma sessão mal controlada poderia continuar aberta depois de trocar a senha.
+- **Rever se:** o login próprio (TASK-186) sair, a empresa adotar login único ou o teste no navegador da usuária mostrar falha de sessão
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. (#14)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-86: Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 4 horas. A cada pedido ao sistema, ela confere se o acesso da pessoa ainda vale e se a conta está ativa, e recusa quando não estiver. Assim, quem encerrou o acesso ou teve a conta desligada não continua usando o sistema. Os dados são financeiros e o sistema fica na internet, então essa é uma proteção básica. Senha e segundo código de acesso são outra tarefa.
+- **Risco de tirar:** Sem esta conferência, um acesso já encerrado ou de conta desligada continuaria aceito até expirar sozinho.
+- **Rever se:** Se o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende.
+- **Ichiro aprovou. Por quê:** Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui. O que se perde: Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa. Rever se: o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende. Próximo passo: Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-87: Manter a proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantemos a proteção contra registro em dobro como está no plano. Ela é necessária na importação da planilha e na baixa de várias notas de uma vez. Nessas operações, ela evita dois envios ao mesmo tempo e permite retomar depois de uma falha. Limitar a proteção a essas duas operações fica para um parecer próprio.
+- **Risco de tirar:** A proteção continua também nas operações que já têm outra trava, com um pouco de trabalho a mais até sair o parecer de redução.
+- **Rever se:** sair o parecer próprio que limita a proteção à importação e à baixa em lote, ou mudar o desenho da baixa em lote
+- **Ichiro aprovou. Por quê:** Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter. O que se perde: Não economizamos agora até 4 horas. A proteção também continua onde ela sobra. Rever se: Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez. Próximo passo: Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
 #### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
 
 - **Recomendação:** Cortar (versão 3)
@@ -1006,6 +1056,46 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Mantenho o aviso, porque um acesso aberto por fora da entrada normal é sinal de invasão. Reduzo só o tempo, porque são cinco tarefas quase iguais, cada uma com um sinal, e fazê-las juntas evita repetir a preparação. O que se perde: A folga de 1 hora. O sinal, o alarme e o teste continuam. Rever se: Surgir outro aviso imediato que cubra esse caso, ou o tempo real passar muito de 1 hora. Próximo passo: Fazer os cinco sinais no mesmo bloco de trabalho. (#39)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
 
+#### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 4 horas. Ela calcula a data de vencimento de cada nota e guarda as regras usadas no cálculo. É parte central para a usuária deixar a planilha, e o registro de notas depende dela. A tarefa segue o padrão único de endereços internos do sistema, para bater com os testes já prontos. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **Risco de tirar:** Se as regras não refletirem o jeito real da usuária, os vencimentos saem errados e a planilha continua em uso.
+- **Rever se:** Se a usuária mostrar no uso real que calcula o vencimento de outro jeito, ou que quase nunca muda as regras.
+- **Ichiro aprovou. Por quê:** Decido manter o cálculo da data de vencimento das notas e o cadastro das regras, com até 4 horas. É parte central para a usuária deixar a planilha, e o registro de notas depende dele. A tarefa precisa seguir o padrão único de endereços já decidido. Do contrário, o trabalho não bate com os testes prontos e precisa ser refeito. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Só se troca a ordem de seguir o texto antigo pela de seguir o padrão já decidido. Rever se: a usuária mostrar no uso real que calcula o vencimento de outro jeito ou que quase nunca muda as regras. Próximo passo: Conferir as regras com a planilha real da usuária e confirmar que a lista de tarefas já usa o padrão de endereços. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-98: Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 8 horas. Ela grava cada nota de uma vez, com a data de vencimento calculada e o histórico de alterações. Sem ela, a usuária continua na planilha. A proteção contra o registro em dobro fica, como outra decisão já definiu, e a tarefa segue o padrão único de endereços internos. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **Risco de tirar:** Depende de seis tarefas anteriores. Se alguma mudar, esta tarefa pode atrasar ou passar das 8 horas.
+- **Rever se:** Se uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar no uso real que registra notas de outro jeito.
+- **Ichiro aprovou. Por quê:** Decido manter o registro de notas, com até 8 horas. É o coração do sistema: sem ele, a usuária continua na planilha. Mantenho a proteção contra o registro em dobro, que outra decisão já preservou. Não há decisão formal para tirá-la. A tarefa segue o padrão único de endereços já decidido. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra registro em dobro, que contrariava outra decisão. Rever se: uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar que registra notas de outro jeito. Próximo passo: Conferir os campos com a planilha real da usuária antes de começar. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-99: Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A contagem do prazo de guarda fica no plano de lançamento. Ela recalcula o prazo sempre que uma nota é registrada ou alterada. Duas rotinas de limpeza e os testes principais dependem dela. O histórico pode trazer notas antigas já fora do prazo, e elas precisam entrar marcadas. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
+- **Rever se:** se o esforço real medido ficar muito acima de 4 horas, ou se a regra do prazo de guarda mudar
+- **Ichiro aprovou. Por quê:** Decido manter a contagem do prazo de guarda antes do lançamento. O pedido de adiar parte de uma premissa errada. Ele diz que dá para calcular o prazo uma vez por ano, mas o plano pede recalcular a cada mudança de nota. Ele também esquece duas tarefas de limpeza que dependem desta. E a decisão geral sobre limpeza de dados já mandou manter essas rotinas no plano. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se o esforço real medido ficar muito acima de 4 horas ou se a regra do prazo de guarda mudar. Próximo passo: O desenvolvedor mede o esforço real e confirma quais tarefas dependem desta. (#22)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo manter esta tarefa, com até 8 horas. Ela traz para o sistema o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem redigitar nada. A proteção contra envio em dobro é obrigatória, porque permite retomar uma importação interrompida sem duplicar notas. A tarefa segue o padrão único de endereços internos. Ela só começa quando terminar a revisão dos documentos de planejamento.
+- **Risco de tirar:** Se a planilha real tiver formato diferente do esperado, a importação falha e a usuária volta a digitar à mão.
+- **Rever se:** Se a importação for usada só uma vez, ou se o teste com uma planilha real mostrar que o formato não bate com o esperado.
+- **Ichiro aprovou. Por quê:** Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente. Rever se: a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera. Próximo passo: Testar uma planilha real da usuária antes de começar. (#19)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
 #### TASK-101: Enviar PDF com checagem do tipo e do tamanho, sem esperar a verificação de vírus
 
 - **Recomendação:** Simplificar (versão 3)
@@ -1016,6 +1106,16 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido simplificar o envio de PDF. A espera pela verificação de vírus sai, porque já decidi tirar essa verificação na TASK-38. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Ficam a checagem de tipo e tamanho e a proteção contra envio repetido. O que se perde: A verificação de vírus no envio, como na TASK-38. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar o envio no mesmo passo da TASK-38. (#28)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
 
+#### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Registrar e desfazer pagamento é parte do uso diário que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
+- **Risco de tirar:** Sem esta função, a usuária continua na planilha. Desfazer pagamento pode ter pouco uso real, o que ainda não foi medido.
+- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos.
+- **Ichiro aprovou. Por quê:** Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
 #### TASK-103: Dar baixa em até 49 notas por envio, tudo ou nada, mantendo a proteção contra envio repetido
 
 - **Recomendação:** Simplificar (versão 3)
@@ -1025,6 +1125,113 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
 - **Ichiro aprovou. Por quê:** Decido fazer a baixa numa gravação única por envio, com até 49 notas, e não 50, que pode passar do limite do banco. A usuária não perde a baixa do mês inteiro: ela seleciona até 200 notas, confirma uma vez, e a tela divide em partes. Mantenho a proteção contra envio repetido. Some a janela em que notas aparecem como pagas sem estar. O que se perde: O tudo ou nada vale para cada parte de até 49 notas, e não para a seleção inteira. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite fica em 49 ou 48 e ajustar a tarefa e a regra de negócio da baixa. (#29)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Cancelar nota com motivo e trilha é parte da rotina que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
+- **Risco de tirar:** Sem esta função, a usuária mantém cancelamentos na planilha. A frequência real de cancelamentos ainda não foi medida.
+- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas.
+- **Ichiro aprovou. Por quê:** Decido manter o cancelamento de nota, com 4 horas, com o texto corrigido. Cancelar nota com motivo faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-105: Manter editar nota, ligado à proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Editar nota com conferência de versão e trilha é parte da rotina que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
+- **Risco de tirar:** Sem esta função, a usuária corrige notas fora do sistema. A frequência real de edição ainda não foi medida.
+- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas.
+- **Ichiro aprovou. Por quê:** Decido manter a edição de nota, com 4 horas, com o texto corrigido. Corrigir uma nota lançada faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-106: Consultar notas e total em aberto
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a consulta de notas e do total em aberto como está. É a função que mostra à usuária o que ainda falta receber, o coração da planilha atual. Ela não depende de nenhuma regra ainda em disputa. Os ajustes de endereço e de momento de execução já estão cobertos por decisões gerais. O ponto fraco é o custo de 8 horas, que pode cair se a usuária precisar de menos filtros.
+  - A favor: É a função mais usada para largar a planilha.
+  - A favor: Não depende de regras em disputa.
+  - A favor: Serve de base para a segunda forma de consulta já mantida no plano.
+  - Contra: Custa o dobro das outras tarefas e o plano não explica por quê.
+  - Contra: Não há prova de que todos os filtros sejam necessários no início.
+  - Objeção mais forte: O texto manda seguir o plano como está, e o plano ainda tem endereços fora do padrão, além de não citar a pausa geral. Resposta: A correção dos endereços foi decidida para o plano em si, então seguir o plano corrigido resolve. A pausa geral vale para todas as tarefas e não precisa ser repetida em cada parecer.
+- **Ichiro aprovou. Por quê:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. (#18)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-193: Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho esta forma de consulta de notas como está no plano. Ela leva os filtros com dados pessoais fora do endereço da página. A outra forma de consulta continua, e já recusa dados pessoais no endereço. Juntar as duas pede uma proposta própria.
+- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, e o sistema mantém duas formas de consulta.
+- **Rever se:** surgir uma proposta própria e clara sobre juntar as duas formas de consulta
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa como está, com 4 horas. Ela é justamente a forma de consulta que guarda os dados pessoais fora do endereço da página, e a proposta de ficar só com ela não a reduz. Outra decisão geral mantém as duas formas de consulta. A outra forma já recusa dados pessoais no endereço. O texto da proposta ainda mistura um assunto diferente, sobre envio repetido. O que se perde: Nada se perde além da economia estimada de 3 horas, que vinha de um texto apontado para a tarefa errada. Rever se: Quando surgir uma proposta própria, clara e alinhada às decisões gerais, sobre juntar as duas formas de consulta. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. (#20)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
+
+- **Recomendação:** Manter (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Ver a nota, seu histórico e baixar o arquivo faz parte da rotina que substitui a planilha. Hoje o download só é liberado depois da verificação de vírus. Quando a TASK-38 valer, essa regra muda junto, para os downloads não pararem. O arquivo continua saindo só como download.
+- **Risco de tirar:** Se a regra do download não mudar junto com a TASK-38, a usuária não consegue baixar os PDFs.
+- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
+- **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#28)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-245: Manter a lista curta de destinos externos que o sistema pode chamar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa. Ela faz o sistema só se conectar aos serviços externos que ele realmente usa. Essa limitação fica no próprio programa. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e qualquer simplificação precisa de uma proposta própria, feita depois de ler as regras de segurança de rede.
+- **Risco de tirar:** Custa até 4 horas. Se um destino novo for preciso e ninguém atualizar a lista, a chamada falha até alguém ajustar.
+- **Rever se:** Quando a rede passar a fazer essa limitação, ou se uma proposta própria mostrar que uma versão mais simples basta.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela limita a quais serviços externos o sistema pode se conectar, e essa limitação fica no próprio programa. O parecer fala de outra coisa, a porta de entrada, e por isso não pode valer como está. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e a decisão geral que o parecer cita não a inclui entre os cortes. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando a rede passar a fazer essa limitação, ou se um parecer próprio mostrar que uma versão mais simples basta. Próximo passo: Manter a tarefa no plano como está e não mexer nas seis tarefas que dependem dela. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-195: Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa que entrega o site à usuária. Ela entrega as telas, liga as proteções de segurança do navegador, controla o que fica guardado no navegador e abre a página do link de primeiro acesso. Três outras tarefas dependem dela. Sem ela, a usuária não consegue usar o sistema. O esforço máximo é de 4 horas.
+- **Risco de tirar:** Sem esta tarefa, a usuária não tem telas e o site fica sem as proteções básicas do navegador.
+- **Rever se:** a forma de hospedar o site mudar ou o limite de tamanho dos arquivos deixar de servir
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa que entrega o site à usuária, mas com um texto novo. O texto antigo dizia que todas as outras tarefas dependem dela. Isso não é verdade: só três dependem. A tarefa entrega as telas, liga proteções de segurança do navegador e abre a página do link de primeiro acesso. A usuária precisa disso para usar o sistema. As 4 horas são um limite máximo, não uma medida. O que se perde: Nada no sistema. Só sai o texto antigo, que exagerava a importância da tarefa. Rever se: a forma de entregar o site mudar, ou se o limite de tamanho dos arquivos deixar de servir. Próximo passo: Conferir no registro de decisões se a pausa da implementação acabou e então executar a tarefa. (#20)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-196: Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho o roteiro que o desenvolvedor usa para criar a conta da usuária e gerar o link de primeiro acesso. O link vale 24 horas e serve para criar a senha e cadastrar o autenticador. O roteiro deixa registro de tudo e tem um modo de ensaio que não grava nada. Ele não faz o login nem controla as sessões; isso fica em outra parte do plano. O esforço máximo é de 4 horas.
+- **Risco de tirar:** Sem este roteiro, a usuária não tem como entrar no sistema pela primeira vez.
+- **Rever se:** o grupo adotar um login único para todos ou houver mais de uma usuária
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso. O texto antigo dizia que esta tarefa faz o login com segundo fator e controla as sessões. Ela não faz isso. Ela só cria a conta e o link, que vale 24 horas e serve para a usuária criar a senha e cadastrar o autenticador. A proteção do login fica em outra parte do plano. Sem este roteiro, a usuária não entra pela primeira vez. O que se perde: Nada no sistema. Sai a ideia errada de que esta tarefa sozinha protege o login. Rever se: o grupo adotar um login único para todos, ou se houver mais de uma usuária. Próximo passo: Executar este roteiro depois das tarefas de login e de link de acesso, quando o plano liberar. (#20)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-197: Manter o roteiro de desativar conta com todas as travas de segurança atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Decido manter o roteiro como está. Ele desativa a conta e encerra as sessões numa só operação, com registro de quem fez, proteção contra repetição, ensaio sem gravar e acesso com confirmação extra. Essas travas fazem parte do nível de segurança que o projeto mantém, e nenhuma delas foi apontada como repetida.
+- **Risco de tirar:** O roteiro pode levar até 4 horas para uma ação rara, e uma conta desativada por engano ainda não tem caminho previsto de volta.
+- **Rever se:** alguém mostrar por escrito que uma das travas é repetida, ou o grupo adotar um login único
+- **Ichiro aprovou. Por quê:** Decido não aprovar a redução e manter a tarefa como está. Ela já faz só o que o parecer pede: desativa a conta e encerra as sessões de uma vez. O resto são travas: registro de quem fez, proteção contra repetir a ação, ensaio sem gravar e acesso com confirmação extra. O parecer não diz qual trava sairia. Cortar sem saber o quê enfraquece a proteção que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e nunca foi medida. Rever se: Quando alguém apontar por escrito uma trava repetida nesta tarefa, ou quando o login passar a ser único para todo o grupo. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais. (#20)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
+
+#### TASK-198: Manter antes do lançamento o roteiro manual de anonimização de cliente
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O roteiro manual de anonimização de cliente fica no plano de lançamento. Ele é a versão simples aprovada pelo encarregado de dados. O guia de atendimento a pedidos de titulares depende dele. Cliente que fica sem notas é anonimizado na rotina anual seguinte, e o histórico pode trazer notas já fora do prazo. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
+- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico. (#20)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#52)
 
 #### TASK-199: Adiar para depois do primeiro lançamento o roteiro que esconde os dados da conta da usuária
 
@@ -1229,213 +1436,6 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 ### Em revisão
 
 Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
-#### TASK-194: Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas. Ela registra quem fez cada mudança, na mesma gravação da mudança, e guarda o histórico. Também mantém a operação interna que disfarça dados pessoais. O cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo dependem dessa operação. Sem trilha confiável, ninguém consegue provar o que aconteceu com uma nota.
-- **Risco de tirar:** Sem a trilha, mudanças ficariam sem registro de autor. Sem a operação interna, três rotinas parariam ou exigiriam abrir acesso ao segredo.
-- **Rever se:** surgir um substituto aprovado para a operação interna nas três rotinas que dependem dela, ou o tipo de banco mudar
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A trilha que registra quem mudou o quê é central e fica. Mas o parecer manda cortar a operação interna que disfarça dados pessoais. Três rotinas dependem dela: o cadastro de contas, a busca de cliente por CPF e a troca de emergência do segredo. Não achei aval do responsável pelos dados para esse corte. E o texto se contradiz. O que se perde: Perde-se a economia, ainda sem tamanho conhecido, que viria de cortar a operação interna de disfarce de dados. Rever se: surgir uma forma aprovada de substituir essa operação nas três rotinas que dependem dela, ou se o tipo de banco mudar. Próximo passo: Corrigir a ficha no plano de implementação, mantendo a operação interna, e executar depois. (#15)
-- **Wagner:** ainda não revisou.
-
-#### TASK-186: Manter o login com senha e segundo fator, com a checagem de senhas vazadas testada junto
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho o login com senha e segundo fator, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A checagem de senhas vazadas continua. O teste da consulta externa passa a ser feito aqui, porque decidi cortar a tarefa separada que fazia só isso. A tarefa que limita os destinos do sistema tem decisão própria, e a ligação com ela fica até lá.
-- **Risco de tirar:** Sem segundo fator, uma senha vazada bastaria para ver e alterar as notas. Login feito em casa exige cuidado constante de quem mantém.
-- **Rever se:** a empresa oferecer um login único com segundo fator, ou o sistema sair da internet aberta para acesso privado
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O login com senha e segundo fator fica, porque os dados são financeiros e o sistema fica na internet. O texto anterior soltava duas tarefas de apoio sem dizer quem faria o trabalho delas. Uma eu já decidi cortar, e o teste da consulta de senhas vazadas passa para cá. A outra limita os destinos com que o sistema pode falar e tem decisão própria. O que se perde: Parte das horas da tarefa cortada volta para cá, dentro do teto de 8 horas. Rever se: a empresa oferecer um login único com segundo fator, ou se o sistema puder sair da internet aberta para acesso privado. Próximo passo: Incluir na ficha do login o teste da consulta de senhas vazadas. (#14)
-- **Wagner:** ainda não revisou.
-
-#### TASK-187: Manter o link de acesso, a troca de senha e o controle de sessão enquanto existir o login próprio
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas, enquanto o login próprio existir. Ela cuida do link de acesso de uso único, da definição de senha, dos códigos de recuperação, da saída do sistema e do controle de sessão. Se o login próprio sair, esta tarefa sai junto. Definir e trocar a senha também usa a consulta de senhas vazadas, que será testada na tarefa de login.
-- **Risco de tirar:** Sem este fluxo, a usuária não teria um jeito seguro de criar ou recuperar a senha. Uma sessão mal controlada poderia continuar aberta depois de trocar a senha.
-- **Rever se:** o login próprio (TASK-186) sair, a empresa adotar login único ou o teste no navegador da usuária mostrar falha de sessão
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. O link de acesso, a definição de senha, os códigos de recuperação e o controle de sessão só existem por causa do login próprio, e ficam enquanto ele ficar. O texto anterior não amarrava esta tarefa ao login. Também soltava duas tarefas de apoio sem lembrar que definir a senha usa a consulta de senhas vazadas. O que se perde: Nada da proteção. A tarefa continua presa à de login. Rever se: o login próprio sair, se a empresa adotar login único ou se o teste no navegador da usuária mostrar falha de sessão. Próximo passo: Ajustar a ficha para reaproveitar a consulta de senhas vazadas feita na tarefa de login. (#14)
-- **Wagner:** ainda não revisou.
-
-#### TASK-86: Manter a conferência de acesso válido e de conta ativa em cada ação feita no sistema
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa, com até 4 horas. A cada pedido ao sistema, ela confere se o acesso da pessoa ainda vale e se a conta está ativa, e recusa quando não estiver. Assim, quem encerrou o acesso ou teve a conta desligada não continua usando o sistema. Os dados são financeiros e o sistema fica na internet, então essa é uma proteção básica. Senha e segundo código de acesso são outra tarefa.
-- **Risco de tirar:** Sem esta conferência, um acesso já encerrado ou de conta desligada continuaria aceito até expirar sozinho.
-- **Rever se:** Se o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende.
-- **Ichiro aprovou. Por quê:** Decido manter a conferência de acesso em cada ação do sistema, com até 4 horas. A cada pedido, ela verifica se a entrada da pessoa ainda vale e se a conta está ativa. Assim, quem saiu ou teve a conta desligada para de usar o sistema na hora. Os dados são financeiros e o sistema fica na internet. Senha e segundo código de acesso são outra tarefa e não entram aqui. O que se perde: Nada sai do plano. Só muda a justificativa, que antes falava de uma proteção que pertence a outra tarefa. Rever se: o grupo adotar uma entrada única para todos os sistemas, ou se sair do plano uma tarefa da qual esta depende. Próximo passo: Confirmar que as tarefas ligadas a esta seguem no plano e só começar quando terminar a revisão dos documentos. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-87: Manter a proteção contra registro em dobro
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantemos a proteção contra registro em dobro como está no plano. Ela é necessária na importação da planilha e na baixa de várias notas de uma vez. Nessas operações, ela evita dois envios ao mesmo tempo e permite retomar depois de uma falha. Limitar a proteção a essas duas operações fica para um parecer próprio.
-- **Risco de tirar:** A proteção continua também nas operações que já têm outra trava, com um pouco de trabalho a mais até sair o parecer de redução.
-- **Rever se:** sair o parecer próprio que limita a proteção à importação e à baixa em lote, ou mudar o desenho da baixa em lote
-- **Ichiro aprovou. Por quê:** Decido manter, por enquanto, a proteção contra registro em dobro como está no plano. O número único da nota e a conferência da situação bastam no cadastro simples. Não bastam na importação da planilha nem na baixa de várias notas de uma vez. Ali, essa proteção marca o trabalho em andamento, barra um segundo envio ao mesmo tempo e deixa retomar. A decisão geral sobre o tema já mandou manter. O que se perde: Não economizamos agora até 4 horas. A proteção também continua onde ela sobra. Rever se: Quando sair o parecer próprio que limita a proteção à importação e à baixa de várias notas de uma vez. Próximo passo: Corrigir a ficha da tarefa para dizer em quais operações a proteção é obrigatória. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-97: Manter o cálculo da data de vencimento das notas e o cadastro das regras de vencimento
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa, com até 4 horas. Ela calcula a data de vencimento de cada nota e guarda as regras usadas no cálculo. É parte central para a usuária deixar a planilha, e o registro de notas depende dela. A tarefa segue o padrão único de endereços internos do sistema, para bater com os testes já prontos. Ela só começa quando terminar a revisão dos documentos de planejamento.
-- **Risco de tirar:** Se as regras não refletirem o jeito real da usuária, os vencimentos saem errados e a planilha continua em uso.
-- **Rever se:** Se a usuária mostrar no uso real que calcula o vencimento de outro jeito, ou que quase nunca muda as regras.
-- **Ichiro aprovou. Por quê:** Decido manter o cálculo da data de vencimento das notas e o cadastro das regras, com até 4 horas. É parte central para a usuária deixar a planilha, e o registro de notas depende dele. A tarefa precisa seguir o padrão único de endereços já decidido. Do contrário, o trabalho não bate com os testes prontos e precisa ser refeito. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Só se troca a ordem de seguir o texto antigo pela de seguir o padrão já decidido. Rever se: a usuária mostrar no uso real que calcula o vencimento de outro jeito ou que quase nunca muda as regras. Próximo passo: Conferir as regras com a planilha real da usuária e confirmar que a lista de tarefas já usa o padrão de endereços. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-98: Manter o registro de notas com proteção contra registro em dobro e no padrão único de endereços
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa, com até 8 horas. Ela grava cada nota de uma vez, com a data de vencimento calculada e o histórico de alterações. Sem ela, a usuária continua na planilha. A proteção contra o registro em dobro fica, como outra decisão já definiu, e a tarefa segue o padrão único de endereços internos. Ela só começa quando terminar a revisão dos documentos de planejamento.
-- **Risco de tirar:** Depende de seis tarefas anteriores. Se alguma mudar, esta tarefa pode atrasar ou passar das 8 horas.
-- **Rever se:** Se uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar no uso real que registra notas de outro jeito.
-- **Ichiro aprovou. Por quê:** Decido manter o registro de notas, com até 8 horas. É o coração do sistema: sem ele, a usuária continua na planilha. Mantenho a proteção contra o registro em dobro, que outra decisão já preservou. Não há decisão formal para tirá-la. A tarefa segue o padrão único de endereços já decidido. Ela só começa quando terminar a revisão dos documentos de planejamento. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra registro em dobro, que contrariava outra decisão. Rever se: uma decisão formal cortar a proteção contra registro em dobro, ou se a usuária mostrar que registra notas de outro jeito. Próximo passo: Conferir os campos com a planilha real da usuária antes de começar. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-99: Manter antes do lançamento a contagem do prazo de guarda a cada mudança de nota
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A contagem do prazo de guarda fica no plano de lançamento. Ela recalcula o prazo sempre que uma nota é registrada ou alterada. Duas rotinas de limpeza e os testes principais dependem dela. O histórico pode trazer notas antigas já fora do prazo, e elas precisam entrar marcadas. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
-- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
-- **Rever se:** se o esforço real medido ficar muito acima de 4 horas, ou se a regra do prazo de guarda mudar
-- **Ichiro aprovou. Por quê:** Decido manter a contagem do prazo de guarda antes do lançamento. O pedido de adiar parte de uma premissa errada. Ele diz que dá para calcular o prazo uma vez por ano, mas o plano pede recalcular a cada mudança de nota. Ele também esquece duas tarefas de limpeza que dependem desta. E a decisão geral sobre limpeza de dados já mandou manter essas rotinas no plano. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se o esforço real medido ficar muito acima de 4 horas ou se a regra do prazo de guarda mudar. Próximo passo: O desenvolvedor mede o esforço real e confirma quais tarefas dependem desta. (#22)
-- **Wagner:** ainda não revisou.
-
-#### TASK-100: Manter a importação da planilha de notas, com proteção contra envio em dobro, para o histórico e o uso mensal
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa, com até 8 horas. Ela traz para o sistema o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem redigitar nada. A proteção contra envio em dobro é obrigatória, porque permite retomar uma importação interrompida sem duplicar notas. A tarefa segue o padrão único de endereços internos. Ela só começa quando terminar a revisão dos documentos de planejamento.
-- **Risco de tirar:** Se a planilha real tiver formato diferente do esperado, a importação falha e a usuária volta a digitar à mão.
-- **Rever se:** Se a importação for usada só uma vez, ou se o teste com uma planilha real mostrar que o formato não bate com o esperado.
-- **Ichiro aprovou. Por quê:** Decido manter a importação da planilha, com até 8 horas. Ela traz o histórico de notas antes do uso e, depois, a planilha que chega todo mês, sem digitar de novo. A proteção contra envio em dobro fica obrigatória, como outra decisão já definiu, porque é ela que permite retomar uma importação interrompida. A tarefa segue o padrão único de endereços já decidido. O que se perde: Nada sai do plano. Cai a ordem de retirar a proteção contra envio em dobro, que deixava a tarefa incoerente. Rever se: a importação for usada só uma vez, ou se a planilha real não bater com o que a tarefa espera. Próximo passo: Testar uma planilha real da usuária antes de começar. (#19)
-- **Wagner:** ainda não revisou.
-
-#### TASK-102: Manter registrar e desfazer pagamento, ligado à proteção contra registro em dobro
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Registrar e desfazer pagamento é parte do uso diário que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
-- **Risco de tirar:** Sem esta função, a usuária continua na planilha. Desfazer pagamento pode ter pouco uso real, o que ainda não foi medido.
-- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos.
-- **Ichiro aprovou. Por quê:** Decido manter o registro e a reversão do pagamento, com 4 horas, com o texto corrigido. Esta função é central para a usuária largar a planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Só que essa proteção foi mantida por uma decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase nunca desfaz pagamentos. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
-- **Wagner:** ainda não revisou.
-
-#### TASK-104: Manter cancelar nota, ligado à proteção contra registro em dobro
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Cancelar nota com motivo e trilha é parte da rotina que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
-- **Risco de tirar:** Sem esta função, a usuária mantém cancelamentos na planilha. A frequência real de cancelamentos ainda não foi medida.
-- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas.
-- **Ichiro aprovou. Por quê:** Decido manter o cancelamento de nota, com 4 horas, com o texto corrigido. Cancelar nota com motivo faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não cancela notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
-- **Wagner:** ainda não revisou.
-
-#### TASK-105: Manter editar nota, ligado à proteção contra registro em dobro
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Editar nota com conferência de versão e trilha é parte da rotina que substitui a planilha. A tarefa continua ligada à proteção contra registro em dobro, que a DEC-04 manteve. Segue o padrão de endereços da DEC-06 e espera o fim da pausa geral da DEC-08.
-- **Risco de tirar:** Sem esta função, a usuária corrige notas fora do sistema. A frequência real de edição ainda não foi medida.
-- **Rever se:** Se uma decisão cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas.
-- **Ichiro aprovou. Por quê:** Decido manter a edição de nota, com 4 horas, com o texto corrigido. Corrigir uma nota lançada faz parte da rotina que hoje está na planilha. O texto anterior mandava tirar a ligação com a proteção contra registro em dobro, dizendo que ela ia sair. Essa proteção foi mantida por decisão geral. Por isso, a tarefa segue com essa ligação, como no plano. O que se perde: Nada da função. Perde-se só a ideia de soltar a tarefa da proteção contra registro em dobro. Rever se: uma decisão nova cortar a proteção contra registro em dobro, ou se a usuária mostrar que quase não corrige notas. Próximo passo: Usar o texto novo da tarefa e só programar quando a pausa geral de implementação terminar. (#19)
-- **Wagner:** ainda não revisou.
-
-#### TASK-106: Consultar notas e total em aberto
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
-- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
-- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a consulta de notas e do total em aberto como está. É a função que mostra à usuária o que ainda falta receber, o coração da planilha atual. Ela não depende de nenhuma regra ainda em disputa. Os ajustes de endereço e de momento de execução já estão cobertos por decisões gerais. O ponto fraco é o custo de 8 horas, que pode cair se a usuária precisar de menos filtros.
-  - A favor: É a função mais usada para largar a planilha.
-  - A favor: Não depende de regras em disputa.
-  - A favor: Serve de base para a segunda forma de consulta já mantida no plano.
-  - Contra: Custa o dobro das outras tarefas e o plano não explica por quê.
-  - Contra: Não há prova de que todos os filtros sejam necessários no início.
-  - Objeção mais forte: O texto manda seguir o plano como está, e o plano ainda tem endereços fora do padrão, além de não citar a pausa geral. Resposta: A correção dos endereços foi decidida para o plano em si, então seguir o plano corrigido resolve. A pausa geral vale para todas as tarefas e não precisa ser repetida em cada parecer.
-- **Ichiro aprovou. Por quê:** Decido manter a consulta de notas e o total em aberto, com 8 horas. Ver as notas e quanto falta receber é o centro do controle que hoje está na planilha. Esta tarefa não depende de nenhuma regra em disputa. O endereço errado no plano já tem correção decidida no próprio plano, e o momento de programar segue a pausa geral. Por isso aprovo o parecer. O que se perde: Nada da função. Fica sem prova, por enquanto, que todos os filtros valem as 8 horas logo no início. Rever se: a usuária mostrar que só precisa da lista e do total, o que permite simplificar e cortar horas. Próximo passo: Programar a partir do plano já corrigido e só depois que a pausa geral de implementação terminar. (#18)
-- **Wagner:** ainda não revisou.
-
-#### TASK-193: Manter a consulta de notas que guarda dados pessoais fora do endereço, com 4 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho esta forma de consulta de notas como está no plano. Ela leva os filtros com dados pessoais fora do endereço da página. A outra forma de consulta continua, e já recusa dados pessoais no endereço. Juntar as duas pede uma proposta própria.
-- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, e o sistema mantém duas formas de consulta.
-- **Rever se:** surgir uma proposta própria e clara sobre juntar as duas formas de consulta
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa como está, com 4 horas. Ela é justamente a forma de consulta que guarda os dados pessoais fora do endereço da página, e a proposta de ficar só com ela não a reduz. Outra decisão geral mantém as duas formas de consulta. A outra forma já recusa dados pessoais no endereço. O texto da proposta ainda mistura um assunto diferente, sobre envio repetido. O que se perde: Nada se perde além da economia estimada de 3 horas, que vinha de um texto apontado para a tarefa errada. Rever se: Quando surgir uma proposta própria, clara e alinhada às decisões gerais, sobre juntar as duas formas de consulta. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. (#20)
-- **Wagner:** ainda não revisou.
-
-#### TASK-107: Manter detalhe, histórico e download da nota, com a regra do download seguindo a TASK-38
-
-- **Recomendação:** Manter (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Ver a nota, seu histórico e baixar o arquivo faz parte da rotina que substitui a planilha. Hoje o download só é liberado depois da verificação de vírus. Quando a TASK-38 valer, essa regra muda junto, para os downloads não pararem. O arquivo continua saindo só como download.
-- **Risco de tirar:** Se a regra do download não mudar junto com a TASK-38, a usuária não consegue baixar os PDFs.
-- **Rever se:** a TASK-38 mudar, ou outra pessoa passar a enviar arquivos
-- **Ichiro aprovou. Por quê:** Decido manter o detalhe da nota, o histórico e o download do arquivo, com 4 horas. Hoje o download espera a verificação de vírus, que decidi tirar na TASK-38. A regra do download muda no mesmo passo que ela, e não antes. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. O que se perde: Nada da função. Rever se: a TASK-38 mudar, ou se outra pessoa passar a enviar arquivos. Próximo passo: Mudar a regra do download junto com a TASK-38. (#28)
-- **Wagner:** ainda não revisou.
-
-#### TASK-245: Manter a lista curta de destinos externos que o sistema pode chamar
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa. Ela faz o sistema só se conectar aos serviços externos que ele realmente usa. Essa limitação fica no próprio programa. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e qualquer simplificação precisa de uma proposta própria, feita depois de ler as regras de segurança de rede.
-- **Risco de tirar:** Custa até 4 horas. Se um destino novo for preciso e ninguém atualizar a lista, a chamada falha até alguém ajustar.
-- **Rever se:** Quando a rede passar a fazer essa limitação, ou se uma proposta própria mostrar que uma versão mais simples basta.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela limita a quais serviços externos o sistema pode se conectar, e essa limitação fica no próprio programa. O parecer fala de outra coisa, a porta de entrada, e por isso não pode valer como está. Como são poucos destinos, a lista é curta e fácil de manter. Seis tarefas dependem dela, e a decisão geral que o parecer cita não a inclui entre os cortes. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando a rede passar a fazer essa limitação, ou se um parecer próprio mostrar que uma versão mais simples basta. Próximo passo: Manter a tarefa no plano como está e não mexer nas seis tarefas que dependem dela. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-195: Manter a entrega do site da usuária, com proteções do navegador e página do link de acesso
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa que entrega o site à usuária. Ela entrega as telas, liga as proteções de segurança do navegador, controla o que fica guardado no navegador e abre a página do link de primeiro acesso. Três outras tarefas dependem dela. Sem ela, a usuária não consegue usar o sistema. O esforço máximo é de 4 horas.
-- **Risco de tirar:** Sem esta tarefa, a usuária não tem telas e o site fica sem as proteções básicas do navegador.
-- **Rever se:** a forma de hospedar o site mudar ou o limite de tamanho dos arquivos deixar de servir
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa que entrega o site à usuária, mas com um texto novo. O texto antigo dizia que todas as outras tarefas dependem dela. Isso não é verdade: só três dependem. A tarefa entrega as telas, liga proteções de segurança do navegador e abre a página do link de primeiro acesso. A usuária precisa disso para usar o sistema. As 4 horas são um limite máximo, não uma medida. O que se perde: Nada no sistema. Só sai o texto antigo, que exagerava a importância da tarefa. Rever se: a forma de entregar o site mudar, ou se o limite de tamanho dos arquivos deixar de servir. Próximo passo: Conferir no registro de decisões se a pausa da implementação acabou e então executar a tarefa. (#20)
-- **Wagner:** ainda não revisou.
-
-#### TASK-196: Manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho o roteiro que o desenvolvedor usa para criar a conta da usuária e gerar o link de primeiro acesso. O link vale 24 horas e serve para criar a senha e cadastrar o autenticador. O roteiro deixa registro de tudo e tem um modo de ensaio que não grava nada. Ele não faz o login nem controla as sessões; isso fica em outra parte do plano. O esforço máximo é de 4 horas.
-- **Risco de tirar:** Sem este roteiro, a usuária não tem como entrar no sistema pela primeira vez.
-- **Rever se:** o grupo adotar um login único para todos ou houver mais de uma usuária
-- **Ichiro aprovou. Por quê:** Decido manter o roteiro que cria a conta da usuária e gera o link de primeiro acesso. O texto antigo dizia que esta tarefa faz o login com segundo fator e controla as sessões. Ela não faz isso. Ela só cria a conta e o link, que vale 24 horas e serve para a usuária criar a senha e cadastrar o autenticador. A proteção do login fica em outra parte do plano. Sem este roteiro, a usuária não entra pela primeira vez. O que se perde: Nada no sistema. Sai a ideia errada de que esta tarefa sozinha protege o login. Rever se: o grupo adotar um login único para todos, ou se houver mais de uma usuária. Próximo passo: Executar este roteiro depois das tarefas de login e de link de acesso, quando o plano liberar. (#20)
-- **Wagner:** ainda não revisou.
-
-#### TASK-197: Manter o roteiro de desativar conta com todas as travas de segurança atuais
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido manter o roteiro como está. Ele desativa a conta e encerra as sessões numa só operação, com registro de quem fez, proteção contra repetição, ensaio sem gravar e acesso com confirmação extra. Essas travas fazem parte do nível de segurança que o projeto mantém, e nenhuma delas foi apontada como repetida.
-- **Risco de tirar:** O roteiro pode levar até 4 horas para uma ação rara, e uma conta desativada por engano ainda não tem caminho previsto de volta.
-- **Rever se:** alguém mostrar por escrito que uma das travas é repetida, ou o grupo adotar um login único
-- **Ichiro aprovou. Por quê:** Decido não aprovar a redução e manter a tarefa como está. Ela já faz só o que o parecer pede: desativa a conta e encerra as sessões de uma vez. O resto são travas: registro de quem fez, proteção contra repetir a ação, ensaio sem gravar e acesso com confirmação extra. O parecer não diz qual trava sairia. Cortar sem saber o quê enfraquece a proteção que o projeto decidiu manter. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e nunca foi medida. Rever se: Quando alguém apontar por escrito uma trava repetida nesta tarefa, ou quando o login passar a ser único para todo o grupo. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais. (#20)
-- **Wagner:** ainda não revisou.
-
-#### TASK-198: Manter antes do lançamento o roteiro manual de anonimização de cliente
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O roteiro manual de anonimização de cliente fica no plano de lançamento. Ele é a versão simples aprovada pelo encarregado de dados. O guia de atendimento a pedidos de titulares depende dele. Cliente que fica sem notas é anonimizado na rotina anual seguinte, e o histórico pode trazer notas já fora do prazo. Isso segue a decisão geral de manter as rotinas de limpeza no plano.
-- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
-- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
-- **Ichiro aprovou. Por quê:** Decido manter o roteiro de anonimização de cliente antes do lançamento. Ele já é a versão manual e enxuta que o encarregado de dados aprovou. O atendimento a pedidos de titulares depende dele. Cliente que fica sem nenhuma nota é anonimizado na rotina anual seguinte, sem esperar 5 anos. E o histórico pode trazer notas já vencidas. A decisão geral sobre limpeza de dados mandou manter essas rotinas. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor mede o esforço real e alguém confirma a data da nota mais antiga do histórico. (#20)
-- **Wagner:** ainda não revisou.
 
 #### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
 
@@ -2776,5 +2776,25 @@ Horários em UTC.
 | 610 | 2026-12-29 15:15 | TASK-82 | v2 | Wagner | aprovado | - | #51 |
 | 611 | 2026-12-29 15:15 | TASK-83 | v2 | Wagner | aprovado | - | #51 |
 | 612 | 2026-12-29 15:15 | TASK-184 | v2 | Wagner | aprovado | - | #51 |
+| 613 | 2026-12-29 15:45 | TASK-194 | v2 | Wagner | aprovado | - | #52 |
+| 614 | 2026-12-29 15:45 | TASK-186 | v2 | Wagner | aprovado | - | #52 |
+| 615 | 2026-12-29 15:45 | TASK-187 | v2 | Wagner | aprovado | - | #52 |
+| 616 | 2026-12-29 15:45 | TASK-86 | v2 | Wagner | aprovado | - | #52 |
+| 617 | 2026-12-29 15:45 | TASK-87 | v2 | Wagner | aprovado | - | #52 |
+| 618 | 2026-12-29 15:45 | TASK-97 | v2 | Wagner | aprovado | - | #52 |
+| 619 | 2026-12-29 15:45 | TASK-98 | v2 | Wagner | aprovado | - | #52 |
+| 620 | 2026-12-29 15:45 | TASK-99 | v2 | Wagner | aprovado | - | #52 |
+| 621 | 2026-12-29 15:45 | TASK-100 | v2 | Wagner | aprovado | - | #52 |
+| 622 | 2026-12-29 15:45 | TASK-102 | v2 | Wagner | aprovado | - | #52 |
+| 623 | 2026-12-29 15:45 | TASK-104 | v2 | Wagner | aprovado | - | #52 |
+| 624 | 2026-12-29 15:45 | TASK-105 | v2 | Wagner | aprovado | - | #52 |
+| 625 | 2026-12-29 15:45 | TASK-106 | v1 | Wagner | aprovado | - | #52 |
+| 626 | 2026-12-29 15:45 | TASK-193 | v2 | Wagner | aprovado | - | #52 |
+| 627 | 2026-12-29 15:45 | TASK-107 | v3 | Wagner | aprovado | - | #52 |
+| 628 | 2026-12-29 15:45 | TASK-245 | v2 | Wagner | aprovado | - | #52 |
+| 629 | 2026-12-29 15:45 | TASK-195 | v2 | Wagner | aprovado | - | #52 |
+| 630 | 2026-12-29 15:45 | TASK-196 | v2 | Wagner | aprovado | - | #52 |
+| 631 | 2026-12-29 15:45 | TASK-197 | v2 | Wagner | aprovado | - | #52 |
+| 632 | 2026-12-29 15:45 | TASK-198 | v2 | Wagner | aprovado | - | #52 |
 
 <!-- registro:fim -->
