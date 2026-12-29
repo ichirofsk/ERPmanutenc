@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 103
+- Aprovados pelos dois: 117
 - A decidir: 0
-- Em revisão: 99
+- Em revisão: 85
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -725,6 +725,167 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira. Os dois arquivos que o parecer chama de controle não são papelada. Um impede voltar para uma versão retirada por falha grave de segurança. O outro confere, a cada entrega, em quais sistemas o ambiente confia. Esta é a única tarefa que cobre esse segundo ponto. Sem eles, uma volta de versão pode reativar uma versão perigosa. A regra geral só corta o que é repetido. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em outras partes do plano. Rever se: Quando outra tarefa assumir essas duas conferências, ou quando a decisão que criou a lista de versões proibidas for revogada. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. (#17)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#49)
 
+#### TASK-58: Manter inteiro o roteiro de volta de versão, testado e registrado
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa gera o roteiro de volta de versão em dois formatos: um para pessoas e um organizado, que outras tarefas leem. O roteiro traz quando voltar, a ordem dos passos, o que nunca fazer e como conferir que o sistema voltou funcionando. A tarefa só fica pronta depois que o roteiro é executado e o resultado é registrado. Assim, a volta de versão é testada antes de qualquer emergência.
+- **Risco de tirar:** Custa até 4 horas. Se o desenvolvedor estiver fora numa falha, o plano ainda não diz quem segue o roteiro.
+- **Rever se:** Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira. O roteiro de volta de versão não serve só para leitura. Outras tarefas usam o arquivo organizado que ela gera para definir permissões e conferir quem faz cada passo. O critério de pronto exige rodar o roteiro e registrar o resultado, o que prova que ele funciona antes de uma emergência. Trocar isso por uma página de comandos quebra essas tarefas e um padrão interno para poupar no máximo 2 horas. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em duas tarefas e nos critérios de pronto. Rever se: Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. (#17)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-59: Manter a tarefa que limita o assistente automático a ler só o necessário para operar o sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo manter esta tarefa com 4 horas. Ela define uma lista fechada do que o assistente automático pode ler, tirada dos roteiros de operação, sem acesso aos dados das notas. Esse papel faz parte das proteções do nível de segurança atual. Cinco tarefas usam o que ela produz, e um teste que precisa passar antes de ir ao ar depende dele.
+- **Risco de tirar:** Gasta 4 horas e mantém uma configuração de acesso a mais para revisar.
+- **Rever se:** uma decisão própria reduzir o nível de segurança, ou o assistente automático deixar de ter acesso ao ambiente de produção
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela garante que o assistente automático leia só o necessário para operar. A decisão geral de segurança manteve o nível atual e só cortou trabalho repetido, e esta tarefa não está entre os cortes. A tarefa para onde o parecer mandava o trabalho só cria papéis vazios. Além disso, cinco tarefas dependem desta, e não uma só. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria reduzir o nível de segurança, ou se o assistente automático deixar de ter acesso ao ambiente de produção. Próximo passo: Manter a tarefa como está. Se quiserem, abrir um parecer próprio sobre tirar o assistente do ambiente de produção. (#10)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-178: Manter a tarefa que limita a leitura de diagnóstico do assistente automático no banco de dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Defendo manter esta tarefa com 4 horas e prioridade alta. O papel de leitura de diagnóstico do banco segue ativo no plano. Esta tarefa limita esse papel a poucas informações, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada sobre o banco, e quatro tarefas e um teste que precisa passar antes de ir ao ar dependem dela.
+- **Risco de tirar:** Gasta 4 horas e exige rever a regra de acesso quando a estrutura do banco mudar.
+- **Rever se:** uma decisão própria retirar esse papel do plano, ou reduzir o nível de segurança
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O parecer diz que o papel foi removido, mas o que saiu foi uma versão antiga. O papel atual continua no plano. Esta tarefa é a que limita esse papel a poucas informações de diagnóstico, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada, e quatro tarefas dependem dela. Cortá-la deixaria um acesso ativo sem a restrição prevista. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria retirar de fato esse papel do plano, ou reduzir o nível de segurança. Próximo passo: Manter a tarefa como está, com prioridade alta e as quatro tarefas que dependem dela. (#9)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-179: Manter os dois acessos separados e ajustar a tarefa ao plano de segurança e às decisões já fechadas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho o acesso dos roteiros manuais e o acesso só para testar alarmes, cada um com seu limite. As regras de segurança exigem testar os alarmes com evento real, e isso pede um acesso próprio e restrito. A tarefa passa a seguir o plano de infraestrutura nas permissões, sem nada a mais. Saem da lista os alarmes e o agendamento que outras decisões já tiraram do plano. O esforço continua de até 4 horas.
+- **Risco de tirar:** Fica um acesso a mais para cuidar. Se a lista de alarmes ou o agendamento mudarem de novo, a tarefa precisa de novo ajuste.
+- **Rever se:** Se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente no projeto e for preciso separar mais os acessos.
+- **Ichiro aprovou. Por quê:** Decido manter os dois acessos separados e não aprovar o corte. As regras de segurança que mantivemos exigem testar os alarmes com um evento de verdade. Esse teste precisa de um acesso próprio e limitado. O acesso que sobraria tem outro uso e não foi feito para testar alarmes. Juntar os dois aumenta o estrago se a senha vazar. A economia de 2 horas não está provada, e o corte obrigaria a refazer sete documentos. O que se perde: Perco a chance de economizar até 2 horas e de ter um acesso a menos para cuidar. Rever se: Revejo se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente e for preciso separar mais os acessos. Próximo passo: Corrigir o texto da tarefa no plano de implementação, depois que fecharem as decisões sobre as tarefas ligadas a ela. (#14)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-60: Estrutura do backend
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Base do código. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a base do código como está. É a peça de que todo o resto do servidor depende. Custa até 4 horas e tem um teste de pronto claro. O texto do parecer é genérico, mas a tarefa é necessária e não conflita com nenhuma decisão geral.
+  - A favor: Evita que cada parte seguinte seja montada de um jeito diferente.
+  - A favor: Esforço pequeno, até 4 horas.
+  - A favor: Teste de pronto objetivo e fácil de conferir.
+  - Contra: O parecer não explica o que está sendo aprovado, só repete um texto genérico.
+  - Contra: Não está provado que a divisão em várias partes seja necessária para uma só usuária.
+  - Objeção mais forte: A base prevê várias partes e pacotes separados sem provar que isso faz sentido para uma usuária e um desenvolvedor. Resposta: Não há prova de que seja exigido, mas também não há prova de excesso. O custo total é de até 4 horas, e separar agora sai mais barato que separar depois. Se cortes de outras decisões deixarem partes sem uso, a decisão é revista.
+- **Ichiro aprovou. Por quê:** Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. (#13)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-61: Escrever o contrato das 24 operações do servidor com as regras já decididas de endereços, consultas e baixa em lote
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Escrever o contrato que descreve as 24 operações do servidor, com as regras já decididas. As operações de negócio ficam sob um prefixo com versão, e as de entrada no sistema ficam sem versão. As duas formas de consulta continuam, e a proteção contra registro em dobro também. A baixa em lote segue o limite por envio e a regra de tudo ou nada da decisão sobre baixa em lote. Nenhuma operação é retirada.
+- **Risco de tirar:** Se o limite da baixa em lote ficar em 48 e não em 49, o contrato precisa de um ajuste pequeno.
+- **Rever se:** Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações.
+- **Ichiro aprovou. Por quê:** Decido manter o contrato das 24 operações do servidor, mas sem cortes. O parecer falava em refletir cortes. Só que a decisão geral sobre registro em dobro mantém tudo, e ninguém achou que cortes seriam esses. O contrato passa a seguir as regras já decididas: padrão único de endereços, as duas formas de consulta e a baixa em lote com tudo ou nada em cada envio. Assim, as tarefas seguintes não se apoiam num contrato errado. O que se perde: Nada da tarefa sai. Perde-se só a ideia vaga de cortar partes do contrato, que não tinha base nos documentos. Rever se: Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações. Próximo passo: Começar depois da base do código, quando o plano de implementação liberar. (#17)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-62: Configuração e segredos
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A aplicação não pode subir mal configurada. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar esta tarefa como está. Ela impede o sistema de ligar mal configurado e evita que senhas internas vazem em mensagens de erro. O custo é baixo, até 4 horas. Faz parte da proteção mínima que a decisão geral de segurança manteve.
+  - A favor: Evita que o sistema funcione de forma errada sem ninguém perceber.
+  - A favor: Protege senhas internas de aparecerem em mensagens.
+  - A favor: Custo baixo e teste de pronto claro.
+  - Contra: O parecer repete um texto genérico e não diz o que a tarefa faz.
+  - Contra: Pode precisar de ajuste se a barreira exigida para o banco trouxer novas configurações.
+  - Objeção mais forte: Algumas travas desta tarefa podem ser excesso para um sistema de uma só usuária. Resposta: Nenhum documento as marca como repetidas, e elas fazem parte da proteção mínima mantida. O custo é pequeno, e o erro que evitam é grave mesmo com uma usuária só.
+- **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. (#13)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-63: Manter a base de registro de eventos com o escopo atual e 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a base de registros, a ocultação de dados pessoais e os avisos automáticos como estão no plano. Outras 17 tarefas usam essa base. A decisão geral de segurança não a inclui entre os cortes. Não há clareza sobre qual parte poderia sair sem afetar as outras tarefas.
+- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, sem economia nesta tarefa.
+- **Rever se:** o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai e mostre que nada depende disso
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa como está, com 4 horas. A decisão geral sobre segurança lista quais tarefas saem ou encolhem, e esta não está na lista. Ela diz que as demais seguem como estão. Esta tarefa é a base de registro de eventos que outras 17 tarefas usam. O corte proposto não deixa claro o que sairia, e cortar sem saber o que sai pode quebrar outras partes. O que se perde: Perde-se uma economia estimada de 1 hora, que não tem conta por trás. Rever se: Quando o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-64: Rotas, erros e cabeçalhos de segurança
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Proteção básica da aplicação web. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar esta tarefa como está. É o ponto único por onde passam todos os pedidos, com erros padronizados e proteção básica para quem usa o navegador. Ela cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, já espera o contrato, então não nasce sobre regras velhas.
+  - A favor: Um só lugar para erros e proteção, mais fácil de manter.
+  - A favor: Cumpre proteções exigidas pelo nível de segurança mantido.
+  - A favor: Custo de até 4 horas.
+  - Contra: O parecer repete um texto genérico.
+  - Contra: Pode repetir algo que a camada de proteção na frente do sistema já faz.
+  - Objeção mais forte: A camada de proteção que já fica na frente do sistema pode fazer parte deste trabalho. Repetir isso na aplicação pode duplicar regras ou bloquear pedidos legítimos do navegador da usuária. Resposta: O risco é real, mas se resolve conferindo, antes de começar, o que a camada da frente já faz. Isso ajusta detalhes da execução, sem tirar a tarefa do plano.
+- **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. (#13)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-65: Criar a verificação de saúde e de versão num único formato, o mesmo que a checagem após cada publicação usa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Criar uma verificação simples que diga se o sistema está no ar e um registro que diga qual versão está publicada. O formato é um só: o que já está definido na etapa de infraestrutura. A lista de tarefas e a checagem automática passam a usar esse mesmo formato. Assim, a checagem não falha por desencontro e não desfaz uma publicação boa.
+- **Risco de tirar:** A lista de tarefas e a tarefa da checagem automática precisam ser corrigidas juntas. Se só uma mudar, o desencontro continua.
+- **Rever se:** Se a checagem automática após cada publicação, ou a volta automática de versão, sair do plano.
+- **Ichiro aprovou. Por quê:** Decido manter a verificação de saúde e de versão, mas num formato só. Hoje a lista de tarefas e o documento de infraestrutura descrevem endereços e formatos diferentes. Depois de cada publicação, uma checagem automática usa essa verificação e, se falhar, desfaz a publicação. Com formatos diferentes, ela poderia desfazer uma versão boa. Vale o formato do documento de infraestrutura. O que se perde: Nada da tarefa sai. Rever se: a checagem automática após cada publicação, ou a volta automática de versão, sair do plano. Próximo passo: Corrigir a lista de tarefas para usar o formato do documento de infraestrutura. (#17)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-66: Manter os avisos internos simples, no mesmo programa, com formato único e sem dados pessoais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantemos uma base pequena para os avisos internos do sistema. Tudo roda no mesmo programa, sem estruturas pesadas, como o plano já exige. Essa base dá um formato único aos avisos e impede que eles levem dados pessoais. Outras três tarefas e vinte testes dependem dela.
+- **Risco de tirar:** Custa até 4 horas. Se crescer além de avisos simples, a tarefa precisa de um novo parecer.
+- **Rever se:** o time crescer, o projeto ganhar mais ambientes ou outra tarefa passar a barrar dados pessoais nos avisos
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com um nome que diga o que ela é. Ela cria um jeito único e simples de avisar as outras partes do sistema quando algo acontece, tudo dentro do mesmo programa. O corte partia da ideia de que ela criava uma estrutura pesada, mas o plano já proíbe isso. Ela também é a única parte que impede dados pessoais nesses avisos. Outras três tarefas e vinte testes dependem dela. O que se perde: Não economizamos agora até 4 horas. Esse número é o limite da estimativa, não uma medida. Rever se: a execução mostrar que ela pede algo pesado, ou se outra tarefa passar a barrar dados pessoais nos avisos. Próximo passo: Trocar o nome da tarefa, para deixar claro que é simples e roda no mesmo programa. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-82: Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa com até 4 horas. Ela troca o e-mail e o endereço de acesso por um código antes de usá-los como índice no banco. Também organiza a paginação das listas. Outras partes do plano dependem dela, como a operação interna que gera esse código. O esforço é pequeno e evita espalhar dados pessoais pelos índices.
+- **Risco de tirar:** Sem a tarefa, e-mails e endereços de acesso ficariam visíveis nos índices do banco. A operação interna que gera o código também ficaria sem base.
+- **Rever se:** o responsável pelos dados dispensar esse disfarce, ou a operação interna de geração de código (TASK-194) sair do plano
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. (#17)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-83: Manter todos os limites de tentativas e de uso, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho os quatro limites de tentativas e de uso como estão no plano. O limite para quem já entrou no sistema faz parte do padrão do nível de segurança mantido pela decisão geral. Ele já está em quatro documentos revisados. A economia de tirá-lo seria pequena e daria retrabalho.
+- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, sem economia nesta tarefa.
+- **Rever se:** houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança
+- **Ichiro aprovou. Por quê:** Decido manter os quatro limites de tentativas e de uso, com 4 horas. A decisão geral de segurança mantém o nível atual e não põe esta tarefa entre os cortes. O limite por usuária logada faz parte do padrão de segurança desse nível. Ele também está escrito em quatro documentos já revisados. A economia estimada é de 1 hora, sem conta por trás, e tirar esse limite obrigaria a refazer esses documentos. O que se perde: Perde-se uma economia estimada de 1 hora nesta tarefa. Rever se: Quando houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança. Próximo passo: Manter a tarefa no plano com os quatro limites e as horas atuais. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
+#### TASK-184: Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas. Ela impede notas repetidas e grava cada mudança inteira ou nada. A baixa em lote fica limitada a 49 notas por envio, como já foi decidido. Uma nota repetida ou gravada pela metade destrói a confiança no sistema e é difícil de corrigir depois.
+- **Risco de tirar:** Sem essa base, poderia haver notas repetidas ou mudanças gravadas pela metade, difíceis de corrigir depois.
+- **Rever se:** o tipo de banco mudar, o volume de notas crescer muito ou o limite de notas por envio (DEC-02) ser revisto
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa é essencial: impede notas repetidas e grava cada mudança inteira de uma vez, sem meio-termo. Mas o parecer escreve 'garante duplicidade', o contrário do que quer dizer. E manda seguir a ficha atual, que ainda não traz o limite de 49 notas por envio já decidido. Executar assim daria retrabalho certo. O que se perde: Nenhuma proteção. Perde-se só a chance de começar já, antes de corrigir a ficha da tarefa. Rever se: o tipo de banco mudar, se o volume de notas crescer muito ou se o limite de notas por envio for revisto. Próximo passo: Atualizar a ficha com o limite de 49 notas e a proteção contra envio repetido, no plano de implementação. (#14)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#51)
+
 #### TASK-188: Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados
 
 - **Recomendação:** Cortar (versão 3)
@@ -1068,167 +1229,6 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 ### Em revisão
 
 Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
-#### TASK-58: Manter inteiro o roteiro de volta de versão, testado e registrado
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa gera o roteiro de volta de versão em dois formatos: um para pessoas e um organizado, que outras tarefas leem. O roteiro traz quando voltar, a ordem dos passos, o que nunca fazer e como conferir que o sistema voltou funcionando. A tarefa só fica pronta depois que o roteiro é executado e o resultado é registrado. Assim, a volta de versão é testada antes de qualquer emergência.
-- **Risco de tirar:** Custa até 4 horas. Se o desenvolvedor estiver fora numa falha, o plano ainda não diz quem segue o roteiro.
-- **Rever se:** Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa inteira. O roteiro de volta de versão não serve só para leitura. Outras tarefas usam o arquivo organizado que ela gera para definir permissões e conferir quem faz cada passo. O critério de pronto exige rodar o roteiro e registrar o resultado, o que prova que ele funciona antes de uma emergência. Trocar isso por uma página de comandos quebra essas tarefas e um padrão interno para poupar no máximo 2 horas. O que se perde: Perde-se a economia de até 2 horas, que não descontava o retrabalho em duas tarefas e nos critérios de pronto. Rever se: Quando as tarefas que leem esse roteiro deixarem de depender dele, ou quando o padrão interno for revisto com registro de desvio. Próximo passo: Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto. (#17)
-- **Wagner:** ainda não revisou.
-
-#### TASK-59: Manter a tarefa que limita o assistente automático a ler só o necessário para operar o sistema
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa com 4 horas. Ela define uma lista fechada do que o assistente automático pode ler, tirada dos roteiros de operação, sem acesso aos dados das notas. Esse papel faz parte das proteções do nível de segurança atual. Cinco tarefas usam o que ela produz, e um teste que precisa passar antes de ir ao ar depende dele.
-- **Risco de tirar:** Gasta 4 horas e mantém uma configuração de acesso a mais para revisar.
-- **Rever se:** uma decisão própria reduzir o nível de segurança, ou o assistente automático deixar de ter acesso ao ambiente de produção
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. Ela garante que o assistente automático leia só o necessário para operar. A decisão geral de segurança manteve o nível atual e só cortou trabalho repetido, e esta tarefa não está entre os cortes. A tarefa para onde o parecer mandava o trabalho só cria papéis vazios. Além disso, cinco tarefas dependem desta, e não uma só. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria reduzir o nível de segurança, ou se o assistente automático deixar de ter acesso ao ambiente de produção. Próximo passo: Manter a tarefa como está. Se quiserem, abrir um parecer próprio sobre tirar o assistente do ambiente de produção. (#10)
-- **Wagner:** ainda não revisou.
-
-#### TASK-178: Manter a tarefa que limita a leitura de diagnóstico do assistente automático no banco de dados
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Defendo manter esta tarefa com 4 horas e prioridade alta. O papel de leitura de diagnóstico do banco segue ativo no plano. Esta tarefa limita esse papel a poucas informações, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada sobre o banco, e quatro tarefas e um teste que precisa passar antes de ir ao ar dependem dela.
-- **Risco de tirar:** Gasta 4 horas e exige rever a regra de acesso quando a estrutura do banco mudar.
-- **Rever se:** uma decisão própria retirar esse papel do plano, ou reduzir o nível de segurança
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa. O parecer diz que o papel foi removido, mas o que saiu foi uma versão antiga. O papel atual continua no plano. Esta tarefa é a que limita esse papel a poucas informações de diagnóstico, sem poder alterar nada. Ela é a única que cumpre uma obrigação já registrada, e quatro tarefas dependem dela. Cortá-la deixaria um acesso ativo sem a restrição prevista. O que se perde: Não economizamos as 4 horas desta tarefa. Rever se: uma decisão própria retirar de fato esse papel do plano, ou reduzir o nível de segurança. Próximo passo: Manter a tarefa como está, com prioridade alta e as quatro tarefas que dependem dela. (#9)
-- **Wagner:** ainda não revisou.
-
-#### TASK-179: Manter os dois acessos separados e ajustar a tarefa ao plano de segurança e às decisões já fechadas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho o acesso dos roteiros manuais e o acesso só para testar alarmes, cada um com seu limite. As regras de segurança exigem testar os alarmes com evento real, e isso pede um acesso próprio e restrito. A tarefa passa a seguir o plano de infraestrutura nas permissões, sem nada a mais. Saem da lista os alarmes e o agendamento que outras decisões já tiraram do plano. O esforço continua de até 4 horas.
-- **Risco de tirar:** Fica um acesso a mais para cuidar. Se a lista de alarmes ou o agendamento mudarem de novo, a tarefa precisa de novo ajuste.
-- **Rever se:** Se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente no projeto e for preciso separar mais os acessos.
-- **Ichiro aprovou. Por quê:** Decido manter os dois acessos separados e não aprovar o corte. As regras de segurança que mantivemos exigem testar os alarmes com um evento de verdade. Esse teste precisa de um acesso próprio e limitado. O acesso que sobraria tem outro uso e não foi feito para testar alarmes. Juntar os dois aumenta o estrago se a senha vazar. A economia de 2 horas não está provada, e o corte obrigaria a refazer sete documentos. O que se perde: Perco a chance de economizar até 2 horas e de ter um acesso a menos para cuidar. Rever se: Revejo se o responsável pelos dados dispensar o teste real de alarmes, ou se entrar mais gente e for preciso separar mais os acessos. Próximo passo: Corrigir o texto da tarefa no plano de implementação, depois que fecharem as decisões sobre as tarefas ligadas a ela. (#14)
-- **Wagner:** ainda não revisou.
-
-#### TASK-60: Estrutura do backend
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Base do código. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
-- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
-- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a base do código como está. É a peça de que todo o resto do servidor depende. Custa até 4 horas e tem um teste de pronto claro. O texto do parecer é genérico, mas a tarefa é necessária e não conflita com nenhuma decisão geral.
-  - A favor: Evita que cada parte seguinte seja montada de um jeito diferente.
-  - A favor: Esforço pequeno, até 4 horas.
-  - A favor: Teste de pronto objetivo e fácil de conferir.
-  - Contra: O parecer não explica o que está sendo aprovado, só repete um texto genérico.
-  - Contra: Não está provado que a divisão em várias partes seja necessária para uma só usuária.
-  - Objeção mais forte: A base prevê várias partes e pacotes separados sem provar que isso faz sentido para uma usuária e um desenvolvedor. Resposta: Não há prova de que seja exigido, mas também não há prova de excesso. O custo total é de até 4 horas, e separar agora sai mais barato que separar depois. Se cortes de outras decisões deixarem partes sem uso, a decisão é revista.
-- **Ichiro aprovou. Por quê:** Decido aprovar a base do código como está. Ela é a primeira peça do servidor, e todas as outras partes dependem dela. O esforço é pequeno, até 4 horas, e o teste de pronto é claro. Sem essa base, cada parte seguinte seria montada de um jeito, e a mesma pessoa teria de manter tudo. O texto do parecer é genérico, mas a tarefa não conflita com nenhuma decisão geral. O que se perde: Perde-se a chance de começar com menos peças, se parte da estrutura prevista se mostrar desnecessária para uma só usuária. Rever se: Quando a forma de hospedar o sistema mudar ou se cortes de outras decisões deixarem partes da estrutura sem uso. Próximo passo: Começar só depois do fim da pausa geral de implementação e com as duas tarefas anteriores prontas. (#13)
-- **Wagner:** ainda não revisou.
-
-#### TASK-61: Escrever o contrato das 24 operações do servidor com as regras já decididas de endereços, consultas e baixa em lote
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Escrever o contrato que descreve as 24 operações do servidor, com as regras já decididas. As operações de negócio ficam sob um prefixo com versão, e as de entrada no sistema ficam sem versão. As duas formas de consulta continuam, e a proteção contra registro em dobro também. A baixa em lote segue o limite por envio e a regra de tudo ou nada da decisão sobre baixa em lote. Nenhuma operação é retirada.
-- **Risco de tirar:** Se o limite da baixa em lote ficar em 48 e não em 49, o contrato precisa de um ajuste pequeno.
-- **Rever se:** Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações.
-- **Ichiro aprovou. Por quê:** Decido manter o contrato das 24 operações do servidor, mas sem cortes. O parecer falava em refletir cortes. Só que a decisão geral sobre registro em dobro mantém tudo, e ninguém achou que cortes seriam esses. O contrato passa a seguir as regras já decididas: padrão único de endereços, as duas formas de consulta e a baixa em lote com tudo ou nada em cada envio. Assim, as tarefas seguintes não se apoiam num contrato errado. O que se perde: Nada da tarefa sai. Perde-se só a ideia vaga de cortar partes do contrato, que não tinha base nos documentos. Rever se: Quando o limite final da baixa em lote fechar ou uma nova decisão criar ou remover operações. Próximo passo: Começar depois da base do código, quando o plano de implementação liberar. (#17)
-- **Wagner:** ainda não revisou.
-
-#### TASK-62: Configuração e segredos
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A aplicação não pode subir mal configurada. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
-- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
-- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar esta tarefa como está. Ela impede o sistema de ligar mal configurado e evita que senhas internas vazem em mensagens de erro. O custo é baixo, até 4 horas. Faz parte da proteção mínima que a decisão geral de segurança manteve.
-  - A favor: Evita que o sistema funcione de forma errada sem ninguém perceber.
-  - A favor: Protege senhas internas de aparecerem em mensagens.
-  - A favor: Custo baixo e teste de pronto claro.
-  - Contra: O parecer repete um texto genérico e não diz o que a tarefa faz.
-  - Contra: Pode precisar de ajuste se a barreira exigida para o banco trouxer novas configurações.
-  - Objeção mais forte: Algumas travas desta tarefa podem ser excesso para um sistema de uma só usuária. Resposta: Nenhum documento as marca como repetidas, e elas fazem parte da proteção mínima mantida. O custo é pequeno, e o erro que evitam é grave mesmo com uma usuária só.
-- **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa impede o sistema de ligar com configuração errada ou faltando. Ela também garante que senhas internas não apareçam em mensagens de erro. Custa até 4 horas e tem teste claro. Faz parte da proteção mínima mantida pela decisão geral de segurança, e nenhum documento a marca como repetida. O que se perde: Perde-se pouco: até 4 horas de trabalho, que evitam um erro grave no dia em que o sistema entrar no ar. Rever se: Quando a decisão sobre a rede do banco pedir novas configurações ou o nível de segurança mudar. Próximo passo: Começar depois do fim da pausa geral de implementação e das tarefas de que esta depende. (#13)
-- **Wagner:** ainda não revisou.
-
-#### TASK-63: Manter a base de registro de eventos com o escopo atual e 4 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a base de registros, a ocultação de dados pessoais e os avisos automáticos como estão no plano. Outras 17 tarefas usam essa base. A decisão geral de segurança não a inclui entre os cortes. Não há clareza sobre qual parte poderia sair sem afetar as outras tarefas.
-- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, sem economia nesta tarefa.
-- **Rever se:** o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai e mostre que nada depende disso
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa como está, com 4 horas. A decisão geral sobre segurança lista quais tarefas saem ou encolhem, e esta não está na lista. Ela diz que as demais seguem como estão. Esta tarefa é a base de registro de eventos que outras 17 tarefas usam. O corte proposto não deixa claro o que sairia, e cortar sem saber o que sai pode quebrar outras partes. O que se perde: Perde-se uma economia estimada de 1 hora, que não tem conta por trás. Rever se: Quando o time crescer, o projeto ganhar mais ambientes ou surgir uma proposta que diga exatamente o que sai. Próximo passo: Manter a tarefa no plano com o escopo e as horas atuais. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-64: Rotas, erros e cabeçalhos de segurança
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Proteção básica da aplicação web. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
-- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
-- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar esta tarefa como está. É o ponto único por onde passam todos os pedidos, com erros padronizados e proteção básica para quem usa o navegador. Ela cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, já espera o contrato, então não nasce sobre regras velhas.
-  - A favor: Um só lugar para erros e proteção, mais fácil de manter.
-  - A favor: Cumpre proteções exigidas pelo nível de segurança mantido.
-  - A favor: Custo de até 4 horas.
-  - Contra: O parecer repete um texto genérico.
-  - Contra: Pode repetir algo que a camada de proteção na frente do sistema já faz.
-  - Objeção mais forte: A camada de proteção que já fica na frente do sistema pode fazer parte deste trabalho. Repetir isso na aplicação pode duplicar regras ou bloquear pedidos legítimos do navegador da usuária. Resposta: O risco é real, mas se resolve conferindo, antes de começar, o que a camada da frente já faz. Isso ajusta detalhes da execução, sem tirar a tarefa do plano.
-- **Ichiro aprovou. Por quê:** Decido aprovar como está. Esta tarefa é o ponto único por onde passam todos os pedidos ao servidor. Ela organiza os caminhos, padroniza as mensagens de erro e liga a proteção básica para quem usa o navegador. Custa até 4 horas e cumpre proteções exigidas pelo nível de segurança mantido. Na ordem do plano, ela já espera o contrato, então segue a versão dele que for aprovada. O que se perde: Perde-se pouco: até 4 horas, que evitam que cada parte do sistema trate erros e proteção do seu jeito. Rever se: a camada de proteção na frente do sistema já fizer parte deste trabalho ou se o padrão de endereços mudar. Próximo passo: Antes de começar, conferir o que a camada da frente já aplica, e esperar o contrato e o fim da pausa geral. (#13)
-- **Wagner:** ainda não revisou.
-
-#### TASK-65: Criar a verificação de saúde e de versão num único formato, o mesmo que a checagem após cada publicação usa
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Criar uma verificação simples que diga se o sistema está no ar e um registro que diga qual versão está publicada. O formato é um só: o que já está definido na etapa de infraestrutura. A lista de tarefas e a checagem automática passam a usar esse mesmo formato. Assim, a checagem não falha por desencontro e não desfaz uma publicação boa.
-- **Risco de tirar:** A lista de tarefas e a tarefa da checagem automática precisam ser corrigidas juntas. Se só uma mudar, o desencontro continua.
-- **Rever se:** Se a checagem automática após cada publicação, ou a volta automática de versão, sair do plano.
-- **Ichiro aprovou. Por quê:** Decido manter a verificação de saúde e de versão, mas num formato só. Hoje a lista de tarefas e o documento de infraestrutura descrevem endereços e formatos diferentes. Depois de cada publicação, uma checagem automática usa essa verificação e, se falhar, desfaz a publicação. Com formatos diferentes, ela poderia desfazer uma versão boa. Vale o formato do documento de infraestrutura. O que se perde: Nada da tarefa sai. Rever se: a checagem automática após cada publicação, ou a volta automática de versão, sair do plano. Próximo passo: Corrigir a lista de tarefas para usar o formato do documento de infraestrutura. (#17)
-- **Wagner:** ainda não revisou.
-
-#### TASK-66: Manter os avisos internos simples, no mesmo programa, com formato único e sem dados pessoais
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantemos uma base pequena para os avisos internos do sistema. Tudo roda no mesmo programa, sem estruturas pesadas, como o plano já exige. Essa base dá um formato único aos avisos e impede que eles levem dados pessoais. Outras três tarefas e vinte testes dependem dela.
-- **Risco de tirar:** Custa até 4 horas. Se crescer além de avisos simples, a tarefa precisa de um novo parecer.
-- **Rever se:** o time crescer, o projeto ganhar mais ambientes ou outra tarefa passar a barrar dados pessoais nos avisos
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com um nome que diga o que ela é. Ela cria um jeito único e simples de avisar as outras partes do sistema quando algo acontece, tudo dentro do mesmo programa. O corte partia da ideia de que ela criava uma estrutura pesada, mas o plano já proíbe isso. Ela também é a única parte que impede dados pessoais nesses avisos. Outras três tarefas e vinte testes dependem dela. O que se perde: Não economizamos agora até 4 horas. Esse número é o limite da estimativa, não uma medida. Rever se: a execução mostrar que ela pede algo pesado, ou se outra tarefa passar a barrar dados pessoais nos avisos. Próximo passo: Trocar o nome da tarefa, para deixar claro que é simples e roda no mesmo programa. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-82: Manter o disfarce de e-mail e endereço de acesso no banco e a paginação das listas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa com até 4 horas. Ela troca o e-mail e o endereço de acesso por um código antes de usá-los como índice no banco. Também organiza a paginação das listas. Outras partes do plano dependem dela, como a operação interna que gera esse código. O esforço é pequeno e evita espalhar dados pessoais pelos índices.
-- **Risco de tirar:** Sem a tarefa, e-mails e endereços de acesso ficariam visíveis nos índices do banco. A operação interna que gera o código também ficaria sem base.
-- **Rever se:** o responsável pelos dados dispensar esse disfarce, ou a operação interna de geração de código (TASK-194) sair do plano
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa vale e fica: ela disfarça o e-mail e o endereço de acesso antes de usá-los como índice no banco, e organiza a paginação das listas. Mas a justificativa do parecer fala de outro assunto, a escolha das chaves que cifram os dados guardados. Votar esse texto seria decidir sobre a tarefa errada. O que se perde: Nenhuma proteção. Só sai o texto antigo, que justificava a tarefa com um assunto que não é dela. Rever se: o responsável pelos dados dispensar esse disfarce, ou se a operação interna que depende dele sair do plano. Próximo passo: Corrigir a ficha da tarefa no plano de implementação e só depois executar. (#17)
-- **Wagner:** ainda não revisou.
-
-#### TASK-83: Manter todos os limites de tentativas e de uso, com 4 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho os quatro limites de tentativas e de uso como estão no plano. O limite para quem já entrou no sistema faz parte do padrão do nível de segurança mantido pela decisão geral. Ele já está em quatro documentos revisados. A economia de tirá-lo seria pequena e daria retrabalho.
-- **Risco de tirar:** O esforço segue no teto estimado de 4 horas, sem economia nesta tarefa.
-- **Rever se:** houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança
-- **Ichiro aprovou. Por quê:** Decido manter os quatro limites de tentativas e de uso, com 4 horas. A decisão geral de segurança mantém o nível atual e não põe esta tarefa entre os cortes. O limite por usuária logada faz parte do padrão de segurança desse nível. Ele também está escrito em quatro documentos já revisados. A economia estimada é de 1 hora, sem conta por trás, e tirar esse limite obrigaria a refazer esses documentos. O que se perde: Perde-se uma economia estimada de 1 hora nesta tarefa. Rever se: Quando houver tentativa de acesso fora do normal, mais usuários ou mudança no nível de segurança. Próximo passo: Manter a tarefa no plano com os quatro limites e as horas atuais. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-184: Manter a base de gravação que impede notas repetidas, com no máximo 49 notas por envio
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa com até 8 horas. Ela impede notas repetidas e grava cada mudança inteira ou nada. A baixa em lote fica limitada a 49 notas por envio, como já foi decidido. Uma nota repetida ou gravada pela metade destrói a confiança no sistema e é difícil de corrigir depois.
-- **Risco de tirar:** Sem essa base, poderia haver notas repetidas ou mudanças gravadas pela metade, difíceis de corrigir depois.
-- **Rever se:** o tipo de banco mudar, o volume de notas crescer muito ou o limite de notas por envio (DEC-02) ser revisto
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa, com o texto corrigido. A tarefa é essencial: impede notas repetidas e grava cada mudança inteira de uma vez, sem meio-termo. Mas o parecer escreve 'garante duplicidade', o contrário do que quer dizer. E manda seguir a ficha atual, que ainda não traz o limite de 49 notas por envio já decidido. Executar assim daria retrabalho certo. O que se perde: Nenhuma proteção. Perde-se só a chance de começar já, antes de corrigir a ficha da tarefa. Rever se: o tipo de banco mudar, se o volume de notas crescer muito ou se o limite de notas por envio for revisto. Próximo passo: Atualizar a ficha com o limite de 49 notas e a proteção contra envio repetido, no plano de implementação. (#14)
-- **Wagner:** ainda não revisou.
 
 #### TASK-194: Manter a trilha de quem mudou o quê, gravada junto com cada mudança, e a operação interna que disfarça dados
 
@@ -2762,5 +2762,19 @@ Horários em UTC.
 | 596 | 2026-12-29 15:00 | TASK-168 | v2 | Wagner | aprovado | - | #50 |
 | 597 | 2026-12-29 15:00 | TASK-171 | v1 | Wagner | aprovado | - | #50 |
 | 598 | 2026-12-29 15:00 | TASK-176 | v4 | Wagner | aprovado | - | #50 |
+| 599 | 2026-12-29 15:15 | TASK-58 | v2 | Wagner | aprovado | - | #51 |
+| 600 | 2026-12-29 15:15 | TASK-59 | v2 | Wagner | aprovado | - | #51 |
+| 601 | 2026-12-29 15:15 | TASK-178 | v2 | Wagner | aprovado | - | #51 |
+| 602 | 2026-12-29 15:15 | TASK-179 | v2 | Wagner | aprovado | - | #51 |
+| 603 | 2026-12-29 15:15 | TASK-60 | v1 | Wagner | aprovado | - | #51 |
+| 604 | 2026-12-29 15:15 | TASK-61 | v2 | Wagner | aprovado | - | #51 |
+| 605 | 2026-12-29 15:15 | TASK-62 | v1 | Wagner | aprovado | - | #51 |
+| 606 | 2026-12-29 15:15 | TASK-63 | v2 | Wagner | aprovado | - | #51 |
+| 607 | 2026-12-29 15:15 | TASK-64 | v1 | Wagner | aprovado | - | #51 |
+| 608 | 2026-12-29 15:15 | TASK-65 | v2 | Wagner | aprovado | - | #51 |
+| 609 | 2026-12-29 15:15 | TASK-66 | v2 | Wagner | aprovado | - | #51 |
+| 610 | 2026-12-29 15:15 | TASK-82 | v2 | Wagner | aprovado | - | #51 |
+| 611 | 2026-12-29 15:15 | TASK-83 | v2 | Wagner | aprovado | - | #51 |
+| 612 | 2026-12-29 15:15 | TASK-184 | v2 | Wagner | aprovado | - | #51 |
 
 <!-- registro:fim -->
