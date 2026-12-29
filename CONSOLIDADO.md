@@ -1,12 +1,12 @@
 # Decisões do ERP para o workflow interno
 
-Gerado a partir do registro nº 554 (2026-12-29 14:53 UTC). Refeito sozinho a cada voto; não edite à mão.
+Gerado a partir do registro nº 594 (2026-12-29 14:58 UTC). Refeito sozinho a cada voto; não edite à mão.
 
 Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justificativa e a instrução. O workflow monta o plano de implementação, altera os documentos e o código e faz o deploy.
 
 ## Situação
 
-**Ainda não comece.** 59 de 202 decisões já valem. 143 esperam: estão na parte 2 e não podem ser executadas.
+**Ainda não comece.** 99 de 202 decisões já valem. 103 esperam: estão na parte 2 e não podem ser executadas.
 
 - **Horas do plano:** de 896 para 757 se tudo for aprovado.
 - **Manter:** 147
@@ -30,12 +30,12 @@ Este arquivo é a entrada do workflow interno. Ele traz cada decisão, a justifi
 
 ## Pendências antes de executar
 
-- **Revisão:** 143 decisões ainda não valem.
+- **Revisão:** 103 decisões ainda não valem.
 - **Aceite por escrito:** DEC-01, DEC-03, DEC-07, TASK-172, TASK-38, TASK-49, TASK-89, TASK-90, TASK-91, TASK-92, TASK-93, TASK-189, TASK-101, TASK-199, TASK-200, TASK-115, TASK-210, TASK-235, TASK-133, TASK-139, TASK-218, TASK-221, TASK-226, TASK-160, TASK-227, TASK-228.
 - **Pacote interno da DEC-01:** a lista de avisos que saem e das exceções não está neste repositório, porque ele é público. Ela precisa ir junto com este arquivo.
 - **Citam tarefa cortada:** TASK-50 (cita TASK-155); TASK-99 (cita TASK-112); TASK-159 (cita TASK-155). Aplique a regra 6.
 
-## Parte 1: Decisões que valem (59)
+## Parte 1: Decisões que valem (99)
 
 Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
@@ -58,16 +58,56 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 | TASK-163 | **Manter.** Manter a verificação do registro de quem mexe nos dados antes de montar a infraestrutura | 8 → 4 | - |
 | TASK-164 | **Manter.** Manter todas as verificações de permissões e chaves dentro do limite de 4 horas já previsto | 8 → 4 | - |
 | TASK-165 | **Manter.** Manter todas as verificações da barreira de entrada do site dentro do limite de 4 horas já previsto | 8 → 4 | - |
+| TASK-166 | **Manter.** Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas | 4 | - |
+| TASK-169 | **Manter.** Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas | 4 | - |
 | TASK-170 | **Manter.** Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor | 8 → 4 | - |
+| TASK-14 | **Manter.** Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele | 4 | - |
 | TASK-15 | **Simplificar.** Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora | 2 → 1 | - |
+| TASK-16 | **Manter.** Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente | 2 | - |
+| TASK-17 | **Manter.** Manter o roteiro de checagens com todas as verificações, inclusive as de segurança | 8 | - |
+| TASK-52 | **Manter.** Manter as quatro varreduras de segurança obrigatórias antes de aceitar mudanças no código | 4 | - |
+| TASK-172 | **Manter.** Manter o registro de quem grava nos dados e resolver antes uma contradição do plano | 4 | - |
+| TASK-19 | **Manter.** Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem | 2 | - |
 | TASK-20 | **Cortar.** Cortar a conferência separada da chave do assistente, já coberta por outras tarefas | 2 → 0 | - |
+| TASK-21 | **Manter.** Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação | 4 | - |
+| TASK-22 | **Manter.** Manter todos os acessos automáticos e seus limites, com todas as verificações prévias | 8 | - |
+| TASK-23 | **Manter.** Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado | 4 | - |
+| TASK-24 | **Manter.** Manter o teto de permissões das automações do projeto | 4 | - |
 | TASK-25 | **Simplificar.** Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas | 8 → 5 | - |
+| TASK-26 | **Manter.** Manter as travas de acesso do processo automático de publicação como estão no plano | 8 | - |
+| TASK-27 | **Manter.** Manter a trilha de auditoria própria do sistema, como está no plano | 4 | - |
 | TASK-28 | **Simplificar.** Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa | 4 → 3 | - |
+| TASK-29 | **Manter.** Manter os registros de segurança com cópia protegida contra apagamento por um ano | 4 | - |
 | TASK-30 | **Simplificar.** Manter os dois avisos de segurança da conta, com 2 horas | 4 → 2 | - |
+| TASK-31 | **Manter.** Manter os cinco avisos de acesso e permissão até revisão aviso por aviso | 4 | - |
+| TASK-173 | **Manter.** Manter a proteção da entrada do sistema e corrigir o número usado no teste | 4 | - |
+| TASK-174 | **Manter.** Manter domínio, certificado e a proteção atual da porta de entrada do sistema | 8 | - |
+| TASK-34 | **Manter.** Manter as chaves próprias de proteção previstas no plano | 4 | - |
+| TASK-175 | **Manter.** Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes | 8 | - |
+| TASK-37 | **Manter.** Manter os seis espaços de guarda de arquivos, todos privados e protegidos | 4 | - |
 | TASK-38 | **Cortar.** Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas | 4 → 0 | DEC-01 |
+| TASK-40 | **Manter.** Manter a troca do segredo do sistema por roteiro automático | 4 | - |
+| TASK-41 | **Manter.** Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema | 2 | - |
+| TASK-42 | **Manter.** Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados | 8 | - |
+| TASK-43 | **Manter.** Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login | 8 | - |
+| TASK-177 | **Manter.** Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção | 4 | - |
+| TASK-45 | **Manter.** Manter um canal único de avisos por e-mail para problemas do sistema | 2 | - |
+| TASK-46 | **Manter.** Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados | 2 | - |
+| TASK-47 | **Manter.** Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos | 4 | - |
 | TASK-48 | **Simplificar.** Ficar só com os avisos do sistema que não se repetem | 8 → 5 | DEC-01 |
 | TASK-49 | **Simplificar.** Manter o aviso de senha exposta no registro do sistema, em 1 hora, e tirar só o de vírus | 4 → 1 | TASK-38 |
 | TASK-180 | **Simplificar.** Manter os avisos do banco que protegem dados de clientes e tirar só os repetidos | 4 → 3 | DEC-01 |
+| TASK-181 | **Manter.** Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema | 4 | - |
+| TASK-182 | **Manter.** Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual | 4 | - |
+| TASK-50 | **Manter.** Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas | 4 | - |
+| TASK-51 | **Manter.** Manter a conferência automática de cada mudança no código, sem acesso à nuvem e provando que barra erros | 8 | - |
+| TASK-53 | **Manter.** Manter antes do lançamento o aviso semanal de atualizações das peças prontas do sistema | 4 | - |
+| TASK-244 | **Manter.** Manter a trava que exige autorização registrada antes de qualquer operação no sistema em uso | 4 | - |
+| TASK-54 | **Manter.** Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática | 8 | - |
+| TASK-55 | **Manter.** Manter as cinco verificações automáticas que apoiam a publicação e a volta à versão anterior | 4 | - |
+| TASK-183 | **Manter.** Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes | 4 | - |
+| TASK-56 | **Manter.** Manter inteiras as proteções do código e a conferência delas a cada entrega | 4 | - |
+| TASK-57 | **Manter.** Manter inteira a preparação para voltar versão, com as listas de segurança | 4 | - |
 | TASK-188 | **Cortar.** Gravar cada envio da baixa de uma só vez, com até 49 notas, e tirar a rotina que desfaz lotes parados | 8 → 0 | DEC-02 |
 | TASK-89 | **Cortar.** Cortar o aviso de bloqueios em massa, porque o bloqueio da conta da usuária já tem aviso próprio | 2 → 0 | DEC-01 |
 | TASK-90 | **Cortar.** Cortar o aviso de acessos negados, que já ficam gravados no registro de segurança | 2 → 0 | DEC-01 |
@@ -277,6 +317,28 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Confira se a cópia do backlog da etapa 09 usada na edição tem o mesmo texto e o mesmo timebox do draft_task_backlog.md; se não tiver, pare e avise. Não corte o escopo da TASK-165: mantenham-se PP-17, 18, 19, 26, 38 e 44 e o critério de aceite atual, inclusive a recusa da origem direta. Troque só a estimativa de G para 4 h, igual ao timebox já escrito. Faça a edição quando o plano de implementação mandar (DEC-10), citando o id desta decisão. Na execução, teste primeiro PP-18. Pronto quando a estimativa diz 4 h e a descrição e o critério de aceite seguem iguais.
 - **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
 
+#### TASK-166: Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido não aprovar o corte e manter as três verificações da tarefa no limite de 4 horas que ela já tem. A tarefa só tem três itens, e o texto do corte não diz qual sai. Também resumia o teste da senha a 'funciona ou não', quando o que importa é rodar rápido e sem faltar memória. Como 4 horas é teto, terminar em 2 continua possível sem reescrever nada.
+- **O que se perde:** Nada de fato: se tudo couber em 2 horas, a tarefa termina em 2 horas mesmo com o teto de 4.
+- **Rever se:** o teste da senha passar do tempo ou da memória previstos, ou se faltar cota na conta.
+- **Próximo passo:** Manter a tarefa como está no plano e executar começando pelo teste da senha.
+- **Instruções:** Não edite a TASK-166 no backlog da etapa 09: mantenham-se PP-05, PP-25 e PP-37, a estimativa M, o timebox de 4 h e o critério de aceite com os parâmetros completos da PP-25. Não altere o texto da tarefa. Na execução, teste primeiro PP-25 e encerre ao fechar as três premissas. Pronto quando DECISOES.md registra que a TASK-166 segue sem mudança.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#49).
+
+#### TASK-169: Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido não aprovar o corte e manter todas as verificações da tarefa no limite de 4 horas que ela já tem. O corte tirava a conferência de que a credencial do desenvolvedor fica guardada de forma segura no computador dele. Nenhum teste do sistema pega isso depois. Também tirava travas contra atualizações de dependências sem conferência, sem dizer quem as testa.
+- **O que se perde:** Abro mão de até 2 horas que o corte pouparia, se o resto coubesse nesse tempo.
+- **Rever se:** ficar confirmado que o computador do desenvolvedor já foi conferido fora do projeto.
+- **Próximo passo:** Manter a tarefa como está no plano e executar começando pela guarda segura da credencial.
+- **Instruções:** Não edite a TASK-169 no backlog da etapa 09: mantenham-se PP-29, 52, 58, 59 e 62, a estimativa M, o timebox de 4 h e o critério de aceite atual. Não altere o texto da tarefa. Na execução, teste primeiro PP-59 e PP-52. Pronto quando DECISOES.md registra que a TASK-169 segue sem mudança.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#49).
+
 #### TASK-170: Verificar as oito suposições sobre o banco de testes local antes do trabalho no servidor
 
 **Manter**, versão 2, 8 → 4 h.
@@ -287,6 +349,17 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Conferir no registro de resultados quais suposições já foram confirmadas e tirar só essas da tarefa.
 - **Instruções:** Mantenha a tarefa com as oito premissas: PP-30, PP-54, PP-74, PP-75, PP-76, PP-77, PP-78 e PP-79. Se docs/infra/spikes/pp-resultados.md registrar alguma como já verificada, retire só essa e cite o registro. Não altere os casos de teste liberados nem as dependências com TASK-51, TASK-54 e TASK-207. Horas: 4, que é o timebox da descrição, ou menos só se alguma premissa sair por já estar verificada. Pronto quando a tarefa cobre todas as premissas ainda não verificadas e o critério de aceite libera os mesmos casos de teste. O texto da tarefa está no backlog da etapa 09.
 - **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#46).
+
+#### TASK-14: Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa, mas com o texto refeito. O guia de montagem do computador de trabalho ainda descreve o banco de dados antigo, que foi trocado em dezembro. Já existe uma montagem marcada como concluída com esse guia velho. Pelo texto atual, a tarefa poderia ser dada como pronta sem corrigir nada. Por isso exijo um guia novo e uma montagem nova feita com ele.
+- **O que se perde:** A montagem já registrada como concluída deixa de valer e terá de ser feita de novo.
+- **Rever se:** Quando entrar mais gente no projeto, surgir outro ambiente ou o banco de dados mudar de novo.
+- **Próximo passo:** Refazer o guia e montar tudo de novo com ele, quando o plano liberar o início da implementação.
+- **Instruções:** Só execute se TASK-14 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Gere uma revisão nova de passos.yaml e runbook.md com a arquitetura atual. Tire qualquer menção ao banco relacional antigo, inclua o banco local descrito na TASK-14 e alinhe o passo da conta do assistente à conta usada hoje. Ajuste scripts/setup-ambiente.sh se ele divergir. Pronto quando houver uma execução nova, iniciada depois da nova revisão, com situação 'concluida' e passos de instalação na mesma ordem e com os mesmos IDs do script. A execução de 20/11/2026 não vale.
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#49).
 
 #### TASK-15: Fixar no projeto o formato de fim de linha dos roteiros, em 1 hora
 
@@ -299,6 +372,62 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-15 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Antes, rode 'git ls-files --eol scripts/' e registre o resultado. Crie .gitattributes na raiz com '*.sh text eol=lf' e normalize os arquivos que precisarem. Pode ser feita no mesmo commit da TASK-16. Pronto quando 'git ls-files --eol scripts/' não mostrar nenhum arquivo com crlf.
 - **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#47).
 
+#### TASK-16: Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter a tarefa, com o texto corrigido. Ela impede que senhas e chaves entrem por engano no histórico do projeto. Mas, do jeito que está, a trava que impede o assistente de ler essas senhas não seria guardada no projeto e sumiria numa cópia nova. A regra de pronto também não testa essa trava. A nova versão corrige isso e confere se nada vazou antes.
+- **O que se perde:** Nada de proteção. Ganha-se um pouco de trabalho para ajustar a regra que hoje esconde as configurações do assistente.
+- **Rever se:** Quando entrar mais gente no projeto ou o trabalho passar a ser feito em outro tipo de computador.
+- **Próximo passo:** Fazer a tarefa junto com a regra de fim de linha, quando a implementação for liberada.
+- **Instruções:** Só execute se TASK-16 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Antes, rode o detector de segredos no histórico inteiro e registre o resultado. Inclua no .gitignore a pasta de segredos e a pasta temporária citadas na TASK-16. Troque a regra que ignora a pasta de configurações do assistente por uma que mantenha versionado o arquivo de configurações do projeto. Ponha nesse arquivo a regra de negação de leitura da pasta de segredos. Pronto quando: 'git check-ignore' sai 0 para um arquivo dentro de cada uma das duas pastas; o arquivo de configurações aparece em 'git ls-files'; uma tentativa de leitura da pasta de segredos pelo assistente é negada; e a permissão da pasta é 700 no Linux/WSL ou, em pasta do Windows, fica restrita ao usuário, com o método registrado no runbook.
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#49).
+
+#### TASK-17: Manter o roteiro de checagens com todas as verificações, inclusive as de segurança
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter o roteiro de checagens com todas as verificações. A esteira de publicação usa esse mesmo roteiro, e as verificações de segurança que sairiam são exigidas pelo nível de segurança que decidimos manter. Cortar quebraria a esteira ou tiraria proteção sem autorização. O próprio parecer da tarefa de varreduras quer manter uma checagem que este corte retiraria.
+- **O que se perde:** Deixo de poupar até quatro horas nesta tarefa.
+- **Rever se:** o nível de segurança do projeto mudar, ou a esteira de publicação deixar de usar este roteiro.
+- **Próximo passo:** Manter a tarefa como está no plano e fazê-la como segundo passo da fase inicial.
+- **Instruções:** Não altere o escopo da TASK-17: mantenha todas as checagens atuais, inclusive as de segurança, dependências, configuração e formato. Horas: 8. Pronto quando a descrição, as horas e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
+- **Aprovação:** Ichiro aprovou (#8); Wagner aprovou (#49).
+
+#### TASK-52: Manter as quatro varreduras de segurança obrigatórias antes de aceitar mudanças no código
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter as varreduras de segurança como estão no plano. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível e deixou esta tarefa fora dos cortes. As varreduras que sairiam olham código e configuração que continuam existindo. Elas também são exigidas para liberar o sistema para uso. Poupar duas horas não compensa.
+- **O que se perde:** Deixo de poupar duas horas nesta tarefa.
+- **Rever se:** o nível de segurança do projeto mudar por uma nova decisão geral.
+- **Próximo passo:** Manter a tarefa como está no plano, sem reescrever o backlog.
+- **Instruções:** Não altere o escopo da TASK-52: mantenha as quatro varreduras e o job de integridade como obrigatórios para aceitar mudanças. Não mexa nas tarefas que dependem dela. Horas: 4. Pronto quando a descrição, as horas e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
+- **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#49).
+
+#### TASK-172: Manter o registro de quem grava nos dados e resolver antes uma contradição do plano
+
+**Manter**, versão 3, 4 h.
+
+- **Justificativa:** Mantenho a tarefa, porque ela mostra quem mexeu nos dados por fora do sistema. Mas o plano se contradiz sobre o que ela faz e quando. Não quero escolher sozinho um ponto de arquitetura, então deixo a pergunta escrita e a execução espera a resposta.
+- **O que se perde:** Nada do plano. A tarefa só espera uma resposta.
+- **Rever se:** Quem responde pela arquitetura aprovar outra proteção equivalente.
+- **Próximo passo:** Perguntar a quem responde pela arquitetura qual versão vale.
+- **Instruções:** Só execute se TASK-172 estiver fechada com esta versão e se quem responde pela arquitetura tiver respondido, por escrito, a dois pontos. 1) Conteúdo do módulo auditoria-inicial: a ficha pede os eventos de dados do banco; a etapa 05 pede a configuração inicial dos recursos e papéis de auditoria. Vale um, o outro ou os dois? 2) Ordem: o aceite confere a trilha que a TASK-27 cria depois; a TASK-172 espera a TASK-27, ou cria a trilha e a TASK-27 só a completa? Sem as respostas, pare. Não deixe as duas tarefas criarem a mesma trilha. Mantenha 4 horas, as seis dependentes (TASK-37, 40, 42, 160, 175 e 181) e o teste ligado a ela. Se a resposta aumentar o trabalho, avise os decisores antes. Pronto quando a ficha, a etapa 05 e a ordem dizem a mesma coisa e o critério de aceite passa.
+- **Exige aceite por escrito** (regra 7).
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#49).
+
+#### TASK-19: Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter a tarefa, mas com o texto refeito. Ela confere se os acessos humanos e do assistente funcionam antes de qualquer trabalho na nuvem. O texto antigo a justificava como se ela cortasse permissões, mas ela só confere. A regra de pronto também deixava de fora parte do que deve ser conferido. A nova versão passa a cobrir tudo, inclusive o prazo da chave do assistente.
+- **O que se perde:** Nada de proteção. Perde-se só o texto antigo, que descrevia outra tarefa.
+- **Rever se:** Quando entrar mais gente no projeto ou a conta na nuvem exigir mais separação de acessos.
+- **Próximo passo:** Confirmar se a estrutura de acessos na nuvem já foi criada, antes de começar a conferência.
+- **Instruções:** Só execute se TASK-19 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Primeiro confirme se a pilha base de identidades foi aplicada. Se não foi, pare, registre o bloqueio no runbook e não crie identidades. Mantenha o critério de aceite original e acrescente: cada perfil de assistente previsto responde à consulta de identidade com a conta esperada; a chave de acesso do assistente ao repositório tem escopo 'api' e validade registrada; se ela vencer em menos de 30 dias, registre um alerta. Grave o resultado no diretório do runbook de setup local, sem copiar chaves nem números de conta para arquivos públicos.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
+
 #### TASK-20: Cortar a conferência separada da chave do assistente, já coberta por outras tarefas
 
 **Cortar**, versão 2, 2 → 0 h.
@@ -309,6 +438,50 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Tirar a tarefa do plano e conferir o prazo da chave na tarefa geral de conferência de acessos.
 - **Instruções:** Se TASK-20 estiver fechada com esta decisão, não a execute. No backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md), marque TASK-20 como cortada por redundância com TASK-19 e TASK-169, com referência à DEC-01. Retire-a do grafo de dependências, onde ela não bloqueia nenhuma tarefa. Confira que PP-52 e PP-59 seguem rastreados para TASK-169 e que a checagem de validade da chave consta no critério da TASK-19. Faça essa mudança no backlog só quando DECISOES.md liberar a correção de documentos.
 - **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#47).
+
+#### TASK-21: Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter os perfis de acesso como estão no plano, um para cada tipo de passo. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Juntar tudo em dois perfis daria poder demais a um só acesso. O roteiro que deixa rastro de quem fez o quê também fica. Esta tarefa segue alinhada com a de criação dos acessos.
+- **O que se perde:** Deixo de poupar duas horas nesta tarefa.
+- **Rever se:** o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto.
+- **Próximo passo:** Manter a tarefa como está no plano, junto com a tarefa de criação dos acessos.
+- **Instruções:** Não altere o escopo da TASK-21: mantenha todos os perfis previstos e o script com nome de sessão rastreável. Mantenha a decisão alinhada com TASK-22. Não mexa nas tarefas que dependem dela. Horas: 4. Pronto quando a descrição, as horas e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
+- **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#49).
+
+#### TASK-22: Manter todos os acessos automáticos e seus limites, com todas as verificações prévias
+
+**Manter**, versão 3, 8 h.
+
+- **Justificativa:** Decido manter a criação de todos os acessos automáticos e dos limites que eles têm. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Nove tarefas usam esses acessos. As três verificações que o parecer mandava desligar seguem ativas e bloqueantes no plano. Esta tarefa fica alinhada com a dos perfis de acesso.
+- **O que se perde:** Deixo de poupar quatro horas nesta tarefa.
+- **Rever se:** o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto.
+- **Próximo passo:** Manter a tarefa e todas as suas ligações como estão no plano, junto com a tarefa dos perfis.
+- **Instruções:** Não altere o escopo da TASK-22: mantenha todos os papéis, o provedor de identidade e os dois limites de permissão. Mantenha as dependências com TASK-161, TASK-162, TASK-163, TASK-164, TASK-166, TASK-17, TASK-19, TASK-21, TASK-52 e TASK-56. A ligação com a TASK-167 sai quando o corte dela fechar; até lá, conserve. Mantenha a decisão alinhada com TASK-21. Horas: 8. Pronto quando a descrição, as horas, as dependências e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
+- **Aprovação:** Ichiro aprovou (#23); Wagner aprovou (#49).
+
+#### TASK-23: Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa, mas não com o texto atual. Ela guarda o registro de como a infraestrutura foi montada, e o resto depende disso. O texto atual manda soltar a ligação com a tarefa que impede desligar a auditoria, e eu decidi manter essa tarefa. Ele também manda executar logo, quando as decisões gerais mantêm a execução parada até o plano fechar. A nova versão mantém o trabalho, as ligações e a espera.
+- **O que se perde:** Nada no conteúdo da tarefa. Só se perde a pressa: ela espera o plano fechar e as tarefas que vêm antes.
+- **Rever se:** o time crescer, se surgirem mais ambientes ou se for aprovado o corte da tarefa das travas de auditoria.
+- **Próximo passo:** Esperar o plano de implementação e fazer esta tarefa depois da que protege a auditoria.
+- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Confira que TASK-17, TASK-22 e TASK-24 estão concluídas. Mantenha todas as dependências do mapa, inclusive TASK-24. Execute TASK-23 como está em docs/specs/09-task-breakdown/draft_task_backlog.md. Se outra cópia do texto divergir desse arquivo, pare e pergunte. Pronto quando o critério de aceite desse backlog passa.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
+
+#### TASK-24: Manter o teto de permissões das automações do projeto
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter esta tarefa. Ela cria um teto de permissões para as automações do projeto. Esse teto impede, por exemplo, que uma automação desligue o registro de auditoria, mesmo por erro. Ele é uma das proteções combinadas do plano. O próprio pedido de corte mandava conferir antes com quem administra a conta, e isso não foi feito.
+- **O que se perde:** Ficam no plano 4 horas de trabalho que o corte economizaria.
+- **Rever se:** quem responde pela arquitetura aprovar outra trava equivalente.
+- **Próximo passo:** Seguir com a tarefa como está no plano, com as mesmas dependências e testes.
+- **Instruções:** Não remova a TASK-24. Mantenha a estimativa de 4 horas, as seis tarefas dependentes (TASK-23, 25, 26, 148, 179 e 218) e os dois testes ligados a ela, como estão no backlog da etapa 09. Registre no backlog que o pedido de corte foi recusado porque a tarefa protege a auditoria. Pronto quando backlog, mapa de dependências e matriz de rastreabilidade seguem citando a tarefa sem alteração.
+- **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#49).
 
 #### TASK-25: Completar as permissões de quatro papéis, com 5 horas, porque as de dois vêm de outras tarefas
 
@@ -321,6 +494,28 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Mantenha os seis papéis e as dependentes TASK-148, 149, 150, 151, 152 e 160. As políticas de claude-readonly e de claude-db-prod vêm prontas das TASK-59 e TASK-178: só anexe, sem reescrever. Escreva aqui as dos outros quatro, a partir da tabela de papéis da etapa 05. Não amplie nenhuma permissão além dessa tabela. Confira na ordem do plano se algum passo anterior já usa um papel que só fica completo aqui; se usar, avise os decisores antes de executar. Horas: de 8 para 5. Pronto quando o teste da TASK-148 passa para cada papel.
 - **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#47).
 
+#### TASK-26: Manter as travas de acesso do processo automático de publicação como estão no plano
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter as travas de acesso do processo automático de publicação como estão no plano. A proposta corta 'condições extras' sem dizer quais. Elas limitam de onde e por quanto tempo o acesso pode ser usado. A proposta também solta a ligação com a tarefa que impede desligar o registro de auditoria, e essa tarefa segue ativa. Com uma pessoa só, uma senha vazada continua sendo um risco real.
+- **O que se perde:** Deixo de economizar até 4 horas de trabalho nesta tarefa.
+- **Rever se:** Quando entrar mais gente no projeto, ou surgir proposta que diga exatamente qual trava sai e o que entra no lugar.
+- **Próximo passo:** Executar a tarefa como está no plano, mantendo a ligação com a tarefa que protege o registro de auditoria.
+- **Instruções:** Mantenha a TASK-26 como está no backlog da etapa 09: todas as condições de confiança dos dois papéis, 8 horas e o critério de aceite atual. Mantenha a dependência de TASK-24. Se TASK-24 sair por outra decisão, não remova a ligação sozinho: registre o conflito para as duas pessoas. Pronto quando a tarefa no backlog estiver igual ao texto atual.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
+
+#### TASK-27: Manter a trilha de auditoria própria do sistema, como está no plano
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a trilha de auditoria própria do sistema, como está no plano. A proposta depende da decisão geral de manter o nível de segurança, mas essa decisão não lista esta tarefa entre os cortes. A ideia de reaproveitar outra trilha já foi analisada e descartada no projeto. A regra pede um registro que nem quem administra consegue editar. Dez tarefas dependem desta.
+- **O que se perde:** Deixo de economizar 2 horas nesta tarefa.
+- **Rever se:** surgir outra trilha que cumpra formalmente todas as exigências, ou se o volume crescer muito.
+- **Próximo passo:** Executar a tarefa como está no plano, mantendo antes dela a verificação técnica já prevista.
+- **Instruções:** Mantenha a TASK-27 como está no backlog da etapa 09: trilha própria, 4 horas e critério de aceite atual. Mantenha a dependência de TASK-163. Se TASK-163 sair por outra decisão, não remova a ligação sozinho: registre o conflito para as duas pessoas. Pronto quando a tarefa no backlog estiver igual ao texto atual.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
+
 #### TASK-28: Manter o canal de alertas e o aviso de orçamento, usando a chave criada em outra tarefa
 
 **Simplificar**, versão 3, 4 → 3 h.
@@ -332,6 +527,17 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Crie o tópico de segurança e o orçamento, com o alarme A-14, como na ficha. Não crie a chave aqui: use a que a TASK-34 cria. Acrescente a dependência da TASK-34; ela só depende das TASK-17, 22, 23 e 164, então não há ciclo. Não mude o escopo da TASK-34 e não crie dependência da TASK-45. Horas: de 4 para 3. Pronto quando o tópico usa a chave da TASK-34, a assinatura está confirmada e o TC-614 continua ligado a esta tarefa.
 - **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#47).
 
+#### TASK-29: Manter os registros de segurança com cópia protegida contra apagamento por um ano
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a cópia dos registros de segurança que ninguém consegue apagar antes do prazo. As regras do projeto pedem registro que não pode ser alterado, guardado por um ano. A proposta depende da decisão geral de manter o nível de segurança, que não liberou este corte. O argumento dela fala de alarmes e não trata do risco de alguém com acesso indevido apagar as provas. Cinco tarefas usam o local de guarda criado aqui.
+- **O que se perde:** Deixo de economizar 3 horas nesta tarefa.
+- **Rever se:** houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros.
+- **Próximo passo:** Executar a tarefa como está no plano, com a cópia protegida contra apagamento.
+- **Instruções:** Mantenha a TASK-29 como está no backlog da etapa 09: grupo de logs de segurança, cópia e armazenamento com retenção protegida, 4 horas e critério de aceite atual. Não altere as tarefas que dependem dela. Pronto quando a tarefa no backlog estiver igual ao texto atual.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
+
 #### TASK-30: Manter os dois avisos de segurança da conta, com 2 horas
 
 **Simplificar**, versão 3, 4 → 2 h.
@@ -342,6 +548,72 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Montar os dois junto com os outros avisos de auditoria.
 - **Instruções:** Mantenha os dois alarmes com o escopo da ficha, as dependências atuais, a dependente TASK-222 e os testes ligados a ela. Se possível, faça junto com a TASK-31, que usa a mesma trilha e o mesmo canal. Horas: de 4 para 2. Pronto quando os dois alarmes estão ativos e os testes deles na TASK-222 continuam apontando para esta tarefa.
 - **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#47).
+
+#### TASK-31: Manter os cinco avisos de acesso e permissão até revisão aviso por aviso
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter esta tarefa. Ela cria cinco avisos sobre acessos e permissões. Um deles está marcado como exigido pelo nível de segurança atual. Só um dos cinco repete outro aviso, e cortar todos, junto com a tarefa vizinha, poderia deixar um evento grave sem aviso. Três tarefas dependem desta, e a regra geral de cortar só o que está repetido não a inclui.
+- **O que se perde:** Ficam no plano 4 horas de trabalho que o corte economizaria.
+- **Rever se:** uma proposta própria mostrar, aviso por aviso, qual repete outro ou só gera barulho, com aval de quem responde pelos padrões.
+- **Próximo passo:** Seguir com a tarefa como está no plano e confirmar quem age quando um aviso de segurança chega.
+- **Instruções:** Não remova a TASK-31. Mantenha a estimativa de 4 horas, as três tarefas dependentes (TASK-25, 182 e 222), os cinco testes ligados e o critério de aceite da tarefa de regras de segurança que a cita, como estão no backlog da etapa 09. Registre no backlog que o pedido de corte foi recusado porque um aviso é exigido pelo nível de segurança e só um repete outro. Pronto quando backlog, mapa de dependências e matriz de rastreabilidade seguem citando a tarefa sem alteração.
+- **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#49).
+
+#### TASK-173: Manter a proteção da entrada do sistema e corrigir o número usado no teste
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a proteção da entrada do sistema, mas não com o texto atual. Ela faz mais do que apontar o endereço: limita tentativas, confere de onde vem o tráfego e protege a conta com uma segunda verificação. O texto atual descreve só o endereço e fala como se fosse cortar algo. E o teste de aceite usa um número diferente da regra de segurança. Vale o da regra, que já está na arquitetura, e o teste é corrigido.
+- **O que se perde:** Nada da proteção. Só se perde a pressa: a tarefa espera o plano ficar pronto.
+- **Rever se:** houver tentativa de acesso fora do normal, mais usuários, ou se a configuração manual sair do checklist.
+- **Próximo passo:** Corrigir o número no teste de aceite, na lista de tarefas.
+- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Antes, corrija o critério de aceite da TASK-173 para usar o limite da regra de limite por endereço descrito na arquitetura e na especificação de segurança de rede, que hoje é diferente. Não mude a regra. Confira também os testes ligados a ela. O responsável técnico executa à mão, pelo checklist: endereço, regra de limite, verificação de origem e segunda verificação na conta. Você só confere o resultado. Pronto quando o critério de aceite corrigido passa.
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#49).
+
+#### TASK-174: Manter domínio, certificado e a proteção atual da porta de entrada do sistema
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a proteção atual da porta de entrada do sistema na internet. A proposta troca essa proteção por outra 'mais simples', mas o desenho dela não foi apresentado. Opções simples já foram analisadas e descartadas no projeto. A decisão geral de manter o nível de segurança não liberou esta mudança. A troca ainda exigiria mexer na outra ponta da ligação e em seis tarefas que dependem desta.
+- **O que se perde:** Deixo de economizar 4 horas nesta tarefa.
+- **Rever se:** houver tentativa de acesso fora do normal, mais usuários, ou proposta com desenho completo de uma proteção equivalente.
+- **Próximo passo:** Executar a tarefa como está no plano, junto com a outra ponta da ligação já prevista.
+- **Instruções:** Mantenha a TASK-174 como está no backlog da etapa 09: domínio, certificado, autenticação mútua com a borda e acesso direto desligado, 8 horas e critério de aceite atual. Não altere TASK-173 nem as tarefas que dependem de TASK-174. Pronto quando a tarefa no backlog estiver igual ao texto atual.
+- **Aprovação:** Ichiro aprovou (#14); Wagner aprovou (#49).
+
+#### TASK-34: Manter as chaves próprias de proteção previstas no plano
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter as chaves próprias de proteção como estão no plano. A decisão geral sobre segurança manteve o nível atual e deixou esta tarefa fora dos cortes. As regras desse nível pedem chave própria para os registros e para a auditoria, e o arquiteto confirmou essas chaves. O parecer cita uma chave que não existe na tarefa. E a economia de horas não foi conferida.
+- **O que se perde:** Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano.
+- **Rever se:** uma exceção às regras de segurança for aprovada e registrada, ou se uma auditoria pedir outra forma de organizar as chaves.
+- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
+- **Instruções:** Só aja se TASK-34 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem dependências da tarefa no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
+
+#### TASK-175: Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes
+
+**Manter**, versão 3, 8 h.
+
+- **Justificativa:** Decido manter as oito tabelas do banco. Três das que o parecer corta guardam coisas centrais: a proteção contra lançar a mesma nota duas vezes, a trava usada na manutenção e o cadastro de clientes. Nenhum documento diz para onde isso iria. O próprio texto do parecer defende manter essa proteção. E a decisão que ele cita como condição trata de outro assunto.
+- **O que se perde:** Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano.
+- **Rever se:** o banco ou o volume de notas mudarem, ou se um novo desenho mostrar outro lugar seguro para esses dados.
+- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
+- **Instruções:** Só aja se TASK-175 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem as dependências de TASK-161, TASK-163 e TASK-172 no backlog da etapa 09. A ligação com a TASK-167 sai quando o corte dela fechar; até lá, conserve. Pronto quando só essa ligação tiver mudado no backlog e a decisão estiver registrada.
+- **Aprovação:** Ichiro aprovou (#23); Wagner aprovou (#49).
+
+#### TASK-37: Manter os seis espaços de guarda de arquivos, todos privados e protegidos
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter os seis espaços de guarda de arquivos previstos no plano. O parecer deixaria só dois. Os outros quatro guardam o histórico de auditoria, os registros de segurança e a base da própria estrutura. Nenhum documento diz para onde iriam. A decisão geral de segurança não liberou este corte. E o texto do parecer foi copiado de outra tarefa, sem falar do risco real.
+- **O que se perde:** Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano.
+- **Rever se:** uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário.
+- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
+- **Instruções:** Só aja se TASK-37 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem as dependências de TASK-161 e TASK-172 no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
+- **Aprovação:** Ichiro aprovou (#15); Wagner aprovou (#49).
 
 #### TASK-38: Tirar do sistema a verificação de vírus dos PDFs, com as outras proteções mantidas
 
@@ -355,6 +627,94 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Depende de:** DEC-01
 - **Exige aceite por escrito** (regra 7).
 - **Aprovação:** Ichiro aprovou (#28); Wagner aprovou (#47).
+
+#### TASK-40: Manter a troca do segredo do sistema por roteiro automático
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a troca do segredo do sistema por um roteiro automático. As regras do nível de segurança mantido pedem isso. Também pedem uma troca rápida em caso de suspeita de vazamento. Fazer à mão, sem roteiro escrito, cria risco de erro e de derrubar o sistema. A troca se repete a cada três meses, então o trabalho manual não acaba. O texto do parecer foi copiado de outra tarefa.
+- **O que se perde:** Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano.
+- **Rever se:** uma exceção às regras de segurança for aprovada, ou se o roteiro automático se mostrar caro demais de manter.
+- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
+- **Instruções:** Só aja se TASK-40 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem a dependência de TASK-172 no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-41: Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter os quatro lembretes automáticos do sistema. O parecer de corte justifica com outro assunto, a publicação de novas versões, e não fala dos lembretes reais. Um deles é o aviso anual que o responsável pelos dados exigiu ao aceitar a limpeza manual de dados antigos. Os outros avisam da troca periódica de chaves secretas, do vencimento de um certificado e de uma conferência mensal. O custo previsto é zero e a tarefa leva até 2 horas.
+- **O que se perde:** Perco a economia de até 2 horas de trabalho.
+- **Rever se:** alguém propuser outro jeito de avisar, com aval do responsável pelos dados e sem depender da conta de uma só pessoa.
+- **Próximo passo:** manter a tarefa como está no plano.
+- **Instruções:** Mantenha a TASK-41 no backlog com 2 h, sem mudar descrição nem prioridade. Não remova a dependência da TASK-231 nem a cobertura da ameaça AM-22. O texto da tarefa está no backlog da etapa 09, no próprio repositório do ERP. Pronto quando DECISOES.md registra TASK-41 como mantida e nenhuma tarefa, teste ou documento foi alterado por esta decisão.
+- **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#49).
+
+#### TASK-42: Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter as funções que rodam o sistema, mas não com o texto anterior. Sem elas o sistema não funciona. O texto anterior mandava soltar a ligação com a tarefa que registra quem mexeu nos dados, e eu decidi manter essa tarefa. Ele também mandava executar logo, contra a pausa. A nova versão corrige os dois pontos e faz a ida ao ar esperar a decisão sobre a rede do banco.
+- **O que se perde:** Nada do conteúdo. Só se perde a pressa: a tarefa espera o plano ficar pronto.
+- **Rever se:** o time crescer, surgirem mais ambientes, ou for aprovado o corte da tarefa de registro de acesso aos dados.
+- **Próximo passo:** Esperar o plano de implementação e a decisão sobre a rede do banco.
+- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Mantenha todas as dependências do mapa, inclusive TASK-172. Execute TASK-42 como está em docs/specs/09-task-breakdown/draft_task_backlog.md. Na Fase 0, só validar e planejar; a aplicação fica para a etapa 11. Não libere em produção antes de a DEC-07 e a TASK-245 estarem decididas e de cumprir o que elas exigirem. Pronto quando o critério de aceite desse backlog passa.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-43: Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a porta de entrada do sistema, mas não com o texto atual. O texto manda executar como está na lista de tarefas, e essa lista ainda usa um padrão de endereços diferente do que já foi decidido. Executar assim garante retrabalho. A lista também deixa de fora o limite de tentativas no login, previsto na regra de segurança. A nova versão exige as duas correções antes de executar.
+- **O que se perde:** Nada da tarefa. Só se perde a pressa: ela espera a correção dos endereços na lista e o fechamento do plano.
+- **Rever se:** o time crescer, surgirem mais ambientes, ou o padrão de endereços mudar por nova decisão.
+- **Próximo passo:** Corrigir os endereços e o limite de login desta tarefa no plano de implementação.
+- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Antes, confirme que TASK-43 no backlog usa /api/v1 para as rotas de negócio e /api/auth/ sem versão para autenticação (DEC-06), e que inclui o limite das rotas de autenticação previsto em AM-30 da especificação de segurança de rede. Se faltar algo, pare e avise. Execute então como está no backlog corrigido. Pronto quando o critério de aceite corrigido passa.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-177: Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a cópia de segurança feita antes de correções manuais de dados. O pedido de corte dizia que a recuperação automática de 14 dias cobre essa cópia, mas o plano trata as duas como proteções separadas. A cópia é exigida antes das rotinas que apagam ou escondem dados pessoais, que não têm volta. Oito tarefas dependem dela, não três. E a justificativa do pedido falava de outro assunto.
+- **O que se perde:** Ficam no plano as 4 horas de trabalho que o corte pouparia.
+- **Rever se:** as regras de segurança confirmarem que a recuperação automática basta e um teste real provar a restauração em até 24 horas.
+- **Próximo passo:** Deixar a tarefa pronta antes da primeira correção manual de dados ou rotina de anonimização em produção.
+- **Instruções:** Mantenha a TASK-177 no backlog da etapa 09 com 4 horas e com todas as dependências: TASK-54, 183, 198, 199, 200, 203, 204 e 227. Não altere a cobertura do AM-25, o job de backup do pipeline nem o dados-check.sh. Garanta que a tarefa fique pronta antes do primeiro script de dados ou roteiro de anonimização ou eliminação em produção. Pronto quando backlog, mapa de dependências e matriz AM-25 seguirem com a TASK-177 ativa.
+- **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#49).
+
+#### TASK-45: Manter um canal único de avisos por e-mail para problemas do sistema
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter o canal único de avisos por e-mail. Ele é simples, barato e basta para o tamanho do sistema. Não aprovo o texto atual porque ele fala como se estivesse cortando alarmes, quando a tarefa só cria o canal e os alarmes ficam em outra tarefa. Ele também manda executar logo, contra a pausa até o plano fechar. A nova versão diz o que a tarefa faz de verdade.
+- **O que se perde:** Nada da tarefa. Só se perde a pressa: ela espera o plano fechar.
+- **Rever se:** um problema passar despercebido, o volume crescer muito ou o responsável ficar ausente por longo tempo.
+- **Próximo passo:** Fazer a tarefa quando o plano liberar e ajustar as ligações com os alarmes que saírem.
+- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Execute TASK-45 como está em docs/specs/09-task-breakdown/draft_task_backlog.md. Não crie nem altere alarmes aqui; eles ficam em TASK-47. As ligações de TASK-48 com tarefas cortadas pela DEC-01 são tratadas no plano da DEC-10, não nesta tarefa. Pronto quando o critério de aceite desse backlog passa.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-46: Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados
+
+**Manter**, versão 2, 2 h.
+
+- **Justificativa:** Decido manter a tarefa, mas com um texto que a descreve de verdade. O texto anterior falava de cortar alarmes, que é outro assunto, e apontava o lugar errado da lista de tarefas. A tarefa real dá prazo de validade e proteção por chave aos registros do sistema. Os prazos estão no documento de requisitos e já têm o aval do encarregado de dados. Custa até 2 horas e evita registros guardados para sempre.
+- **O que se perde:** Nada da tarefa se perde. Só se gasta um pouco de tempo para acertar o texto e o critério de aceite.
+- **Rever se:** os prazos de guarda exigidos mudarem, se o custo de guardar os registros subir ou se o volume do sistema crescer muito.
+- **Próximo passo:** Atualizar a descrição e o critério de aceite da tarefa na lista do projeto.
+- **Instruções:** O texto da tarefa está em docs/specs/09-task-breakdown/draft_task_backlog.md. Configure prazo de retenção e criptografia com a chave dedicada de logs em todos os grupos de log do projeto, com os prazos da especificação de infraestrutura (§5) e do PRD 7.2.2. Nenhum grupo pode ficar sem expiração. Corrija a descrição da tarefa: logs de acesso e de segurança guardam IP completo por finalidade de segurança, e logs de aplicação guardam IP truncado. Pronto quando nenhum grupo do projeto fica sem retenção, cada grupo tem o prazo da tabela da §5 e usa a chave dedicada, e o TC-624 passa.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-47: Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos
+
+**Manter**, versão 4, 4 h.
+
+- **Justificativa:** Corrijo um erro meu. Na versão anterior, tirei um alarme junto com a rotina de desfazer baixas. Conferindo a especificação, vi que ele também avisa quando um lembrete automático falha. Os lembretes ficam no plano, então o alarme também fica.
+- **O que se perde:** Nada. O alarme volta ao plano.
+- **Rever se:** Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real.
+- **Próximo passo:** Ligar o alarme aos quatro lembretes.
+- **Instruções:** Mantenha o escopo, as horas e o critério de aceite do backlog da etapa 09, inclusive o alarme A-42. Se a TASK-176 estiver fechada com o corte, o A-42 passa a vigiar só os quatro lembretes da TASK-41: tire da descrição dele a rotina cortada e troque a dependência da TASK-176 pela da TASK-41. Se a TASK-168 estiver fechada com o corte, retire a ligação com ela e ponha a PP-63 no critério de aceite. Não retire nenhum alarme. Horas: 4. Pronto quando cada alarme tem sinal e teste, e nada cita a rotina cortada.
+- **Aprovação:** Ichiro aprovou (#40); Wagner aprovou (#49).
 
 #### TASK-48: Ficar só com os avisos do sistema que não se repetem
 
@@ -392,6 +752,127 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-180 e DEC-01 estiverem fechadas. Não corte a tarefa inteira. A lista dos alarmes que saem fica no pacote interno citado na DEC-01, fora deste repositório; peça a Ichiro. Mantenha a dependência de TASK-223 e atualize os testes dos alarmes que saem. Horas: de 4 para cerca de 3, a confirmar. Pronto quando cada alarme restante tem teste correspondente e nenhum teste cita alarme retirado.
 - **Depende de:** DEC-01
 - **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#47).
+
+#### TASK-181: Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter os quatro alertas desta tarefa. O motivo do corte era que eles vigiam partes que sairiam do sistema. Conferi o plano: essas partes continuam lá. Os alertas avisam de eventos raros e graves, ligados ao nível de segurança que o projeto manteve. A decisão geral citada como condição manteve esse nível e não pôs esta tarefa entre os cortes.
+- **O que se perde:** Deixo de economizar até 4 horas de trabalho. Esse número é o teto da estimativa, não uma medida.
+- **Rever se:** alguma das partes vigiadas sair mesmo do plano, ou se o nível de segurança mudar por decisão formal.
+- **Próximo passo:** manter a tarefa como está no plano.
+- **Instruções:** Mantenha a TASK-181 no backlog da etapa 09 como está: estimativa M (até 4 h), prioridade Alta. Não remova dependências, casos de teste nem linhas da matriz de rastreabilidade ligados a ela. Não risque o ID. Se DECISOES.md mostrar outra decisão aprovada para a TASK-181, pare e avise, sem executar nada. Pronto quando a tarefa segue ativa, sem mudança no texto, e a TASK-222 continua dependendo dela.
+- **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#49).
+
+#### TASK-182: Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter os seis alarmes desta tarefa. O motivo dado era 'o mesmo de outra tarefa', mas essa outra tarefa continua no plano e não foi cortada. Parte dos alarmes é exigida pelo nível de segurança que o projeto manteve. Outra parte dá avisos que não existem em nenhum outro lugar. Só um alarme repete outro, e o próprio plano decidiu manter os dois.
+- **O que se perde:** Deixo de economizar até 4 horas, que é o teto da estimativa, e um custo mensal de poucos centavos.
+- **Rever se:** o nível de segurança mudar por decisão formal.
+- **Próximo passo:** manter a tarefa como está no plano.
+- **Instruções:** Mantenha a TASK-182 no backlog da etapa 09 como está: estimativa M (até 4 h), prioridade Alta. Não remova dependências, casos de teste, linhas da matriz de rastreabilidade nem as referências nas tabelas AM-34 e AM-35. Não risque o ID. Se DECISOES.md mostrar outra decisão aprovada para a TASK-182, pare e avise, sem executar nada. Pronto quando a tarefa segue ativa, sem mudança no texto, e a TASK-222 continua dependendo dela.
+- **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#49).
+
+#### TASK-50: Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa do painel antes do lançamento. Ela não serve só para ver gráficos. Ela também guarda as buscas prontas que o guia de investigação de falhas usa, e outras três tarefas dependem desse guia. O pedido de adiar critica excesso de avisos, mas esta tarefa não cria avisos. Além disso, ela não entrou na lista de cortes da decisão sobre o nível de segurança.
+- **O que se perde:** Gasto até 4 horas antes do lançamento numa tarefa que não traz função nova para a usuária.
+- **Rever se:** uma conta mostrar que separar as buscas prontas do painel economiza tempo de verdade, sem quebrar o guia de investigação.
+- **Próximo passo:** O desenvolvedor faz a tarefa no fim da fase de preparação da infraestrutura, como já está no plano.
+- **Instruções:** Mantenha a TASK-50 no plano, no grupo de fim da Fase 0, com o escopo do backlog da etapa 09: o painel declarado como código de infraestrutura, e não criado à mão, e as consultas salvas que servem de base à TASK-159. Não altere as dependências de TASK-159, TASK-59 e TASK-155. Horas: 4, sem mudança. Pronto quando a tarefa segue no plano com esse escopo e o critério de aceite do backlog continua igual.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-51: Manter a conferência automática de cada mudança no código, sem acesso à nuvem e provando que barra erros
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido manter a tarefa, mas com um texto fiel a ela. O texto anterior dizia que ela garante a publicação segura do sistema. Na verdade, ela só confere de forma automática cada mudança no código; a publicação fica em outras tarefas. A lista de tarefas também se contradiz com o desenho da infraestrutura num ponto de segurança. Mantenho até 8 horas porque a tarefa está no caminho que define o prazo da primeira fase.
+- **O que se perde:** Não se corta nada. Perde-se um pouco de tempo para acertar o texto, e a ideia de um fluxo único fica para depois.
+- **Rever se:** mais de uma pessoa passar a mexer no código, ou se os padrões internos aceitarem um fluxo automático único.
+- **Próximo passo:** Corrigir na lista do projeto a parte que valida a infraestrutura e fazer a tarefa quando o plano liberar.
+- **Instruções:** O texto da tarefa está em docs/specs/09-task-breakdown/draft_task_backlog.md. Monte só o fluxo de pedidos de mudança e de ramos: qualidade, build, testes, contrato e validação de infraestrutura, com os mesmos comandos de scripts/gates-locais.sh. Na validação de infraestrutura, rode só formatação, inicialização sem estado remoto e validação, sem credencial de nuvem e sem plano, como na especificação de infraestrutura (§3). Corrija a descrição da tarefa no backlog para isso. Inclua a falha quando nenhum teste rodar. Antes de começar, leia a TASK-52. Não repita estágios de segurança que já estejam lá. Se não estiverem em nenhuma das duas, pare e avise. Não inclua publicação nem reversão. Pronto quando o validador da configuração termina sem erro, um pedido de exemplo termina com sucesso, e um pedido com teste quebrado e outro com zero testes terminam em falha.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-53: Manter antes do lançamento o aviso semanal de atualizações das peças prontas do sistema
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter antes do lançamento a tarefa que avisa, toda semana, quando há versão nova das peças prontas que o sistema usa, inclusive correções de segurança. O pedido de adiar fala de entregas do sistema, que é outro assunto. Sem esta tarefa, um teste automático já escrito fica sem o que conferir, e a fase de preparação não fecha. Ela também não entrou na lista de cortes da decisão sobre segurança.
+- **O que se perde:** Gasto até 4 horas antes do lançamento e dependo de um acesso que outra equipe ainda precisa criar.
+- **Rever se:** esse acesso não sair até o fim da fase de preparação, ou se o padrão de segurança aceitar uma checagem semanal mais simples no lugar.
+- **Próximo passo:** Pedir já o acesso necessário à outra equipe e fazer a tarefa na fase de preparação, como está no plano.
+- **Instruções:** Mantenha a TASK-53 no plano, no grupo de fim da Fase 0, com o escopo do backlog da etapa 09: o projeto de atualização automática e o arquivo de configuração lido pelo TC-537. Registre como pendência que a credencial de automação (Q-CI-03) precisa existir antes do fim da Fase 0. Não altere o TC-537 nem a TASK-220. Horas: 4, sem mudança. Pronto quando a tarefa segue no plano com esse escopo e a pendência da credencial está registrada.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-244: Manter a trava que exige autorização registrada antes de qualquer operação no sistema em uso
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a trava que bloqueia qualquer operação no sistema em uso sem uma autorização registrada. O parecer descreveu a tarefa errado e propôs um substituto que o arquiteto do projeto já recusou. Esse substituto não confere se a operação vai para o lugar certo nem limita os testes. Com uma pessoa só operando, essa conferência automática evita um erro grave por descuido. E 17 tarefas dependem dela, não 11.
+- **O que se perde:** Deixo de economizar até 4 horas, que é o teto da estimativa, não uma medida.
+- **Rever se:** o arquiteto aprovar por escrito outra trava que faça as mesmas conferências automáticas.
+- **Próximo passo:** manter a tarefa como está no plano.
+- **Instruções:** Mantenha a TASK-244 no backlog da etapa 09 como está: estimativa M (até 4 h), prioridade Bloqueante. Mantenha as 17 dependências registradas em draft_task_dependencies.md e os critérios de aceite das tarefas da Fase 3 que exigem o script. Não troque o script por aprovação manual no pipeline. Não risque o ID. Se DECISOES.md mostrar outra decisão aprovada para a TASK-244, pare e avise, sem executar nada. Pronto quando a tarefa e as 17 dependências seguem sem mudança.
+- **Aprovação:** Ichiro aprovou (#10); Wagner aprovou (#49).
+
+#### TASK-54: Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática
+
+**Manter**, versão 2, 8 h.
+
+- **Justificativa:** Decido não aprovar e manter a tarefa como está no plano. O parecer pede uma aprovação manual que o projeto já recusou: hoje a autorização para publicar é dada por escrito e conferida de forma automática. Ele também não diz quais das 10 partes saem. Uma delas trava a publicação sem o aval do encarregado de dados. Outra faz a cópia de segurança antes de publicar. Cortar sem uma lista pode tirar proteções que o projeto decidiu manter.
+- **O que se perde:** Perde-se uma economia de até 3 horas, que não foi medida.
+- **Rever se:** Quando um novo parecer listar cada parte que sai e o que a substitui.
+- **Próximo passo:** Seguir a tarefa como está no plano, com as ligações para a cópia de segurança, os dados e a trava de produção.
+- **Instruções:** Mantenha a TASK-54 com o escopo do backlog da etapa 09: as 10 partes do pipeline, incluindo a conferência da autorização, a cópia de segurança e a parte de dados. Não acrescente aprovação manual no GitLab; siga o modelo da etapa 05. Mantenha as dependências de TASK-177, TASK-183 e TASK-244. Se DECISOES.md mostrar alguma delas cortada, não remova a parte ligada: pare e registre a pergunta para um novo parecer. Mantenha o critério de aceite e o TC-542. Estimativa G (até 8 h). Pronto quando a tarefa no backlog refletir este escopo e não citar aprovação manual.
+- **Aprovação:** Ichiro aprovou (#16); Wagner aprovou (#49).
+
+#### TASK-55: Manter as cinco verificações automáticas que apoiam a publicação e a volta à versão anterior
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido não aprovar e manter os cinco itens da tarefa. Três dos quatro itens que o parecer corta são usados pela própria publicação: um confere o plano antes de aplicar, outro barra a publicação se algo foi mudado por fora, e outro vigia por 30 minutos os sinais que mandam voltar à versão anterior. Sem eles, o processo de publicação não fecha. O parecer copia o argumento de outra tarefa e não analisa nenhum desses itens.
+- **O que se perde:** Perde-se uma economia de até 3 horas, que não foi medida.
+- **Rever se:** Quando um parecer analisar cada item e mostrar o que o substitui na publicação.
+- **Próximo passo:** Fazer esta tarefa junto com a do processo de publicação, porque uma depende da outra.
+- **Instruções:** Mantenha a TASK-55 com o escopo do backlog da etapa 09: os quatro scripts e a chamada do teste rápido da TASK-122. Não corte nenhum script: três deles são usados pelo deploy e pelo rollback da TASK-54, conforme a etapa 05. Mantenha as dependências de TASK-17 e TASK-122. Estimativa M (até 4 h). Pronto quando a tarefa no backlog refletir este escopo.
+- **Aprovação:** Ichiro aprovou (#17); Wagner aprovou (#49).
+
+#### TASK-183: Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter esta tarefa, com as 4 horas previstas. Ela não serve só para carregar as 3 regras iniciais. Ela também impede que dados pessoais reais entrem nos dados de teste e exige uma cópia de segurança antes de mexer nos dados. Duas outras tarefas usam o que ela cria. Cortar a zero deixaria essas proteções sem dono, e o esforço só mudaria de lugar.
+- **O que se perde:** Não economizamos as 4 horas desta tarefa.
+- **Rever se:** Quando outra tarefa assumir a checagem dos dados de teste e o controle da carga, ou quando mais de uma pessoa publicar o sistema.
+- **Próximo passo:** Manter a tarefa no plano, sem mudar o que ela faz nem as tarefas que dependem dela.
+- **Instruções:** Mantenha a TASK-183 no backlog da etapa 09, com estimativa M (4 h), sem mudar escopo, aceite ou dependências. Mantenha as ligações com TASK-17, TASK-177, TASK-54 e TASK-204. Não remova nem renomeie os dois scripts da tarefa. Pronto quando o backlog e o mapa de dependências estiverem iguais ao estado anterior ao parecer de corte. O texto completo está em draft_task_backlog.md, no repositório.
+- **Aprovação:** Ichiro aprovou (#9); Wagner aprovou (#49).
+
+#### TASK-56: Manter inteiras as proteções do código e a conferência delas a cada entrega
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa inteira. Ela não é trabalho repetido. Ela guarda as travas que impedem mudar o sistema sem revisão e sem as verificações automáticas de segurança. Ela também protege a marca que libera a ida ao ar. Essas travas são conferidas a cada entrega, e sem elas a entrega para. A regra geral já tomada só corta o que é repetido, e esta tarefa não está na lista. A configuração manual já está prevista: o corte tiraria só a conferência.
+- **O que se perde:** Perde-se a economia de até 3 horas. Na prática, ela seria menor ou viraria retrabalho em outras tarefas.
+- **Rever se:** Quando ficar provado que o padrão interno de segurança dispensa algum desses controles e o desvio for registrado.
+- **Próximo passo:** Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto.
+- **Instruções:** Não mude o escopo: mantenha a descrição, as horas e o critério de aceite como estão no backlog da etapa 09. Pronto quando o texto da tarefa no backlog seguir igual e o DECISOES.md registrar esta decisão.
+- **Aprovação:** Ichiro aprovou (#17); Wagner aprovou (#49).
+
+#### TASK-57: Manter inteira a preparação para voltar versão, com as listas de segurança
+
+**Manter**, versão 2, 4 h.
+
+- **Justificativa:** Decido manter a tarefa inteira. Os dois arquivos que o parecer chama de controle não são papelada. Um impede voltar para uma versão retirada por falha grave de segurança. O outro confere, a cada entrega, em quais sistemas o ambiente confia. Esta é a única tarefa que cobre esse segundo ponto. Sem eles, uma volta de versão pode reativar uma versão perigosa. A regra geral só corta o que é repetido.
+- **O que se perde:** Perde-se a economia de até 2 horas, que não descontava o retrabalho em outras partes do plano.
+- **Rever se:** Quando outra tarefa assumir essas duas conferências, ou quando a decisão que criou a lista de versões proibidas for revogada.
+- **Próximo passo:** Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto.
+- **Instruções:** Não mude o escopo: mantenha a descrição, as horas e o critério de aceite como estão no backlog da etapa 09. Pronto quando o texto da tarefa no backlog seguir igual e o DECISOES.md registrar esta decisão.
+- **Aprovação:** Ichiro aprovou (#17); Wagner aprovou (#49).
 
 ### Backend
 
@@ -814,7 +1295,7 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Aprovação:** Ichiro aprovou (#34); Wagner aprovou (#48).
 
 
-## Parte 2: Decisões que ainda não valem (143)
+## Parte 2: Decisões que ainda não valem (103)
 
 **Não execute nada desta parte.** Está aqui para o workflow conhecer o que vem.
 
@@ -822,50 +1303,10 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 | Decisão | O que fazer | Horas | Depende de |
 |---|---|---|---|
-| TASK-166 | **Manter.** Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas | 4 | - |
 | TASK-167 | **Cortar.** Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas | 2 → 0 | - |
 | TASK-168 | **Cortar.** Cortar a verificação separada de alarmes e conferir preço e níveis de disparo durante a montagem deles | 2 → 0 | - |
-| TASK-169 | **Manter.** Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas | 4 | - |
 | TASK-171 | **Cortar.** Spike: serviço de senhas vazadas | 2 → 0 | - |
-| TASK-14 | **Manter.** Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele | 4 | - |
-| TASK-16 | **Manter.** Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente | 2 | - |
-| TASK-17 | **Manter.** Manter o roteiro de checagens com todas as verificações, inclusive as de segurança | 8 | - |
-| TASK-52 | **Manter.** Manter as quatro varreduras de segurança obrigatórias antes de aceitar mudanças no código | 4 | - |
-| TASK-172 | **Manter.** Manter o registro de quem grava nos dados e resolver antes uma contradição do plano | 4 | - |
-| TASK-19 | **Manter.** Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem | 2 | - |
-| TASK-21 | **Manter.** Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação | 4 | - |
-| TASK-22 | **Manter.** Manter todos os acessos automáticos e seus limites, com todas as verificações prévias | 8 | - |
-| TASK-23 | **Manter.** Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado | 4 | - |
-| TASK-24 | **Manter.** Manter o teto de permissões das automações do projeto | 4 | - |
-| TASK-26 | **Manter.** Manter as travas de acesso do processo automático de publicação como estão no plano | 8 | - |
-| TASK-27 | **Manter.** Manter a trilha de auditoria própria do sistema, como está no plano | 4 | - |
-| TASK-29 | **Manter.** Manter os registros de segurança com cópia protegida contra apagamento por um ano | 4 | - |
-| TASK-31 | **Manter.** Manter os cinco avisos de acesso e permissão até revisão aviso por aviso | 4 | - |
-| TASK-173 | **Manter.** Manter a proteção da entrada do sistema e corrigir o número usado no teste | 4 | - |
-| TASK-174 | **Manter.** Manter domínio, certificado e a proteção atual da porta de entrada do sistema | 8 | - |
-| TASK-34 | **Manter.** Manter as chaves próprias de proteção previstas no plano | 4 | - |
-| TASK-175 | **Manter.** Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes | 8 | - |
-| TASK-37 | **Manter.** Manter os seis espaços de guarda de arquivos, todos privados e protegidos | 4 | - |
-| TASK-40 | **Manter.** Manter a troca do segredo do sistema por roteiro automático | 4 | - |
-| TASK-41 | **Manter.** Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema | 2 | - |
 | TASK-176 | **Cortar.** Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez | 4 → 0 | DEC-02 |
-| TASK-42 | **Manter.** Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados | 8 | - |
-| TASK-43 | **Manter.** Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login | 8 | - |
-| TASK-177 | **Manter.** Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção | 4 | - |
-| TASK-45 | **Manter.** Manter um canal único de avisos por e-mail para problemas do sistema | 2 | - |
-| TASK-46 | **Manter.** Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados | 2 | - |
-| TASK-47 | **Manter.** Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos | 4 | - |
-| TASK-181 | **Manter.** Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema | 4 | - |
-| TASK-182 | **Manter.** Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual | 4 | - |
-| TASK-50 | **Manter.** Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas | 4 | - |
-| TASK-51 | **Manter.** Manter a conferência automática de cada mudança no código, sem acesso à nuvem e provando que barra erros | 8 | - |
-| TASK-53 | **Manter.** Manter antes do lançamento o aviso semanal de atualizações das peças prontas do sistema | 4 | - |
-| TASK-244 | **Manter.** Manter a trava que exige autorização registrada antes de qualquer operação no sistema em uso | 4 | - |
-| TASK-54 | **Manter.** Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática | 8 | - |
-| TASK-55 | **Manter.** Manter as cinco verificações automáticas que apoiam a publicação e a volta à versão anterior | 4 | - |
-| TASK-183 | **Manter.** Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes | 4 | - |
-| TASK-56 | **Manter.** Manter inteiras as proteções do código e a conferência delas a cada entrega | 4 | - |
-| TASK-57 | **Manter.** Manter inteira a preparação para voltar versão, com as listas de segurança | 4 | - |
 | TASK-58 | **Manter.** Manter inteiro o roteiro de volta de versão, testado e registrado | 4 | - |
 | TASK-59 | **Manter.** Manter a tarefa que limita o assistente automático a ler só o necessário para operar o sistema | 4 | - |
 | TASK-178 | **Manter.** Manter a tarefa que limita a leitura de diagnóstico do assistente automático no banco de dados | 4 | - |
@@ -968,17 +1409,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 
 ### Infra
 
-#### TASK-166: Manter as três verificações do servidor e da proteção das senhas com teto de 4 horas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido não aprovar o corte e manter as três verificações da tarefa no limite de 4 horas que ela já tem. A tarefa só tem três itens, e o texto do corte não diz qual sai. Também resumia o teste da senha a 'funciona ou não', quando o que importa é rodar rápido e sem faltar memória. Como 4 horas é teto, terminar em 2 continua possível sem reescrever nada.
-- **O que se perde:** Nada de fato: se tudo couber em 2 horas, a tarefa termina em 2 horas mesmo com o teto de 4.
-- **Rever se:** o teste da senha passar do tempo ou da memória previstos, ou se faltar cota na conta.
-- **Próximo passo:** Manter a tarefa como está no plano e executar começando pelo teste da senha.
-- **Instruções:** Não edite a TASK-166 no backlog da etapa 09: mantenham-se PP-05, PP-25 e PP-37, a estimativa M, o timebox de 4 h e o critério de aceite com os parâmetros completos da PP-25. Não altere o texto da tarefa. Na execução, teste primeiro PP-25 e encerre ao fechar as três premissas. Pronto quando DECISOES.md registra que a TASK-166 segue sem mudança.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
 #### TASK-167: Cortar a verificação separada e conferir o prazo das cópias na tarefa que cria o local delas
 
 **Cortar**, versão 2, 2 → 0 h.
@@ -1001,17 +1431,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Remova TASK-168 do backlog e risque o ID, sem reutilizá-lo. Antes, ponha a PP-63 no critério de aceite da TASK-47: conferir na tabela de preços oficial o custo do alarme com expressão. Ponha a PP-64 (calibrar limiares de A-51 a A-58 e A-62 a A-65 pelo consumo de leitura) no critério de aceite da tarefa que cria cada um desses alarmes, se ele continuar no plano depois de DEC-01. Refaça a contagem de alarmes e métricas depois de DEC-01 e confirme que o custo mensal fica abaixo do orçamento A-14. Retire a dependência de TASK-47, TASK-48 e TASK-180. Horas: de 2 para 0. Pronto quando PP-63 e PP-64 estão nos critérios das tarefas que montam os alarmes, a conta nova está registrada e nenhuma tarefa ativa depende de TASK-168.
 - **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
 
-#### TASK-169: Manter as verificações do repositório e da guarda segura da credencial com teto de 4 horas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido não aprovar o corte e manter todas as verificações da tarefa no limite de 4 horas que ela já tem. O corte tirava a conferência de que a credencial do desenvolvedor fica guardada de forma segura no computador dele. Nenhum teste do sistema pega isso depois. Também tirava travas contra atualizações de dependências sem conferência, sem dizer quem as testa.
-- **O que se perde:** Abro mão de até 2 horas que o corte pouparia, se o resto coubesse nesse tempo.
-- **Rever se:** ficar confirmado que o computador do desenvolvedor já foi conferido fora do projeto.
-- **Próximo passo:** Manter a tarefa como está no plano e executar começando pela guarda segura da credencial.
-- **Instruções:** Não edite a TASK-169 no backlog da etapa 09: mantenham-se PP-29, 52, 58, 59 e 62, a estimativa M, o timebox de 4 h e o critério de aceite atual. Não altere o texto da tarefa. Na execução, teste primeiro PP-59 e PP-52. Pronto quando DECISOES.md registra que a TASK-169 segue sem mudança.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
 #### TASK-171: Spike: serviço de senhas vazadas
 
 **Cortar**, versão 1, 2 → 0 h.
@@ -1022,238 +1441,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Próximo passo:** Remover a verificação separada e conferir o acesso ao serviço como parte da tarefa de entrada no sistema.
 - **Instruções:** Remova a tarefa do backlog e risque o ID, sem reutilizá-lo. Motivo: É uma chamada opcional que falha aberta. Testar junto com o login. Horas: de 2 para 0. Antes, retire esta dependência de TASK-186, TASK-187, TASK-246. Pronto quando nenhuma tarefa ativa depende dela e nenhum teste ou documento a cita como obrigatória. O texto completo da tarefa está no backlog da etapa 09, no GitLab.
 - **Aprovação:** Ichiro aprovou (#7); Wagner ainda não votou.
-
-#### TASK-14: Refazer o guia de montagem do computador de trabalho para a arquitetura atual e montar tudo de novo com ele
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa, mas com o texto refeito. O guia de montagem do computador de trabalho ainda descreve o banco de dados antigo, que foi trocado em dezembro. Já existe uma montagem marcada como concluída com esse guia velho. Pelo texto atual, a tarefa poderia ser dada como pronta sem corrigir nada. Por isso exijo um guia novo e uma montagem nova feita com ele.
-- **O que se perde:** A montagem já registrada como concluída deixa de valer e terá de ser feita de novo.
-- **Rever se:** Quando entrar mais gente no projeto, surgir outro ambiente ou o banco de dados mudar de novo.
-- **Próximo passo:** Refazer o guia e montar tudo de novo com ele, quando o plano liberar o início da implementação.
-- **Instruções:** Só execute se TASK-14 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Gere uma revisão nova de passos.yaml e runbook.md com a arquitetura atual. Tire qualquer menção ao banco relacional antigo, inclua o banco local descrito na TASK-14 e alinhe o passo da conta do assistente à conta usada hoje. Ajuste scripts/setup-ambiente.sh se ele divergir. Pronto quando houver uma execução nova, iniciada depois da nova revisão, com situação 'concluida' e passos de instalação na mesma ordem e com os mesmos IDs do script. A execução de 20/11/2026 não vale.
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
-#### TASK-16: Impedir que senhas e chaves entrem no histórico do projeto ou sejam lidas pelo assistente
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter a tarefa, com o texto corrigido. Ela impede que senhas e chaves entrem por engano no histórico do projeto. Mas, do jeito que está, a trava que impede o assistente de ler essas senhas não seria guardada no projeto e sumiria numa cópia nova. A regra de pronto também não testa essa trava. A nova versão corrige isso e confere se nada vazou antes.
-- **O que se perde:** Nada de proteção. Ganha-se um pouco de trabalho para ajustar a regra que hoje esconde as configurações do assistente.
-- **Rever se:** Quando entrar mais gente no projeto ou o trabalho passar a ser feito em outro tipo de computador.
-- **Próximo passo:** Fazer a tarefa junto com a regra de fim de linha, quando a implementação for liberada.
-- **Instruções:** Só execute se TASK-16 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Antes, rode o detector de segredos no histórico inteiro e registre o resultado. Inclua no .gitignore a pasta de segredos e a pasta temporária citadas na TASK-16. Troque a regra que ignora a pasta de configurações do assistente por uma que mantenha versionado o arquivo de configurações do projeto. Ponha nesse arquivo a regra de negação de leitura da pasta de segredos. Pronto quando: 'git check-ignore' sai 0 para um arquivo dentro de cada uma das duas pastas; o arquivo de configurações aparece em 'git ls-files'; uma tentativa de leitura da pasta de segredos pelo assistente é negada; e a permissão da pasta é 700 no Linux/WSL ou, em pasta do Windows, fica restrita ao usuário, com o método registrado no runbook.
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
-#### TASK-17: Manter o roteiro de checagens com todas as verificações, inclusive as de segurança
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter o roteiro de checagens com todas as verificações. A esteira de publicação usa esse mesmo roteiro, e as verificações de segurança que sairiam são exigidas pelo nível de segurança que decidimos manter. Cortar quebraria a esteira ou tiraria proteção sem autorização. O próprio parecer da tarefa de varreduras quer manter uma checagem que este corte retiraria.
-- **O que se perde:** Deixo de poupar até quatro horas nesta tarefa.
-- **Rever se:** o nível de segurança do projeto mudar, ou a esteira de publicação deixar de usar este roteiro.
-- **Próximo passo:** Manter a tarefa como está no plano e fazê-la como segundo passo da fase inicial.
-- **Instruções:** Não altere o escopo da TASK-17: mantenha todas as checagens atuais, inclusive as de segurança, dependências, configuração e formato. Horas: 8. Pronto quando a descrição, as horas e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
-- **Aprovação:** Ichiro aprovou (#8); Wagner ainda não votou.
-
-#### TASK-52: Manter as quatro varreduras de segurança obrigatórias antes de aceitar mudanças no código
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter as varreduras de segurança como estão no plano. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível e deixou esta tarefa fora dos cortes. As varreduras que sairiam olham código e configuração que continuam existindo. Elas também são exigidas para liberar o sistema para uso. Poupar duas horas não compensa.
-- **O que se perde:** Deixo de poupar duas horas nesta tarefa.
-- **Rever se:** o nível de segurança do projeto mudar por uma nova decisão geral.
-- **Próximo passo:** Manter a tarefa como está no plano, sem reescrever o backlog.
-- **Instruções:** Não altere o escopo da TASK-52: mantenha as quatro varreduras e o job de integridade como obrigatórios para aceitar mudanças. Não mexa nas tarefas que dependem dela. Horas: 4. Pronto quando a descrição, as horas e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
-- **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
-
-#### TASK-172: Manter o registro de quem grava nos dados e resolver antes uma contradição do plano
-
-**Manter**, versão 3, 4 h.
-
-- **Justificativa:** Mantenho a tarefa, porque ela mostra quem mexeu nos dados por fora do sistema. Mas o plano se contradiz sobre o que ela faz e quando. Não quero escolher sozinho um ponto de arquitetura, então deixo a pergunta escrita e a execução espera a resposta.
-- **O que se perde:** Nada do plano. A tarefa só espera uma resposta.
-- **Rever se:** Quem responde pela arquitetura aprovar outra proteção equivalente.
-- **Próximo passo:** Perguntar a quem responde pela arquitetura qual versão vale.
-- **Instruções:** Só execute se TASK-172 estiver fechada com esta versão e se quem responde pela arquitetura tiver respondido, por escrito, a dois pontos. 1) Conteúdo do módulo auditoria-inicial: a ficha pede os eventos de dados do banco; a etapa 05 pede a configuração inicial dos recursos e papéis de auditoria. Vale um, o outro ou os dois? 2) Ordem: o aceite confere a trilha que a TASK-27 cria depois; a TASK-172 espera a TASK-27, ou cria a trilha e a TASK-27 só a completa? Sem as respostas, pare. Não deixe as duas tarefas criarem a mesma trilha. Mantenha 4 horas, as seis dependentes (TASK-37, 40, 42, 160, 175 e 181) e o teste ligado a ela. Se a resposta aumentar o trabalho, avise os decisores antes. Pronto quando a ficha, a etapa 05 e a ordem dizem a mesma coisa e o critério de aceite passa.
-- **Exige aceite por escrito** (regra 7).
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
-#### TASK-19: Conferir se os acessos humanos e do assistente funcionam e quando as chaves vencem
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter a tarefa, mas com o texto refeito. Ela confere se os acessos humanos e do assistente funcionam antes de qualquer trabalho na nuvem. O texto antigo a justificava como se ela cortasse permissões, mas ela só confere. A regra de pronto também deixava de fora parte do que deve ser conferido. A nova versão passa a cobrir tudo, inclusive o prazo da chave do assistente.
-- **O que se perde:** Nada de proteção. Perde-se só o texto antigo, que descrevia outra tarefa.
-- **Rever se:** Quando entrar mais gente no projeto ou a conta na nuvem exigir mais separação de acessos.
-- **Próximo passo:** Confirmar se a estrutura de acessos na nuvem já foi criada, antes de começar a conferência.
-- **Instruções:** Só execute se TASK-19 estiver fechada e se DECISOES.md liberar o início da implementação, pelo fim da pausa ou por um pacote próprio da primeira etapa. O texto da tarefa está no backlog da etapa 09, dentro do repositório do ERP (docs/specs/09-task-breakdown/draft_task_backlog.md). Primeiro confirme se a pilha base de identidades foi aplicada. Se não foi, pare, registre o bloqueio no runbook e não crie identidades. Mantenha o critério de aceite original e acrescente: cada perfil de assistente previsto responde à consulta de identidade com a conta esperada; a chave de acesso do assistente ao repositório tem escopo 'api' e validade registrada; se ela vencer em menos de 30 dias, registre um alerta. Grave o resultado no diretório do runbook de setup local, sem copiar chaves nem números de conta para arquivos públicos.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-21: Manter os perfis de acesso separados por tipo de passo, com rastro de quem fez cada ação
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter os perfis de acesso como estão no plano, um para cada tipo de passo. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Juntar tudo em dois perfis daria poder demais a um só acesso. O roteiro que deixa rastro de quem fez o quê também fica. Esta tarefa segue alinhada com a de criação dos acessos.
-- **O que se perde:** Deixo de poupar duas horas nesta tarefa.
-- **Rever se:** o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto.
-- **Próximo passo:** Manter a tarefa como está no plano, junto com a tarefa de criação dos acessos.
-- **Instruções:** Não altere o escopo da TASK-21: mantenha todos os perfis previstos e o script com nome de sessão rastreável. Mantenha a decisão alinhada com TASK-22. Não mexa nas tarefas que dependem dela. Horas: 4. Pronto quando a descrição, as horas e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
-- **Aprovação:** Ichiro aprovou (#9); Wagner ainda não votou.
-
-#### TASK-22: Manter todos os acessos automáticos e seus limites, com todas as verificações prévias
-
-**Manter**, versão 3, 8 h.
-
-- **Justificativa:** Decido manter a criação de todos os acessos automáticos e dos limites que eles têm. O parecer dependia de baixar o nível de segurança, e a decisão geral manteve o nível sem cortar esta tarefa. Nove tarefas usam esses acessos. As três verificações que o parecer mandava desligar seguem ativas e bloqueantes no plano. Esta tarefa fica alinhada com a dos perfis de acesso.
-- **O que se perde:** Deixo de poupar quatro horas nesta tarefa.
-- **Rever se:** o nível de segurança mudar por nova decisão geral, ou se entrar mais gente no projeto.
-- **Próximo passo:** Manter a tarefa e todas as suas ligações como estão no plano, junto com a tarefa dos perfis.
-- **Instruções:** Não altere o escopo da TASK-22: mantenha todos os papéis, o provedor de identidade e os dois limites de permissão. Mantenha as dependências com TASK-161, TASK-162, TASK-163, TASK-164, TASK-166, TASK-17, TASK-19, TASK-21, TASK-52 e TASK-56. A ligação com a TASK-167 sai quando o corte dela fechar; até lá, conserve. Mantenha a decisão alinhada com TASK-21. Horas: 8. Pronto quando a descrição, as horas, as dependências e o critério de aceite estão iguais aos do plano atual. O texto da tarefa está no backlog da etapa 09.
-- **Aprovação:** Ichiro aprovou (#23); Wagner ainda não votou.
-
-#### TASK-23: Manter o registro seguro da infraestrutura, feito só depois das tarefas anteriores e do plano fechado
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa, mas não com o texto atual. Ela guarda o registro de como a infraestrutura foi montada, e o resto depende disso. O texto atual manda soltar a ligação com a tarefa que impede desligar a auditoria, e eu decidi manter essa tarefa. Ele também manda executar logo, quando as decisões gerais mantêm a execução parada até o plano fechar. A nova versão mantém o trabalho, as ligações e a espera.
-- **O que se perde:** Nada no conteúdo da tarefa. Só se perde a pressa: ela espera o plano fechar e as tarefas que vêm antes.
-- **Rever se:** o time crescer, se surgirem mais ambientes ou se for aprovado o corte da tarefa das travas de auditoria.
-- **Próximo passo:** Esperar o plano de implementação e fazer esta tarefa depois da que protege a auditoria.
-- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Confira que TASK-17, TASK-22 e TASK-24 estão concluídas. Mantenha todas as dependências do mapa, inclusive TASK-24. Execute TASK-23 como está em docs/specs/09-task-breakdown/draft_task_backlog.md. Se outra cópia do texto divergir desse arquivo, pare e pergunte. Pronto quando o critério de aceite desse backlog passa.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-24: Manter o teto de permissões das automações do projeto
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter esta tarefa. Ela cria um teto de permissões para as automações do projeto. Esse teto impede, por exemplo, que uma automação desligue o registro de auditoria, mesmo por erro. Ele é uma das proteções combinadas do plano. O próprio pedido de corte mandava conferir antes com quem administra a conta, e isso não foi feito.
-- **O que se perde:** Ficam no plano 4 horas de trabalho que o corte economizaria.
-- **Rever se:** quem responde pela arquitetura aprovar outra trava equivalente.
-- **Próximo passo:** Seguir com a tarefa como está no plano, com as mesmas dependências e testes.
-- **Instruções:** Não remova a TASK-24. Mantenha a estimativa de 4 horas, as seis tarefas dependentes (TASK-23, 25, 26, 148, 179 e 218) e os dois testes ligados a ela, como estão no backlog da etapa 09. Registre no backlog que o pedido de corte foi recusado porque a tarefa protege a auditoria. Pronto quando backlog, mapa de dependências e matriz de rastreabilidade seguem citando a tarefa sem alteração.
-- **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
-
-#### TASK-26: Manter as travas de acesso do processo automático de publicação como estão no plano
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter as travas de acesso do processo automático de publicação como estão no plano. A proposta corta 'condições extras' sem dizer quais. Elas limitam de onde e por quanto tempo o acesso pode ser usado. A proposta também solta a ligação com a tarefa que impede desligar o registro de auditoria, e essa tarefa segue ativa. Com uma pessoa só, uma senha vazada continua sendo um risco real.
-- **O que se perde:** Deixo de economizar até 4 horas de trabalho nesta tarefa.
-- **Rever se:** Quando entrar mais gente no projeto, ou surgir proposta que diga exatamente qual trava sai e o que entra no lugar.
-- **Próximo passo:** Executar a tarefa como está no plano, mantendo a ligação com a tarefa que protege o registro de auditoria.
-- **Instruções:** Mantenha a TASK-26 como está no backlog da etapa 09: todas as condições de confiança dos dois papéis, 8 horas e o critério de aceite atual. Mantenha a dependência de TASK-24. Se TASK-24 sair por outra decisão, não remova a ligação sozinho: registre o conflito para as duas pessoas. Pronto quando a tarefa no backlog estiver igual ao texto atual.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-27: Manter a trilha de auditoria própria do sistema, como está no plano
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a trilha de auditoria própria do sistema, como está no plano. A proposta depende da decisão geral de manter o nível de segurança, mas essa decisão não lista esta tarefa entre os cortes. A ideia de reaproveitar outra trilha já foi analisada e descartada no projeto. A regra pede um registro que nem quem administra consegue editar. Dez tarefas dependem desta.
-- **O que se perde:** Deixo de economizar 2 horas nesta tarefa.
-- **Rever se:** surgir outra trilha que cumpra formalmente todas as exigências, ou se o volume crescer muito.
-- **Próximo passo:** Executar a tarefa como está no plano, mantendo antes dela a verificação técnica já prevista.
-- **Instruções:** Mantenha a TASK-27 como está no backlog da etapa 09: trilha própria, 4 horas e critério de aceite atual. Mantenha a dependência de TASK-163. Se TASK-163 sair por outra decisão, não remova a ligação sozinho: registre o conflito para as duas pessoas. Pronto quando a tarefa no backlog estiver igual ao texto atual.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-29: Manter os registros de segurança com cópia protegida contra apagamento por um ano
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a cópia dos registros de segurança que ninguém consegue apagar antes do prazo. As regras do projeto pedem registro que não pode ser alterado, guardado por um ano. A proposta depende da decisão geral de manter o nível de segurança, que não liberou este corte. O argumento dela fala de alarmes e não trata do risco de alguém com acesso indevido apagar as provas. Cinco tarefas usam o local de guarda criado aqui.
-- **O que se perde:** Deixo de economizar 3 horas nesta tarefa.
-- **Rever se:** houver desvio formal aprovado, com aval do encarregado de dados e outra barreira real contra apagar os registros.
-- **Próximo passo:** Executar a tarefa como está no plano, com a cópia protegida contra apagamento.
-- **Instruções:** Mantenha a TASK-29 como está no backlog da etapa 09: grupo de logs de segurança, cópia e armazenamento com retenção protegida, 4 horas e critério de aceite atual. Não altere as tarefas que dependem dela. Pronto quando a tarefa no backlog estiver igual ao texto atual.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-31: Manter os cinco avisos de acesso e permissão até revisão aviso por aviso
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter esta tarefa. Ela cria cinco avisos sobre acessos e permissões. Um deles está marcado como exigido pelo nível de segurança atual. Só um dos cinco repete outro aviso, e cortar todos, junto com a tarefa vizinha, poderia deixar um evento grave sem aviso. Três tarefas dependem desta, e a regra geral de cortar só o que está repetido não a inclui.
-- **O que se perde:** Ficam no plano 4 horas de trabalho que o corte economizaria.
-- **Rever se:** uma proposta própria mostrar, aviso por aviso, qual repete outro ou só gera barulho, com aval de quem responde pelos padrões.
-- **Próximo passo:** Seguir com a tarefa como está no plano e confirmar quem age quando um aviso de segurança chega.
-- **Instruções:** Não remova a TASK-31. Mantenha a estimativa de 4 horas, as três tarefas dependentes (TASK-25, 182 e 222), os cinco testes ligados e o critério de aceite da tarefa de regras de segurança que a cita, como estão no backlog da etapa 09. Registre no backlog que o pedido de corte foi recusado porque um aviso é exigido pelo nível de segurança e só um repete outro. Pronto quando backlog, mapa de dependências e matriz de rastreabilidade seguem citando a tarefa sem alteração.
-- **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
-
-#### TASK-173: Manter a proteção da entrada do sistema e corrigir o número usado no teste
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a proteção da entrada do sistema, mas não com o texto atual. Ela faz mais do que apontar o endereço: limita tentativas, confere de onde vem o tráfego e protege a conta com uma segunda verificação. O texto atual descreve só o endereço e fala como se fosse cortar algo. E o teste de aceite usa um número diferente da regra de segurança. Vale o da regra, que já está na arquitetura, e o teste é corrigido.
-- **O que se perde:** Nada da proteção. Só se perde a pressa: a tarefa espera o plano ficar pronto.
-- **Rever se:** houver tentativa de acesso fora do normal, mais usuários, ou se a configuração manual sair do checklist.
-- **Próximo passo:** Corrigir o número no teste de aceite, na lista de tarefas.
-- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Antes, corrija o critério de aceite da TASK-173 para usar o limite da regra de limite por endereço descrito na arquitetura e na especificação de segurança de rede, que hoje é diferente. Não mude a regra. Confira também os testes ligados a ela. O responsável técnico executa à mão, pelo checklist: endereço, regra de limite, verificação de origem e segunda verificação na conta. Você só confere o resultado. Pronto quando o critério de aceite corrigido passa.
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
-#### TASK-174: Manter domínio, certificado e a proteção atual da porta de entrada do sistema
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a proteção atual da porta de entrada do sistema na internet. A proposta troca essa proteção por outra 'mais simples', mas o desenho dela não foi apresentado. Opções simples já foram analisadas e descartadas no projeto. A decisão geral de manter o nível de segurança não liberou esta mudança. A troca ainda exigiria mexer na outra ponta da ligação e em seis tarefas que dependem desta.
-- **O que se perde:** Deixo de economizar 4 horas nesta tarefa.
-- **Rever se:** houver tentativa de acesso fora do normal, mais usuários, ou proposta com desenho completo de uma proteção equivalente.
-- **Próximo passo:** Executar a tarefa como está no plano, junto com a outra ponta da ligação já prevista.
-- **Instruções:** Mantenha a TASK-174 como está no backlog da etapa 09: domínio, certificado, autenticação mútua com a borda e acesso direto desligado, 8 horas e critério de aceite atual. Não altere TASK-173 nem as tarefas que dependem de TASK-174. Pronto quando a tarefa no backlog estiver igual ao texto atual.
-- **Aprovação:** Ichiro aprovou (#14); Wagner ainda não votou.
-
-#### TASK-34: Manter as chaves próprias de proteção previstas no plano
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter as chaves próprias de proteção como estão no plano. A decisão geral sobre segurança manteve o nível atual e deixou esta tarefa fora dos cortes. As regras desse nível pedem chave própria para os registros e para a auditoria, e o arquiteto confirmou essas chaves. O parecer cita uma chave que não existe na tarefa. E a economia de horas não foi conferida.
-- **O que se perde:** Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano.
-- **Rever se:** uma exceção às regras de segurança for aprovada e registrada, ou se uma auditoria pedir outra forma de organizar as chaves.
-- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
-- **Instruções:** Só aja se TASK-34 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem dependências da tarefa no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-175: Manter as oito tabelas do banco, com a proteção contra nota duplicada e o cadastro de clientes
-
-**Manter**, versão 3, 8 h.
-
-- **Justificativa:** Decido manter as oito tabelas do banco. Três das que o parecer corta guardam coisas centrais: a proteção contra lançar a mesma nota duas vezes, a trava usada na manutenção e o cadastro de clientes. Nenhum documento diz para onde isso iria. O próprio texto do parecer defende manter essa proteção. E a decisão que ele cita como condição trata de outro assunto.
-- **O que se perde:** Não ganhamos as cerca de 3 horas que o parecer previa. Não consegui confirmar esse número no plano.
-- **Rever se:** o banco ou o volume de notas mudarem, ou se um novo desenho mostrar outro lugar seguro para esses dados.
-- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
-- **Instruções:** Só aja se TASK-175 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem as dependências de TASK-161, TASK-163 e TASK-172 no backlog da etapa 09. A ligação com a TASK-167 sai quando o corte dela fechar; até lá, conserve. Pronto quando só essa ligação tiver mudado no backlog e a decisão estiver registrada.
-- **Aprovação:** Ichiro aprovou (#23); Wagner ainda não votou.
-
-#### TASK-37: Manter os seis espaços de guarda de arquivos, todos privados e protegidos
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter os seis espaços de guarda de arquivos previstos no plano. O parecer deixaria só dois. Os outros quatro guardam o histórico de auditoria, os registros de segurança e a base da própria estrutura. Nenhum documento diz para onde iriam. A decisão geral de segurança não liberou este corte. E o texto do parecer foi copiado de outra tarefa, sem falar do risco real.
-- **O que se perde:** Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano.
-- **Rever se:** uma decisão aprovada mostrar que algum desses espaços já existe em outra tarefa ou deixou de ser necessário.
-- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
-- **Instruções:** Só aja se TASK-37 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem as dependências de TASK-161 e TASK-172 no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
-- **Aprovação:** Ichiro aprovou (#15); Wagner ainda não votou.
-
-#### TASK-40: Manter a troca do segredo do sistema por roteiro automático
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a troca do segredo do sistema por um roteiro automático. As regras do nível de segurança mantido pedem isso. Também pedem uma troca rápida em caso de suspeita de vazamento. Fazer à mão, sem roteiro escrito, cria risco de erro e de derrubar o sistema. A troca se repete a cada três meses, então o trabalho manual não acaba. O texto do parecer foi copiado de outra tarefa.
-- **O que se perde:** Não ganhamos as cerca de 2 horas que o parecer previa. Não consegui confirmar esse número no plano.
-- **Rever se:** uma exceção às regras de segurança for aprovada, ou se o roteiro automático se mostrar caro demais de manter.
-- **Próximo passo:** Manter a tarefa como está no plano e registrar esta decisão no arquivo de decisões.
-- **Instruções:** Só aja se TASK-40 estiver fechada com esta decisão. Não mude escopo, horas, critério de aceite nem a dependência de TASK-172 no backlog da etapa 09. Pronto quando o backlog continuar igual e a decisão estiver registrada.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-41: Manter os quatro lembretes automáticos de segurança e de proteção de dados do sistema
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter os quatro lembretes automáticos do sistema. O parecer de corte justifica com outro assunto, a publicação de novas versões, e não fala dos lembretes reais. Um deles é o aviso anual que o responsável pelos dados exigiu ao aceitar a limpeza manual de dados antigos. Os outros avisam da troca periódica de chaves secretas, do vencimento de um certificado e de uma conferência mensal. O custo previsto é zero e a tarefa leva até 2 horas.
-- **O que se perde:** Perco a economia de até 2 horas de trabalho.
-- **Rever se:** alguém propuser outro jeito de avisar, com aval do responsável pelos dados e sem depender da conta de uma só pessoa.
-- **Próximo passo:** manter a tarefa como está no plano.
-- **Instruções:** Mantenha a TASK-41 no backlog com 2 h, sem mudar descrição nem prioridade. Não remova a dependência da TASK-231 nem a cobertura da ameaça AM-22. O texto da tarefa está no backlog da etapa 09, no próprio repositório do ERP. Pronto quando DECISOES.md registra TASK-41 como mantida e nenhuma tarefa, teste ou documento foi alterado por esta decisão.
-- **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
 
 #### TASK-176: Cortar a rotina de desfazer baixas, com cada envio de até 49 notas gravado de uma vez
 
@@ -1266,193 +1453,6 @@ Já têm as duas aprovações. Execute quando a parte 2 estiver vazia (regra 2).
 - **Instruções:** Só execute se TASK-176 estiver fechada com esta versão e DEC-02 também. 1) Rode o teste prático da PP-21: confirme quantos itens cabem numa gravação, contando nota, trilha, o item contra envio duplicado e, se houver, a checagem de conta ativa. Se não couberem 48 notas, pare e reporte. 2) Reescreva a BR-32 com o limite confirmado (49, ou 48 com a checagem), gravação única e sem reversão. O RF-96 mantém a seleção de até 200 notas, como na DEC-02. 3) Leia a TASK-50; se ela precisar da rotina, pare e reporte. Senão, retire a dependência da TASK-176 em TASK-47, 50 e 179. 4) Mantenha o alarme A-42, o TC-612 e o TC-613: eles cobrem os lembretes da TASK-41 e os outros alarmes; tire deles só a citação à rotina. Retire da TASK-179 a permissão e o teste do agendamento da rotina. 5) Na TASK-188, remova o tratamento de lotes parados e os sinais de A-17, A-18 e A-36; avise a TASK-48. 6) Se a importação em lote usar esta rotina, pare e reporte. 7) Revise TC-576 a TC-578. Remova a tarefa e risque o ID, sem reutilizá-lo. Horas: de 4 para 0. Pronto quando nada ativo depende da rotina.
 - **Depende de:** DEC-02
 - **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
-#### TASK-42: Manter as funções que rodam o sistema, ligadas ao registro de acesso aos dados
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter as funções que rodam o sistema, mas não com o texto anterior. Sem elas o sistema não funciona. O texto anterior mandava soltar a ligação com a tarefa que registra quem mexeu nos dados, e eu decidi manter essa tarefa. Ele também mandava executar logo, contra a pausa. A nova versão corrige os dois pontos e faz a ida ao ar esperar a decisão sobre a rede do banco.
-- **O que se perde:** Nada do conteúdo. Só se perde a pressa: a tarefa espera o plano ficar pronto.
-- **Rever se:** o time crescer, surgirem mais ambientes, ou for aprovado o corte da tarefa de registro de acesso aos dados.
-- **Próximo passo:** Esperar o plano de implementação e a decisão sobre a rede do banco.
-- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Mantenha todas as dependências do mapa, inclusive TASK-172. Execute TASK-42 como está em docs/specs/09-task-breakdown/draft_task_backlog.md. Na Fase 0, só validar e planejar; a aplicação fica para a etapa 11. Não libere em produção antes de a DEC-07 e a TASK-245 estarem decididas e de cumprir o que elas exigirem. Pronto quando o critério de aceite desse backlog passa.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-43: Manter a porta de entrada do sistema, com os endereços no padrão decidido e limite de tentativas no login
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a porta de entrada do sistema, mas não com o texto atual. O texto manda executar como está na lista de tarefas, e essa lista ainda usa um padrão de endereços diferente do que já foi decidido. Executar assim garante retrabalho. A lista também deixa de fora o limite de tentativas no login, previsto na regra de segurança. A nova versão exige as duas correções antes de executar.
-- **O que se perde:** Nada da tarefa. Só se perde a pressa: ela espera a correção dos endereços na lista e o fechamento do plano.
-- **Rever se:** o time crescer, surgirem mais ambientes, ou o padrão de endereços mudar por nova decisão.
-- **Próximo passo:** Corrigir os endereços e o limite de login desta tarefa no plano de implementação.
-- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Antes, confirme que TASK-43 no backlog usa /api/v1 para as rotas de negócio e /api/auth/ sem versão para autenticação (DEC-06), e que inclui o limite das rotas de autenticação previsto em AM-30 da especificação de segurança de rede. Se faltar algo, pare e avise. Execute então como está no backlog corrigido. Pronto quando o critério de aceite corrigido passa.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-177: Manter a cópia de segurança feita antes de qualquer correção manual de dados em produção
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a cópia de segurança feita antes de correções manuais de dados. O pedido de corte dizia que a recuperação automática de 14 dias cobre essa cópia, mas o plano trata as duas como proteções separadas. A cópia é exigida antes das rotinas que apagam ou escondem dados pessoais, que não têm volta. Oito tarefas dependem dela, não três. E a justificativa do pedido falava de outro assunto.
-- **O que se perde:** Ficam no plano as 4 horas de trabalho que o corte pouparia.
-- **Rever se:** as regras de segurança confirmarem que a recuperação automática basta e um teste real provar a restauração em até 24 horas.
-- **Próximo passo:** Deixar a tarefa pronta antes da primeira correção manual de dados ou rotina de anonimização em produção.
-- **Instruções:** Mantenha a TASK-177 no backlog da etapa 09 com 4 horas e com todas as dependências: TASK-54, 183, 198, 199, 200, 203, 204 e 227. Não altere a cobertura do AM-25, o job de backup do pipeline nem o dados-check.sh. Garanta que a tarefa fique pronta antes do primeiro script de dados ou roteiro de anonimização ou eliminação em produção. Pronto quando backlog, mapa de dependências e matriz AM-25 seguirem com a TASK-177 ativa.
-- **Aprovação:** Ichiro aprovou (#9); Wagner ainda não votou.
-
-#### TASK-45: Manter um canal único de avisos por e-mail para problemas do sistema
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter o canal único de avisos por e-mail. Ele é simples, barato e basta para o tamanho do sistema. Não aprovo o texto atual porque ele fala como se estivesse cortando alarmes, quando a tarefa só cria o canal e os alarmes ficam em outra tarefa. Ele também manda executar logo, contra a pausa até o plano fechar. A nova versão diz o que a tarefa faz de verdade.
-- **O que se perde:** Nada da tarefa. Só se perde a pressa: ela espera o plano fechar.
-- **Rever se:** um problema passar despercebido, o volume crescer muito ou o responsável ficar ausente por longo tempo.
-- **Próximo passo:** Fazer a tarefa quando o plano liberar e ajustar as ligações com os alarmes que saírem.
-- **Instruções:** Só comece quando o plano de implementação da DEC-10 estiver pronto e a lista de tarefas estiver corrigida por ele. Execute TASK-45 como está em docs/specs/09-task-breakdown/draft_task_backlog.md. Não crie nem altere alarmes aqui; eles ficam em TASK-47. As ligações de TASK-48 com tarefas cortadas pela DEC-01 são tratadas no plano da DEC-10, não nesta tarefa. Pronto quando o critério de aceite desse backlog passa.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-46: Manter prazo de validade e proteção por chave em todos os registros do sistema, com os prazos já aprovados
-
-**Manter**, versão 2, 2 h.
-
-- **Justificativa:** Decido manter a tarefa, mas com um texto que a descreve de verdade. O texto anterior falava de cortar alarmes, que é outro assunto, e apontava o lugar errado da lista de tarefas. A tarefa real dá prazo de validade e proteção por chave aos registros do sistema. Os prazos estão no documento de requisitos e já têm o aval do encarregado de dados. Custa até 2 horas e evita registros guardados para sempre.
-- **O que se perde:** Nada da tarefa se perde. Só se gasta um pouco de tempo para acertar o texto e o critério de aceite.
-- **Rever se:** os prazos de guarda exigidos mudarem, se o custo de guardar os registros subir ou se o volume do sistema crescer muito.
-- **Próximo passo:** Atualizar a descrição e o critério de aceite da tarefa na lista do projeto.
-- **Instruções:** O texto da tarefa está em docs/specs/09-task-breakdown/draft_task_backlog.md. Configure prazo de retenção e criptografia com a chave dedicada de logs em todos os grupos de log do projeto, com os prazos da especificação de infraestrutura (§5) e do PRD 7.2.2. Nenhum grupo pode ficar sem expiração. Corrija a descrição da tarefa: logs de acesso e de segurança guardam IP completo por finalidade de segurança, e logs de aplicação guardam IP truncado. Pronto quando nenhum grupo do projeto fica sem retenção, cada grupo tem o prazo da tabela da §5 e usa a chave dedicada, e o TC-624 passa.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-47: Manter todos os alarmes desta tarefa, inclusive o que vigia os lembretes automáticos
-
-**Manter**, versão 4, 4 h.
-
-- **Justificativa:** Corrijo um erro meu. Na versão anterior, tirei um alarme junto com a rotina de desfazer baixas. Conferindo a especificação, vi que ele também avisa quando um lembrete automático falha. Os lembretes ficam no plano, então o alarme também fica.
-- **O que se perde:** Nada. O alarme volta ao plano.
-- **Rever se:** Um parecer novo mostrar, alarme por alarme, quais são repetidos, ou alarmes forem ignorados no uso real.
-- **Próximo passo:** Ligar o alarme aos quatro lembretes.
-- **Instruções:** Mantenha o escopo, as horas e o critério de aceite do backlog da etapa 09, inclusive o alarme A-42. Se a TASK-176 estiver fechada com o corte, o A-42 passa a vigiar só os quatro lembretes da TASK-41: tire da descrição dele a rotina cortada e troque a dependência da TASK-176 pela da TASK-41. Se a TASK-168 estiver fechada com o corte, retire a ligação com ela e ponha a PP-63 no critério de aceite. Não retire nenhum alarme. Horas: 4. Pronto quando cada alarme tem sinal e teste, e nada cita a rotina cortada.
-- **Aprovação:** Ichiro aprovou (#40); Wagner ainda não votou.
-
-#### TASK-181: Manter os quatro alertas que avisam de mudanças graves nas partes protegidas do sistema
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter os quatro alertas desta tarefa. O motivo do corte era que eles vigiam partes que sairiam do sistema. Conferi o plano: essas partes continuam lá. Os alertas avisam de eventos raros e graves, ligados ao nível de segurança que o projeto manteve. A decisão geral citada como condição manteve esse nível e não pôs esta tarefa entre os cortes.
-- **O que se perde:** Deixo de economizar até 4 horas de trabalho. Esse número é o teto da estimativa, não uma medida.
-- **Rever se:** alguma das partes vigiadas sair mesmo do plano, ou se o nível de segurança mudar por decisão formal.
-- **Próximo passo:** manter a tarefa como está no plano.
-- **Instruções:** Mantenha a TASK-181 no backlog da etapa 09 como está: estimativa M (até 4 h), prioridade Alta. Não remova dependências, casos de teste nem linhas da matriz de rastreabilidade ligados a ela. Não risque o ID. Se DECISOES.md mostrar outra decisão aprovada para a TASK-181, pare e avise, sem executar nada. Pronto quando a tarefa segue ativa, sem mudança no texto, e a TASK-222 continua dependendo dela.
-- **Aprovação:** Ichiro aprovou (#9); Wagner ainda não votou.
-
-#### TASK-182: Manter os seis alarmes de acesso, que fazem parte do nível de segurança atual
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter os seis alarmes desta tarefa. O motivo dado era 'o mesmo de outra tarefa', mas essa outra tarefa continua no plano e não foi cortada. Parte dos alarmes é exigida pelo nível de segurança que o projeto manteve. Outra parte dá avisos que não existem em nenhum outro lugar. Só um alarme repete outro, e o próprio plano decidiu manter os dois.
-- **O que se perde:** Deixo de economizar até 4 horas, que é o teto da estimativa, e um custo mensal de poucos centavos.
-- **Rever se:** o nível de segurança mudar por decisão formal.
-- **Próximo passo:** manter a tarefa como está no plano.
-- **Instruções:** Mantenha a TASK-182 no backlog da etapa 09 como está: estimativa M (até 4 h), prioridade Alta. Não remova dependências, casos de teste, linhas da matriz de rastreabilidade nem as referências nas tabelas AM-34 e AM-35. Não risque o ID. Se DECISOES.md mostrar outra decisão aprovada para a TASK-182, pare e avise, sem executar nada. Pronto quando a tarefa segue ativa, sem mudança no texto, e a TASK-222 continua dependendo dela.
-- **Aprovação:** Ichiro aprovou (#9); Wagner ainda não votou.
-
-#### TASK-50: Manter antes do lançamento o painel de acompanhamento e as buscas prontas para investigar falhas
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa do painel antes do lançamento. Ela não serve só para ver gráficos. Ela também guarda as buscas prontas que o guia de investigação de falhas usa, e outras três tarefas dependem desse guia. O pedido de adiar critica excesso de avisos, mas esta tarefa não cria avisos. Além disso, ela não entrou na lista de cortes da decisão sobre o nível de segurança.
-- **O que se perde:** Gasto até 4 horas antes do lançamento numa tarefa que não traz função nova para a usuária.
-- **Rever se:** uma conta mostrar que separar as buscas prontas do painel economiza tempo de verdade, sem quebrar o guia de investigação.
-- **Próximo passo:** O desenvolvedor faz a tarefa no fim da fase de preparação da infraestrutura, como já está no plano.
-- **Instruções:** Mantenha a TASK-50 no plano, no grupo de fim da Fase 0, com o escopo do backlog da etapa 09: o painel declarado como código de infraestrutura, e não criado à mão, e as consultas salvas que servem de base à TASK-159. Não altere as dependências de TASK-159, TASK-59 e TASK-155. Horas: 4, sem mudança. Pronto quando a tarefa segue no plano com esse escopo e o critério de aceite do backlog continua igual.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-51: Manter a conferência automática de cada mudança no código, sem acesso à nuvem e provando que barra erros
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido manter a tarefa, mas com um texto fiel a ela. O texto anterior dizia que ela garante a publicação segura do sistema. Na verdade, ela só confere de forma automática cada mudança no código; a publicação fica em outras tarefas. A lista de tarefas também se contradiz com o desenho da infraestrutura num ponto de segurança. Mantenho até 8 horas porque a tarefa está no caminho que define o prazo da primeira fase.
-- **O que se perde:** Não se corta nada. Perde-se um pouco de tempo para acertar o texto, e a ideia de um fluxo único fica para depois.
-- **Rever se:** mais de uma pessoa passar a mexer no código, ou se os padrões internos aceitarem um fluxo automático único.
-- **Próximo passo:** Corrigir na lista do projeto a parte que valida a infraestrutura e fazer a tarefa quando o plano liberar.
-- **Instruções:** O texto da tarefa está em docs/specs/09-task-breakdown/draft_task_backlog.md. Monte só o fluxo de pedidos de mudança e de ramos: qualidade, build, testes, contrato e validação de infraestrutura, com os mesmos comandos de scripts/gates-locais.sh. Na validação de infraestrutura, rode só formatação, inicialização sem estado remoto e validação, sem credencial de nuvem e sem plano, como na especificação de infraestrutura (§3). Corrija a descrição da tarefa no backlog para isso. Inclua a falha quando nenhum teste rodar. Antes de começar, leia a TASK-52. Não repita estágios de segurança que já estejam lá. Se não estiverem em nenhuma das duas, pare e avise. Não inclua publicação nem reversão. Pronto quando o validador da configuração termina sem erro, um pedido de exemplo termina com sucesso, e um pedido com teste quebrado e outro com zero testes terminam em falha.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-53: Manter antes do lançamento o aviso semanal de atualizações das peças prontas do sistema
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter antes do lançamento a tarefa que avisa, toda semana, quando há versão nova das peças prontas que o sistema usa, inclusive correções de segurança. O pedido de adiar fala de entregas do sistema, que é outro assunto. Sem esta tarefa, um teste automático já escrito fica sem o que conferir, e a fase de preparação não fecha. Ela também não entrou na lista de cortes da decisão sobre segurança.
-- **O que se perde:** Gasto até 4 horas antes do lançamento e dependo de um acesso que outra equipe ainda precisa criar.
-- **Rever se:** esse acesso não sair até o fim da fase de preparação, ou se o padrão de segurança aceitar uma checagem semanal mais simples no lugar.
-- **Próximo passo:** Pedir já o acesso necessário à outra equipe e fazer a tarefa na fase de preparação, como está no plano.
-- **Instruções:** Mantenha a TASK-53 no plano, no grupo de fim da Fase 0, com o escopo do backlog da etapa 09: o projeto de atualização automática e o arquivo de configuração lido pelo TC-537. Registre como pendência que a credencial de automação (Q-CI-03) precisa existir antes do fim da Fase 0. Não altere o TC-537 nem a TASK-220. Horas: 4, sem mudança. Pronto quando a tarefa segue no plano com esse escopo e a pendência da credencial está registrada.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-244: Manter a trava que exige autorização registrada antes de qualquer operação no sistema em uso
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a trava que bloqueia qualquer operação no sistema em uso sem uma autorização registrada. O parecer descreveu a tarefa errado e propôs um substituto que o arquiteto do projeto já recusou. Esse substituto não confere se a operação vai para o lugar certo nem limita os testes. Com uma pessoa só operando, essa conferência automática evita um erro grave por descuido. E 17 tarefas dependem dela, não 11.
-- **O que se perde:** Deixo de economizar até 4 horas, que é o teto da estimativa, não uma medida.
-- **Rever se:** o arquiteto aprovar por escrito outra trava que faça as mesmas conferências automáticas.
-- **Próximo passo:** manter a tarefa como está no plano.
-- **Instruções:** Mantenha a TASK-244 no backlog da etapa 09 como está: estimativa M (até 4 h), prioridade Bloqueante. Mantenha as 17 dependências registradas em draft_task_dependencies.md e os critérios de aceite das tarefas da Fase 3 que exigem o script. Não troque o script por aprovação manual no pipeline. Não risque o ID. Se DECISOES.md mostrar outra decisão aprovada para a TASK-244, pare e avise, sem executar nada. Pronto quando a tarefa e as 17 dependências seguem sem mudança.
-- **Aprovação:** Ichiro aprovou (#10); Wagner ainda não votou.
-
-#### TASK-54: Manter o processo de publicação completo, com a autorização dada por escrito e conferida de forma automática
-
-**Manter**, versão 2, 8 h.
-
-- **Justificativa:** Decido não aprovar e manter a tarefa como está no plano. O parecer pede uma aprovação manual que o projeto já recusou: hoje a autorização para publicar é dada por escrito e conferida de forma automática. Ele também não diz quais das 10 partes saem. Uma delas trava a publicação sem o aval do encarregado de dados. Outra faz a cópia de segurança antes de publicar. Cortar sem uma lista pode tirar proteções que o projeto decidiu manter.
-- **O que se perde:** Perde-se uma economia de até 3 horas, que não foi medida.
-- **Rever se:** Quando um novo parecer listar cada parte que sai e o que a substitui.
-- **Próximo passo:** Seguir a tarefa como está no plano, com as ligações para a cópia de segurança, os dados e a trava de produção.
-- **Instruções:** Mantenha a TASK-54 com o escopo do backlog da etapa 09: as 10 partes do pipeline, incluindo a conferência da autorização, a cópia de segurança e a parte de dados. Não acrescente aprovação manual no GitLab; siga o modelo da etapa 05. Mantenha as dependências de TASK-177, TASK-183 e TASK-244. Se DECISOES.md mostrar alguma delas cortada, não remova a parte ligada: pare e registre a pergunta para um novo parecer. Mantenha o critério de aceite e o TC-542. Estimativa G (até 8 h). Pronto quando a tarefa no backlog refletir este escopo e não citar aprovação manual.
-- **Aprovação:** Ichiro aprovou (#16); Wagner ainda não votou.
-
-#### TASK-55: Manter as cinco verificações automáticas que apoiam a publicação e a volta à versão anterior
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido não aprovar e manter os cinco itens da tarefa. Três dos quatro itens que o parecer corta são usados pela própria publicação: um confere o plano antes de aplicar, outro barra a publicação se algo foi mudado por fora, e outro vigia por 30 minutos os sinais que mandam voltar à versão anterior. Sem eles, o processo de publicação não fecha. O parecer copia o argumento de outra tarefa e não analisa nenhum desses itens.
-- **O que se perde:** Perde-se uma economia de até 3 horas, que não foi medida.
-- **Rever se:** Quando um parecer analisar cada item e mostrar o que o substitui na publicação.
-- **Próximo passo:** Fazer esta tarefa junto com a do processo de publicação, porque uma depende da outra.
-- **Instruções:** Mantenha a TASK-55 com o escopo do backlog da etapa 09: os quatro scripts e a chamada do teste rápido da TASK-122. Não corte nenhum script: três deles são usados pelo deploy e pelo rollback da TASK-54, conforme a etapa 05. Mantenha as dependências de TASK-17 e TASK-122. Estimativa M (até 4 h). Pronto quando a tarefa no backlog refletir este escopo.
-- **Aprovação:** Ichiro aprovou (#17); Wagner ainda não votou.
-
-#### TASK-183: Manter a tarefa de carga controlada das regras iniciais e de checagem de dados pessoais nos testes
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter esta tarefa, com as 4 horas previstas. Ela não serve só para carregar as 3 regras iniciais. Ela também impede que dados pessoais reais entrem nos dados de teste e exige uma cópia de segurança antes de mexer nos dados. Duas outras tarefas usam o que ela cria. Cortar a zero deixaria essas proteções sem dono, e o esforço só mudaria de lugar.
-- **O que se perde:** Não economizamos as 4 horas desta tarefa.
-- **Rever se:** Quando outra tarefa assumir a checagem dos dados de teste e o controle da carga, ou quando mais de uma pessoa publicar o sistema.
-- **Próximo passo:** Manter a tarefa no plano, sem mudar o que ela faz nem as tarefas que dependem dela.
-- **Instruções:** Mantenha a TASK-183 no backlog da etapa 09, com estimativa M (4 h), sem mudar escopo, aceite ou dependências. Mantenha as ligações com TASK-17, TASK-177, TASK-54 e TASK-204. Não remova nem renomeie os dois scripts da tarefa. Pronto quando o backlog e o mapa de dependências estiverem iguais ao estado anterior ao parecer de corte. O texto completo está em draft_task_backlog.md, no repositório.
-- **Aprovação:** Ichiro aprovou (#9); Wagner ainda não votou.
-
-#### TASK-56: Manter inteiras as proteções do código e a conferência delas a cada entrega
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa inteira. Ela não é trabalho repetido. Ela guarda as travas que impedem mudar o sistema sem revisão e sem as verificações automáticas de segurança. Ela também protege a marca que libera a ida ao ar. Essas travas são conferidas a cada entrega, e sem elas a entrega para. A regra geral já tomada só corta o que é repetido, e esta tarefa não está na lista. A configuração manual já está prevista: o corte tiraria só a conferência.
-- **O que se perde:** Perde-se a economia de até 3 horas. Na prática, ela seria menor ou viraria retrabalho em outras tarefas.
-- **Rever se:** Quando ficar provado que o padrão interno de segurança dispensa algum desses controles e o desvio for registrado.
-- **Próximo passo:** Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto.
-- **Instruções:** Não mude o escopo: mantenha a descrição, as horas e o critério de aceite como estão no backlog da etapa 09. Pronto quando o texto da tarefa no backlog seguir igual e o DECISOES.md registrar esta decisão.
-- **Aprovação:** Ichiro aprovou (#17); Wagner ainda não votou.
-
-#### TASK-57: Manter inteira a preparação para voltar versão, com as listas de segurança
-
-**Manter**, versão 2, 4 h.
-
-- **Justificativa:** Decido manter a tarefa inteira. Os dois arquivos que o parecer chama de controle não são papelada. Um impede voltar para uma versão retirada por falha grave de segurança. O outro confere, a cada entrega, em quais sistemas o ambiente confia. Esta é a única tarefa que cobre esse segundo ponto. Sem eles, uma volta de versão pode reativar uma versão perigosa. A regra geral só corta o que é repetido.
-- **O que se perde:** Perde-se a economia de até 2 horas, que não descontava o retrabalho em outras partes do plano.
-- **Rever se:** Quando outra tarefa assumir essas duas conferências, ou quando a decisão que criou a lista de versões proibidas for revogada.
-- **Próximo passo:** Seguir a tarefa como está no plano e registrar as horas reais, porque 4 horas é só o teto.
-- **Instruções:** Não mude o escopo: mantenha a descrição, as horas e o critério de aceite como estão no backlog da etapa 09. Pronto quando o texto da tarefa no backlog seguir igual e o DECISOES.md registrar esta decisão.
-- **Aprovação:** Ichiro aprovou (#17); Wagner ainda não votou.
 
 #### TASK-58: Manter inteiro o roteiro de volta de versão, testado e registrado
 
