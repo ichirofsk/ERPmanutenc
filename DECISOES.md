@@ -15,9 +15,9 @@ Este arquivo é a fonte oficial das decisões. A automação escreve nele; não 
 
 ## Situação
 
-- Aprovados pelos dois: 137
+- Aprovados pelos dois: 172
 - A decidir: 0
-- Em revisão: 65
+- Em revisão: 30
 - Em divergência: 0
 - Reprovados pelos dois: 0
 - Analisados, mas precisam da resposta de uma pessoa: 0
@@ -1253,6 +1253,115 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido adiar este roteiro. Antes eu o mantive por dúvida sobre as notas antigas. Conferi a regra: o prazo conta do dia em que o sistema gravou o registro, e não da data da nota. Então não há nada para apagar nos primeiros 5 anos. Até lá, nenhum acesso precisa poder apagar o histórico, o que também é mais seguro. O que se perde: Ter o roteiro pronto desde o lançamento. Rever se: O encarregado de dados não aceitar o adiamento, o prazo de 5 anos mudar, ou o sistema receber registros com data anterior ao lançamento. Próximo passo: Garantir que os registros já nasçam com a marca usada para achá-los depois. (#41)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
 
+#### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O roteiro manual que registra pedidos de titulares não atendidos fica no plano de lançamento. Um pedido pode chegar no primeiro dia, quando as notas ainda estão no prazo de guarda. Nesse caso, o pedido precisa ficar registrado no sistema, com canal e data, em até 15 dias. O guia de atendimento a pedidos depende deste roteiro. Isso segue a decisão geral de manter as rotinas no plano e o aval já dado pelo encarregado de dados.
+- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
+- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
+- **Ichiro aprovou. Por quê:** Decido manter o roteiro que registra pedidos de titulares que não podem ser atendidos. Um pedido pode chegar no primeiro dia. Se as notas ainda estiverem no prazo de guarda, o pedido precisa ficar registrado no sistema com canal e data. O guia de atendimento a pedidos depende deste roteiro. O registro manual paralelo que o pedido de adiar sugere não tem aval do encarregado de dados. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num roteiro mais simples que os outros. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma que este roteiro cobre o pedido recusado por nota no prazo e mede o esforço. (#20)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-202: Manter o roteiro que entrega ao cliente os dados dele, completo e sem esperar outra decisão
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Decido manter o roteiro como está. Ele entrega ao cliente um arquivo com o cadastro, as notas e o histórico, registra o pedido antes da entrega e só entrega por meio protegido, dentro do prazo de 15 dias. A tarefa não depende da decisão sobre limpeza de dados antigos, porque as duas tratam de coisas diferentes.
+- **Risco de tirar:** O roteiro pode levar até 4 horas para pedidos que talvez sejam raros.
+- **Rever se:** mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados
+- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está, sem depender da decisão sobre limpeza de dados antigos. Uma consulta simples não cumpre a regra de atendimento ao cliente que pede seus dados: o que entra no arquivo, o registro antes da entrega, a entrega protegida e o prazo de 15 dias. A ligação com a limpeza não aparece em nenhum documento. O roteiro de atendimento já depende desta tarefa como está. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e não foi medida. Rever se: Quando mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais, sem a condição ligada à limpeza. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-203: Manter antes do lançamento o roteiro de troca de emergência da chave que protege dados pessoais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa entrega um roteiro para trocar, em caso de vazamento, a chave que protege os dados pessoais dos clientes. A troca precisa ser rápida, como pede o nível de segurança atual. O plano mantém esse nível e só corta trabalho repetido, e este roteiro é proteção, não repetição. Duas outras tarefas testam e documentam o roteiro, e várias proteções registradas dependem dele. Fazer a troca à mão, na pressa de um incidente, pode deixar registros de clientes duplicados.
+- **Risco de tirar:** Custa até 4 horas antes do lançamento, e partes do desenho ainda em rascunho podem pedir ajuste durante a tarefa.
+- **Rever se:** Se a regra do nível atual aceitar um roteiro mais simples, com o sistema parado, ou se a decisão geral de segurança liberar esta tarefa por escrito.
+- **Ichiro aprovou. Por quê:** Decido manter antes do lançamento o roteiro de troca de emergência da chave que protege os dados pessoais. A decisão geral de segurança manteve o nível atual e só cortou trabalho repetido. Esta tarefa não está entre os cortes. A justificativa do adiamento fala de outro assunto. Sem um roteiro testado, uma troca feita às pressas pode duplicar registros de clientes. O que se perde: Gasto até 4 horas do único desenvolvedor antes do lançamento. Rever se: a regra de segurança aceitar um roteiro mais simples, com o sistema parado, ou se a decisão geral liberar esta tarefa por escrito. Próximo passo: Manter a tarefa no plano, antes do lançamento. (#26)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-204: Manter a carga de dados com cópia de segurança antes e trava contra repetir a mesma carga
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Decido manter a tarefa como está. Ela roda as cargas de dados, começando pelas 3 regras de vencimento. Antes de cada carga faz uma cópia de segurança, limita o que pode ser alterado e impede repetir a mesma carga. Isso garante que a carga possa ser refeita na limpeza antes do uso e desfeita se der errado.
+- **Risco de tirar:** O mecanismo pode levar até 4 horas e ser mais completo do que o sistema vai precisar, se houver poucas cargas.
+- **Rever se:** houver mais de uma pessoa fazendo entregas, entregas toda semana, ou a cópia de segurança antes das cargas sair do plano
+- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está. Ela não é só carregar 3 regras: é o mecanismo que roda cargas de dados com segurança. Ele faz uma cópia de segurança antes, limita o que a carga pode alterar e impede rodar a mesma carga duas vezes. A limpeza antes de entrar em uso roda essa carga de novo. As tarefas da cópia e do limite não foram cortadas por nenhuma decisão. O que se perde: Perde-se uma economia de até 3 horas, que era só estimada e não foi medida. Rever se: Quando houver mais de uma pessoa fazendo entregas, entregas toda semana, ou se a cópia de segurança antes das cargas sair do plano. Próximo passo: Manter a tarefa no plano com o texto, as horas, o critério de aceite e as ligações atuais. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-205: Manter a limpeza dos dados de teste antes da carga real, só com a trava de produção ativa
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a limpeza que apaga os dados de teste antes de carregar o histórico de notas reais. Ela só roda com a trava de produção, que confere o ambiente e exige autorização registrada. A limpeza apaga tabelas e arquivos inteiros, então essa trava é obrigatória. Se a trava for cortada, a limpeza espera até haver outra proteção aprovada. O esforço máximo é de 4 horas.
+- **Risco de tirar:** Sem a limpeza, dados de teste se misturam às notas reais; sem a trava, um engano pode apagar dados reais.
+- **Rever se:** os testes passarem a rodar num ambiente separado, sem tocar o sistema final
+- **Ichiro aprovou. Por quê:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, mas sempre atrás da trava de produção. O texto antigo mandava tirar essa trava e falava de outro assunto. A limpeza apaga tabelas e arquivos inteiros. Sem a trava, um engano de ambiente pode apagar dados reais. Se a trava for cortada em outra decisão, esta limpeza espera até existir outra trava aprovada. O que se perde: A limpeza pode atrasar se a trava de produção não estiver pronta ou for cortada. Rever se: os testes passarem a rodar num ambiente separado, sem tocar o sistema final. Próximo passo: Fazer a limpeza só depois que a trava de produção, que decidi manter, estiver pronta. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-206: Manter o roteiro automático que confere o banco após uma restauração, feito junto com o manual
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere contagens, evita notas duplicadas e refaz as configurações perdidas. O manual de restauração descreve esse roteiro, e a conferência final antes de liberar o sistema exige que ele rode sem erro. Fazer à mão, numa emergência e com uma pessoa só, aumenta o risco de erro. Para gastar menos, o roteiro e o manual podem ser feitos juntos, num só passo.
+- **Risco de tirar:** Custa até 4 horas. Se o roteiro ficar desatualizado em relação ao banco, ele pode falhar na hora da restauração.
+- **Rever se:** Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere se não há notas duplicadas nem histórico faltando. O manual de restauração só descreve esse roteiro, não o substitui. A conferência final antes de liberar o sistema exige que ele rode sem erro. Trocar isso por passos à mão, feitos por uma pessoa só durante uma emergência, aumenta a chance de erro. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar. Próximo passo: Fazer o roteiro automático junto com o manual de restauração, num só passo, sem mexer na conferência final. (#21)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-207: Manter a base dos testes de integração com o escopo e as 8 horas atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a base dos testes como está no plano. Ela prepara o ambiente que 15 outras tarefas de teste usam. Não há lista do que poderia sair nem conta que mostre economia real. A tarefa já reaproveita a preparação das tabelas feita em outra tarefa, que é o ganho mais seguro. Qualquer corte futuro precisa dizer o que sai e provar que nada depende disso.
+- **Risco de tirar:** Alguma parte da base pode não ser usada por nenhuma suíte, e esse tempo se gasta à toa.
+- **Rever se:** quando alguém listar uma parte da base que nenhuma tarefa de teste usa
+- **Ichiro aprovou. Por quê:** Decido manter a base dos testes como está, com 8 horas. Ela é a fundação de 15 outras tarefas de teste. O parecer manda cortar partes, mas não diz quais. Também não mostra de onde vem a economia de 2 horas. Cortar sem saber o que sai pode obrigar as tarefas seguintes a refazer o que faltou, e isso custa mais que 2 horas. O que se perde: Deixo de economizar até 2 horas agora, numa estimativa que não tem conta por trás. Rever se: Quando alguém listar o que sairia da base e mostrar que nenhuma tarefa seguinte precisa disso. Próximo passo: Seguir com a tarefa como está no plano e só reabrir o tema com uma lista concreta do que sairia. (#26)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-108: Teste de contrato da API
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Evita divergência entre tela, API e documento. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter esta tarefa com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, e por isso ela é a base do resto. Ela não garante sozinha que a tela siga a mesma descrição, mas isso não muda o voto. A correção dos endereços na lista de tarefas já é tratada por outra decisão geral.
+  - A favor: É a base de sete outras tarefas de teste.
+  - A favor: Pega cedo respostas do sistema que fogem do combinado.
+  - A favor: A descrição técnica e os testes já concordam entre si sobre os endereços.
+  - Contra: Não garante sozinha que a tela siga a mesma descrição.
+  - Contra: As 4 horas são um teto de faixa, não uma medição.
+  - Contra: Parte dos casos aparece também em outra tarefa, sem dono definido.
+  - Contra: Exige manutenção sempre que a descrição técnica mudar.
+  - Objeção mais forte: A conferência cobre todos os pontos de acesso, mas a lista de tarefas ainda não traz os endereços corrigidos nem a nova baixa em lote. Executar como está pode travar o aceite ou gerar retrabalho. Resposta: A conferência compara o sistema com a descrição técnica, que já usa os endereços certos. A lista de tarefas é corrigida por decisão própria. O risco real é a descrição técnica ainda não refletir a nova baixa em lote, e por isso conferir isso é o próximo passo antes de rodar.
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, então ela é a base do resto. A correção dos endereços na lista de tarefas já está em outra decisão geral, e a implementação só começa depois que os pareceres fecharem. O que se perde: Gasto até 4 horas, mais o trabalho de manter a conferência sempre que a descrição técnica do sistema mudar. Rever se: manter a conferência der mais trabalho do que os erros que ela encontra, ou se a nova baixa em lote mudar a descrição técnica. Próximo passo: Confirmar que a descrição técnica já segue a nova baixa em lote antes de rodar a conferência completa. (#24)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-110: Manter os roteiros de teste com a conferência automática de cada caso previsto, em 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho os roteiros de teste como estão no plano. A conferência automática avisa quando um caso de teste previsto não rodou. Ela vem de uma regra do padrão interno e é exigida para fechar a fase. Ela atende seis fases do projeto. Conferir na mão custaria mais que as 2 horas que o corte pouparia.
+- **Risco de tirar:** A conferência pode exigir ajustes quando a lista de casos de teste mudar.
+- **Rever se:** se surgir outro jeito automático de avisar quando um caso de teste previsto não rodou
+- **Ichiro aprovou. Por quê:** Decido manter os roteiros de teste completos, com 4 horas. O corte tiraria a conferência automática que avisa quando um teste previsto não rodou. Essa conferência vem de uma regra do padrão interno e é exigida para fechar a fase. Ela serve a seis fases do projeto, não só a esta. Sem ela, um teste esquecido passa sem aviso, ou alguém confere na mão, o que custa mais que as 2 horas poupadas. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outro jeito automático de avisar quando um teste previsto não rodou. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-111: Manter os dados de teste com as 3 contas, as 8 notas e as 8 horas atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho os dados de teste como estão no plano. Eles já são poucos: 3 contas e 8 notas. Cada conta representa uma situação diferente que os testes usam. A tarefa também inclui proteções e conferências desses dados. Encolher mais tiraria essas proteções ou mandaria o trabalho para outras tarefas.
+- **Risco de tirar:** Algum item dos dados de teste pode não ter uso e continuar no plano.
+- **Rever se:** se alguém mostrar um item dos dados de teste que nenhuma tarefa usa
+- **Ichiro aprovou. Por quê:** Decido manter os dados de teste como estão, com 8 horas. O parecer pede poucas contas e notas, mas o plano já tem só 3 contas e 8 notas. Cada conta mostra uma situação diferente que os testes precisam. A tarefa também inclui proteções e conferências desses dados, e o parecer não diz como tudo caberia em 3 horas. Cortar mais pode obrigar as outras tarefas a criar seus próprios dados. O que se perde: Deixo de economizar 5 horas que, pelo que conferi, não têm de onde sair sem perder algo. Rever se: alguém mostrar um item dos dados de teste que nenhuma tarefa usa. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
 #### TASK-112: Cortar a tarefa separada de testes das regras de negócio, porque os casos já estão em outras tarefas
 
 - **Recomendação:** Cortar (versão 2)
@@ -1262,6 +1371,16 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Rever se:** um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária
 - **Ichiro aprovou. Por quê:** Decido cortar esta tarefa. Antes eu a mantive com a ressalva de escolher um único dono para os casos repetidos. Fiz essa comparação: os cinco testes já estão em outras tarefas, e o teste dos feriados também. O que sai é a tarefa separada, não os testes. O que se perde: Nenhum teste. Sai só o tempo reservado para repetir os mesmos casos. Rever se: Um dos cinco testes perder o dono, ou um erro de vencimento escapar para a usuária. Próximo passo: Conferir os donos dos cinco casos e só então remover a tarefa. (#37)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-113: Manter os testes de entrada no sistema e de sessão, com até 8 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas. É a área mais sensível: os dados são financeiros e o sistema fica na internet, então uma senha vazada bastaria para ver e alterar notas. A tarefa continua ligada à que registra sessões desconhecidas, porque nenhuma decisão registrada a retirou e um dos casos desta depende dela. Se essa tarefa sair do plano, o caso ligado a ela sai junto desta lista.
+- **Risco de tirar:** Se a tarefa que registra sessões desconhecidas sair sem esse ajuste, um caso de teste daqui não terá como passar.
+- **Rever se:** Se o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano.
+- **Ichiro aprovou. Por quê:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas, porque é a área mais sensível e os dados são financeiros. Corrigi o texto porque o anterior manda retirar a ligação com a tarefa que registra sessões desconhecidas e, ao mesmo tempo, exige um caso de teste que depende dela. Mantenho a ligação enquanto essa tarefa estiver no plano. Se ela sair, o caso sai junto. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes do próprio login até alguém escolher um dono. Rever se: o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano. Próximo passo: Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
 
 #### TASK-114: Escrever os testes de registro, edição e pagamento junto com o código e usar esta tarefa só para conferir
 
@@ -1293,6 +1412,66 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido escrever a maior parte destes testes junto com o código. Antes eu mantive a tarefa com a ressalva de escolher um único dono para os casos repetidos. Fiz a comparação: 23 dos 28 já são exigidos nas tarefas de consulta e de detalhe. Os cinco da busca por cliente e serviço ficam aqui, porque aquela tarefa já conta com esta. O que se perde: A folga de 2 horas, que pode voltar em parte para as tarefas de desenvolvimento. Rever se: Um defeito de consulta escapar para a usuária, ou as horas das tarefas de consulta estourarem por causa dos testes. Próximo passo: Colocar a base de testes antes das tarefas de consulta. (#37)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
 
+#### TASK-117: Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho os testes das respostas de erro como estão no plano. Eles cobrem o limite de tentativas, a ordem em que os erros aparecem e o formato padrão das mensagens de erro. A ligação com a proteção contra registro em dobro continua, porque essa proteção segue no plano. Também corrijo no plano uma referência que aponta dois testes para esta tarefa, quando eles são de outra.
+- **Risco de tirar:** Alguns casos de erro podem ser parecidos entre si e gastar tempo de teste.
+- **Rever se:** se a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar casos de erro repetidos
+- **Ichiro aprovou. Por quê:** Decido manter as tabelas de erro completas, com 4 horas, e a ligação com a proteção contra registro em dobro. O parecer tira essa ligação sem pôr isso como condição, e uma decisão geral já manteve essa proteção. Ele também não diz o que é uma amostra por tipo de erro. Assim, podem ficar sem teste a ordem dos erros e o limite de tentativas, que faz parte do nível de segurança atual. O que se perde: Deixo de economizar 2 horas, numa estimativa que não tem conta por trás. Rever se: a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar quais casos de erro são repetidos. Próximo passo: Manter a tarefa e corrigir no plano a referência de dois testes que aponta para a tarefa errada. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-118: Manter o teste dos eventos internos que gravam o histórico das notas e o prazo de guarda
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Os eventos internos continuam no sistema. Eles gravam o histórico de cada nota e recontam o prazo de guarda dos dados. Este teste é o único que confere esses 20 casos. Por isso ele fica, com as mesmas 4 horas. Se os eventos saírem um dia, o teste sai junto, com uma decisão própria.
+- **Risco de tirar:** A fila de testes fica 4 horas maior do que seria com o corte.
+- **Rever se:** Se uma decisão tirar os eventos internos do sistema, ou se outra tarefa passar a conferir os mesmos casos.
+- **Ichiro aprovou. Por quê:** Decido manter o teste dos eventos internos. O parecer diz que essa peça sai do sistema, mas ela continua no plano. É ela que grava o histórico de cada nota e reconta o prazo de guarda dos dados. Este teste é o único que confere 20 casos desse comportamento. Cortar não tiraria um teste repetido. Tiraria o único. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar os eventos internos do sistema, ou se outro teste passar a conferir os mesmos 20 casos. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-208: Manter completos os testes de gravação e busca de dados, com 8 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho todos os testes de gravação e busca de dados, com 8 horas. Eles protegem contra nota em dobro, mudança sem registro de quem fez e busca que traz dado errado. Outras tarefas dependem deles para provar que funcionam. Um corte só entra com a lista de cada teste que sai e a prova de que outro já o cobre.
+- **Risco de tirar:** O desenvolvedor gasta 4 horas a mais do que num corte, e alguma repetição pode continuar no plano.
+- **Rever se:** Quando houver lista caso a caso do que pode sair com cobertura comprovada, ou quando mudar o esquema, um índice, uma transação, ou escapar um defeito em consulta ou gravação.
+- **Ichiro aprovou. Por quê:** Decido manter esta tarefa inteira, com 8 horas. Ela confere se cada nota é gravada uma vez só, se cada mudança deixa registro de quem fez e se as buscas trazem os dados certos. Outras tarefas contam com ela para provar esses pontos. O corte proposto não dizia o que deixaria de ser testado, e as buscas ficariam sem conferência. O que se perde: Deixo de economizar 4 horas do desenvolvedor agora. Rever se: Quando houver uma lista de cada teste cortado, com prova de que outro já o cobre, ou quando mudar a forma de guardar ou buscar dados. Próximo passo: Manter a tarefa como está, com o aviso de revisão ampliado. (#26)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-209: Testar falhas de todos os serviços externos em uso, sem a parte do alarme que saiu, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho os testes de falha de todos os serviços externos que o sistema usa e a conferência das respostas de erro. Esses serviços guardam arquivos, chaves e senhas, registram eventos e mandam avisos. Saem só os testes do alarme de falha, que outra decisão tirou do plano. O esforço continua em 4 horas.
+- **Risco de tirar:** Gasta-se tempo testando falhas que talvez nunca ocorram com o volume atual.
+- **Rever se:** Quando um serviço externo sair do sistema, ou quando outra tarefa assumir o teste de suas falhas.
+- **Ichiro aprovou. Por quê:** Decido manter os testes de falha de todos os serviços externos que o sistema usa, com 4 horas. O corte deixaria sem teste os serviços que guardam arquivos, chaves e senhas, registram eventos e mandam avisos. Esses serviços continuam no sistema. Só sai o que conferia o alarme de falha, porque esse alarme já saiu do plano em outra decisão. O que se perde: Deixo de economizar 2 horas do desenvolvedor. Rever se: Quando um desses serviços sair do sistema, ou quando outra tarefa passar a testar suas falhas. Próximo passo: Tirar da tarefa só a ligação com o alarme que saiu. (#26)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-210: Testar os roteiros de dados pessoais que entram no lançamento e deixar os outros testes com os dois adiados
+
+- **Recomendação:** Manter (versão 3)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Os testes dos roteiros que lidam com dados pessoais continuam, porque um erro neles pode apagar ou expor dados. Só os testes dos dois roteiros adiados esperam por eles, já que não há o que testar antes. A prova de que ninguém altera o histórico fica no lançamento.
+- **Risco de tirar:** Mantenho as 8 horas até medir. Talvez sobre um pouco de tempo com os testes que saíram.
+- **Rever se:** o adiamento dos dois roteiros não for aceito, outro roteiro sair do plano, ou mudar a regra de guarda de dados
+- **Ichiro aprovou. Por quê:** Mantenho estes testes no lançamento. Só separo os que dependem dos dois roteiros adiados, porque não dá para testar o que ainda não existe. Eles serão feitos junto com os roteiros, e nenhum some do plano. O que se perde: Nada. Alguns testes mudam de data. Rever se: O adiamento dos dois roteiros não for aceito, outro roteiro sair do plano, ou mudar a regra de guarda de dados. Próximo passo: Marcar quais testes ficam com cada roteiro adiado. (#41)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-211: Testar a baixa em envios de até 49 notas (ou 48) e manter todos os testes de falhas e envios repetidos
+
+- **Recomendação:** Manter (versão 4)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Corrijo a versão anterior, que falava só da baixa em lote. A tarefa original também confere envio repetido, edições ao mesmo tempo, queda do banco e dos serviços, limites de acesso e dados pessoais fora dos registros técnicos. São 36 testes, e 30 deles não existem em nenhuma outra tarefa. Eles voltam. A baixa continua testada no novo limite, de até 49 notas por envio.
+- **Risco de tirar:** As 8 horas são um teto do plano original, não uma medição.
+- **Rever se:** o limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
+- **Ichiro aprovou. Por quê:** Decido corrigir a minha versão anterior. Ela reescrevia a tarefa só para a baixa em lote e deixava de fora 36 testes que não são de lote. Trinta deles não estão em nenhuma outra tarefa, e seis fazem parte dos testes mínimos do nível de segurança que mantivemos. Eles voltam, junto com a baixa no novo limite. Por isso a tarefa volta para até 8 horas. O que se perde: As 4 horas que a versão anterior dizia economizar. Rever se: O limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite é 49 ou 48 e reescrever só a parte da baixa. (#37)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
 #### TASK-212: Tirar os 28 testes repetidos de mudança de situação e manter os 20 que só existem aqui
 
 - **Recomendação:** Simplificar (versão 3)
@@ -1302,6 +1481,36 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Rever se:** as situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano
 - **Ichiro aprovou. Por quê:** Decido tirar 28 testes repetidos. Antes eu mantive a tarefa inteira porque faltava prova de repetição. Agora comparei caso a caso, e esses 28 repetem o que outros testes já conferem. Simulei a retirada na lista de cobertura, e nada ficou descoberto. Os 20 que só existem aqui continuam, e o nível de segurança não muda. O que se perde: A segunda conferência das mesmas mudanças de situação. Rever se: As situações possíveis de uma nota mudarem, ou um dos testes que cobrem os repetidos sair do plano. Próximo passo: Atualizar a lista de cobertura junto com a retirada dos casos. (#37)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#47)
+
+#### TASK-121: Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A tarefa testa duas coisas exigidas pelo nível de segurança do projeto: que a entrada no sistema não revele quais contas existem e que nenhum dado pessoal apareça nos registros. O projeto segue no nível de segurança atual, e esta tarefa não está entre as que a decisão geral corta. Ela continua ligada às tarefas de que depende e que seguem no plano. Testar permissões e restauração fica nas tarefas que já cuidam disso.
+- **Risco de tirar:** Se a estimativa estiver folgada, o plano reserva até 2 horas a mais do que o necessário.
+- **Rever se:** a decisão geral sobre o nível de segurança mudar
+- **Ichiro aprovou. Por quê:** Decido manter a verificação de segurança do acesso e da privacidade como está, com 4 horas. Ela já tem só os dois testes que a proposta chamava de escopo menor, então nada sairia de fato. A proposta supunha baixar o nível de segurança, mas a decisão geral mantém o nível atual. Ela também não corta esta tarefa. O que se perde: Deixo de ganhar até 2 horas na estimativa, e não há prova de que essa economia existiria. Rever se: a decisão geral sobre o nível de segurança mudar. Próximo passo: Manter a tarefa como está e ajustar só a ligação com o teste de antivírus, se ele sair. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-233: Manter o teste que confere a troca segura de segredos do sistema
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A decisão geral mantém o nível de segurança atual e não manda cortar este teste. A troca de segredos já é manual e continua no plano. O teste confere que, numa troca, o segredo antigo vale por pouco tempo e depois é recusado. Isso protege a troca de emergência prevista no plano. Por isso ele fica, com as mesmas 4 horas.
+- **Risco de tirar:** A fila de testes fica 4 horas maior do que seria com o corte.
+- **Rever se:** Se uma decisão tirar a janela de troca de segredos do sistema, ou se outra tarefa passar a conferi-la por inteiro.
+- **Ichiro aprovou. Por quê:** Decido manter o teste de troca de segredos. O parecer depende de uma decisão geral que mantém o nível de segurança atual e não manda cortar este teste. Ele também fala de uma troca automática que não existe: a troca já é manual. O teste confere que, numa troca, o segredo antigo vale por pouco tempo e depois é recusado. Isso importa justamente numa troca de emergência. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar do sistema a janela de troca de segredos, ou se outra tarefa passar a conferi-la por inteiro. Próximo passo: Manter a tarefa no plano, com as mesmas horas e as três dependências. (#26)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-234: Manter a checagem de permissões em contas antes de o sistema ir ao ar
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A decisão geral mantém o nível de segurança atual e não manda cortar esta checagem. Nenhum documento tira os acessos que ela confere. A conferência parecida que existe só roda com o sistema já no ar. Esta checagem pega um acesso indevido antes disso. Por isso ela fica, com as mesmas 2 horas.
+- **Risco de tirar:** A fila de testes fica 2 horas maior do que seria com o corte.
+- **Rever se:** os acessos testados saírem do sistema, ou a conferência em produção passar a cobri-los
+- **Ichiro aprovou. Por quê:** Decido manter a checagem de permissões em contas. O parecer depende de uma decisão geral que mantém a segurança atual e não manda cortar isso. Não achei nenhum documento que tire os acessos que esta tarefa confere. A conferência parecida que existe só roda com o sistema já no ar. Esta tarefa confere antes, e custa só 2 horas. O que se perde: Não economizo as 2 horas desta tarefa agora. Rever se: os acessos testados saírem do sistema, ou se a conferência em produção passar a cobri-los. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. (#27)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
 
 #### TASK-235: Cortar o teste de download com antivírus, junto com a verificação de vírus
 
@@ -1313,6 +1522,26 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido cortar este teste junto com a verificação de vírus, que já decidi tirar na TASK-38. Ele só confere se o download espera essa verificação. Sem ela, não há o que testar. O computador da usuária tem antivírus ativo. A mudança só vale depois do aceite de quem responde pelos dados e pela arquitetura. Até lá, o teste continua no plano. O que se perde: Nada além do que a TASK-38 já descreve. Rever se: a TASK-38 mudar, ou se a verificação de vírus voltar ao plano. Próximo passo: Tirar o teste no mesmo passo da TASK-38. (#28)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#48)
 
+#### TASK-122: Manter a conferência automática após cada subida de versão com as 12 verificações atuais
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Após cada subida de versão, uma conferência automática testa 12 pontos de funcionamento e de proteção. Se algum falhar depois de três tentativas, o sistema volta sozinho à versão anterior e a conferência confirma qual versão ficou no ar. Os pontos de proteção seguem porque o nível de segurança do projeto continua o mesmo. As tarefas que usam esta conferência continuam como estão.
+- **Risco de tirar:** Se os itens de proteção e de funcionamento custarem pouco, o plano reserva até 2 horas a mais do que o necessário.
+- **Rever se:** uma estimativa separada mostrar que os itens extras custam horas relevantes, ou outra etapa passar a conferir esses itens antes da produção
+- **Ichiro aprovou. Por quê:** Decido manter a conferência automática após cada subida de versão, com as 12 verificações atuais e 4 horas. Qualquer falha nessa conferência faz o sistema voltar sozinho à versão anterior. A proposta tirava parte das verificações de proteção e de funcionamento, e isso enfraquece esse aviso. A economia de até 2 horas não tem prova, porque o trabalho maior é montar a conferência, não cada item dela. O que se perde: Deixo de ganhar até 2 horas, se elas existirem de verdade. Rever se: uma estimativa separada mostrar que os itens extras custam muitas horas, ou se outra etapa passar a conferir esses itens. Próximo passo: Corrigir o endereço da verificação de saúde, como na TASK-65, e manter o resto. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-123: Manter o roteiro de subida local do sistema como tarefa própria, na fase de testes do servidor, com 4 horas
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** O roteiro de subida local ensina, passo a passo, a colocar o sistema no ar numa máquina de desenvolvimento. Ele só pode ser escrito depois que o sistema e a conferência automática existirem, por isso fica na fase de testes do servidor. Quatro tarefas usam este roteiro. O roteiro de preparação da máquina continua separado, no começo do projeto, e cuida só da instalação.
+- **Risco de tirar:** Se o formato atual do roteiro for mais longo do que o necessário, o plano gasta até 2 horas a mais.
+- **Rever se:** o padrão interno deixar de exigir o formato atual do roteiro e as tarefas dependentes não precisarem dele
+- **Ichiro aprovou. Por quê:** Decido manter como tarefa própria o roteiro para subir o sistema na máquina local, na fase de testes do servidor, com 4 horas. Juntá-lo ao roteiro de preparação da máquina, que é a primeira tarefa do projeto, obrigaria a escrever o passo a passo antes de o sistema existir. Quatro tarefas dependem deste roteiro, e a proposta não dizia o que muda nelas nem nas horas da outra tarefa. O que se perde: Deixo de ganhar até 2 horas, e o projeto segue com dois roteiros em vez de um. Rever se: o padrão interno deixar de exigir o formato atual do roteiro e as tarefas que dependem dele não precisarem desse formato. Próximo passo: Manter a tarefa e ajustar só a ligação com a TASK-124, que decidi cortar. (#25)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
 #### TASK-124: Cortar a rodada extra de testes por chamadas, após provar que cada caso já tem outro teste
 
 - **Recomendação:** Cortar (versão 2)
@@ -1323,6 +1552,186 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Ichiro aprovou. Por quê:** Decido cortar a rodada extra de testes por chamadas, mas só depois de três passos. Na amostra que conferi, os casos já têm outro teste, então a repetição parece real. Mas o parecer esquece duas tarefas que esperam por esta e um arquivo de entrega que ficaria abandonado. Antes do corte, confiro todos os casos, solto as duas tarefas e dou destino ao arquivo. Caso sem outro teste muda de tarefa antes. O que se perde: Perco uma rodada pronta de chamadas para conferir o sistema à mão. Rever se: um defeito escapar para a usuária num caso que só essa rodada pegaria. Próximo passo: Cruzar todos os casos da rodada com os outros testes antes de mexer no plano. (#26)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#48)
 
+#### TASK-125: Estrutura das telas
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Base da interface. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
+- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
+- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a estrutura das telas como está. Ela é a base de todas as outras telas e custa no máximo 4 horas. O que ela pede é pouco e tem critério de pronto claro. O teste em vários navegadores fica em outra tarefa, então a decisão sobre navegadores não trava esta. A justificativa do texto é genérica, mas isso não muda o que será feito.
+  - A favor: Evita que cada tela invente sua própria estrutura.
+  - A favor: Já traz uma proteção da página contra código estranho desde o início.
+  - A favor: Critério de pronto simples e conferível.
+  - Contra: As 4 horas são um teto estimado, não uma medição.
+  - Contra: O texto não descreve o que a tarefa realmente faz.
+  - Contra: A instrução de execução cita a própria tarefa como condição, o que pode confundir.
+  - Objeção mais forte: O texto não cita o vínculo com o teste em quatro navegadores nem a pausa geral da implementação. Resposta: O critério de pronto desta tarefa não envolve navegadores; esse teste está em outra tarefa. A pausa geral vale para todas as tarefas e é conferida no arquivo de decisões antes de executar.
+- **Ichiro aprovou. Por quê:** Decido manter a estrutura das telas como está, com até 4 horas. É a base que todas as outras telas usam. Feita uma vez e de forma simples, evita que cada tela resolva o mesmo problema de um jeito diferente. A tarefa já inclui uma proteção da página contra código estranho, e o critério de pronto é claro. O teste em vários navegadores não faz parte dela: fica em outra tarefa. O que se perde: Gasto até 4 horas antes de existir qualquer tela útil para a usuária. Rever se: a decisão sobre navegadores mudar o que esta base precisa entregar, ou se o esforço passar muito das 4 horas. Próximo passo: Executar a tarefa quando a pausa geral da implementação for liberada. (#24)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-126: Fazer a ligação das telas com o servidor mantendo a proteção contra envio em dobro
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A ligação das telas com o servidor é a base de todas as telas que leem ou gravam dados. Ela gera a proteção contra envio em dobro antes de importar notas ou dar baixa em lote, porque o servidor exige isso e a decisão geral manteve essa proteção. Ela também trata de forma única sessão vencida, acesso negado e excesso de tentativas. Feita uma vez, evita que cada tela resolva isso do seu jeito.
+- **Risco de tirar:** Sem esta base, cada tela trataria erros e sessão do seu jeito, e uma importação repetida poderia gravar notas em dobro.
+- **Rever se:** Se uma decisão futura tirar a proteção contra envio em dobro do servidor, da especificação e dos testes ao mesmo tempo.
+- **Ichiro aprovou. Por quê:** Decido manter a tarefa com a proteção contra envio em dobro. O texto pede para fazer sem essa proteção e, ao mesmo tempo, passar no teste original, que exige a proteção. As duas coisas não cabem juntas. A decisão geral sobre o tema manteve a proteção, e o servidor recusa importação e baixa em lote sem ela. O que se perde: Nenhum esforço a mais: continua até 4 horas. Só se perde a ideia de simplificar tirando a proteção. Rever se: uma decisão futura tirar a proteção contra envio em dobro do servidor, da especificação e dos testes ao mesmo tempo. Próximo passo: Executar a tarefa como está no plano quando a pausa geral for liberada. (#26)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-127: Mensagens e acessibilidade
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Exigido no PRD. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar mensagens e acessibilidade como estão. O documento de requisitos exige telas usáveis pelo teclado, com bom contraste e mensagens claras, por regra interna. A decisão geral manteve o nível de exigência atual e mandou cortar só o que está repetido, e isto não é repetido. A tarefa custa no máximo 4 horas e evita mensagens soltas e diferentes em cada tela. Se a regra admitir desvio e a usuária não precisar, a tarefa pode ser revista.
+  - A favor: Mensagens claras e iguais em todas as telas ajudam no dia a dia.
+  - A favor: Cumpre uma exigência do documento de requisitos.
+  - A favor: Feita no início, sai mais barata do que ajustar cada tela depois.
+  - Contra: O custo real vai além das 4 horas, porque cada tela precisa seguir as regras e passar na verificação.
+  - Contra: Não se sabe se a usuária precisa desses recursos.
+  - Contra: A justificativa do texto não explica o que a tarefa faz.
+  - Objeção mais forte: Para uma única usuária sem necessidade conhecida, seria melhor pedir um desvio formal e ficar só com mensagens claras. Resposta: Não sei se a regra interna aceita esse desvio. Enquanto isso não for confirmado, a exigência vale. Se for aceito, a tarefa pode ser revista.
+- **Ichiro aprovou. Por quê:** Decido manter mensagens e acessibilidade como estão, com até 4 horas. A tarefa cria um lugar único para as mensagens de erro e sucesso e as ferramentas para usar o sistema pelo teclado e com bom contraste. O documento de requisitos exige isso por regra interna, e a decisão geral manteve o nível de exigência atual. Cortar exigiria um desvio formal, e não sei se a regra permite. O que se perde: Até 4 horas nesta tarefa, e um pouco de trabalho a mais em cada tela para seguir as regras de acessibilidade. Rever se: a regra interna permitir desvio formal e a usuária não tiver necessidade de acessibilidade. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-128: Tela de login
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Acesso ao sistema. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
+- **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
+- **Rever se:** o grupo adotar um login corporativo único
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar a tela de login como está. Os dados são financeiros e o sistema fica na internet, e a decisão geral manteve o nível de segurança atual. Esse nível exige senha e um código do celular a cada entrada, além de códigos de reserva e bloqueio após várias tentativas. Sem esta tela, ninguém entra no sistema. O servidor e os testes já foram planejados para este login.
+  - A favor: Uma senha vazada sozinha não basta para entrar.
+  - A favor: Cumpre o nível de segurança mantido pela decisão geral.
+  - A favor: Combina com o servidor e os testes já planejados.
+  - Contra: Até 8 horas para uma tela usada por uma pessoa.
+  - Contra: As 8 horas são um teto estimado, não uma medição.
+  - Contra: O texto não descreve o que a tarefa realmente faz.
+  - Objeção mais forte: Um login pronto, oferecido por terceiros, entregaria o mesmo segundo passo com menos código próprio. Resposta: Servidor, especificação e testes já foram escritos para o login próprio, que o documento de requisitos exige. Trocar pediria uma decisão nova e mais ampla, não um ajuste nesta tarefa.
+- **Ichiro aprovou. Por quê:** Decido manter a tela de login como está, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A decisão geral manteve o nível de segurança atual, com senha e segundo fator. Sem esta tela, ninguém entra. Servidor, especificação e testes já foram escritos para este login. O que se perde: Até 8 horas de um único desenvolvedor numa tela usada por uma pessoa. Rever se: surgir um plano real, com prazo, de login único para toda a empresa. Próximo passo: Executar depois da base das telas e da ligação com o servidor, quando a pausa geral for liberada. (#24)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-213: Tela de primeiro acesso
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A usuária define a senha e o autenticador. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
+- **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
+- **Rever se:** o grupo adotar um login corporativo único
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a tela de primeiro acesso como está. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho, e a decisão geral manteve o nível de segurança atual. A tela custa caro para um uso raro, mas o servidor e os testes já contam com ela. Só vale trocar por um cadastro mais simples se a regra interna aceitar isso como desvio formal.
+  - A favor: Só a usuária conhece a própria senha e o código do celular.
+  - A favor: Gera os códigos de reserva para quando o celular faltar.
+  - A favor: Combina com o servidor e os testes já planejados.
+  - Contra: Até 8 horas para uma tela usada poucas vezes.
+  - Contra: As 8 horas são um teto estimado, não uma medição.
+  - Contra: A justificativa do texto não explica por que esta tela é necessária.
+  - Objeção mais forte: Uma tela usada uma única vez por uma pessoa não vale 8 horas; um cadastro inicial assistido resolveria. Resposta: O documento de requisitos exige que a própria usuária faça esse cadastro, e não se sabe se a regra aceita desvio. Se aceitar, a tarefa pode ser revista antes de começar.
+- **Ichiro aprovou. Por quê:** Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-214: Manter a tela para a usuária trocar a senha e gerar códigos de reserva sem depender do desenvolvedor
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** A entrada no sistema já pede senha e uma segunda verificação, feitas em outra tarefa. Esta tarefa cria as telas em que a própria usuária troca a senha e gera novos códigos de reserva, sempre confirmando quem é antes. Assim ela reage sozinha se suspeitar de vazamento, sem esperar o único desenvolvedor. O esforço é de até 4 horas.
+- **Risco de tirar:** Sem esta tela, trocar a senha ou os códigos dependeria do desenvolvedor e atrasaria a reação a um vazamento. Com ela, há duas telas a mais para manter e testar.
+- **Rever se:** o grupo adotar um login único para todos os sistemas
+- **Ichiro aprovou. Por quê:** Decido manter a tela da conta, mas com outra justificativa. A entrada no sistema já pede senha e uma segunda verificação, e isso é feito em outra tarefa. Esta tela serve para a usuária trocar a própria senha e gerar novos códigos de reserva sem depender do desenvolvedor. Isso pesa porque a equipe é uma pessoa só. A tarefa também passa a citar a troca de senha, que estava fora da referência. O que se perde: Até 4 horas de trabalho e a manutenção de duas telas, que talvez pudessem ser trocadas por um procedimento feito pelo desenvolvedor. Rever se: o grupo adotar um login único para todos os sistemas. Próximo passo: Conferir se os testes previstos cobrem a troca de senha. (#33)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-129: Tela de regra de vencimento
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a tela de regras de vencimento. Registrar e importar notas depende de as regras de prazo existirem no sistema. A tela deixa a usuária mudar uma regra sem depender do único desenvolvedor. O custo é pequeno, até 4 horas. A justificativa do parecer é genérica, e por isso a confiança é média até sabermos quanto as regras mudam.
+  - A favor: A usuária ajusta prazos sozinha.
+  - A favor: Registro e importação de notas ficam com a base de que precisam.
+  - A favor: Esforço pequeno.
+  - Contra: São só três empresas, e as regras podem quase nunca mudar.
+  - Contra: O parecer não traz prova de uso.
+  - Contra: Mais uma tela para testar e manter.
+  - Objeção mais forte: Se as regras das três empresas são quase fixas, basta gravá-las uma vez no início, sem construir tela. Resposta: É possível, mas aí cada mudança de prazo vira pedido ao único desenvolvedor. Como a tela custa pouco, aprovo agora e reviso se a usuária mostrar que as regras não mudam.
+- **Ichiro aprovou. Por quê:** Decido aprovar a tela de regras de vencimento. O requisito do produto pede essa tela como obrigatória. O registro e a importação de notas usam essas regras para calcular o vencimento sozinhos. Com a tela, a usuária ajusta uma regra sem pedir ao desenvolvedor. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas e a manutenção de uma tela que pode ser pouco usada, se as regras quase nunca mudarem. Rever se: a usuária mostrar que as regras das três empresas quase nunca mudam, ou que trabalha de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho estiverem fechadas. (#30)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-130: Formulário de nota
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar o formulário de nota como está. Ele é a forma principal de a usuária lançar notas no sistema e largar a planilha. Ele também traz uma proteção contra textos maliciosos nos campos. O custo é pequeno, até 4 horas. A ordem do trabalho continua sendo a que as decisões gerais já definem.
+  - A favor: Peça central para trocar a planilha.
+  - A favor: Traz uma proteção de segurança necessária.
+  - A favor: Esforço pequeno.
+  - Contra: A justificativa do parecer é genérica.
+  - Contra: Não sabemos quanto a usuária digita e quanto importa.
+  - Objeção mais forte: Aprovar sem condições pode liberar o trabalho antes de corrigir a lista de tarefas e encerrar a pausa, gerando retrabalho. Resposta: A pausa e a correção da lista são decisões gerais, e a instrução da tarefa já manda consultar o estado das decisões antes de agir. O texto desta tela não traz nenhum endereço a corrigir. Por isso não é preciso repetir essas condições aqui.
+- **Ichiro aprovou. Por quê:** Decido aprovar o formulário de nota. É por ele que a usuária lança cada nota no sistema, e isso é o centro da troca da planilha. O formulário também protege contra textos maliciosos digitados nos campos. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária mostrar no uso real que não lança notas uma a uma. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-131: Tela de importação
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo não votar ainda a tela de importação. O parecer não mostra que a usuária importa planilhas no dia a dia. Com cerca de 110 notas por mês, lançar uma a uma pode bastar, e uma carga única do histórico pode ser feita pelo desenvolvedor sem tela. Telas de envio de arquivos costumam ter muitos casos difíceis, e esse custo só se paga se o uso for frequente. Uma pergunta simples à usuária resolve.
+  - A favor: Evita construir e manter uma tela que pode ser usada uma vez só.
+  - A favor: A resposta é rápida de obter.
+  - Contra: A tela fica parada até a resposta.
+  - Contra: Se a importação for mensal, a usuária espera mais para largar a planilha.
+  - Objeção mais forte: Sem a importação, a usuária pode continuar presa à planilha, porque é ali que as notas chegam. Resposta: Pode ser, mas não temos prova disso. Se a usuária confirmar que recebe planilhas todo mês, aprovo a tela como está.
+- **Ichiro aprovou. Por quê:** Decido aprovar a tela de importação. O requisito do produto pede essa tela como obrigatória: a usuária envia todo mês a planilha que ela já gera hoje, sem digitar nota por nota. A mesma tela serve para trazer as notas antigas antes de o sistema entrar em uso. O esforço é de até 4 horas. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária parar de gerar a planilha, ou se o formato dela mudar. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-132: Tela de consulta
+
+- **Recomendação:** Manter (versão 1)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
+- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
+- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
+- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar a tela de consulta como está. Consultar, filtrar e ver o total em aberto é essencial para largar a planilha. A tela segue a decisão geral de manter as duas formas de consulta, o que evita refazer testes prontos. O custo é pequeno, até 4 horas. A ordem do trabalho continua sendo a que as decisões gerais já definem.
+  - A favor: Essencial para o controle diário das notas.
+  - A favor: Protege a busca por nome de cliente.
+  - A favor: Alinhada à decisão geral sobre consultas.
+  - Contra: Depende de duas tarefas de testes separadas.
+  - Contra: A justificativa do parecer é genérica.
+  - Objeção mais forte: Manter duas formas de consulta para cerca de 110 notas por mês é mais do que o necessário. Resposta: Isso já foi decidido em separado: juntar as duas não melhora a proteção e obriga a refazer testes prontos. Simplificar merece um parecer próprio, não esta tela.
+- **Ichiro aprovou. Por quê:** Decido aprovar a tela de consulta. Nela a usuária procura notas, filtra e vê quanto está em aberto, que é o que ela hoje faz na planilha. A busca por nome de cliente não aparece no endereço da página, o que protege os dados. As duas formas de consulta seguem o que já foi decidido. O esforço é de até 4 horas. O que se perde: Até 4 horas, mais duas tarefas de testes ligadas a esta tela. Rever se: a usuária mostrar no uso real que consulta as notas de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-133: Manter a tela de detalhe da nota, com envio e download do arquivo
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tela de detalhe da nota, com dados, avisos, histórico, envio e download do arquivo. Ela é a porta de entrada para pagar, cancelar e editar uma nota. O envio segue a decisão que tira a verificação de vírus (TASK-38): a tela aceita só PDF, até o tamanho permitido, e não espera a verificação. A obra só começa quando acabar a pausa já decidida para ajustar o plano.
+- **Risco de tirar:** Se a TASK-38 não for adiante, a tela volta a esperar o resultado da verificação. O teto de 8 horas é estimativa, não medição.
+- **Rever se:** a decisão da TASK-38 mudar, ou a tarefa passar do teto de 8 horas
+- **Ichiro aprovou. Por quê:** Decido manter a tela de detalhe da nota. Pagar, cancelar e editar uma nota começam nela, e o requisito do produto pede o envio e o download do arquivo. O texto anterior mandava começar logo e não dizia o que fazer com a verificação de vírus, que decidi tirar em outra tarefa. Agora o envio segue essa decisão. A tela continua recusando arquivo que não é PDF. O que se perde: A tela não começa logo após este voto. Ela espera a pausa do plano. Rever se: a decisão sobre a verificação de vírus mudar, ou se a usuária mostrar no uso real que trabalha de outro jeito. Próximo passo: Incluir a tela no plano de implementação, junto com a mudança da TASK-38. (#31)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
+#### TASK-134: Manter as ações de pagar, desfazer pagamento feito por engano e cancelar uma nota por vez
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho as ações de registrar pagamento, voltar uma nota paga por engano para emitida e cancelar uma nota, sempre uma nota por vez. Elas são usadas todo mês, em pouca quantidade, e começam na tela de detalhe da nota. O pagamento de muitas notas de uma vez é outra tarefa e não faz parte desta. A obra só começa quando acabar a pausa já decidida para ajustar o plano e quando as tarefas anteriores estiverem prontas.
+- **Risco de tirar:** As três ações juntas podem passar do teto de 4 horas, que é estimativa e não medição.
+- **Rever se:** Se a usuária mostrar no uso real que não paga, corrige ou cancela notas uma a uma.
+- **Ichiro aprovou. Por quê:** Decido manter as ações de pagar, desfazer um pagamento feito por engano e cancelar, uma nota por vez. Elas são usadas todo mês, mesmo em pouca quantidade. Mas o texto antigo mandava começar logo, sem esperar a pausa já decidida para ajustar o plano. Ele também não deixava claro que o pagamento de muitas notas de uma vez é outra tarefa. Esta decisão não resolve o pagamento mensal em grupo. O que se perde: As ações não começam logo após este voto. Elas esperam a pausa do plano e as tarefas que vêm antes. Rever se: a usuária mostrar no uso real que não paga, corrige ou cancela notas uma a uma. Próximo passo: Conferir no registro de decisões se a pausa do plano já acabou antes de marcar o início da tarefa. (#31)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
+
 #### TASK-135: Tela de baixa: selecionar até 200 notas, confirmar uma vez e enviar em partes de até 49
 
 - **Recomendação:** Simplificar (versão 2)
@@ -1332,6 +1741,16 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 - **Rever se:** o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
 - **Ichiro aprovou. Por quê:** Decido manter a seleção de até 200 notas com uma única confirmação, como pede o requisito do produto, e deixar a tela dividir em partes de 49, ou 48. É o que cabe numa gravação só. A tela mostra o andamento e, se algo falhar, diz o que faltou. A tarefa continua na faixa de até 4 horas. O que se perde: O tudo ou nada vale para cada parte, e não para a seleção inteira. Rever se: o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite por parte fica em 49 ou 48. (#31)
 - **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#48)
+
+#### TASK-136: Manter a tela de edição da nota, com as regras que protegem os dados
+
+- **Recomendação:** Manter (versão 2)
+- **Estado:** aprovado pelos dois
+- **Por que esta recomendação:** Mantenho a tela de edição da nota. Ela serve para completar dados que faltaram depois da importação e para corrigir o valor pago depois do pagamento em grupo. A edição não muda a situação da nota. Data e valor de pagamento só valem em nota paga. Trocar a empresa ou o número da nota passa pela conferência de duplicidade, e uma alteração antiga não grava por cima de uma mais nova. A obra só começa quando acabar a pausa já decidida para ajustar o plano e quando as tarefas anteriores estiverem prontas.
+- **Risco de tirar:** Permitir editar muitos campos aumenta o risco de erro nos dados. O teto de 4 horas é estimativa e pode não bastar para todas as regras.
+- **Rever se:** Se a usuária mostrar que corrige só poucos campos, ou se as regras não couberem no teto de 4 horas.
+- **Ichiro aprovou. Por quê:** Decido manter a tela de edição da nota. Ela serve para completar dados que faltaram depois da importação e para corrigir o valor pago depois do pagamento em grupo. Mas o texto antigo mandava começar logo, sem esperar a pausa já decidida para ajustar o plano. O requisito do produto permite corrigir os dados da nota, então não limito os campos. As regras que protegem os dados continuam valendo. O que se perde: A tela não começa logo após este voto. Ela espera a pausa do plano e as tarefas que vêm antes. Rever se: a usuária mostrar que corrige só poucos campos, ou se as regras de proteção não couberem no teto de 4 horas. Próximo passo: Incluir a tela no plano de implementação, depois da tela de detalhe da nota. (#31)
+- **Wagner aprovou. Por quê:** não escreveu um porquê próprio; aceitou a defesa acima. (#53)
 
 #### TASK-137: Preparar os testes de tela em um só tipo de navegador, com a base comum inteira
 
@@ -1436,425 +1855,6 @@ Entra aqui todo parecer que já recebeu análise ou voto: a defesa da recomenda�
 ### Em revisão
 
 Já decididos, à espera da revisão. Nada aqui pode ser executado.
-
-#### TASK-201: Manter antes do lançamento o roteiro que registra pedidos de titulares não atendidos
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O roteiro manual que registra pedidos de titulares não atendidos fica no plano de lançamento. Um pedido pode chegar no primeiro dia, quando as notas ainda estão no prazo de guarda. Nesse caso, o pedido precisa ficar registrado no sistema, com canal e data, em até 15 dias. O guia de atendimento a pedidos depende deste roteiro. Isso segue a decisão geral de manter as rotinas no plano e o aval já dado pelo encarregado de dados.
-- **Risco de tirar:** Custa até 4 horas do desenvolvedor antes do lançamento. Se o esforço real passar muito disso, o prazo de lançamento aperta.
-- **Rever se:** se a decisão geral sobre limpeza de dados mudar, ou se o esforço real ficar muito acima de 4 horas
-- **Ichiro aprovou. Por quê:** Decido manter o roteiro que registra pedidos de titulares que não podem ser atendidos. Um pedido pode chegar no primeiro dia. Se as notas ainda estiverem no prazo de guarda, o pedido precisa ficar registrado no sistema com canal e data. O guia de atendimento a pedidos depende deste roteiro. O registro manual paralelo que o pedido de adiar sugere não tem aval do encarregado de dados. O que se perde: Gasto até 4 horas do desenvolvedor antes do lançamento, num roteiro mais simples que os outros. Rever se: Revejo se a decisão geral sobre limpeza de dados mudar ou se o esforço real ficar muito acima de 4 horas. Próximo passo: O desenvolvedor confirma que este roteiro cobre o pedido recusado por nota no prazo e mede o esforço. (#20)
-- **Wagner:** ainda não revisou.
-
-#### TASK-202: Manter o roteiro que entrega ao cliente os dados dele, completo e sem esperar outra decisão
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido manter o roteiro como está. Ele entrega ao cliente um arquivo com o cadastro, as notas e o histórico, registra o pedido antes da entrega e só entrega por meio protegido, dentro do prazo de 15 dias. A tarefa não depende da decisão sobre limpeza de dados antigos, porque as duas tratam de coisas diferentes.
-- **Risco de tirar:** O roteiro pode levar até 4 horas para pedidos que talvez sejam raros.
-- **Rever se:** mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados
-- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está, sem depender da decisão sobre limpeza de dados antigos. Uma consulta simples não cumpre a regra de atendimento ao cliente que pede seus dados: o que entra no arquivo, o registro antes da entrega, a entrega protegida e o prazo de 15 dias. A ligação com a limpeza não aparece em nenhum documento. O roteiro de atendimento já depende desta tarefa como está. O que se perde: Perde-se uma economia de até 2 horas, que era só estimada e não foi medida. Rever se: Quando mudarem os dados guardados, os fornecedores ou a regra de atendimento, com aval do encarregado de dados. Próximo passo: Manter a tarefa no plano com o texto, as horas e o critério de aceite atuais, sem a condição ligada à limpeza. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-203: Manter antes do lançamento o roteiro de troca de emergência da chave que protege dados pessoais
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa entrega um roteiro para trocar, em caso de vazamento, a chave que protege os dados pessoais dos clientes. A troca precisa ser rápida, como pede o nível de segurança atual. O plano mantém esse nível e só corta trabalho repetido, e este roteiro é proteção, não repetição. Duas outras tarefas testam e documentam o roteiro, e várias proteções registradas dependem dele. Fazer a troca à mão, na pressa de um incidente, pode deixar registros de clientes duplicados.
-- **Risco de tirar:** Custa até 4 horas antes do lançamento, e partes do desenho ainda em rascunho podem pedir ajuste durante a tarefa.
-- **Rever se:** Se a regra do nível atual aceitar um roteiro mais simples, com o sistema parado, ou se a decisão geral de segurança liberar esta tarefa por escrito.
-- **Ichiro aprovou. Por quê:** Decido manter antes do lançamento o roteiro de troca de emergência da chave que protege os dados pessoais. A decisão geral de segurança manteve o nível atual e só cortou trabalho repetido. Esta tarefa não está entre os cortes. A justificativa do adiamento fala de outro assunto. Sem um roteiro testado, uma troca feita às pressas pode duplicar registros de clientes. O que se perde: Gasto até 4 horas do único desenvolvedor antes do lançamento. Rever se: a regra de segurança aceitar um roteiro mais simples, com o sistema parado, ou se a decisão geral liberar esta tarefa por escrito. Próximo passo: Manter a tarefa no plano, antes do lançamento. (#26)
-- **Wagner:** ainda não revisou.
-
-#### TASK-204: Manter a carga de dados com cópia de segurança antes e trava contra repetir a mesma carga
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido manter a tarefa como está. Ela roda as cargas de dados, começando pelas 3 regras de vencimento. Antes de cada carga faz uma cópia de segurança, limita o que pode ser alterado e impede repetir a mesma carga. Isso garante que a carga possa ser refeita na limpeza antes do uso e desfeita se der errado.
-- **Risco de tirar:** O mecanismo pode levar até 4 horas e ser mais completo do que o sistema vai precisar, se houver poucas cargas.
-- **Rever se:** houver mais de uma pessoa fazendo entregas, entregas toda semana, ou a cópia de segurança antes das cargas sair do plano
-- **Ichiro aprovou. Por quê:** Decido não aprovar e manter a tarefa como está. Ela não é só carregar 3 regras: é o mecanismo que roda cargas de dados com segurança. Ele faz uma cópia de segurança antes, limita o que a carga pode alterar e impede rodar a mesma carga duas vezes. A limpeza antes de entrar em uso roda essa carga de novo. As tarefas da cópia e do limite não foram cortadas por nenhuma decisão. O que se perde: Perde-se uma economia de até 3 horas, que era só estimada e não foi medida. Rever se: Quando houver mais de uma pessoa fazendo entregas, entregas toda semana, ou se a cópia de segurança antes das cargas sair do plano. Próximo passo: Manter a tarefa no plano com o texto, as horas, o critério de aceite e as ligações atuais. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-205: Manter a limpeza dos dados de teste antes da carga real, só com a trava de produção ativa
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a limpeza que apaga os dados de teste antes de carregar o histórico de notas reais. Ela só roda com a trava de produção, que confere o ambiente e exige autorização registrada. A limpeza apaga tabelas e arquivos inteiros, então essa trava é obrigatória. Se a trava for cortada, a limpeza espera até haver outra proteção aprovada. O esforço máximo é de 4 horas.
-- **Risco de tirar:** Sem a limpeza, dados de teste se misturam às notas reais; sem a trava, um engano pode apagar dados reais.
-- **Rever se:** os testes passarem a rodar num ambiente separado, sem tocar o sistema final
-- **Ichiro aprovou. Por quê:** Decido manter a limpeza dos dados de teste antes de carregar as notas reais, mas sempre atrás da trava de produção. O texto antigo mandava tirar essa trava e falava de outro assunto. A limpeza apaga tabelas e arquivos inteiros. Sem a trava, um engano de ambiente pode apagar dados reais. Se a trava for cortada em outra decisão, esta limpeza espera até existir outra trava aprovada. O que se perde: A limpeza pode atrasar se a trava de produção não estiver pronta ou for cortada. Rever se: os testes passarem a rodar num ambiente separado, sem tocar o sistema final. Próximo passo: Fazer a limpeza só depois que a trava de produção, que decidi manter, estiver pronta. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-206: Manter o roteiro automático que confere o banco após uma restauração, feito junto com o manual
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere contagens, evita notas duplicadas e refaz as configurações perdidas. O manual de restauração descreve esse roteiro, e a conferência final antes de liberar o sistema exige que ele rode sem erro. Fazer à mão, numa emergência e com uma pessoa só, aumenta o risco de erro. Para gastar menos, o roteiro e o manual podem ser feitos juntos, num só passo.
-- **Risco de tirar:** Custa até 4 horas. Se o roteiro ficar desatualizado em relação ao banco, ele pode falhar na hora da restauração.
-- **Rever se:** Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa. Ela cria um roteiro automático que, depois de restaurar o banco, confere se não há notas duplicadas nem histórico faltando. O manual de restauração só descreve esse roteiro, não o substitui. A conferência final antes de liberar o sistema exige que ele rode sem erro. Trocar isso por passos à mão, feitos por uma pessoa só durante uma emergência, aumenta a chance de erro. O que se perde: Gasto até 4 horas de desenvolvimento que poderiam ir para outra tarefa. Rever se: Quando o banco ou o volume de notas mudarem a ponto de mudar o jeito de restaurar. Próximo passo: Fazer o roteiro automático junto com o manual de restauração, num só passo, sem mexer na conferência final. (#21)
-- **Wagner:** ainda não revisou.
-
-#### TASK-207: Manter a base dos testes de integração com o escopo e as 8 horas atuais
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a base dos testes como está no plano. Ela prepara o ambiente que 15 outras tarefas de teste usam. Não há lista do que poderia sair nem conta que mostre economia real. A tarefa já reaproveita a preparação das tabelas feita em outra tarefa, que é o ganho mais seguro. Qualquer corte futuro precisa dizer o que sai e provar que nada depende disso.
-- **Risco de tirar:** Alguma parte da base pode não ser usada por nenhuma suíte, e esse tempo se gasta à toa.
-- **Rever se:** quando alguém listar uma parte da base que nenhuma tarefa de teste usa
-- **Ichiro aprovou. Por quê:** Decido manter a base dos testes como está, com 8 horas. Ela é a fundação de 15 outras tarefas de teste. O parecer manda cortar partes, mas não diz quais. Também não mostra de onde vem a economia de 2 horas. Cortar sem saber o que sai pode obrigar as tarefas seguintes a refazer o que faltou, e isso custa mais que 2 horas. O que se perde: Deixo de economizar até 2 horas agora, numa estimativa que não tem conta por trás. Rever se: Quando alguém listar o que sairia da base e mostrar que nenhuma tarefa seguinte precisa disso. Próximo passo: Seguir com a tarefa como está no plano e só reabrir o tema com uma lista concreta do que sairia. (#26)
-- **Wagner:** ainda não revisou.
-
-#### TASK-108: Teste de contrato da API
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Evita divergência entre tela, API e documento. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
-- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
-- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar o parecer e manter esta tarefa com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, e por isso ela é a base do resto. Ela não garante sozinha que a tela siga a mesma descrição, mas isso não muda o voto. A correção dos endereços na lista de tarefas já é tratada por outra decisão geral.
-  - A favor: É a base de sete outras tarefas de teste.
-  - A favor: Pega cedo respostas do sistema que fogem do combinado.
-  - A favor: A descrição técnica e os testes já concordam entre si sobre os endereços.
-  - Contra: Não garante sozinha que a tela siga a mesma descrição.
-  - Contra: As 4 horas são um teto de faixa, não uma medição.
-  - Contra: Parte dos casos aparece também em outra tarefa, sem dono definido.
-  - Contra: Exige manutenção sempre que a descrição técnica mudar.
-  - Objeção mais forte: A conferência cobre todos os pontos de acesso, mas a lista de tarefas ainda não traz os endereços corrigidos nem a nova baixa em lote. Executar como está pode travar o aceite ou gerar retrabalho. Resposta: A conferência compara o sistema com a descrição técnica, que já usa os endereços certos. A lista de tarefas é corrigida por decisão própria. O risco real é a descrição técnica ainda não refletir a nova baixa em lote, e por isso conferir isso é o próximo passo antes de rodar.
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa, com até 4 horas. Ela cria uma conferência automática de que cada resposta do sistema segue a descrição técnica combinada. Sete outras tarefas de teste dependem dela, então ela é a base do resto. A correção dos endereços na lista de tarefas já está em outra decisão geral, e a implementação só começa depois que os pareceres fecharem. O que se perde: Gasto até 4 horas, mais o trabalho de manter a conferência sempre que a descrição técnica do sistema mudar. Rever se: manter a conferência der mais trabalho do que os erros que ela encontra, ou se a nova baixa em lote mudar a descrição técnica. Próximo passo: Confirmar que a descrição técnica já segue a nova baixa em lote antes de rodar a conferência completa. (#24)
-- **Wagner:** ainda não revisou.
-
-#### TASK-110: Manter os roteiros de teste com a conferência automática de cada caso previsto, em 4 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho os roteiros de teste como estão no plano. A conferência automática avisa quando um caso de teste previsto não rodou. Ela vem de uma regra do padrão interno e é exigida para fechar a fase. Ela atende seis fases do projeto. Conferir na mão custaria mais que as 2 horas que o corte pouparia.
-- **Risco de tirar:** A conferência pode exigir ajustes quando a lista de casos de teste mudar.
-- **Rever se:** se surgir outro jeito automático de avisar quando um caso de teste previsto não rodou
-- **Ichiro aprovou. Por quê:** Decido manter os roteiros de teste completos, com 4 horas. O corte tiraria a conferência automática que avisa quando um teste previsto não rodou. Essa conferência vem de uma regra do padrão interno e é exigida para fechar a fase. Ela serve a seis fases do projeto, não só a esta. Sem ela, um teste esquecido passa sem aviso, ou alguém confere na mão, o que custa mais que as 2 horas poupadas. O que se perde: Deixo de economizar 2 horas nesta tarefa. Rever se: surgir outro jeito automático de avisar quando um teste previsto não rodou. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-111: Manter os dados de teste com as 3 contas, as 8 notas e as 8 horas atuais
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho os dados de teste como estão no plano. Eles já são poucos: 3 contas e 8 notas. Cada conta representa uma situação diferente que os testes usam. A tarefa também inclui proteções e conferências desses dados. Encolher mais tiraria essas proteções ou mandaria o trabalho para outras tarefas.
-- **Risco de tirar:** Algum item dos dados de teste pode não ter uso e continuar no plano.
-- **Rever se:** se alguém mostrar um item dos dados de teste que nenhuma tarefa usa
-- **Ichiro aprovou. Por quê:** Decido manter os dados de teste como estão, com 8 horas. O parecer pede poucas contas e notas, mas o plano já tem só 3 contas e 8 notas. Cada conta mostra uma situação diferente que os testes precisam. A tarefa também inclui proteções e conferências desses dados, e o parecer não diz como tudo caberia em 3 horas. Cortar mais pode obrigar as outras tarefas a criar seus próprios dados. O que se perde: Deixo de economizar 5 horas que, pelo que conferi, não têm de onde sair sem perder algo. Rever se: alguém mostrar um item dos dados de teste que nenhuma tarefa usa. Próximo passo: Seguir com a tarefa como está no plano, sem mudar o texto nem as horas. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-113: Manter os testes de entrada no sistema e de sessão, com até 8 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas. É a área mais sensível: os dados são financeiros e o sistema fica na internet, então uma senha vazada bastaria para ver e alterar notas. A tarefa continua ligada à que registra sessões desconhecidas, porque nenhuma decisão registrada a retirou e um dos casos desta depende dela. Se essa tarefa sair do plano, o caso ligado a ela sai junto desta lista.
-- **Risco de tirar:** Se a tarefa que registra sessões desconhecidas sair sem esse ajuste, um caso de teste daqui não terá como passar.
-- **Rever se:** Se o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano.
-- **Ichiro aprovou. Por quê:** Decido manter os testes de entrada no sistema e de sessão, com até 8 horas, porque é a área mais sensível e os dados são financeiros. Corrigi o texto porque o anterior manda retirar a ligação com a tarefa que registra sessões desconhecidas e, ao mesmo tempo, exige um caso de teste que depende dela. Mantenho a ligação enquanto essa tarefa estiver no plano. Se ela sair, o caso sai junto. O que se perde: Gasto até 8 horas, e alguns casos seguem repetidos com os testes do próprio login até alguém escolher um dono. Rever se: o grupo adotar um login corporativo único, ou se a tarefa que registra sessões desconhecidas sair do plano. Próximo passo: Manter a ligação com a tarefa que registra sessões desconhecidas, que também decidi manter. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-117: Manter as tabelas de erro completas e a ligação com a proteção contra registro em dobro
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho os testes das respostas de erro como estão no plano. Eles cobrem o limite de tentativas, a ordem em que os erros aparecem e o formato padrão das mensagens de erro. A ligação com a proteção contra registro em dobro continua, porque essa proteção segue no plano. Também corrijo no plano uma referência que aponta dois testes para esta tarefa, quando eles são de outra.
-- **Risco de tirar:** Alguns casos de erro podem ser parecidos entre si e gastar tempo de teste.
-- **Rever se:** se a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar casos de erro repetidos
-- **Ichiro aprovou. Por quê:** Decido manter as tabelas de erro completas, com 4 horas, e a ligação com a proteção contra registro em dobro. O parecer tira essa ligação sem pôr isso como condição, e uma decisão geral já manteve essa proteção. Ele também não diz o que é uma amostra por tipo de erro. Assim, podem ficar sem teste a ordem dos erros e o limite de tentativas, que faz parte do nível de segurança atual. O que se perde: Deixo de economizar 2 horas, numa estimativa que não tem conta por trás. Rever se: a proteção contra registro em dobro sair por decisão fechada, ou se alguém listar quais casos de erro são repetidos. Próximo passo: Manter a tarefa e corrigir no plano a referência de dois testes que aponta para a tarefa errada. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-118: Manter o teste dos eventos internos que gravam o histórico das notas e o prazo de guarda
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os eventos internos continuam no sistema. Eles gravam o histórico de cada nota e recontam o prazo de guarda dos dados. Este teste é o único que confere esses 20 casos. Por isso ele fica, com as mesmas 4 horas. Se os eventos saírem um dia, o teste sai junto, com uma decisão própria.
-- **Risco de tirar:** A fila de testes fica 4 horas maior do que seria com o corte.
-- **Rever se:** Se uma decisão tirar os eventos internos do sistema, ou se outra tarefa passar a conferir os mesmos casos.
-- **Ichiro aprovou. Por quê:** Decido manter o teste dos eventos internos. O parecer diz que essa peça sai do sistema, mas ela continua no plano. É ela que grava o histórico de cada nota e reconta o prazo de guarda dos dados. Este teste é o único que confere 20 casos desse comportamento. Cortar não tiraria um teste repetido. Tiraria o único. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar os eventos internos do sistema, ou se outro teste passar a conferir os mesmos 20 casos. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-208: Manter completos os testes de gravação e busca de dados, com 8 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho todos os testes de gravação e busca de dados, com 8 horas. Eles protegem contra nota em dobro, mudança sem registro de quem fez e busca que traz dado errado. Outras tarefas dependem deles para provar que funcionam. Um corte só entra com a lista de cada teste que sai e a prova de que outro já o cobre.
-- **Risco de tirar:** O desenvolvedor gasta 4 horas a mais do que num corte, e alguma repetição pode continuar no plano.
-- **Rever se:** Quando houver lista caso a caso do que pode sair com cobertura comprovada, ou quando mudar o esquema, um índice, uma transação, ou escapar um defeito em consulta ou gravação.
-- **Ichiro aprovou. Por quê:** Decido manter esta tarefa inteira, com 8 horas. Ela confere se cada nota é gravada uma vez só, se cada mudança deixa registro de quem fez e se as buscas trazem os dados certos. Outras tarefas contam com ela para provar esses pontos. O corte proposto não dizia o que deixaria de ser testado, e as buscas ficariam sem conferência. O que se perde: Deixo de economizar 4 horas do desenvolvedor agora. Rever se: Quando houver uma lista de cada teste cortado, com prova de que outro já o cobre, ou quando mudar a forma de guardar ou buscar dados. Próximo passo: Manter a tarefa como está, com o aviso de revisão ampliado. (#26)
-- **Wagner:** ainda não revisou.
-
-#### TASK-209: Testar falhas de todos os serviços externos em uso, sem a parte do alarme que saiu, com 4 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho os testes de falha de todos os serviços externos que o sistema usa e a conferência das respostas de erro. Esses serviços guardam arquivos, chaves e senhas, registram eventos e mandam avisos. Saem só os testes do alarme de falha, que outra decisão tirou do plano. O esforço continua em 4 horas.
-- **Risco de tirar:** Gasta-se tempo testando falhas que talvez nunca ocorram com o volume atual.
-- **Rever se:** Quando um serviço externo sair do sistema, ou quando outra tarefa assumir o teste de suas falhas.
-- **Ichiro aprovou. Por quê:** Decido manter os testes de falha de todos os serviços externos que o sistema usa, com 4 horas. O corte deixaria sem teste os serviços que guardam arquivos, chaves e senhas, registram eventos e mandam avisos. Esses serviços continuam no sistema. Só sai o que conferia o alarme de falha, porque esse alarme já saiu do plano em outra decisão. O que se perde: Deixo de economizar 2 horas do desenvolvedor. Rever se: Quando um desses serviços sair do sistema, ou quando outra tarefa passar a testar suas falhas. Próximo passo: Tirar da tarefa só a ligação com o alarme que saiu. (#26)
-- **Wagner:** ainda não revisou.
-
-#### TASK-210: Testar os roteiros de dados pessoais que entram no lançamento e deixar os outros testes com os dois adiados
-
-- **Recomendação:** Manter (versão 3)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Os testes dos roteiros que lidam com dados pessoais continuam, porque um erro neles pode apagar ou expor dados. Só os testes dos dois roteiros adiados esperam por eles, já que não há o que testar antes. A prova de que ninguém altera o histórico fica no lançamento.
-- **Risco de tirar:** Mantenho as 8 horas até medir. Talvez sobre um pouco de tempo com os testes que saíram.
-- **Rever se:** o adiamento dos dois roteiros não for aceito, outro roteiro sair do plano, ou mudar a regra de guarda de dados
-- **Ichiro aprovou. Por quê:** Mantenho estes testes no lançamento. Só separo os que dependem dos dois roteiros adiados, porque não dá para testar o que ainda não existe. Eles serão feitos junto com os roteiros, e nenhum some do plano. O que se perde: Nada. Alguns testes mudam de data. Rever se: O adiamento dos dois roteiros não for aceito, outro roteiro sair do plano, ou mudar a regra de guarda de dados. Próximo passo: Marcar quais testes ficam com cada roteiro adiado. (#41)
-- **Wagner:** ainda não revisou.
-
-#### TASK-211: Testar a baixa em envios de até 49 notas (ou 48) e manter todos os testes de falhas e envios repetidos
-
-- **Recomendação:** Manter (versão 4)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Corrijo a versão anterior, que falava só da baixa em lote. A tarefa original também confere envio repetido, edições ao mesmo tempo, queda do banco e dos serviços, limites de acesso e dados pessoais fora dos registros técnicos. São 36 testes, e 30 deles não existem em nenhuma outra tarefa. Eles voltam. A baixa continua testada no novo limite, de até 49 notas por envio.
-- **Risco de tirar:** As 8 horas são um teto do plano original, não uma medição.
-- **Rever se:** o limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela
-- **Ichiro aprovou. Por quê:** Decido corrigir a minha versão anterior. Ela reescrevia a tarefa só para a baixa em lote e deixava de fora 36 testes que não são de lote. Trinta deles não estão em nenhuma outra tarefa, e seis fazem parte dos testes mínimos do nível de segurança que mantivemos. Eles voltam, junto com a baixa no novo limite. Por isso a tarefa volta para até 8 horas. O que se perde: As 4 horas que a versão anterior dizia economizar. Rever se: O limite ou a forma de gravar mudar, o volume passar de umas 300 notas por mês, ou a baixa de 200 notas demorar demais na tela. Próximo passo: Confirmar se o limite é 49 ou 48 e reescrever só a parte da baixa. (#37)
-- **Wagner:** ainda não revisou.
-
-#### TASK-121: Manter a verificação de segurança do acesso e da privacidade dos registros, com 4 horas e as mesmas ligações
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A tarefa testa duas coisas exigidas pelo nível de segurança do projeto: que a entrada no sistema não revele quais contas existem e que nenhum dado pessoal apareça nos registros. O projeto segue no nível de segurança atual, e esta tarefa não está entre as que a decisão geral corta. Ela continua ligada às tarefas de que depende e que seguem no plano. Testar permissões e restauração fica nas tarefas que já cuidam disso.
-- **Risco de tirar:** Se a estimativa estiver folgada, o plano reserva até 2 horas a mais do que o necessário.
-- **Rever se:** a decisão geral sobre o nível de segurança mudar
-- **Ichiro aprovou. Por quê:** Decido manter a verificação de segurança do acesso e da privacidade como está, com 4 horas. Ela já tem só os dois testes que a proposta chamava de escopo menor, então nada sairia de fato. A proposta supunha baixar o nível de segurança, mas a decisão geral mantém o nível atual. Ela também não corta esta tarefa. O que se perde: Deixo de ganhar até 2 horas na estimativa, e não há prova de que essa economia existiria. Rever se: a decisão geral sobre o nível de segurança mudar. Próximo passo: Manter a tarefa como está e ajustar só a ligação com o teste de antivírus, se ele sair. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-233: Manter o teste que confere a troca segura de segredos do sistema
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A decisão geral mantém o nível de segurança atual e não manda cortar este teste. A troca de segredos já é manual e continua no plano. O teste confere que, numa troca, o segredo antigo vale por pouco tempo e depois é recusado. Isso protege a troca de emergência prevista no plano. Por isso ele fica, com as mesmas 4 horas.
-- **Risco de tirar:** A fila de testes fica 4 horas maior do que seria com o corte.
-- **Rever se:** Se uma decisão tirar a janela de troca de segredos do sistema, ou se outra tarefa passar a conferi-la por inteiro.
-- **Ichiro aprovou. Por quê:** Decido manter o teste de troca de segredos. O parecer depende de uma decisão geral que mantém o nível de segurança atual e não manda cortar este teste. Ele também fala de uma troca automática que não existe: a troca já é manual. O teste confere que, numa troca, o segredo antigo vale por pouco tempo e depois é recusado. Isso importa justamente numa troca de emergência. O que se perde: Não economizo as 4 horas desta tarefa agora. Rever se: uma decisão tirar do sistema a janela de troca de segredos, ou se outra tarefa passar a conferi-la por inteiro. Próximo passo: Manter a tarefa no plano, com as mesmas horas e as três dependências. (#26)
-- **Wagner:** ainda não revisou.
-
-#### TASK-234: Manter a checagem de permissões em contas antes de o sistema ir ao ar
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A decisão geral mantém o nível de segurança atual e não manda cortar esta checagem. Nenhum documento tira os acessos que ela confere. A conferência parecida que existe só roda com o sistema já no ar. Esta checagem pega um acesso indevido antes disso. Por isso ela fica, com as mesmas 2 horas.
-- **Risco de tirar:** A fila de testes fica 2 horas maior do que seria com o corte.
-- **Rever se:** os acessos testados saírem do sistema, ou a conferência em produção passar a cobri-los
-- **Ichiro aprovou. Por quê:** Decido manter a checagem de permissões em contas. O parecer depende de uma decisão geral que mantém a segurança atual e não manda cortar isso. Não achei nenhum documento que tire os acessos que esta tarefa confere. A conferência parecida que existe só roda com o sistema já no ar. Esta tarefa confere antes, e custa só 2 horas. O que se perde: Não economizo as 2 horas desta tarefa agora. Rever se: os acessos testados saírem do sistema, ou se a conferência em produção passar a cobri-los. Próximo passo: Manter a tarefa no plano, com as mesmas horas e dependências. (#27)
-- **Wagner:** ainda não revisou.
-
-#### TASK-122: Manter a conferência automática após cada subida de versão com as 12 verificações atuais
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Após cada subida de versão, uma conferência automática testa 12 pontos de funcionamento e de proteção. Se algum falhar depois de três tentativas, o sistema volta sozinho à versão anterior e a conferência confirma qual versão ficou no ar. Os pontos de proteção seguem porque o nível de segurança do projeto continua o mesmo. As tarefas que usam esta conferência continuam como estão.
-- **Risco de tirar:** Se os itens de proteção e de funcionamento custarem pouco, o plano reserva até 2 horas a mais do que o necessário.
-- **Rever se:** uma estimativa separada mostrar que os itens extras custam horas relevantes, ou outra etapa passar a conferir esses itens antes da produção
-- **Ichiro aprovou. Por quê:** Decido manter a conferência automática após cada subida de versão, com as 12 verificações atuais e 4 horas. Qualquer falha nessa conferência faz o sistema voltar sozinho à versão anterior. A proposta tirava parte das verificações de proteção e de funcionamento, e isso enfraquece esse aviso. A economia de até 2 horas não tem prova, porque o trabalho maior é montar a conferência, não cada item dela. O que se perde: Deixo de ganhar até 2 horas, se elas existirem de verdade. Rever se: uma estimativa separada mostrar que os itens extras custam muitas horas, ou se outra etapa passar a conferir esses itens. Próximo passo: Corrigir o endereço da verificação de saúde, como na TASK-65, e manter o resto. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-123: Manter o roteiro de subida local do sistema como tarefa própria, na fase de testes do servidor, com 4 horas
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** O roteiro de subida local ensina, passo a passo, a colocar o sistema no ar numa máquina de desenvolvimento. Ele só pode ser escrito depois que o sistema e a conferência automática existirem, por isso fica na fase de testes do servidor. Quatro tarefas usam este roteiro. O roteiro de preparação da máquina continua separado, no começo do projeto, e cuida só da instalação.
-- **Risco de tirar:** Se o formato atual do roteiro for mais longo do que o necessário, o plano gasta até 2 horas a mais.
-- **Rever se:** o padrão interno deixar de exigir o formato atual do roteiro e as tarefas dependentes não precisarem dele
-- **Ichiro aprovou. Por quê:** Decido manter como tarefa própria o roteiro para subir o sistema na máquina local, na fase de testes do servidor, com 4 horas. Juntá-lo ao roteiro de preparação da máquina, que é a primeira tarefa do projeto, obrigaria a escrever o passo a passo antes de o sistema existir. Quatro tarefas dependem deste roteiro, e a proposta não dizia o que muda nelas nem nas horas da outra tarefa. O que se perde: Deixo de ganhar até 2 horas, e o projeto segue com dois roteiros em vez de um. Rever se: o padrão interno deixar de exigir o formato atual do roteiro e as tarefas que dependem dele não precisarem desse formato. Próximo passo: Manter a tarefa e ajustar só a ligação com a TASK-124, que decidi cortar. (#25)
-- **Wagner:** ainda não revisou.
-
-#### TASK-125: Estrutura das telas
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Base da interface. É a fundação que todas as outras tarefas usam. Feita uma vez e bem simples, ela acelera o resto.
-- **Risco de tirar:** Cada tarefa seguinte resolveria o mesmo problema do seu jeito, com mais erro.
-- **Rever se:** o time crescer ou o projeto ganhar mais ambientes
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a estrutura das telas como está. Ela é a base de todas as outras telas e custa no máximo 4 horas. O que ela pede é pouco e tem critério de pronto claro. O teste em vários navegadores fica em outra tarefa, então a decisão sobre navegadores não trava esta. A justificativa do texto é genérica, mas isso não muda o que será feito.
-  - A favor: Evita que cada tela invente sua própria estrutura.
-  - A favor: Já traz uma proteção da página contra código estranho desde o início.
-  - A favor: Critério de pronto simples e conferível.
-  - Contra: As 4 horas são um teto estimado, não uma medição.
-  - Contra: O texto não descreve o que a tarefa realmente faz.
-  - Contra: A instrução de execução cita a própria tarefa como condição, o que pode confundir.
-  - Objeção mais forte: O texto não cita o vínculo com o teste em quatro navegadores nem a pausa geral da implementação. Resposta: O critério de pronto desta tarefa não envolve navegadores; esse teste está em outra tarefa. A pausa geral vale para todas as tarefas e é conferida no arquivo de decisões antes de executar.
-- **Ichiro aprovou. Por quê:** Decido manter a estrutura das telas como está, com até 4 horas. É a base que todas as outras telas usam. Feita uma vez e de forma simples, evita que cada tela resolva o mesmo problema de um jeito diferente. A tarefa já inclui uma proteção da página contra código estranho, e o critério de pronto é claro. O teste em vários navegadores não faz parte dela: fica em outra tarefa. O que se perde: Gasto até 4 horas antes de existir qualquer tela útil para a usuária. Rever se: a decisão sobre navegadores mudar o que esta base precisa entregar, ou se o esforço passar muito das 4 horas. Próximo passo: Executar a tarefa quando a pausa geral da implementação for liberada. (#24)
-- **Wagner:** ainda não revisou.
-
-#### TASK-126: Fazer a ligação das telas com o servidor mantendo a proteção contra envio em dobro
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A ligação das telas com o servidor é a base de todas as telas que leem ou gravam dados. Ela gera a proteção contra envio em dobro antes de importar notas ou dar baixa em lote, porque o servidor exige isso e a decisão geral manteve essa proteção. Ela também trata de forma única sessão vencida, acesso negado e excesso de tentativas. Feita uma vez, evita que cada tela resolva isso do seu jeito.
-- **Risco de tirar:** Sem esta base, cada tela trataria erros e sessão do seu jeito, e uma importação repetida poderia gravar notas em dobro.
-- **Rever se:** Se uma decisão futura tirar a proteção contra envio em dobro do servidor, da especificação e dos testes ao mesmo tempo.
-- **Ichiro aprovou. Por quê:** Decido manter a tarefa com a proteção contra envio em dobro. O texto pede para fazer sem essa proteção e, ao mesmo tempo, passar no teste original, que exige a proteção. As duas coisas não cabem juntas. A decisão geral sobre o tema manteve a proteção, e o servidor recusa importação e baixa em lote sem ela. O que se perde: Nenhum esforço a mais: continua até 4 horas. Só se perde a ideia de simplificar tirando a proteção. Rever se: uma decisão futura tirar a proteção contra envio em dobro do servidor, da especificação e dos testes ao mesmo tempo. Próximo passo: Executar a tarefa como está no plano quando a pausa geral for liberada. (#26)
-- **Wagner:** ainda não revisou.
-
-#### TASK-127: Mensagens e acessibilidade
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Exigido no PRD. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
-- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
-- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar mensagens e acessibilidade como estão. O documento de requisitos exige telas usáveis pelo teclado, com bom contraste e mensagens claras, por regra interna. A decisão geral manteve o nível de exigência atual e mandou cortar só o que está repetido, e isto não é repetido. A tarefa custa no máximo 4 horas e evita mensagens soltas e diferentes em cada tela. Se a regra admitir desvio e a usuária não precisar, a tarefa pode ser revista.
-  - A favor: Mensagens claras e iguais em todas as telas ajudam no dia a dia.
-  - A favor: Cumpre uma exigência do documento de requisitos.
-  - A favor: Feita no início, sai mais barata do que ajustar cada tela depois.
-  - Contra: O custo real vai além das 4 horas, porque cada tela precisa seguir as regras e passar na verificação.
-  - Contra: Não se sabe se a usuária precisa desses recursos.
-  - Contra: A justificativa do texto não explica o que a tarefa faz.
-  - Objeção mais forte: Para uma única usuária sem necessidade conhecida, seria melhor pedir um desvio formal e ficar só com mensagens claras. Resposta: Não sei se a regra interna aceita esse desvio. Enquanto isso não for confirmado, a exigência vale. Se for aceito, a tarefa pode ser revista.
-- **Ichiro aprovou. Por quê:** Decido manter mensagens e acessibilidade como estão, com até 4 horas. A tarefa cria um lugar único para as mensagens de erro e sucesso e as ferramentas para usar o sistema pelo teclado e com bom contraste. O documento de requisitos exige isso por regra interna, e a decisão geral manteve o nível de exigência atual. Cortar exigiria um desvio formal, e não sei se a regra permite. O que se perde: Até 4 horas nesta tarefa, e um pouco de trabalho a mais em cada tela para seguir as regras de acessibilidade. Rever se: a regra interna permitir desvio formal e a usuária não tiver necessidade de acessibilidade. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
-- **Wagner:** ainda não revisou.
-
-#### TASK-128: Tela de login
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Acesso ao sistema. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
-- **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
-- **Rever se:** o grupo adotar um login corporativo único
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar a tela de login como está. Os dados são financeiros e o sistema fica na internet, e a decisão geral manteve o nível de segurança atual. Esse nível exige senha e um código do celular a cada entrada, além de códigos de reserva e bloqueio após várias tentativas. Sem esta tela, ninguém entra no sistema. O servidor e os testes já foram planejados para este login.
-  - A favor: Uma senha vazada sozinha não basta para entrar.
-  - A favor: Cumpre o nível de segurança mantido pela decisão geral.
-  - A favor: Combina com o servidor e os testes já planejados.
-  - Contra: Até 8 horas para uma tela usada por uma pessoa.
-  - Contra: As 8 horas são um teto estimado, não uma medição.
-  - Contra: O texto não descreve o que a tarefa realmente faz.
-  - Objeção mais forte: Um login pronto, oferecido por terceiros, entregaria o mesmo segundo passo com menos código próprio. Resposta: Servidor, especificação e testes já foram escritos para o login próprio, que o documento de requisitos exige. Trocar pediria uma decisão nova e mais ampla, não um ajuste nesta tarefa.
-- **Ichiro aprovou. Por quê:** Decido manter a tela de login como está, com até 8 horas. Os dados são financeiros e o sistema fica na internet. A decisão geral manteve o nível de segurança atual, com senha e segundo fator. Sem esta tela, ninguém entra. Servidor, especificação e testes já foram escritos para este login. O que se perde: Até 8 horas de um único desenvolvedor numa tela usada por uma pessoa. Rever se: surgir um plano real, com prazo, de login único para toda a empresa. Próximo passo: Executar depois da base das telas e da ligação com o servidor, quando a pausa geral for liberada. (#24)
-- **Wagner:** ainda não revisou.
-
-#### TASK-213: Tela de primeiro acesso
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A usuária define a senha e o autenticador. Os dados são financeiros e o sistema fica na internet. Senha com segundo fator e sessão bem controlada são a proteção que mais vale o esforço.
-- **Risco de tirar:** Uma senha vazada bastaria para ver e alterar as notas.
-- **Rever se:** o grupo adotar um login corporativo único
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a tela de primeiro acesso como está. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho, e a decisão geral manteve o nível de segurança atual. A tela custa caro para um uso raro, mas o servidor e os testes já contam com ela. Só vale trocar por um cadastro mais simples se a regra interna aceitar isso como desvio formal.
-  - A favor: Só a usuária conhece a própria senha e o código do celular.
-  - A favor: Gera os códigos de reserva para quando o celular faltar.
-  - A favor: Combina com o servidor e os testes já planejados.
-  - Contra: Até 8 horas para uma tela usada poucas vezes.
-  - Contra: As 8 horas são um teto estimado, não uma medição.
-  - Contra: A justificativa do texto não explica por que esta tela é necessária.
-  - Objeção mais forte: Uma tela usada uma única vez por uma pessoa não vale 8 horas; um cadastro inicial assistido resolveria. Resposta: O documento de requisitos exige que a própria usuária faça esse cadastro, e não se sabe se a regra aceita desvio. Se aceitar, a tarefa pode ser revista antes de começar.
-- **Ichiro aprovou. Por quê:** Decido manter a tela de primeiro acesso como está, com até 8 horas. É nela que a usuária cria a própria senha e liga o código do celular, sem depender de outra pessoa. O documento de requisitos exige esse caminho no nível de segurança atual, que a decisão geral manteve. Ela também gera os códigos de reserva e protege o link de convite. É cara para um uso raro, mas não sei se a regra aceita algo mais simples. O que se perde: Até 8 horas numa tela usada uma vez na implantação e de novo só numa troca de celular. Rever se: a regra interna aceitar um cadastro inicial mais simples como desvio formal. Próximo passo: Executar como está no plano, quando a pausa geral for liberada. (#24)
-- **Wagner:** ainda não revisou.
-
-#### TASK-214: Manter a tela para a usuária trocar a senha e gerar códigos de reserva sem depender do desenvolvedor
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** A entrada no sistema já pede senha e uma segunda verificação, feitas em outra tarefa. Esta tarefa cria as telas em que a própria usuária troca a senha e gera novos códigos de reserva, sempre confirmando quem é antes. Assim ela reage sozinha se suspeitar de vazamento, sem esperar o único desenvolvedor. O esforço é de até 4 horas.
-- **Risco de tirar:** Sem esta tela, trocar a senha ou os códigos dependeria do desenvolvedor e atrasaria a reação a um vazamento. Com ela, há duas telas a mais para manter e testar.
-- **Rever se:** o grupo adotar um login único para todos os sistemas
-- **Ichiro aprovou. Por quê:** Decido manter a tela da conta, mas com outra justificativa. A entrada no sistema já pede senha e uma segunda verificação, e isso é feito em outra tarefa. Esta tela serve para a usuária trocar a própria senha e gerar novos códigos de reserva sem depender do desenvolvedor. Isso pesa porque a equipe é uma pessoa só. A tarefa também passa a citar a troca de senha, que estava fora da referência. O que se perde: Até 4 horas de trabalho e a manutenção de duas telas, que talvez pudessem ser trocadas por um procedimento feito pelo desenvolvedor. Rever se: o grupo adotar um login único para todos os sistemas. Próximo passo: Conferir se os testes previstos cobrem a troca de senha. (#33)
-- **Wagner:** ainda não revisou.
-
-#### TASK-129: Tela de regra de vencimento
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
-- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
-- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo aprovar a tela de regras de vencimento. Registrar e importar notas depende de as regras de prazo existirem no sistema. A tela deixa a usuária mudar uma regra sem depender do único desenvolvedor. O custo é pequeno, até 4 horas. A justificativa do parecer é genérica, e por isso a confiança é média até sabermos quanto as regras mudam.
-  - A favor: A usuária ajusta prazos sozinha.
-  - A favor: Registro e importação de notas ficam com a base de que precisam.
-  - A favor: Esforço pequeno.
-  - Contra: São só três empresas, e as regras podem quase nunca mudar.
-  - Contra: O parecer não traz prova de uso.
-  - Contra: Mais uma tela para testar e manter.
-  - Objeção mais forte: Se as regras das três empresas são quase fixas, basta gravá-las uma vez no início, sem construir tela. Resposta: É possível, mas aí cada mudança de prazo vira pedido ao único desenvolvedor. Como a tela custa pouco, aprovo agora e reviso se a usuária mostrar que as regras não mudam.
-- **Ichiro aprovou. Por quê:** Decido aprovar a tela de regras de vencimento. O requisito do produto pede essa tela como obrigatória. O registro e a importação de notas usam essas regras para calcular o vencimento sozinhos. Com a tela, a usuária ajusta uma regra sem pedir ao desenvolvedor. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas e a manutenção de uma tela que pode ser pouco usada, se as regras quase nunca mudarem. Rever se: a usuária mostrar que as regras das três empresas quase nunca mudam, ou que trabalha de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho estiverem fechadas. (#30)
-- **Wagner:** ainda não revisou.
-
-#### TASK-130: Formulário de nota
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
-- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
-- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar o formulário de nota como está. Ele é a forma principal de a usuária lançar notas no sistema e largar a planilha. Ele também traz uma proteção contra textos maliciosos nos campos. O custo é pequeno, até 4 horas. A ordem do trabalho continua sendo a que as decisões gerais já definem.
-  - A favor: Peça central para trocar a planilha.
-  - A favor: Traz uma proteção de segurança necessária.
-  - A favor: Esforço pequeno.
-  - Contra: A justificativa do parecer é genérica.
-  - Contra: Não sabemos quanto a usuária digita e quanto importa.
-  - Objeção mais forte: Aprovar sem condições pode liberar o trabalho antes de corrigir a lista de tarefas e encerrar a pausa, gerando retrabalho. Resposta: A pausa e a correção da lista são decisões gerais, e a instrução da tarefa já manda consultar o estado das decisões antes de agir. O texto desta tela não traz nenhum endereço a corrigir. Por isso não é preciso repetir essas condições aqui.
-- **Ichiro aprovou. Por quê:** Decido aprovar o formulário de nota. É por ele que a usuária lança cada nota no sistema, e isso é o centro da troca da planilha. O formulário também protege contra textos maliciosos digitados nos campos. O esforço é de até 4 horas. As decisões gerais sobre a ordem do trabalho continuam valendo para esta tarefa. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária mostrar no uso real que não lança notas uma a uma. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
-- **Wagner:** ainda não revisou.
-
-#### TASK-131: Tela de importação
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
-- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
-- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança media. Defendo não votar ainda a tela de importação. O parecer não mostra que a usuária importa planilhas no dia a dia. Com cerca de 110 notas por mês, lançar uma a uma pode bastar, e uma carga única do histórico pode ser feita pelo desenvolvedor sem tela. Telas de envio de arquivos costumam ter muitos casos difíceis, e esse custo só se paga se o uso for frequente. Uma pergunta simples à usuária resolve.
-  - A favor: Evita construir e manter uma tela que pode ser usada uma vez só.
-  - A favor: A resposta é rápida de obter.
-  - Contra: A tela fica parada até a resposta.
-  - Contra: Se a importação for mensal, a usuária espera mais para largar a planilha.
-  - Objeção mais forte: Sem a importação, a usuária pode continuar presa à planilha, porque é ali que as notas chegam. Resposta: Pode ser, mas não temos prova disso. Se a usuária confirmar que recebe planilhas todo mês, aprovo a tela como está.
-- **Ichiro aprovou. Por quê:** Decido aprovar a tela de importação. O requisito do produto pede essa tela como obrigatória: a usuária envia todo mês a planilha que ela já gera hoje, sem digitar nota por nota. A mesma tela serve para trazer as notas antigas antes de o sistema entrar em uso. O esforço é de até 4 horas. O que se perde: Até 4 horas de trabalho, mais os testes que acompanham a tela. Rever se: a usuária parar de gerar a planilha, ou se o formato dela mudar. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
-- **Wagner:** ainda não revisou.
-
-#### TASK-132: Tela de consulta
-
-- **Recomendação:** Manter (versão 1)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Função de negócio. É o motivo do sistema existir: substituir a planilha de controle das notas. Sem esta parte, a usuária continua na planilha.
-- **Risco de tirar:** O fluxo do dia a dia ficaria incompleto e a planilha continuaria em uso.
-- **Rever se:** a usuária mostrar no uso real que trabalha de outro jeito
-- **Análise dos orquestradores (não é voto):** sugere aprovar, confiança alta. Defendo aprovar a tela de consulta como está. Consultar, filtrar e ver o total em aberto é essencial para largar a planilha. A tela segue a decisão geral de manter as duas formas de consulta, o que evita refazer testes prontos. O custo é pequeno, até 4 horas. A ordem do trabalho continua sendo a que as decisões gerais já definem.
-  - A favor: Essencial para o controle diário das notas.
-  - A favor: Protege a busca por nome de cliente.
-  - A favor: Alinhada à decisão geral sobre consultas.
-  - Contra: Depende de duas tarefas de testes separadas.
-  - Contra: A justificativa do parecer é genérica.
-  - Objeção mais forte: Manter duas formas de consulta para cerca de 110 notas por mês é mais do que o necessário. Resposta: Isso já foi decidido em separado: juntar as duas não melhora a proteção e obriga a refazer testes prontos. Simplificar merece um parecer próprio, não esta tela.
-- **Ichiro aprovou. Por quê:** Decido aprovar a tela de consulta. Nela a usuária procura notas, filtra e vê quanto está em aberto, que é o que ela hoje faz na planilha. A busca por nome de cliente não aparece no endereço da página, o que protege os dados. As duas formas de consulta seguem o que já foi decidido. O esforço é de até 4 horas. O que se perde: Até 4 horas, mais duas tarefas de testes ligadas a esta tela. Rever se: a usuária mostrar no uso real que consulta as notas de outro jeito. Próximo passo: Executar quando as decisões gerais sobre a ordem do trabalho e o padrão de endereços internos estiverem fechados. (#30)
-- **Wagner:** ainda não revisou.
-
-#### TASK-133: Manter a tela de detalhe da nota, com envio e download do arquivo
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tela de detalhe da nota, com dados, avisos, histórico, envio e download do arquivo. Ela é a porta de entrada para pagar, cancelar e editar uma nota. O envio segue a decisão que tira a verificação de vírus (TASK-38): a tela aceita só PDF, até o tamanho permitido, e não espera a verificação. A obra só começa quando acabar a pausa já decidida para ajustar o plano.
-- **Risco de tirar:** Se a TASK-38 não for adiante, a tela volta a esperar o resultado da verificação. O teto de 8 horas é estimativa, não medição.
-- **Rever se:** a decisão da TASK-38 mudar, ou a tarefa passar do teto de 8 horas
-- **Ichiro aprovou. Por quê:** Decido manter a tela de detalhe da nota. Pagar, cancelar e editar uma nota começam nela, e o requisito do produto pede o envio e o download do arquivo. O texto anterior mandava começar logo e não dizia o que fazer com a verificação de vírus, que decidi tirar em outra tarefa. Agora o envio segue essa decisão. A tela continua recusando arquivo que não é PDF. O que se perde: A tela não começa logo após este voto. Ela espera a pausa do plano. Rever se: a decisão sobre a verificação de vírus mudar, ou se a usuária mostrar no uso real que trabalha de outro jeito. Próximo passo: Incluir a tela no plano de implementação, junto com a mudança da TASK-38. (#31)
-- **Wagner:** ainda não revisou.
-
-#### TASK-134: Manter as ações de pagar, desfazer pagamento feito por engano e cancelar uma nota por vez
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho as ações de registrar pagamento, voltar uma nota paga por engano para emitida e cancelar uma nota, sempre uma nota por vez. Elas são usadas todo mês, em pouca quantidade, e começam na tela de detalhe da nota. O pagamento de muitas notas de uma vez é outra tarefa e não faz parte desta. A obra só começa quando acabar a pausa já decidida para ajustar o plano e quando as tarefas anteriores estiverem prontas.
-- **Risco de tirar:** As três ações juntas podem passar do teto de 4 horas, que é estimativa e não medição.
-- **Rever se:** Se a usuária mostrar no uso real que não paga, corrige ou cancela notas uma a uma.
-- **Ichiro aprovou. Por quê:** Decido manter as ações de pagar, desfazer um pagamento feito por engano e cancelar, uma nota por vez. Elas são usadas todo mês, mesmo em pouca quantidade. Mas o texto antigo mandava começar logo, sem esperar a pausa já decidida para ajustar o plano. Ele também não deixava claro que o pagamento de muitas notas de uma vez é outra tarefa. Esta decisão não resolve o pagamento mensal em grupo. O que se perde: As ações não começam logo após este voto. Elas esperam a pausa do plano e as tarefas que vêm antes. Rever se: a usuária mostrar no uso real que não paga, corrige ou cancela notas uma a uma. Próximo passo: Conferir no registro de decisões se a pausa do plano já acabou antes de marcar o início da tarefa. (#31)
-- **Wagner:** ainda não revisou.
-
-#### TASK-136: Manter a tela de edição da nota, com as regras que protegem os dados
-
-- **Recomendação:** Manter (versão 2)
-- **Estado:** em revisão (Wagner)
-- **Por que esta recomendação:** Mantenho a tela de edição da nota. Ela serve para completar dados que faltaram depois da importação e para corrigir o valor pago depois do pagamento em grupo. A edição não muda a situação da nota. Data e valor de pagamento só valem em nota paga. Trocar a empresa ou o número da nota passa pela conferência de duplicidade, e uma alteração antiga não grava por cima de uma mais nova. A obra só começa quando acabar a pausa já decidida para ajustar o plano e quando as tarefas anteriores estiverem prontas.
-- **Risco de tirar:** Permitir editar muitos campos aumenta o risco de erro nos dados. O teto de 4 horas é estimativa e pode não bastar para todas as regras.
-- **Rever se:** Se a usuária mostrar que corrige só poucos campos, ou se as regras não couberem no teto de 4 horas.
-- **Ichiro aprovou. Por quê:** Decido manter a tela de edição da nota. Ela serve para completar dados que faltaram depois da importação e para corrigir o valor pago depois do pagamento em grupo. Mas o texto antigo mandava começar logo, sem esperar a pausa já decidida para ajustar o plano. O requisito do produto permite corrigir os dados da nota, então não limito os campos. As regras que protegem os dados continuam valendo. O que se perde: A tela não começa logo após este voto. Ela espera a pausa do plano e as tarefas que vêm antes. Rever se: a usuária mostrar que corrige só poucos campos, ou se as regras de proteção não couberem no teto de 4 horas. Próximo passo: Incluir a tela no plano de implementação, depois da tela de detalhe da nota. (#31)
-- **Wagner:** ainda não revisou.
 
 #### TASK-138: Testar na tela a entrada no sistema e o vencimento, no navegador definido pelas decisões gerais
 
@@ -2796,5 +2796,40 @@ Horários em UTC.
 | 630 | 2026-12-29 15:45 | TASK-196 | v2 | Wagner | aprovado | - | #52 |
 | 631 | 2026-12-29 15:45 | TASK-197 | v2 | Wagner | aprovado | - | #52 |
 | 632 | 2026-12-29 15:45 | TASK-198 | v2 | Wagner | aprovado | - | #52 |
+| 633 | 2026-12-29 21:06 | TASK-201 | v2 | Wagner | aprovado | - | #53 |
+| 634 | 2026-12-29 21:06 | TASK-202 | v2 | Wagner | aprovado | - | #53 |
+| 635 | 2026-12-29 21:06 | TASK-203 | v2 | Wagner | aprovado | - | #53 |
+| 636 | 2026-12-29 21:06 | TASK-204 | v2 | Wagner | aprovado | - | #53 |
+| 637 | 2026-12-29 21:06 | TASK-205 | v2 | Wagner | aprovado | - | #53 |
+| 638 | 2026-12-29 21:06 | TASK-206 | v2 | Wagner | aprovado | - | #53 |
+| 639 | 2026-12-29 21:06 | TASK-207 | v2 | Wagner | aprovado | - | #53 |
+| 640 | 2026-12-29 21:06 | TASK-108 | v1 | Wagner | aprovado | - | #53 |
+| 641 | 2026-12-29 21:06 | TASK-110 | v2 | Wagner | aprovado | - | #53 |
+| 642 | 2026-12-29 21:06 | TASK-111 | v2 | Wagner | aprovado | - | #53 |
+| 643 | 2026-12-29 21:06 | TASK-113 | v2 | Wagner | aprovado | - | #53 |
+| 644 | 2026-12-29 21:06 | TASK-117 | v2 | Wagner | aprovado | - | #53 |
+| 645 | 2026-12-29 21:06 | TASK-118 | v2 | Wagner | aprovado | - | #53 |
+| 646 | 2026-12-29 21:06 | TASK-208 | v2 | Wagner | aprovado | - | #53 |
+| 647 | 2026-12-29 21:06 | TASK-209 | v2 | Wagner | aprovado | - | #53 |
+| 648 | 2026-12-29 21:06 | TASK-210 | v3 | Wagner | aprovado | - | #53 |
+| 649 | 2026-12-29 21:06 | TASK-211 | v4 | Wagner | aprovado | - | #53 |
+| 650 | 2026-12-29 21:06 | TASK-121 | v2 | Wagner | aprovado | - | #53 |
+| 651 | 2026-12-29 21:06 | TASK-233 | v2 | Wagner | aprovado | - | #53 |
+| 652 | 2026-12-29 21:06 | TASK-234 | v2 | Wagner | aprovado | - | #53 |
+| 653 | 2026-12-29 21:06 | TASK-122 | v2 | Wagner | aprovado | - | #53 |
+| 654 | 2026-12-29 21:06 | TASK-123 | v2 | Wagner | aprovado | - | #53 |
+| 655 | 2026-12-29 21:06 | TASK-125 | v1 | Wagner | aprovado | - | #53 |
+| 656 | 2026-12-29 21:06 | TASK-126 | v2 | Wagner | aprovado | - | #53 |
+| 657 | 2026-12-29 21:06 | TASK-127 | v1 | Wagner | aprovado | - | #53 |
+| 658 | 2026-12-29 21:06 | TASK-128 | v1 | Wagner | aprovado | - | #53 |
+| 659 | 2026-12-29 21:06 | TASK-213 | v1 | Wagner | aprovado | - | #53 |
+| 660 | 2026-12-29 21:06 | TASK-214 | v2 | Wagner | aprovado | - | #53 |
+| 661 | 2026-12-29 21:06 | TASK-129 | v1 | Wagner | aprovado | - | #53 |
+| 662 | 2026-12-29 21:06 | TASK-130 | v1 | Wagner | aprovado | - | #53 |
+| 663 | 2026-12-29 21:06 | TASK-131 | v1 | Wagner | aprovado | - | #53 |
+| 664 | 2026-12-29 21:06 | TASK-132 | v1 | Wagner | aprovado | - | #53 |
+| 665 | 2026-12-29 21:06 | TASK-133 | v2 | Wagner | aprovado | - | #53 |
+| 666 | 2026-12-29 21:06 | TASK-134 | v2 | Wagner | aprovado | - | #53 |
+| 667 | 2026-12-29 21:06 | TASK-136 | v2 | Wagner | aprovado | - | #53 |
 
 <!-- registro:fim -->
